@@ -1,0 +1,490 @@
+{
+  "id": "module01",
+  "number": 1,
+  "phase": "phase1",
+  "title": "Kinematics, Vectors & Dimensional Scaling",
+  "subtitle": "Slopes, areas and arrows: the language every later module is written in",
+  "prerequisites": [],
+  "lessons": [
+    {
+      "id": "m01-l1",
+      "title": "Slopes and areas: velocity from position",
+      "summary": "Derivatives as slopes, integrals as accumulated area",
+      "minutes": 5,
+      "hook": {
+        "image": "Freeze a flying arrow at one instant and it looks exactly like an arrow hanging still in the air. Nothing in the frozen picture says it is moving. Motion lives in the relation between one instant and the next.",
+        "wonder": "Zeno of Elea asked about this some 2,400 years ago: if the arrow is still at every single instant, when does it ever move? Calculus answers him by watching how the picture changes over shorter and shorter windows of time, and you can feel that answer with one finger.",
+        "relational": "A speed is always a speed relative to something. The cart moves relative to its track, the track rides on an Earth that circles the Sun at about 30 km/s, and the Sun moves through the galaxy. In this lesson every speed is measured from the track's point of view."
+      },
+      "steps": [
+        {
+          "id": "m01-l1-i1",
+          "type": "intuition",
+          "title": "Velocity is a slope you can feel",
+          "doing": "Drag the cart along the track. The graph traces its position as time runs. Move fast and the trace climbs steeply; hold still and it goes flat. Flick the cart and let go: it coasts, and the trace becomes a straight line.",
+          "sim": {
+            "type": "motion-graph",
+            "params": { "graph": "x", "accel": 0 },
+            "controls": [{ "type": "button", "action": "reset", "label": "Reset" }]
+          },
+          "geometry": {
+            "see": "At every point, the velocity is the steepness of the dashed line that just touches the trace there. A steep line means a fast cart, a flat line means a cart at rest, and a line tilted down means the cart is heading back toward the start."
+          },
+          "toy": "Picture a cart that moves in one-second hops. Its speed is simply meters per hop. Make the hops shorter and shorter, and what is left is the speed at a single instant.",
+          "what": "The derivative $\\frac{dx}{dt}$ is the slope of the position-versus-time graph, taken over a vanishingly short window of time.",
+          "measures": "Position $x$ along the track, in meters, at each time $t$. Its slope is the velocity: meters gained per second.",
+          "why": "Every equation of motion in physics is a statement about slopes like this one: how fast something is changing right now. Once you can see slopes on a graph, you can read motion straight off a picture.",
+          "bridge": "Reading a reaction rate off a concentration curve is the same move: the rate at any moment is the slope of $C(t)$, in mol/L per second.",
+          "equation": "v = \\frac{dx}{dt} = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t}",
+          "equationNote": "Read it as rise over run on the $x(t)$ graph, with the run shrunk until the line just touches the curve at one point.",
+          "names": [
+            { "term": "derivative", "plain": "the slope of a curve at one instant" },
+            { "term": "tangent line", "plain": "the straight line that just touches a curve at one point" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "If the cart never moves, what does its position graph look like, and what velocity does the slope give?",
+              "answer": "A flat horizontal line with slope 0, so $v = 0$. Any rule for velocity that gave something else for a parked cart would be wrong."
+            },
+            {
+              "kind": "scaling",
+              "ask": "A second cart covers twice the distance in the same time. How does its slope compare?",
+              "answer": "Twice as steep. Velocity doubles when the distance doubles in the same time, and halves when the same distance takes twice as long."
+            }
+          ]
+        },
+        {
+          "id": "m01-l1-d1",
+          "type": "drill",
+          "prompt": "A cart moves at steady speed from $x = 2$ m to $x = 14$ m in 3 s. What is its velocity?",
+          "answer": 4,
+          "unit": "m/s",
+          "shortcut": "Rise over run: $\\Delta x / \\Delta t = 12 / 3 = 4$ m/s. Steady speed means a straight $x(t)$ line, so any two points give the same slope."
+        },
+        {
+          "id": "m01-l1-d2",
+          "type": "drill",
+          "prompt": "An $x(t)$ graph is a straight line from $x = 10$ m at $t = 0$ down to $x = 0$ at $t = 5$ s. What is the velocity?",
+          "answer": -2,
+          "unit": "m/s",
+          "shortcut": "Slope $= (0 - 10)/5 = -2$ m/s. A falling line means the cart moves toward smaller $x$. In 1D the sign carries the direction."
+        },
+        {
+          "id": "m01-l1-p1",
+          "type": "puzzle",
+          "kind": "graph-match",
+          "prompt": "This position graph belongs to a cart that speeds up steadily from rest. Which graph is its velocity $v(t)$?",
+          "given": {
+            "label": "Position x(t)",
+            "fn": { "type": "quadratic", "a": 0.25, "b": 0, "c": 0 },
+            "yLabel": "x",
+            "tRange": [0, 4],
+            "yRange": [-0.3, 4.3]
+          },
+          "options": [
+            { "fn": { "type": "constant", "c": 2 }, "yLabel": "v", "tRange": [0, 4], "yRange": [-0.3, 4.3] },
+            {
+              "fn": { "type": "linear", "m": 0.5, "b": 0 },
+              "yLabel": "v",
+              "tRange": [0, 4],
+              "yRange": [-0.3, 4.3]
+            },
+            {
+              "fn": { "type": "quadratic", "a": 0.25, "b": 0, "c": 0 },
+              "yLabel": "v",
+              "tRange": [0, 4],
+              "yRange": [-0.3, 4.3]
+            },
+            {
+              "fn": { "type": "linear", "m": -0.5, "b": 2 },
+              "yLabel": "v",
+              "tRange": [0, 4],
+              "yRange": [-0.3, 4.3]
+            }
+          ],
+          "answer": 1,
+          "explanation": "The slope of a parabola grows steadily, so $v(t)$ is a straight ramp starting at zero. Differentiating lowers the power by one: $t^2 \\to t$, and a line becomes a constant."
+        },
+        {
+          "id": "m01-l1-i2",
+          "type": "intuition",
+          "title": "Displacement is accumulated area",
+          "doing": "Set an acceleration with the slider, tap Reset to release the cart from rest, and watch the velocity trace climb. Then try a negative acceleration.",
+          "sim": {
+            "type": "motion-graph",
+            "params": { "graph": "v", "accel": 1 },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "accel",
+                "label": "Acceleration a",
+                "min": -2,
+                "max": 2,
+                "step": 0.5,
+                "unit": "m/s²"
+              },
+              { "type": "button", "action": "reset", "label": "Reset" }
+            ]
+          },
+          "geometry": {
+            "see": "The distance moved is the shaded area under the velocity line, and the readout agrees at every moment. Starting from rest with steady acceleration, that area is a triangle. Double the time and the triangle gets twice as wide and twice as tall, so it holds four times the area."
+          },
+          "toy": "Picture a cart that speeds up by exactly 1 m/s every second. In the first second it averages 0.5 m/s, in the second 1.5 m/s, in the third 2.5 m/s. Add those up and you have the distance: 4.5 m after 3 s.",
+          "what": "The integral $\\int v\\,dt$ adds up thin slices of velocity times time. On a $v(t)$ graph each slice is a sliver of area, so the total shaded area is the distance moved, $\\Delta x$.",
+          "measures": "Velocity in m/s at each moment. The area under it is the distance traveled, in meters.",
+          "why": "Slope takes you from position to velocity; area takes you back. That inverse pair (the Fundamental Theorem of Calculus) is how physics predicts where something will be from how fast it moves. Acceleration $a = dv/dt$ is just the slope of this graph.",
+          "bridge": "A flow meter's totalizer does this: the area under volumetric flow versus time is the total volume delivered.",
+          "equation": "\\Delta x = \\int_0^t v\\,dt', \\qquad v = a t \\;\\Rightarrow\\; \\Delta x = \\tfrac{1}{2} a t^2",
+          "equationNote": "Starting from rest with constant $a$, the area under $v(t)$ is a triangle: half of base $t$ times height $at$. That is where the $\\tfrac{1}{2}$ comes from.",
+          "names": [
+            { "term": "integral", "plain": "the area under a curve, built up from thin slices" },
+            { "term": "acceleration", "plain": "the slope of the velocity graph" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Set $a = 0$ and start from rest. What does $\\tfrac{1}{2}at^2$ predict, and does the picture agree?",
+              "answer": "Zero distance. The velocity line lies flat on the axis, so there is no area under it and the cart never moves. The formula passes."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the acceleration and keep the time the same. How does the distance change?",
+              "answer": "It doubles. The triangle keeps its width and gets twice as tall. Distance grows in step with $a$ but with the square of $t$, so time matters more."
+            }
+          ]
+        },
+        {
+          "id": "m01-l1-d3",
+          "type": "drill",
+          "prompt": "A car starts from rest with $a = 4$ m/s². How fast is it going after 5 s?",
+          "answer": 20,
+          "unit": "m/s",
+          "shortcut": "$v = at = 4 \\times 5 = 20$ m/s. Constant acceleration means $v(t)$ is a straight ramp of slope 4."
+        },
+        {
+          "id": "m01-l1-d4",
+          "type": "drill",
+          "prompt": "Same car, from rest at $a = 4$ m/s² for 5 s. How far does it travel?",
+          "answer": 50,
+          "unit": "m",
+          "shortcut": "Area of the triangle under $v(t)$: $\\tfrac{1}{2} \\times 5 \\text{ s} \\times 20 \\text{ m/s} = 50$ m. Same as average speed 10 m/s for 5 s.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "Check your method at the extreme: what does it give at $t = 0$?",
+            "answer": "Zero distance, as it must. A triangle with no width has no area."
+          }
+        },
+        {
+          "id": "m01-l1-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Starting from rest with constant acceleration, you let a cart run 3 times longer. The distance covered becomes...",
+          "choices": ["3 times larger", "6 times larger", "9 times larger", "27 times larger"],
+          "answer": 2,
+          "explanation": "Distance grows as $t^2$, so 3 times the time gives $3^2 = 9$ times the distance. Scaling arguments like this are faster than plugging into the formula, and they catch errors."
+        }
+      ]
+    },
+    {
+      "id": "m01-l2",
+      "title": "Vectors: arrows with components",
+      "summary": "Vector decomposition, Pythagoras, tip-to-tail addition",
+      "minutes": 5,
+      "hook": {
+        "image": "Every push in the universe has a direction as well as a size. A swimmer aims straight across a river while the current pulls downstream, and lands at a point neither one chose on its own. The same arrow arithmetic steers a sailboat and keeps the Moon on its orbit.",
+        "wonder": "How can a 5 km walk and a 12 km walk leave you only 13 km from where you started? When amounts point in different directions they combine like the sides of a right triangle. The rule of Pythagoras turns out to be a rule about motion.",
+        "relational": "An arrow's components belong to the arrow and your choice of axes together. Turn the grid and the components change, while the arrow and its length stay exactly the same. Physics pays the most attention to what stays the same."
+      },
+      "steps": [
+        {
+          "id": "m01-l2-i1",
+          "type": "intuition",
+          "title": "A vector is an arrow you can split",
+          "doing": "Drag the tip of the arrow around the grid. The colored lines along the axes are its shadows. Watch the length readout as you go.",
+          "sim": { "type": "vector-add", "params": { "a": [3, 4], "showB": false, "bounds": [-2, 8, -2, 6] } },
+          "geometry": {
+            "see": "Every arrow is the long side of a right triangle whose short sides are its shadows on the two axes. So the length always comes from Pythagoras, whichever way the arrow points."
+          },
+          "toy": "Picture a treasure map: 3 paces east, then 4 paces north. Any move across flat ground can be written as an east part and a north part, and those two parts are all you need.",
+          "what": "A 2D vector $\\vec{A} = (A_x, A_y)$ is an arrow with a length and a direction. Its components are its shadows on the $x$ and $y$ axes.",
+          "measures": "A move across flat ground: how far east, how far north, and the straight-line distance, all in meters.",
+          "why": "Space has no preferred direction, so physical laws are written for arrows, not single numbers. Splitting an arrow into components turns one 2D problem into two independent 1D problems.",
+          "bridge": "Resolving a load on a pipe support into horizontal and vertical parts, then sizing for each part separately, is the same split.",
+          "equation": "|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}, \\qquad A_x = |\\vec{A}|\\cos\\theta, \\quad A_y = |\\vec{A}|\\sin\\theta",
+          "equationNote": "The angle $\\theta$ is measured from the $x$ axis. Cosine gives the shadow along $x$, sine the shadow along $y$.",
+          "names": [
+            { "term": "vector", "plain": "an amount with a direction, drawn as an arrow" },
+            { "term": "components", "plain": "the arrow's shadows on the axes" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Lay the arrow flat along the $x$ axis, so $\\theta \\to 0$. What are its components?",
+              "answer": "$A_x = |\\vec{A}|$ and $A_y = 0$, since $\\cos 0 = 1$ and $\\sin 0 = 0$. The whole arrow is its own $x$ shadow, as it should be."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Triple both components, from $(3, 4)$ to $(9, 12)$. What happens to the length?",
+              "answer": "It triples, from 5 to 15. Scaling both shadows scales the arrow by the same factor and leaves its direction alone."
+            }
+          ]
+        },
+        {
+          "id": "m01-l2-d1",
+          "type": "drill",
+          "prompt": "A displacement has components $(6, 8)$ m. How long is it?",
+          "answer": 10,
+          "unit": "m",
+          "shortcut": "6-8-10 is the 3-4-5 triangle doubled. Knowing the Pythagorean triples (3-4-5, 5-12-13, 8-15-17) skips the square root.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Check the scaling: how long is $(60, 80)$ m?",
+            "answer": "100 m. Multiply both components by 10 and the length goes up by 10, while the triangle's shape and angle stay the same."
+          }
+        },
+        {
+          "id": "m01-l2-i2",
+          "type": "intuition",
+          "title": "Adding vectors: tip to tail",
+          "doing": "Drag either arrow's tip. The pink arrow runs from the start of the first arrow to the end of the second.",
+          "sim": {
+            "type": "vector-add",
+            "params": { "a": [4, 1], "b": [-1, 3], "showB": true, "arrangement": "tip-to-tail", "bounds": [-2, 7, -1, 6] }
+          },
+          "geometry": {
+            "see": "Placed tip to tail, two arrows and their sum close a triangle. The sum can never be longer than the two lengths added together, and it reaches that only when both arrows point the same way."
+          },
+          "toy": "Picture two moving walkways at an airport. Ride one, then step onto the next. Where you end up depends on both, and the straight line from where you started to where you finished is the sum.",
+          "what": "The sum $\\vec{A} + \\vec{B}$ means: walk along $\\vec{A}$, then along $\\vec{B}$. The sum is the shortcut arrow from start to finish.",
+          "measures": "Two moves, or two forces, and the single arrow that does the job of both.",
+          "why": "Displacements, velocities and forces all add this way. The net force is the vector sum of every push and pull, and that single arrow decides the motion.",
+          "bridge": "A force balance on a vessel and its supports is this sum set to zero: added tip to tail, every load closes the loop.",
+          "equation": "\\vec{A} + \\vec{B} = (A_x + B_x,\\; A_y + B_y)",
+          "names": [
+            {
+              "term": "resultant",
+              "plain": "the single arrow that does the same job as several arrows together"
+            },
+            { "term": "net force", "plain": "the resultant of every push and pull on an object" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Point $\\vec{B}$ exactly opposite $\\vec{A}$, with the same length. What is the sum?",
+              "answer": "Zero. The second walk undoes the first and you end where you started. The component rule agrees: $A_x + (-A_x) = 0$."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double both arrows. What happens to the sum?",
+              "answer": "It doubles too and keeps its direction. The whole triangle scales up like an enlarged photo."
+            }
+          ]
+        },
+        {
+          "id": "m01-l2-p1",
+          "type": "puzzle",
+          "kind": "vector-builder",
+          "prompt": "Drag the tips of $\\vec{A}$ and $\\vec{B}$ so their sum lands exactly on the dashed target $(3, 4)$.",
+          "hint": "Any pair works if the $x$ parts add to 3 and the $y$ parts add to 4.",
+          "sim": {
+            "type": "vector-add",
+            "params": {
+              "a": [1, 0],
+              "b": [0, 1],
+              "showB": true,
+              "arrangement": "tip-to-tail",
+              "target": [3, 4],
+              "bounds": [-2, 7, -1, 6]
+            }
+          },
+          "goal": {
+            "key": "sum",
+            "target": [3, 4],
+            "answerText": "a sum of $(3, 4)$, for example $\\vec{A} = (3, 0)$ and $\\vec{B} = (0, 4)$"
+          },
+          "explanation": "Components add independently, so infinitely many pairs reach $(3, 4)$. The sum always has length 5: the 3-4-5 triangle again."
+        },
+        {
+          "id": "m01-l2-d2",
+          "type": "drill",
+          "prompt": "You walk 3 km east, then 4 km north. How far are you from where you started?",
+          "choices": ["7 km", "5 km", "1 km", "25 km"],
+          "answer": 1,
+          "shortcut": "Distances in different directions do not add like plain numbers. Straight-line distance is $\\sqrt{9 + 16} = 5$ km. The 7 km is how far you walked, not how far you got."
+        },
+        {
+          "id": "m01-l2-p2",
+          "type": "puzzle",
+          "kind": "vector-builder",
+          "prompt": "A force $\\vec{F}_1 = (4, -2)$ N acts on a box. Drag $\\vec{F}_2$ so the net force is zero and the box stays put.",
+          "sim": {
+            "type": "vector-add",
+            "params": {
+              "a": [4, -2],
+              "b": [0, 3],
+              "showB": true,
+              "lockA": true,
+              "arrangement": "tip-to-tail",
+              "bounds": [-2, 6, -4, 4],
+              "labels": { "a": "F₁", "b": "F₂", "sum": "F₁ + F₂" }
+            }
+          },
+          "goal": { "key": "sum", "target": [0, 0], "answerText": "$\\vec{F}_2 = (-4, 2)$ N" },
+          "explanation": "Equilibrium means the vector sum is zero, so $\\vec{F}_2 = -\\vec{F}_1 = (-4, 2)$ N. Drawn tip to tail, balanced forces close into a loop back to the start."
+        },
+        {
+          "id": "m01-l2-d3",
+          "type": "drill",
+          "prompt": "A velocity of 10 m/s points 30° above horizontal. What is its vertical component?",
+          "answer": 5,
+          "unit": "m/s",
+          "shortcut": "$\\sin 30^\\circ = \\tfrac{1}{2}$, so $v_y = 10 \\times \\tfrac{1}{2} = 5$ m/s. Worth memorizing: $\\sin 30^\\circ = \\cos 60^\\circ = \\tfrac{1}{2}$.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "Check the extremes: what is $v_y$ at 0° and at 90°?",
+            "answer": "0 at 0°, where all the motion is sideways, and the full 10 m/s at 90°, straight up. Your 5 m/s at 30° sits sensibly between them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m01-l3",
+      "title": "Projectiles and dimensional scaling",
+      "summary": "Two independent 1D motions on one clock, limiting cases, units as a check",
+      "minutes": 5,
+      "hook": {
+        "image": "Throw a stone and it traces one smooth curve. Look closer and it is two motions sharing one clock: a steady glide sideways and a fall. Galileo saw this, and it let Newton picture the Moon as a stone that keeps falling toward the Earth and keeps missing it.",
+        "wonder": "Why would moving sideways have no effect on falling? A bullet fired level and a bullet dropped from the same height hit flat ground at the same moment, if you ignore the air.",
+        "relational": "Ride along with the stone's sideways glide and the curve disappears: from that moving point of view the stone just goes straight up and straight down. The parabola is the shape of the motion relative to the ground. Change the observer and the shape changes, while the time of flight stays the same."
+      },
+      "steps": [
+        {
+          "id": "m01-l3-i1",
+          "type": "intuition",
+          "title": "A projectile is two 1D problems on one clock",
+          "doing": "Drag anywhere to aim the launch arrow and watch the predicted path. Tap Launch. The white dots mark the ball every half second.",
+          "sim": {
+            "type": "projectile",
+            "params": { "vx": 10, "vy": 20, "showPrediction": true },
+            "controls": [
+              { "type": "button", "action": "launch", "label": "Launch", "primary": true },
+              { "type": "button", "action": "reset", "label": "Reset" }
+            ]
+          },
+          "geometry": {
+            "see": "The dots are evenly spaced sideways, so the sideways motion is steady. Vertically, the gap between dots shrinks on the way up and grows on the way down by the same amount every half second, the mark of a steady pull downward. The curve is those two motions drawn in one picture."
+          },
+          "toy": "Picture a ball rolling off a table at a steady 1 m/s. Each second it moves another meter sideways, while it falls exactly as fast as a ball dropped straight down from the same table.",
+          "what": "Projectile motion splits into constant velocity along $x$ and constant acceleration $-g$ along $y$. The same time $t$ runs both.",
+          "measures": "Where the ball is at each moment: its sideways distance and its height, both in meters, on one shared clock.",
+          "why": "Gravity pulls only downward, so it cannot change $v_x$. That independence of perpendicular components is the vector idea from Lesson 2 doing real work. We use $g = 10$ m/s² so the numbers stay clean.",
+          "bridge": "A liquid jet leaving a horizontal pipe follows this same curve, which is why measuring where an open discharge lands gives a rough flow estimate.",
+          "equation": "x(t) = v_x\\,t, \\qquad y(t) = v_y\\,t - \\tfrac{1}{2} g t^2",
+          "equationNote": "The $y$ equation is Lesson 1's area result with an initial velocity added: the area under a $v_y(t)$ line that starts at $v_y$ and falls with slope $-g$.",
+          "names": [
+            { "term": "projectile", "plain": "anything thrown and then left to gravity" },
+            { "term": "trajectory", "plain": "the path it traces" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Switch gravity off, $g \\to 0$. What path does the ball follow?",
+              "answer": "A straight line at the launch angle, forever. With no downward pull there is no curve, and the $y$ equation becomes $y = v_y t$, a straight line."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Halve gravity and repeat the same launch. How does the peak height change?",
+              "answer": "It doubles. With half the pull, the ball takes twice as long to stop rising, at the same average upward speed."
+            }
+          ]
+        },
+        {
+          "id": "m01-l3-d1",
+          "type": "drill",
+          "prompt": "A ball is launched with $v_y = 20$ m/s and $g = 10$ m/s². How long until it reaches the top?",
+          "answer": 2,
+          "unit": "s",
+          "shortcut": "At the top $v_y = 0$. Gravity removes 10 m/s every second, so 20 m/s is gone after 2 s."
+        },
+        {
+          "id": "m01-l3-d2",
+          "type": "drill",
+          "prompt": "Same launch, with $v_x = 10$ m/s. What is the range (horizontal distance when it lands)?",
+          "answer": 40,
+          "unit": "m",
+          "shortcut": "Up for 2 s and down for 2 s by symmetry: 4 s of flight. Horizontally it coasts at 10 m/s, so range $= 10 \\times 4 = 40$ m.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Check it on the Moon, where gravity is about 1/6 of Earth's. Same launch: what range?",
+            "answer": "About 240 m, 6 times farther. The flight time grows 6 times and the sideways speed does not change."
+          }
+        },
+        {
+          "id": "m01-l3-d3",
+          "type": "drill",
+          "prompt": "What is the maximum height for $v_y = 20$ m/s?",
+          "answer": 20,
+          "unit": "m",
+          "shortcut": "Average vertical speed on the way up is 10 m/s (halfway between 20 and 0) for 2 s: 20 m. Same as $v_y^2 / 2g = 400/20$."
+        },
+        {
+          "id": "m01-l3-p1",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Land the ball on the flag at $x = 40$ m. Drag to set the launch components, tap Launch, then Check.",
+          "hint": "Range $= 2 v_x v_y / g$. Which whole numbers multiply to give the product you need?",
+          "sim": {
+            "type": "projectile",
+            "params": { "vx": 6, "vy": 6, "showPrediction": false, "target": 40 },
+            "controls": [
+              { "type": "button", "action": "launch", "label": "Launch", "primary": true },
+              { "type": "button", "action": "reset", "label": "Reset" }
+            ]
+          },
+          "goal": {
+            "key": "landedRange",
+            "target": 40,
+            "tol": 0.5,
+            "notReady": "Tap Launch first, then Check.",
+            "answerText": "$v_x v_y = 200$, for example $(10, 20)$ or $(20, 10)$ m/s"
+          },
+          "explanation": "With $g = 10$, a 40 m range needs $v_x v_y = 200$. Both $(10, 20)$ and $(20, 10)$ work: a steep shot and a shallow shot can share the same range."
+        },
+        {
+          "id": "m01-l3-p2",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\theta \\to 90^\\circ",
+          "prompt": "Keep the launch speed fixed and raise the launch angle toward straight up. What happens to the range?",
+          "choices": [
+            "It grows without limit",
+            "It approaches zero",
+            "It stays the same",
+            "It is largest at exactly 90°"
+          ],
+          "answer": 1,
+          "explanation": "At 90° all the velocity is vertical, $v_x = 0$, and the ball lands where it started. At 0° it never leaves the ground. Range is zero at both ends, so the best angle sits in between (45° without air). Checking the extremes catches most formula errors."
+        },
+        {
+          "id": "m01-l3-p3",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Dimensional analysis: using only a speed $v$ (m/s) and $g$ (m/s²), which combination has units of time?",
+          "choices": ["$v \\cdot g$", "$v / g$", "$v^2 / g$", "$g / v$"],
+          "answer": 1,
+          "explanation": "$\\frac{\\text{m/s}}{\\text{m/s}^2} = \\text{s}$. So every flight time must look like (number) $\\times\\, v/g$, and every length like (number) $\\times\\, v^2/g$. Units alone fix the shape of the answer."
+        },
+        {
+          "id": "m01-l3-p4",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Double the launch speed at the same angle. The range becomes...",
+          "choices": ["2 times larger", "4 times larger", "8 times larger", "Unchanged"],
+          "answer": 1,
+          "explanation": "Range must scale like $v^2/g$ (previous question), so doubling $v$ gives $2^2 = 4$ times the range. Check: $2 v_x v_y / g$ has two velocity factors, each doubled."
+        }
+      ]
+    }
+  ]
+}

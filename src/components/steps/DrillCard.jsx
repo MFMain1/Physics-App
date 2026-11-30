@@ -1,0 +1,123 @@
+import { useEffect, useState } from 'react'
+import { Timer, Calculator } from 'lucide-react'
+import Keypad from '../ui/Keypad.jsx'
+import { parseAnswer } from '../../utils/answers.js'
+import { RichText } from '../ui/MathText.jsx'
+import StepFrame, { Feedback, PrimaryButton, StepChip } from './StepFrame.jsx'
+
+export function ChoiceList({ choices, selected, onSelect, locked, answer }) {
+  return (
+    <div className="space-y-2">
+      {choices.map((c, i) => {
+        const isAnswer = locked && i === answer
+        const isWrongPick = locked && i === selected && i !== answer
+        return (
+          <button
+            key={i}
+            type="button"
+            disabled={locked}
+            onClick={() => onSelect(i)}
+            className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] transition active:scale-[0.99] ${
+              isAnswer
+                ? 'border-emerald-400/60 bg-emerald-400/15 text-white'
+                : isWrongPick
+                  ? 'border-amber-400/60 bg-amber-400/10 text-white'
+                  : selected === i
+                    ? 'border-cyan-400/70 bg-cyan-400/10 text-white'
+                    : 'border-white/10 bg-ink-800 text-slate-200'
+            }`}
+          >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold">
+              {String.fromCharCode(65 + i)}
+            </span>
+            <RichText text={c} />
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Mental math drill: a clean-number problem, an in-app keypad or choices, and the physical shortcut. */
+export default function DrillCard({ step, onAnswer, onContinue, xpFor }) {
+  const [input, setInput] = useState('')
+  const [choice, setChoice] = useState(null)
+  const [result, setResult] = useState(null)
+  const [elapsed, setElapsed] = useState(0)
+  const [startedAt] = useState(() => performance.now())
+
+  useEffect(() => {
+    if (result) return
+    const id = setInterval(() => setElapsed(Math.floor((performance.now() - startedAt) / 1000)), 500)
+    return () => clearInterval(id)
+  }, [result, startedAt])
+
+  const hasChoices = Array.isArray(step.choices)
+  const ready = hasChoices ? choice !== null : Number.isFinite(parseAnswer(input))
+
+  const check = () => {
+    const seconds = (performance.now() - startedAt) / 1000
+    let correct
+    if (hasChoices) {
+      correct = choice === step.answer
+    } else {
+      const v = parseAnswer(input)
+      const targets = [step.answer, ...(step.accept ?? [])]
+      const tol = step.tolerance ?? 1e-6
+      correct = targets.some((t) => Math.abs(v - t) <= tol + 1e-9 * Math.abs(t))
+    }
+    const res = { correct, seconds, xp: xpFor({ correct, seconds, type: 'drill' }) }
+    setResult(res)
+    onAnswer(res)
+  }
+
+  const answerText = step.answerText ?? (hasChoices ? step.choices[step.answer] : `${step.answer}${step.unit ? ` ${step.unit}` : ''}`)
+
+  return (
+    <StepFrame
+      footer={
+        <>
+          {result && <Feedback correct={result.correct} answerText={answerText} explanation={step.shortcut} xp={result.xp} sanity={step.sanity} />}
+          {result ? (
+            <PrimaryButton tone={result.correct ? 'good' : 'retry'} onClick={() => onContinue()}>
+              Continue
+            </PrimaryButton>
+          ) : (
+            <PrimaryButton onClick={check} disabled={!ready}>
+              Check
+            </PrimaryButton>
+          )}
+        </>
+      }
+    >
+      <div className="flex items-center justify-between">
+        <StepChip icon={Calculator} label="Mental math" color="text-amber-300" />
+        <div className="mb-3 flex items-center gap-1 text-sm tabular-nums text-slate-400">
+          <Timer size={14} /> {result ? Math.round(result.seconds) : elapsed}s
+        </div>
+      </div>
+      <p className="text-lg font-medium leading-relaxed text-white">
+        <RichText text={step.prompt} />
+      </p>
+
+      <div className="mt-5">
+        {hasChoices ? (
+          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result} answer={step.answer} />
+        ) : (
+          <>
+            <div
+              className={`mb-3 flex min-h-14 items-center justify-between rounded-2xl border px-4 text-2xl font-semibold tabular-nums ${
+                result ? (result.correct ? 'border-emerald-400/50 text-emerald-200' : 'border-amber-400/50 text-amber-200') : 'border-white/10 text-white'
+              }`}
+              aria-live="polite"
+            >
+              <span className={input ? '' : 'text-base font-normal text-slate-500'}>{input || 'Type your answer'}</span>
+              {step.unit && <span className="text-base font-medium text-slate-400">{step.unit}</span>}
+            </div>
+            <Keypad value={input} onChange={setInput} disabled={!!result} />
+          </>
+        )}
+      </div>
+    </StepFrame>
+  )
+}

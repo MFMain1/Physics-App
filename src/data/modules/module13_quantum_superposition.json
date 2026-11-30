@@ -1,0 +1,332 @@
+{
+  "id": "module13",
+  "number": 13,
+  "phase": "phase4",
+  "title": "Wave-Particle Duality & Wavefunctions (ψ)",
+  "subtitle": "Preview: superposition, probability amplitudes and the Born rule",
+  "preview": true,
+  "prerequisites": ["module12"],
+  "lessons": [
+    {
+      "id": "m13-l1",
+      "title": "Amplitudes add, probabilities don't",
+      "summary": "Interference, phasor addition, de Broglie scaling, decoherence as a limiting case",
+      "minutes": 5,
+      "hook": {
+        "image": "Send electrons toward two narrow slits one at a time. Each lands on the screen as a single dot, like a tiny bullet. After thousands of dots, light and dark stripes appear: the pattern a wave makes when it passes through both slits at once.",
+        "wonder": "Open a second slit, a second way through, and some spots on the screen get hit less often than before. Adding a path removed chances. Nothing made of marbles or raindrops behaves like that.",
+        "relational": "In the relational view of quantum mechanics, the electron has no position of its own on the way from source to screen. A position is a fact that comes into being when the electron interacts with something, and it is a fact relative to that something. Until the screen interacts with it, the two paths are not two separate stories."
+      },
+      "steps": [
+        {
+          "id": "m13-l1-i1",
+          "type": "intuition",
+          "title": "Waves add before you square",
+          "doing": "Slide the phase difference between the two waves. Watch the bottom strip, which is their sum, and the glow of the detector.",
+          "sim": {
+            "type": "wave-interference",
+            "params": { "mode": "phase", "phase": 0 },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "phase",
+                "label": "Phase difference Δφ",
+                "min": 0,
+                "max": 360,
+                "step": 15,
+                "format": "deg"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Where crest meets crest, the sum is twice as tall and the detector glows four times as bright. Where crest meets trough, the sum is flat and the detector goes dark. Brightness follows the height of the sum, squared."
+          },
+          "toy": "Picture two speakers playing the same note. Stand where their sound waves arrive in step and the note is loud. Stand where they arrive half a cycle apart and it goes quiet. Noise-cancelling headphones work this way.",
+          "what": "When two waves overlap, their displacements add point by point: $y = y_1 + y_2$. What a detector measures (energy, brightness) goes as the square of the total amplitude.",
+          "measures": "The brightness at the detector, which tracks the energy arriving there.",
+          "why": "Squaring after adding creates a cross term, the interference term. Two equal waves in phase give 4 times the intensity of one, not 2. That extra piece is the fingerprint of waves, and quantum mechanics keeps it.",
+          "bridge": "An FTIR spectrometer runs on this: a moving mirror changes the path difference, and the detector records the bright and dark swings.",
+          "equation": "I \\propto (y_1 + y_2)^2 = y_1^2 + y_2^2 + \\underbrace{2\\,y_1 y_2}_{\\text{interference}}",
+          "equationNote": "Averaged over time, the interference term is $+$ when the waves are in step and $-$ when they are opposed. It is the only part that depends on the phase difference.",
+          "names": [
+            { "term": "superposition", "plain": "overlapping waves add point by point" },
+            { "term": "interference", "plain": "the extra piece that appears when you square a sum" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Turn one wave off completely. What happens to the interference term $2y_1y_2$?",
+              "answer": "It vanishes, since $y_2 = 0$. With a single wave there is nothing to interfere with, and the formula falls back to one wave's intensity."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Make both waves 3 times taller. How much brighter is the in-step sum?",
+              "answer": "9 times brighter. Intensity goes as amplitude squared, so every term in the formula picks up a factor of $3^2$."
+            }
+          ]
+        },
+        {
+          "id": "m13-l1-d1",
+          "type": "drill",
+          "prompt": "Two identical waves each give intensity 1 on their own. In phase, the amplitudes add to double. What is the combined intensity?",
+          "answer": 4,
+          "shortcut": "Intensity goes as amplitude squared: $2^2 = 4$, not $1 + 1 = 2$. The extra 2 is the interference term. Energy is not created: it is borrowed from the dark fringes, which get 0."
+        },
+        {
+          "id": "m13-l1-p1",
+          "type": "puzzle",
+          "kind": "wave-slider",
+          "prompt": "Make the two waves cancel completely, a dark fringe. Set the path difference between them.",
+          "hint": "A path difference of one full wavelength $\\lambda$ puts the waves back in step.",
+          "sim": {
+            "type": "wave-interference",
+            "params": { "mode": "path", "path": 0.125 },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "path",
+                "label": "Path difference",
+                "min": 0,
+                "max": 2,
+                "step": 0.125,
+                "format": "lambda"
+              }
+            ]
+          },
+          "goal": { "key": "amplitude", "target": 0, "tol": 0.02, "answerText": "$\\lambda/2$ (or $3\\lambda/2$)" },
+          "explanation": "Cancellation needs one wave half a cycle behind: path difference $\\lambda/2$, so crest meets trough. Any odd multiple works too: $\\lambda/2, 3\\lambda/2, \\ldots$ This is the dark-fringe condition of the double-slit experiment."
+        },
+        {
+          "id": "m13-l1-i2",
+          "type": "intuition",
+          "title": "Quantum amplitudes are arrows",
+          "doing": "The cyan arrow is fixed. Drag the tip of the amber arrow around its circle and compare the two bars on the right.",
+          "sim": { "type": "phasor-add", "params": { "r1": 1, "r2": 1, "phase": 60 } },
+          "geometry": {
+            "see": "Tip to tail, the two arrows and the pink total form a triangle. Swing the amber arrow from lined up to opposite and the pink side shrinks from 2 to 0, so its square drops from 4 to 0. The classical bar never moves."
+          },
+          "toy": "Picture each path as a clock hand. The hand's length says how strongly that path contributes, and its angle says where in its cycle the wave arrives. Feynman explained light this way in his book QED.",
+          "what": "In quantum mechanics each way a particle can reach a detector gets a complex number, its probability amplitude $\\psi$. A complex number is a 2D arrow with a length and a phase angle. The probability is the squared length of the total arrow.",
+          "measures": "The probability that a detector clicks when the particle has two ways to get there.",
+          "why": "This is the double-slit experiment in one picture. Electrons sent one at a time still build fringes, because the amplitudes for the two slits add as arrows before squaring. De Broglie's rule $\\lambda = h/p$ gives the electron the wavelength that sets the phase difference.",
+          "equation": "P = |\\psi_1 + \\psi_2|^2 = |\\psi_1|^2 + |\\psi_2|^2 + 2|\\psi_1||\\psi_2|\\cos\\Delta\\phi",
+          "equationNote": "The $\\cos\\Delta\\phi$ term is the interference. It runs from $+1$ (arrows aligned) to $-1$ (arrows opposed). It is the wave equation from the last card, now for probabilities.",
+          "names": [
+            { "term": "probability amplitude", "plain": "an arrow for each way something can happen" },
+            { "term": "phase", "plain": "the angle of that arrow" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Set $\\Delta\\phi = 0$. Does the formula give the right answer for two lined-up arrows of length 1?",
+              "answer": "$1 + 1 + 2\\cos 0 = 4$, and a single arrow of length 2, squared, is 4. It checks."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Make $\\psi_2$ ten times shorter than $\\psi_1$. On its own it adds only 1% to the probability. How much can it swing the total?",
+              "answer": "About 20%. The cross term $2|\\psi_1||\\psi_2|$ shrinks only in proportion to the short arrow, while $|\\psi_2|^2$ shrinks with its square. Weak paths still interfere strongly."
+            }
+          ]
+        },
+        {
+          "id": "m13-l1-d2",
+          "type": "drill",
+          "prompt": "Two amplitudes of length 1 meet with a phase difference of 90°. What is $|\\psi_1 + \\psi_2|^2$?",
+          "answer": 2,
+          "shortcut": "Perpendicular arrows: $\\cos 90^\\circ = 0$, so $P = 1 + 1 + 0 = 2$. Pythagoras on the arrows gives the same: length $\\sqrt{2}$, squared is 2. At 90° the quantum and classical answers agree."
+        },
+        {
+          "id": "m13-l1-p2",
+          "type": "puzzle",
+          "kind": "state-builder",
+          "prompt": "Make this detector outcome impossible: drag $\\psi_2$ until the quantum probability is zero.",
+          "sim": { "type": "phasor-add", "params": { "r1": 1, "r2": 1, "phase": 90 } },
+          "goal": { "key": "pQuantum", "target": 0, "tol": 0.01, "answerText": "$\\Delta\\phi = 180^\\circ$" },
+          "explanation": "At $\\Delta\\phi = 180^\\circ$ the arrows point opposite ways and cancel: $P = 1 + 1 - 2 = 0$. Opening a second path made the detector less likely to click. No classical probability can do that."
+        },
+        {
+          "id": "m13-l1-p3",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "De Broglie: a particle's wavelength is $\\lambda = h/p$. Double an electron's momentum. Its wavelength becomes...",
+          "choices": ["Twice as long", "Half as long", "A quarter as long", "Unchanged"],
+          "answer": 1,
+          "explanation": "$\\lambda \\propto 1/p$, so doubling $p$ halves $\\lambda$, and the double-slit fringes squeeze closer together. Short wavelengths resolve small details, which is why electron microscopes beat light microscopes."
+        },
+        {
+          "id": "m13-l1-p4",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\Delta\\phi \\;\\text{random on every shot}",
+          "prompt": "A vibrating mirror scrambles the phase difference between the two paths on every shot. Over many shots, what does the detector record?",
+          "choices": [
+            "Perfect cancellation",
+            "The classical sum $|\\psi_1|^2 + |\\psi_2|^2$",
+            "Twice the quantum maximum",
+            "Nothing at all"
+          ],
+          "answer": 1,
+          "explanation": "The average of $\\cos\\Delta\\phi$ over random phases is zero, so the interference term washes out and the classical sum returns. Losing the phase relationship makes quantum behavior look classical. That is decoherence (Module 17)."
+        }
+      ]
+    },
+    {
+      "id": "m13-l2",
+      "title": "The Born rule and normalization",
+      "summary": "A particle in two boxes: amplitudes, probabilities, measurement statistics",
+      "minutes": 5,
+      "hook": {
+        "image": "A weather forecast says 70% chance of rain. Over a thousand such days it rains on about 700, yet on any one morning the forecast cannot say which kind of day it will be. Every atom in the universe answers to odds like these.",
+        "wonder": "A forecaster is uncertain because the atmosphere holds details nobody measured. Quantum mechanics says even a complete description of the state gives only odds, and experiments since the 1970s have ruled out the simplest kinds of hidden details that would remove them.",
+        "relational": "In the relational view, 'the particle was found in the Left box' is a fact relative to the detector that found it. For a third system that has not yet interacted with either, particle and detector are still in a superposition together. Each fact belongs to a relationship between two systems."
+      },
+      "steps": [
+        {
+          "id": "m13-l2-i1",
+          "type": "intuition",
+          "title": "Squared amplitudes are probabilities",
+          "doing": "Drag the state arrow around the circle. Its shadow on each axis sets the height of that box's bar.",
+          "sim": { "type": "qubit", "params": { "theta": 45, "outcomes": ["L", "R"], "ket": true } },
+          "geometry": {
+            "see": "The arrow has length 1, and its two shadows are the short sides of a right triangle with the arrow as the long side. The squares of the shadows always add to 1, which is why the two bars always fill exactly one whole."
+          },
+          "toy": "Picture one particle and two boxes, Left and Right, and nothing else. It is the smallest quantum system there is, and a quantum computer's qubit is exactly this kind of two-choice system.",
+          "what": "A wavefunction gives an amplitude to every place a particle could be found. The simplest case is a particle shared between a Left and a Right box: $\\psi = \\alpha\\,|L\\rangle + \\beta\\,|R\\rangle$. The Born rule says the chance of finding it in a box is that box's amplitude, squared.",
+          "measures": "The chance of finding the particle in the Left box or the Right box when you look.",
+          "why": "The particle is not secretly in one box. The state is one definite arrow pointing between the axes, and only a measurement forces a single answer. Total probability 1 means the arrow must have length 1: normalization is Pythagoras again.",
+          "bridge": "Same bookkeeping as mole fractions: each one is a share of the whole, and together they must add to exactly 1.",
+          "equation": "P(L) = |\\alpha|^2 = \\alpha^*\\alpha, \\qquad |\\alpha|^2 + |\\beta|^2 = 1",
+          "equationNote": "For a continuous wavefunction the same rule reads $\\int |\\psi(x)|^2\\,dx = 1$: the total area under the probability density is 1. The $\\alpha^*\\alpha$ form matters once amplitudes are complex, as in Lesson 1. The $|L\\rangle$ notation gets its full treatment in Module 15.",
+          "names": [
+            { "term": "Born rule", "plain": "probability equals amplitude squared" },
+            { "term": "normalization", "plain": "making all the probabilities add to 1" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Point the arrow straight along the $|R\\rangle$ axis. What are $P(L)$ and $P(R)$?",
+              "answer": "$P(L) = 0$ and $P(R) = 1$: the particle is certainly on the Right. A state that is all one outcome must give certainty, and it does."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Stretch the arrow to length 2. What would the two bars add to?",
+              "answer": "4, which makes no sense for probabilities. That is why the arrow must have length 1. Scaling every amplitude by the same factor changes nothing physical once you divide it back out."
+            }
+          ]
+        },
+        {
+          "id": "m13-l2-d1",
+          "type": "drill",
+          "prompt": "An amplitude is $\\psi = 3 + 4i$. Using $|\\psi|^2 = \\psi^*\\psi = (3 - 4i)(3 + 4i)$, what is $|\\psi|^2$?",
+          "answer": 25,
+          "shortcut": "The conjugate cancels the imaginary cross terms: $9 - 12i + 12i - 16i^2 = 9 + 16 = 25$. Geometrically it is the squared length of the arrow $(3, 4)$: the 3-4-5 triangle.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Check the scaling: what is $|6 + 8i|^2$?",
+            "answer": "100, four times 25. Doubling an amplitude quadruples its squared length."
+          }
+        },
+        {
+          "id": "m13-l2-d2",
+          "type": "drill",
+          "prompt": "Before normalizing, the amplitudes are $\\alpha = 3$ (Left) and $\\beta = 4$ (Right). What is the probability of finding the particle on the Right? Enter a fraction.",
+          "answer": 0.64,
+          "answerText": "16/25",
+          "shortcut": "Divide by the length $\\sqrt{3^2 + 4^2} = 5$ to normalize: $\\beta = 4/5$, so $P(R) = 16/25$. Probabilities are ratios of squared amplitudes: $16/(9 + 16)$."
+        },
+        {
+          "id": "m13-l2-p1",
+          "type": "puzzle",
+          "kind": "state-builder",
+          "prompt": "Prepare a state where the particle is found in the Right box one time in four. Drag the arrow until $P(R) = 1/4$.",
+          "hint": "You need $\\sin^2\\theta = 1/4$.",
+          "sim": { "type": "qubit", "params": { "theta": 0, "outcomes": ["L", "R"], "ket": true } },
+          "goal": {
+            "key": "p1",
+            "target": 0.25,
+            "tol": 0.005,
+            "answerText": "$\\theta = 30^\\circ$ (or 150°, 210°, 330°)"
+          },
+          "explanation": "$\\sin\\theta = 1/2$ gives $\\theta = 30^\\circ$, so $\\beta = 1/2$ and $P(R) = 1/4$. The angles 150°, 210° and 330° work too: flipping an amplitude's sign does not change box-by-box probabilities."
+        },
+        {
+          "id": "m13-l2-i2",
+          "type": "intuition",
+          "title": "Measurement: one click at a time",
+          "doing": "Tap Look once a few times, then Look 100 times. Each look uses a fresh copy of the same state.",
+          "sim": {
+            "type": "qubit",
+            "params": { "theta": 60, "outcomes": ["L", "R"], "ket": true },
+            "controls": [
+              { "type": "button", "action": "measure1", "label": "Look once", "primary": true },
+              { "type": "button", "action": "measure100", "label": "Look 100 times" },
+              { "type": "button", "action": "clear", "label": "Clear" }
+            ]
+          },
+          "geometry": {
+            "see": "The white lines mark how often each box has been found. After a handful of looks they jump around; after hundreds they settle onto the tops of the bars. The bars are what many clicks close in on."
+          },
+          "toy": "Picture a coin weighted by the state arrow. Each look is one flip. The arrow sets the odds, and it never tells you the next flip.",
+          "what": "A measurement gives one definite answer, picked at random with Born-rule odds. Afterward the particle is in the box where it was found.",
+          "measures": "How often each answer turns up over many looks, compared with the predicted odds.",
+          "why": "Amplitudes are never observed directly. They are inferred from many clicks. This is the experimental meaning of $|\\psi|^2$, and the reason quantum computers repeat every run many times.",
+          "bridge": "Same statistics as in-process sampling: an estimate from $N$ samples tightens like $1/\\sqrt{N}$, so quadrupling the samples only halves the error.",
+          "equation": "\\frac{\\text{count}(R)}{N} \\;\\longrightarrow\\; |\\beta|^2 \\quad \\text{as } N \\to \\infty",
+          "equationNote": "Random scatter shrinks like $1/\\sqrt{N}$: 100 looks pin a probability to within about 5 percentage points, 10,000 looks to about half a point.",
+          "names": [
+            { "term": "measurement", "plain": "an interaction that gives one definite answer" },
+            { "term": "frequency", "plain": "the fraction of looks that gave a particular answer" }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Look only once. What does the measured frequency tell you about the state?",
+              "answer": "Almost nothing. It reads 0% or 100% whatever the state is. One click cannot reveal an amplitude; only many clicks can."
+            },
+            {
+              "kind": "scaling",
+              "ask": "100 looks pin a probability to about 5 percentage points. How many looks pin it to 1 point?",
+              "answer": "2,500. Scatter shrinks like $1/\\sqrt{N}$, so 5 times less scatter takes $5^2 = 25$ times as many looks."
+            }
+          ]
+        },
+        {
+          "id": "m13-l2-d3",
+          "type": "drill",
+          "prompt": "A state has $P(R) = 1/2$ and you look 400 times. How many Right results do you expect?",
+          "answer": 200,
+          "shortcut": "Expected count $= P \\times N = 200$. Typical scatter is $\\sqrt{N p (1 - p)} = \\sqrt{100} = 10$, so anything from about 190 to 210 is normal.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Check the scaling: look 4 times as often, 1,600 times. What happens to the typical scatter?",
+            "answer": "It doubles, from about 10 to about 20, while the expected count grows 4 times to 800. As a fraction of the count, the scatter halves from 5% to 2.5%."
+          }
+        },
+        {
+          "id": "m13-l2-p2",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\theta \\to 0",
+          "prompt": "Rotate the state arrow all the way onto the $|L\\rangle$ axis. What does every measurement give?",
+          "choices": ["Left, every time", "Left and Right equally often", "Right, every time", "Unpredictable results"],
+          "answer": 0,
+          "explanation": "At $\\theta = 0$, $\\alpha = 1$ and $\\beta = 0$, so $P(L) = 1$. A definite state is the limiting case of a superposition. Randomness appears only when the state points between the measurement axes."
+        },
+        {
+          "id": "m13-l2-p3",
+          "type": "puzzle",
+          "kind": "concept",
+          "prompt": "Compare $\\tfrac{1}{\\sqrt{2}}(|L\\rangle + |R\\rangle)$ with $\\tfrac{1}{\\sqrt{2}}(|L\\rangle - |R\\rangle)$. Measured box by box, how do their statistics compare?",
+          "choices": [
+            "Identical: 50/50 for both",
+            "The second is always found Left",
+            "The second is found Right more often",
+            "The minus sign makes the second impossible to measure"
+          ],
+          "answer": 0,
+          "explanation": "Squaring removes the sign, so both give 50/50 box by box. The sign is a relative phase, and it shows up only when the two amplitudes are recombined, as in the interference of Lesson 1. That hidden phase is what quantum algorithms exploit."
+        }
+      ]
+    }
+  ]
+}

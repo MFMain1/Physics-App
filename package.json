@@ -1,0 +1,35 @@
+{
+  "name": "physics-mastery",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline-first iPhone PWA for learning physics from classical intuition to quantum frontiers.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:phone": "vite --host",
+    "check": "node scripts/check-content.mjs",
+    "build": "node scripts/check-content.mjs && vite build",
+    "preview": "vite preview --host",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.3.0",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
