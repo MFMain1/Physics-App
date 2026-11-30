@@ -6,6 +6,7 @@
  *  - Total XP, daily streak, timestamped lesson history log.
  *  - SM-2 spaced repetition card per question.
  *  - Exact session pointer { moduleId, lessonId, questionIndex, queue, ... } for "Resume Lesson".
+ *  - Module and phase exam records (attempts, best score, first pass).
  *  - JSON export / import for backups.
  *
  * React reads it through subscribe() + getSnapshot() with useSyncExternalStore.
@@ -106,7 +107,9 @@ export function createDefaultSave(now = Date.now()) {
     srs: {},
     // oldest first: { id, type, moduleId, lessonId, title, startedAt, completedAt, durationSec, accuracy, correct, total, retries, xp }
     history: [],
-    // exact resume pointer, or null when no lesson is in progress
+    // examId -> { attempts, bestScore, lastScore, passedAt, lastTakenAt }
+    exams: {},
+    // exact resume pointer, or null when no lesson, review or exam is in progress
     session: null,
     settings: {},
   }
@@ -138,6 +141,7 @@ export function migrate(raw) {
     },
     lessons: isObj(raw.lessons) ? raw.lessons : {},
     srs: isObj(raw.srs) ? raw.srs : {},
+    exams: isObj(raw.exams) ? raw.exams : {},
     history: Array.isArray(raw.history) ? raw.history.filter(isObj) : [],
     session: isObj(raw.session) && Array.isArray(raw.session.queue) ? raw.session : null,
     settings: isObj(raw.settings) ? raw.settings : {},
@@ -402,6 +406,48 @@ export function recordSessionComplete({ mode, moduleId, lessonId, title, started
     if (s.history.length > HISTORY_LIMIT) s.history.splice(0, s.history.length - HISTORY_LIMIT)
     s.session = null
     return { entry, streak: s.profile.streak.current, totalXp: s.profile.xp }
+  })
+}
+
+/**
+ * Records a finished module or phase exam in one atomic write: exam record (attempts, best
+ * score, first pass), XP, streak and a history entry. Exam questions do not get SM-2 cards.
+ * score is 0..1 across every graded part; correct and total count whole questions.
+ */
+export function recordExamComplete({ examId, title, startedAt, durationSec, score, passed, correct, total, xp }) {
+  return commit((s) => {
+    const now = Date.now()
+    const today = dayKey(now)
+    const prev = s.exams[examId]
+    s.exams[examId] = {
+      attempts: (prev?.attempts ?? 0) + 1,
+      bestScore: Math.max(prev?.bestScore ?? 0, score),
+      lastScore: score,
+      passedAt: prev?.passedAt ?? (passed ? now : null),
+      lastTakenAt: now,
+    }
+    s.profile.xp += xp
+    touchStreak(s.profile, today)
+    const entry = {
+      id: `${now.toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      type: 'exam',
+      moduleId: examId,
+      lessonId: null,
+      title,
+      startedAt,
+      completedAt: now,
+      durationSec: Math.max(1, Math.round(durationSec ?? (now - startedAt) / 1000)),
+      accuracy: score,
+      correct,
+      total,
+      retries: 0,
+      xp,
+      passed,
+    }
+    s.history.push(entry)
+    if (s.history.length > HISTORY_LIMIT) s.history.splice(0, s.history.length - HISTORY_LIMIT)
+    s.session = null
+    return { entry, streak: s.profile.streak.current, totalXp: s.profile.xp, record: s.exams[examId] }
   })
 }
 

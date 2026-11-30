@@ -48,7 +48,7 @@ export function StepChip({ icon: Icon, label, color = 'text-cyan-300' }) {
  * Answer feedback: what was right, the physical shortcut that makes it obvious, and (when the
  * step has one) a Feynman sanity check that tests the answer at an extreme or under scaling.
  */
-export function Feedback({ correct, answerText, explanation, xp, sanity }) {
+export function Feedback({ correct, answerText, explanation, xp, sanity, note }) {
   return (
     <div
       className={`scroll-area mb-3 max-h-[38dvh] rounded-2xl border p-4 ${
@@ -82,7 +82,8 @@ export function Feedback({ correct, answerText, explanation, xp, sanity }) {
           <SanityCheck item={sanity} compact />
         </div>
       )}
-      {!correct && <p className="mt-2 text-xs text-slate-400">This one comes back at the end of the lesson.</p>}
+      {note && <p className="mt-2 text-xs text-amber-200">{note}</p>}
+      {!correct && !note && <p className="mt-2 text-xs text-slate-400">This one comes back at the end of the lesson.</p>}
     </div>
   )
 }

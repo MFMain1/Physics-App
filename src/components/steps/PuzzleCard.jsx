@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { Move, AudioWaveform, Atom, ChartLine, Infinity as InfinityIcon, Scale, Lightbulb, Crosshair, Info } from 'lucide-react'
 import PhysicsCanvas from '../PhysicsCanvas.jsx'
 import MiniGraph from '../ui/MiniGraph.jsx'
@@ -19,21 +19,27 @@ const KINDS = {
   concept: { label: 'Concept check', icon: Lightbulb, color: 'text-amber-300' },
 }
 
-/** Interactive puzzles: simulation goals, graph matching, limiting-case and scaling selectors. */
-export default function PuzzleCard({ step, onAnswer, onContinue, xpFor }) {
+/**
+ * Interactive puzzles: simulation goals, graph matching, limiting-case and scaling selectors.
+ * aside: the equations panel. exam: no feedback, the answer is just locked in.
+ */
+export default function PuzzleCard({ step, onAnswer, onContinue, xpFor, aside = null, exam = false, getPausedMs = () => 0, chipPrefix = null, note = null }) {
   const kind = KINDS[step.kind] ?? KINDS.concept
   const [choice, setChoice] = useState(null)
   const [result, setResult] = useState(null)
   const [hint, setHint] = useState(null)
   const outRef = useRef(null)
   const [startedAt] = useState(() => performance.now())
+  // Only sheet time from after this card appeared comes off its clock.
+  const [pausedBefore] = useState(() => getPausedMs())
+  const activeMs = useCallback(() => Math.max(0, performance.now() - startedAt - (getPausedMs() - pausedBefore)), [startedAt, getPausedMs, pausedBefore])
 
   const isSim = !!step.sim && !!step.goal
   const isGraph = step.kind === 'graph-match'
   const ready = isSim ? true : choice !== null
 
   const check = () => {
-    const seconds = (performance.now() - startedAt) / 1000
+    const seconds = activeMs() / 1000
     let correct
     let detail = null
     if (isSim) {
@@ -48,7 +54,8 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor }) {
       correct = choice === step.answer
     }
     setHint(null)
-    const res = { correct, seconds, detail, xp: xpFor({ correct, seconds, type: 'puzzle' }) }
+    const response = isSim ? { value: detail } : { choice }
+    const res = { correct, seconds, detail, response, xp: exam ? 0 : xpFor({ correct, seconds, type: 'puzzle' }) }
     setResult(res)
     onAnswer(res)
   }
@@ -68,8 +75,12 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor }) {
               <Info size={16} className="shrink-0 text-cyan-300" /> {hint}
             </div>
           )}
-          {result && <Feedback correct={result.correct} answerText={answerText} explanation={step.explanation} xp={result.xp} sanity={step.sanity} />}
-          {result ? (
+          {result && !exam && <Feedback correct={result.correct} answerText={answerText} explanation={step.explanation} xp={result.xp} sanity={step.sanity} note={note} />}
+          {exam ? (
+            <PrimaryButton onClick={check} disabled={!ready || !!result}>
+              Submit answer
+            </PrimaryButton>
+          ) : result ? (
             <PrimaryButton tone={result.correct ? 'good' : 'retry'} onClick={() => onContinue()}>
               Continue
             </PrimaryButton>
@@ -81,7 +92,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor }) {
         </>
       }
     >
-      <StepChip icon={kind.icon} label={kind.label} color={kind.color} />
+      <StepChip icon={kind.icon} label={chipPrefix ? `${chipPrefix} · ${kind.label}` : kind.label} color={kind.color} />
       {step.limit && (
         <div className="mb-3 inline-flex items-center gap-2 rounded-xl border border-lime-400/25 bg-lime-400/10 px-3 py-2 text-lime-200">
           <TeX tex={step.limit} />
@@ -95,6 +106,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor }) {
           <RichText text={step.hint} />
         </p>
       )}
+      {aside}
 
       {isSim && (
         <div className="mt-4">
@@ -110,7 +122,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor }) {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {step.options.map((o, i) => {
-              const locked = !!result
+              const locked = !!result && !exam
               const state = locked && i === step.answer ? 'right' : locked && i === choice ? 'wrong' : choice === i ? 'picked' : 'idle'
               return (
                 <button
@@ -139,7 +151,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor }) {
 
       {!isSim && !isGraph && step.choices && (
         <div className="mt-5">
-          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result} answer={step.answer} />
+          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} />
         </div>
       )}
     </StepFrame>

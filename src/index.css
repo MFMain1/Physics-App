@@ -81,8 +81,24 @@ button {
   animation: pop-in 220ms ease-out both;
 }
 
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-in {
+  animation: sheet-in 200ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-pop-in {
+  .animate-pop-in,
+  .animate-sheet-in {
     animation: none;
   }
 }

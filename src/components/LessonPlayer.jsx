@@ -1,22 +1,76 @@
-import { useState } from 'react'
-import { X, Zap, Trophy, Flame, ArrowRight, RotateCcw, Target } from 'lucide-react'
+import { useCallback, useRef, useState } from 'react'
+import { X, Zap, Trophy, Flame, ArrowRight, RotateCcw, Target, Sigma, BookOpenText } from 'lucide-react'
 import HookCard from './steps/HookCard.jsx'
 import GeometryCard from './steps/GeometryCard.jsx'
 import MathCard from './steps/MathCard.jsx'
-import DrillCard from './steps/DrillCard.jsx'
-import PuzzleCard from './steps/PuzzleCard.jsx'
+import QuestionFlow from './steps/QuestionFlow.jsx'
 import ProgressRing from './ui/ProgressRing.jsx'
+import Sheet from './sheets/Sheet.jsx'
+import EquationSheet from './sheets/EquationSheet.jsx'
+import DeepDive from './sheets/DeepDive.jsx'
 import { PrimaryButton } from './steps/StepFrame.jsx'
 import { saveSessionPointer, recordSessionComplete } from '../utils/storage.js'
-import { stepIndex, getModule, moduleLabel, lessonNumber, followingLesson } from '../utils/curriculum.js'
+import { stepIndex, getModule, getLesson, moduleLabel, lessonNumber, followingLesson } from '../utils/curriculum.js'
 import { formatDuration, pct } from '../utils/format.js'
 import { XP } from '../utils/xp.js'
+
+/**
+ * Tracks time spent with a sheet open on the current step, so reading the equation sheet or a
+ * deep dive never eats into a speed bonus.
+ */
+function useSheetClock(stepKey) {
+  const ref = useRef({ key: null, total: 0, since: null })
+  const pause = useCallback(() => {
+    if (ref.current.key !== stepKey) ref.current = { key: stepKey, total: 0, since: null }
+    ref.current.since ??= performance.now()
+  }, [stepKey])
+  const resume = useCallback(() => {
+    const c = ref.current
+    if (c.key === stepKey && c.since != null) c.total += performance.now() - c.since
+    c.since = null
+  }, [stepKey])
+  const getPausedMs = useCallback(() => {
+    const c = ref.current
+    if (c.key !== stepKey) return 0
+    return c.total + (c.since != null ? performance.now() - c.since : 0)
+  }, [stepKey])
+  return { pause, resume, getPausedMs }
+}
+
+/** Equation sheet and deep dive overlays, shared by lessons and exams. */
+export function LessonSheets({ sheet, onClose, save, current, deepDiveLesson }) {
+  if (sheet === 'equations') {
+    return (
+      <Sheet title="Equation sheet" subtitle="Everything you have met so far" icon={Sigma} color="text-sky-300" onClose={onClose}>
+        <EquationSheet save={save} current={current} />
+      </Sheet>
+    )
+  }
+  if (sheet === 'deepdive' && deepDiveLesson) {
+    return (
+      <Sheet title="Deep dive" subtitle={deepDiveLesson.title} icon={BookOpenText} color="text-violet-300" onClose={onClose}>
+        <DeepDive deepDive={deepDiveLesson.deepDive} />
+      </Sheet>
+    )
+  }
+  return null
+}
+
+export function HeaderButton({ icon: Icon, label, onClick, color }) {
+  return (
+    <button type="button" onClick={onClick} aria-label={label} className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/5 active:bg-white/10 ${color}`}>
+      <Icon size={20} />
+    </button>
+  )
+}
 
 
 /**
  * Interactive Lesson Engine.
  * Plays a queue of step ids: The Big Picture, then Geometric Truth and What, How & Why card pairs,
- * then drills and puzzles (including Feynman Sanity Checks).
+ * then drills and puzzles (including Feynman Sanity Checks). Graded questions run through
+ * QuestionFlow: pick your equations, derive first when needed, then the numbers with the
+ * equations on screen. The Σ button opens the equation sheet at any moment without losing place.
  * A missed question is appended to the end of the queue and keeps
  * coming back until it is answered correctly. After every answer and every Continue, the exact
  * position is written to IndexedDB, so closing the app resumes on the same question.
@@ -27,12 +81,27 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
   const [run, setRun] = useState(initial)
   const [answered, setAnswered] = useState(false)
   const [summary, setSummary] = useState(null)
+  const [sheet, setSheet] = useState(null) // 'equations' | 'deepdive' | null
   const [mountedAt] = useState(() => Date.now())
 
   const index = run.questionIndex
   const qid = run.queue[index]
   const current = stepIndex[qid]
   const isRetry = !!run.results[qid] && !answered
+  const clock = useSheetClock(`${index}-${qid}`)
+
+  const openSheet = (name) => {
+    clock.pause()
+    setSheet(name)
+  }
+  const closeSheet = () => {
+    clock.resume()
+    setSheet(null)
+  }
+  // The lesson whose sheet and deep dive apply: the lesson being played, or in a review the
+  // lesson the current question came from.
+  const sheetLesson = run.mode === 'lesson' ? getLesson(run.moduleId, run.lessonId) : current?.lesson ?? null
+  const sheetCurrent = run.mode === 'lesson' ? { moduleId: run.moduleId, lessonId: run.lessonId } : null
 
   const elapsedTotal = (r) => r.elapsedMs + (Date.now() - mountedAt)
 
@@ -129,6 +198,15 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
           </div>
         </div>
         <div className="space-y-2 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
+          {run.mode === 'lesson' && sheetLesson?.deepDive && (
+            <button
+              type="button"
+              onClick={() => setSheet('deepdive')}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-violet-400/30 bg-violet-400/10 text-sm font-semibold text-violet-200 active:scale-[0.98]"
+            >
+              <BookOpenText size={16} /> Go deeper on this lesson
+            </button>
+          )}
           {following && (
             <PrimaryButton onClick={() => onStartLesson(following.module.id, following.lesson.id)}>
               Next: {following.lesson.title} <ArrowRight size={18} />
@@ -138,6 +216,7 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
             Done
           </PrimaryButton>
         </div>
+        <LessonSheets sheet={sheet} onClose={() => setSheet(null)} save={save} current={null} deepDiveLesson={sheetLesson} />
       </div>
     )
   }
@@ -151,13 +230,13 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
       ? 'Daily spaced-repetition review'
       : `${module ? moduleLabel(module) : ''} · Lesson ${lessonNumber(run.moduleId, run.lessonId)}`
 
-  const stepProps = { step: current?.step, onAnswer: handleAnswer, onContinue: handleContinue, xpFor }
+  const stepProps = { step: current?.step, onAnswer: handleAnswer, onContinue: handleContinue, xpFor, getPausedMs: clock.getPausedMs }
   const key = `${index}-${qid}`
 
   return (
     <div className="flex h-dvh flex-col bg-ink-900 pt-[env(safe-area-inset-top)]">
       <header className="px-3 pt-2 pb-2">
-        <div className="mx-auto flex max-w-xl items-center gap-3">
+        <div className="mx-auto flex max-w-xl items-center gap-2">
           <button
             type="button"
             onClick={onExit}
@@ -169,9 +248,11 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
           <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
             <div className="h-full rounded-full bg-cyan-400 transition-all duration-300" style={{ width: `${progress * 100}%` }} />
           </div>
-          <div className="flex shrink-0 items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1.5 text-sm font-semibold tabular-nums text-amber-200">
+          <div className="flex shrink-0 items-center gap-1 rounded-full bg-amber-400/10 px-2.5 py-1.5 text-sm font-semibold tabular-nums text-amber-200">
             <Zap size={14} /> {run.xp}
           </div>
+          <HeaderButton icon={Sigma} label="Open the equation sheet" onClick={() => openSheet('equations')} color="text-sky-300" />
+          {sheetLesson?.deepDive && <HeaderButton icon={BookOpenText} label="Open the deep dive for this lesson" onClick={() => openSheet('deepdive')} color="text-violet-300" />}
         </div>
         <div className="mx-auto mt-1 flex max-w-xl items-center justify-between px-1 text-xs text-slate-400">
           <span className="truncate">{where}</span>
@@ -195,11 +276,10 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
         <GeometryCard key={key} {...stepProps} />
       ) : current.step.type === 'math' ? (
         <MathCard key={key} {...stepProps} />
-      ) : current.step.type === 'drill' ? (
-        <DrillCard key={key} {...stepProps} />
       ) : (
-        <PuzzleCard key={key} {...stepProps} />
+        <QuestionFlow key={key} {...stepProps} />
       )}
+      <LessonSheets sheet={sheet} onClose={closeSheet} save={save} current={sheetCurrent} deepDiveLesson={sheetLesson} />
     </div>
   )
 }

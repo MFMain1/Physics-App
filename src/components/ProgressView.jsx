@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Download, Upload, ShieldCheck, Shield, Trash, Zap, BookOpen, Target, Flame, Clock, Brain } from 'lucide-react'
+import { Download, Upload, ShieldCheck, Shield, Trash, Zap, BookOpen, Target, Flame, Clock, Brain, GraduationCap } from 'lucide-react'
 import { phases, phaseMastery } from '../utils/curriculum.js'
 import { exportSave, parseSaveFile, replaceSave, resetSave, getStorageEstimate } from '../utils/storage.js'
 import { formatDate, formatTime, formatDuration, pct } from '../utils/format.js'
@@ -22,7 +22,7 @@ function Tile({ icon: Icon, color, label, value }) {
 export default function ProgressView({ save, storageStatus, notify }) {
   const history = save.history
   const lessonsCompleted = Object.keys(save.lessons).length
-  const graded = history.filter((h) => h.total > 0)
+  const graded = history.filter((h) => h.total > 0 && h.type !== 'exam')
   const avgAccuracy = graded.length ? graded.reduce((a, h) => a + h.correct, 0) / graded.reduce((a, h) => a + h.total, 0) : null
   const fileRef = useRef(null)
   const [pending, setPending] = useState(null) // parsed import awaiting confirmation
@@ -100,8 +100,12 @@ export default function ProgressView({ save, storageStatus, notify }) {
           <ol className="mt-2 space-y-2">
             {[...history].reverse().map((h) => (
               <li key={h.id} className="flex items-center gap-3 rounded-2xl bg-ink-800 p-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${h.type === 'review' ? 'bg-violet-400/15 text-violet-300' : 'bg-cyan-400/15 text-cyan-300'}`}>
-                  {h.type === 'review' ? <Brain size={18} /> : <BookOpen size={18} />}
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                    h.type === 'review' ? 'bg-violet-400/15 text-violet-300' : h.type === 'exam' ? 'bg-amber-400/15 text-amber-300' : 'bg-cyan-400/15 text-cyan-300'
+                  }`}
+                >
+                  {h.type === 'review' ? <Brain size={18} /> : h.type === 'exam' ? <GraduationCap size={18} /> : <BookOpen size={18} />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-semibold text-white">{h.title}</div>
@@ -110,7 +114,10 @@ export default function ProgressView({ save, storageStatus, notify }) {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className={`text-sm font-bold tabular-nums ${h.accuracy >= 0.8 ? 'text-emerald-300' : 'text-cyan-200'}`}>{pct(h.accuracy)}</div>
+                  <div className={`text-sm font-bold tabular-nums ${h.accuracy >= 0.8 ? 'text-emerald-300' : 'text-cyan-200'}`}>
+                    {pct(h.accuracy)}
+                    {h.type === 'exam' && <span className="ml-1 text-[11px] font-semibold">{h.passed ? 'pass' : 'retry'}</span>}
+                  </div>
                   <div className="text-[11px] tabular-nums text-amber-200">+{h.xp} XP</div>
                 </div>
               </li>

@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Flame, Zap, Brain, Play, ChevronRight, Wifi, WifiOff, LoaderCircle, CircleCheck, BookOpen, Map } from 'lucide-react'
+import { Flame, Zap, Brain, Play, ChevronRight, Wifi, WifiOff, LoaderCircle, CircleCheck, BookOpen, Map, GraduationCap } from 'lucide-react'
 import { usePWAStatus, offlineSummary } from '../utils/pwa.js'
 import { countDue, currentStreak, nextDueDay, practicedToday } from '../utils/storage.js'
-import { getModule, getLesson, lessonNumber, moduleLabel, nextLesson, totalAvailableLessons } from '../utils/curriculum.js'
+import { getModule, getLesson, lessonNumber, moduleLabel, nextLesson, nextExam, examsById, totalAvailableLessons } from '../utils/curriculum.js'
 import { formatDate, formatDayKey } from '../utils/format.js'
 
 function OfflineBadge() {
@@ -53,13 +53,14 @@ function StatTile({ icon: Icon, color, label, value, sub }) {
   )
 }
 
-export default function Dashboard({ save, onResume, onStartLesson, onStartReview, onOpenMap }) {
+export default function Dashboard({ save, onResume, onStartLesson, onStartReview, onStartExam, onOpenMap }) {
   const [today] = useState(() => formatDate(Date.now()))
   const session = save.session
   const streak = currentStreak(save)
   const due = countDue(save)
   const nextDue = nextDueDay(save)
   const next = nextLesson(save)
+  const exam = nextExam(save)
   const completed = Object.keys(save.lessons).length
 
   let resume = null
@@ -68,6 +69,9 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
     const q = Math.min(session.questionIndex + 1, total)
     if (session.mode === 'review') {
       resume = { line1: 'Daily spaced-repetition review', line2: `${total} concepts`, q, total }
+    } else if (session.mode === 'exam') {
+      const ex = examsById[session.examId]
+      if (ex) resume = { line1: ex.subtitle, line2: ex.title, q, total, exam: true }
     } else {
       const m = getModule(session.moduleId)
       const l = getLesson(session.moduleId, session.lessonId)
@@ -95,7 +99,7 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
       {/* Resume or start */}
       {resume ? (
         <section className="mt-4 rounded-3xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/15 via-ink-800 to-ink-800 p-4">
-          <div className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Resume recent lesson</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-cyan-300">{resume.exam ? 'Resume your exam' : 'Resume recent lesson'}</div>
           <div className="mt-2 text-sm text-slate-300">{resume.line1}</div>
           <div className="mt-0.5 text-lg font-semibold leading-snug text-white">{resume.line2}</div>
           <div className="mt-3 flex items-center gap-3">
@@ -103,7 +107,7 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
               <div className="h-full rounded-full bg-cyan-400" style={{ width: `${((resume.q - 1) / resume.total) * 100}%` }} />
             </div>
             <span className="text-xs tabular-nums text-slate-300">
-              Step {resume.q} of {resume.total}
+              {resume.exam ? 'Question' : 'Step'} {resume.q} of {resume.total}
             </span>
           </div>
           <button
@@ -111,7 +115,7 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
             onClick={onResume}
             className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-cyan-400 text-base font-semibold text-ink-950 active:scale-[0.98]"
           >
-            <Play size={18} fill="currentColor" /> Resume lesson
+            <Play size={18} fill="currentColor" /> {resume.exam ? 'Resume exam' : 'Resume lesson'}
           </button>
         </section>
       ) : next ? (
@@ -136,6 +140,25 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
         <section className="mt-4 rounded-3xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm text-emerald-100">
           Every available lesson is complete. New modules appear on the path as they are added.
         </section>
+      )}
+
+      {exam && !resume?.exam && (
+        <button
+          type="button"
+          onClick={() => onStartExam(exam.id)}
+          className="mt-3 flex min-h-16 w-full items-center gap-3 rounded-3xl border border-amber-400/25 bg-amber-400/10 p-4 text-left active:scale-[0.99]"
+        >
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-400/20 text-amber-200">
+            <GraduationCap size={22} />
+          </div>
+          <div className="flex-1">
+            <div className="font-semibold text-white">{exam.title} is ready</div>
+            <div className="text-xs text-slate-400">
+              {exam.questions.length} questions on {exam.subtitle}
+            </div>
+          </div>
+          <ChevronRight size={18} className="text-slate-500" />
+        </button>
       )}
 
       {/* Stats */}

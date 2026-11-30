@@ -5,6 +5,90 @@
   "title": "Kinematics, Vectors & Dimensional Scaling",
   "subtitle": "Slopes, areas and arrows: the language every later module is written in",
   "prerequisites": [],
+  "equations": [
+    {
+      "id": "eq-velocity",
+      "lesson": "m01-l1",
+      "name": "Velocity is the slope of position",
+      "tex": "v = \\frac{dx}{dt} \\approx \\frac{\\Delta x}{\\Delta t}",
+      "meaning": "Meters gained per second: the steepness of the $x(t)$ graph at that moment.",
+      "diagram": "slope"
+    },
+    {
+      "id": "eq-accel",
+      "lesson": "m01-l1",
+      "name": "Velocity under constant acceleration",
+      "tex": "v = v_0 + a t",
+      "meaning": "Velocity changes by $a$ every second, starting from $v_0$: a straight ramp on the $v(t)$ graph.",
+      "diagram": "ramp"
+    },
+    {
+      "id": "eq-area",
+      "lesson": "m01-l1",
+      "name": "Displacement is the area under velocity",
+      "tex": "\\Delta x = \\int_0^t v\\,dt'",
+      "meaning": "Add up thin slices of velocity times time: the area under $v(t)$ is the distance moved.",
+      "diagram": "area"
+    },
+    {
+      "id": "eq-const-accel",
+      "lesson": "m01-l1",
+      "name": "Displacement under constant acceleration",
+      "tex": "\\Delta x = v_0 t + \\tfrac{1}{2} a t^2",
+      "meaning": "The rectangle $v_0 t$ plus the triangle $\\tfrac{1}{2}at^2$ under a straight $v(t)$ line.",
+      "diagram": "trapezoid"
+    },
+    {
+      "id": "eq-magnitude",
+      "lesson": "m01-l2",
+      "name": "Length of a vector",
+      "tex": "|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}",
+      "meaning": "Pythagoras on the two components gives the straight-line length.",
+      "diagram": "pythagoras"
+    },
+    {
+      "id": "eq-components",
+      "lesson": "m01-l2",
+      "name": "Components from length and angle",
+      "tex": "A_x = |\\vec{A}|\\cos\\theta, \\quad A_y = |\\vec{A}|\\sin\\theta",
+      "meaning": "Cosine gives the shadow along $x$, sine the shadow along $y$, with $\\theta$ measured from the $x$ axis.",
+      "diagram": "components"
+    },
+    {
+      "id": "eq-vector-add",
+      "lesson": "m01-l2",
+      "name": "Adding vectors",
+      "tex": "\\vec{A} + \\vec{B} = (A_x + B_x,\\; A_y + B_y)",
+      "meaning": "Walk one arrow, then the other: the components add separately.",
+      "diagram": "tip-to-tail"
+    },
+    {
+      "id": "eq-projectile",
+      "lesson": "m01-l3",
+      "name": "Projectile position",
+      "tex": "x = v_x t, \\qquad y = v_y t - \\tfrac{1}{2} g t^2",
+      "meaning": "A steady glide sideways and a steady fall, both on the same clock.",
+      "diagram": "projectile"
+    },
+    {
+      "id": "eq-range",
+      "lesson": "m01-l3",
+      "name": "Range on level ground",
+      "tex": "R = \\frac{2 v_x v_y}{g}",
+      "meaning": "The flight time $2v_y/g$ times the steady sideways speed $v_x$.",
+      "diagram": "range",
+      "derivedIn": "m01-l3-d2"
+    },
+    {
+      "id": "eq-max-height",
+      "lesson": "m01-l3",
+      "name": "Peak height",
+      "tex": "H = \\frac{v_y^2}{2g}",
+      "meaning": "Average upward speed $v_y/2$ for the rise time $v_y/g$.",
+      "diagram": "apex",
+      "derivedIn": "m01-l3-d3"
+    }
+  ],
   "lessons": [
     {
       "id": "m01-l1",
@@ -34,7 +118,7 @@
           "what": "The derivative $\\frac{dx}{dt}$ is the slope of the position-versus-time graph, taken over a vanishingly short window of time.",
           "measures": "Position $x$ along the track, in meters, at each time $t$. Its slope is the velocity: meters gained per second.",
           "why": "Every equation of motion in physics is a statement about slopes like this one: how fast something is changing right now. Once you can see slopes on a graph, you can read motion straight off a picture.",
-          "bridge": "Reading a reaction rate off a concentration curve is the same move: the rate at any moment is the slope of $C(t)$, in mol/L per second.",
+          "everyday": "Your phone's map app does this every second: it compares where you are now with where you were a moment ago and divides by the time between. That ratio is the speed it shows you.",
           "equation": "v = \\frac{dx}{dt} = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t}",
           "equationNote": "Read it as rise over run on the $x(t)$ graph, with the run shrunk until the line just touches the curve at one point.",
           "names": [
@@ -60,7 +144,33 @@
           "prompt": "A cart moves at steady speed from $x = 2$ m to $x = 14$ m in 3 s. What is its velocity?",
           "answer": 4,
           "unit": "m/s",
-          "shortcut": "Rise over run: $\\Delta x / \\Delta t = 12 / 3 = 4$ m/s. Steady speed means a straight $x(t)$ line, so any two points give the same slope."
+          "shortcut": "Rise over run: $\\Delta x / \\Delta t = 12 / 3 = 4$ m/s. Steady speed means a straight $x(t)$ line, so any two points give the same slope.",
+          "plan": {
+            "find": "The cart's velocity.",
+            "known": ["Starts at $x = 2$ m", "Ends at $x = 14$ m", "Takes 3 s at steady speed"],
+            "pick": [
+              {
+                "eq": "eq-velocity",
+                "use": true,
+                "why": "Velocity is meters gained per second, and steady speed means the ratio is the same over any window."
+              },
+              {
+                "eq": "eq-accel",
+                "use": false,
+                "why": "Nothing is speeding up or slowing down, so there is no acceleration to use."
+              },
+              {
+                "eq": "eq-const-accel",
+                "use": false,
+                "why": "Made for changing speed. Here $a = 0$ and you already have the distance and the time."
+              }
+            ],
+            "strategy": [
+              "Meters gained: $\\Delta x = 14 - 2 = 12$ m.",
+              "Divide by the time: $v = \\Delta x / \\Delta t$.",
+              "Check the sign: the cart moved toward larger $x$, so $v$ is positive."
+            ]
+          }
         },
         {
           "id": "m01-l1-d2",
@@ -68,7 +178,33 @@
           "prompt": "An $x(t)$ graph is a straight line from $x = 10$ m at $t = 0$ down to $x = 0$ at $t = 5$ s. What is the velocity?",
           "answer": -2,
           "unit": "m/s",
-          "shortcut": "Slope $= (0 - 10)/5 = -2$ m/s. A falling line means the cart moves toward smaller $x$. In 1D the sign carries the direction."
+          "shortcut": "Slope $= (0 - 10)/5 = -2$ m/s. A falling line means the cart moves toward smaller $x$. In 1D the sign carries the direction.",
+          "plan": {
+            "find": "The velocity, sign included.",
+            "known": ["$x = 10$ m at $t = 0$", "$x = 0$ at $t = 5$ s", "A straight line, so steady velocity"],
+            "pick": [
+              {
+                "eq": "eq-velocity",
+                "use": true,
+                "why": "A straight $x(t)$ line has one slope, and that slope is the velocity."
+              },
+              {
+                "eq": "eq-accel",
+                "use": false,
+                "why": "A straight $x(t)$ line means the velocity never changes, so there is no acceleration to work with."
+              },
+              {
+                "eq": "eq-area",
+                "use": false,
+                "why": "That goes the other way, from velocity to distance. You have the positions and want the velocity."
+              }
+            ],
+            "strategy": [
+              "Rise: $\\Delta x = 0 - 10 = -10$ m.",
+              "Run: $\\Delta t = 5$ s.",
+              "Slope $= -10/5$. Keep the minus sign: it says the cart heads back toward $x = 0$."
+            ]
+          }
         },
         {
           "id": "m01-l1-p1",
@@ -104,7 +240,8 @@
             }
           ],
           "answer": 1,
-          "explanation": "The slope of a parabola grows steadily, so $v(t)$ is a straight ramp starting at zero. Differentiating lowers the power by one: $t^2 \\to t$, and a line becomes a constant."
+          "explanation": "The slope of a parabola grows steadily, so $v(t)$ is a straight ramp starting at zero. Differentiating lowers the power by one: $t^2 \\to t$, and a line becomes a constant.",
+          "equations": ["eq-velocity", "eq-accel"]
         },
         {
           "id": "m01-l1-i2",
@@ -134,7 +271,7 @@
           "what": "The integral $\\int v\\,dt$ adds up thin slices of velocity times time. On a $v(t)$ graph each slice is a sliver of area, so the total shaded area is the distance moved, $\\Delta x$.",
           "measures": "Velocity in m/s at each moment. The area under it is the distance traveled, in meters.",
           "why": "Slope takes you from position to velocity; area takes you back. That inverse pair (the Fundamental Theorem of Calculus) is how physics predicts where something will be from how fast it moves. Acceleration $a = dv/dt$ is just the slope of this graph.",
-          "bridge": "A flow meter's totalizer does this: the area under volumetric flow versus time is the total volume delivered.",
+          "everyday": "A trip odometer reports the area under your speed graph. Drive at 60 mph for half an hour and the area is a rectangle, $60 \\times 0.5 = 30$ miles, which is what it shows.",
           "equation": "\\Delta x = \\int_0^t v\\,dt', \\qquad v = a t \\;\\Rightarrow\\; \\Delta x = \\tfrac{1}{2} a t^2",
           "equationNote": "Starting from rest with constant $a$, the area under $v(t)$ is a triangle: half of base $t$ times height $at$. That is where the $\\tfrac{1}{2}$ comes from.",
           "names": [
@@ -160,7 +297,25 @@
           "prompt": "A car starts from rest with $a = 4$ m/s². How fast is it going after 5 s?",
           "answer": 20,
           "unit": "m/s",
-          "shortcut": "$v = at = 4 \\times 5 = 20$ m/s. Constant acceleration means $v(t)$ is a straight ramp of slope 4."
+          "shortcut": "$v = at = 4 \\times 5 = 20$ m/s. Constant acceleration means $v(t)$ is a straight ramp of slope 4.",
+          "plan": {
+            "find": "The speed after 5 s.",
+            "known": ["Starts from rest: $v_0 = 0$", "$a = 4$ m/s²", "$t = 5$ s"],
+            "pick": [
+              {
+                "eq": "eq-accel",
+                "use": true,
+                "why": "Links speed to acceleration and time, which is exactly what you have."
+              },
+              { "eq": "eq-const-accel", "use": false, "why": "That gives the distance covered, not the speed." },
+              {
+                "eq": "eq-velocity",
+                "use": false,
+                "why": "Needs a change in position, and the question gives none."
+              }
+            ],
+            "strategy": ["Starting from rest, $v_0 = 0$.", "Each second adds 4 m/s, so $v = 0 + 4 \\times 5$."]
+          }
         },
         {
           "id": "m01-l1-d4",
@@ -173,6 +328,32 @@
             "kind": "limit",
             "ask": "Check your method at the extreme: what does it give at $t = 0$?",
             "answer": "Zero distance, as it must. A triangle with no width has no area."
+          },
+          "plan": {
+            "find": "The distance covered in 5 s.",
+            "known": ["Starts from rest: $v_0 = 0$", "$a = 4$ m/s²", "$t = 5$ s"],
+            "pick": [
+              {
+                "eq": "eq-const-accel",
+                "use": true,
+                "why": "Distance from acceleration and time in one step. Starting from rest, only $\\tfrac{1}{2}at^2$ is left."
+              },
+              {
+                "eq": "eq-accel",
+                "use": "alt",
+                "why": "Another route: find the final speed, 20 m/s, then take the area of the triangle under $v(t)$."
+              },
+              {
+                "eq": "eq-velocity",
+                "use": false,
+                "why": "It turns a known distance and time into an average speed. Here the distance is the unknown."
+              }
+            ],
+            "strategy": [
+              "Drop the $v_0 t$ term, since the car starts from rest.",
+              "Compute $\\tfrac{1}{2} \\times 4 \\times 5^2$.",
+              "Check with average speed: from 0 to 20 m/s it averages 10 m/s, for 5 s."
+            ]
           }
         },
         {
@@ -182,9 +363,55 @@
           "prompt": "Starting from rest with constant acceleration, you let a cart run 3 times longer. The distance covered becomes...",
           "choices": ["3 times larger", "6 times larger", "9 times larger", "27 times larger"],
           "answer": 2,
-          "explanation": "Distance grows as $t^2$, so 3 times the time gives $3^2 = 9$ times the distance. Scaling arguments like this are faster than plugging into the formula, and they catch errors."
+          "explanation": "Distance grows as $t^2$, so 3 times the time gives $3^2 = 9$ times the distance. Scaling arguments like this are faster than plugging into the formula, and they catch errors.",
+          "equations": ["eq-const-accel"]
         }
-      ]
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why the slope is taken over a tiny window",
+            "body": [
+              "Average velocity over a long window hides what happens inside it. A car that covers 60 miles in an hour could have sat in traffic for half of it and sped for the other half. Shrinking the window until it is almost zero leaves the velocity at one instant, which is what the derivative $dx/dt$ means.",
+              "On a graph, each window gives a straight chord between two points on the curve. As the points slide together, the chord turns into the tangent line, and its slope is the instantaneous velocity. This is the limit that answers Zeno's arrow from the start of the lesson."
+            ]
+          },
+          {
+            "title": "Slope and area undo each other",
+            "body": [
+              "Going from position to velocity takes a slope. Going back takes an area. The two operations undo each other (the Fundamental Theorem of Calculus), which is why a record of how fast something moved tells you where it ended up.",
+              "With constant acceleration the area under $v(t)$ is a trapezoid: a rectangle $v_0 t$ for the speed you started with, plus a triangle $\\tfrac{1}{2}at^2$ for the speed you gained. Every constant-acceleration equation on your sheet comes from this one picture.",
+              "Acceleration is the slope of the velocity graph, $a = dv/dt$. The chain runs position, velocity, acceleration, each one the slope of the one before."
+            ]
+          },
+          {
+            "title": "Signs carry direction",
+            "body": [
+              "In one dimension the sign of $v$ says which way the object moves, and the sign of $a$ says which way the velocity is changing. A car braking while moving forward has $v > 0$ and $a < 0$. Keep the signs all the way through a calculation and they tell you the direction at the end."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 8: Motion",
+            "why": "Feynman builds speed as a limit and distance as a sum of thin slices, the two ideas of this lesson, in plain words.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_08.html"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 3.4: Motion with Constant Acceleration",
+            "why": "Where the constant-acceleration equations on your sheet come from, with worked examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 3.6: Finding Velocity and Displacement from Acceleration",
+            "why": "The same slope and area ideas done with calculus, from acceleration to velocity to position.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/3-6-finding-velocity-and-displacement-from-acceleration"
+          }
+        ]
+      }
     },
     {
       "id": "m01-l2",
@@ -210,7 +437,7 @@
           "what": "A 2D vector $\\vec{A} = (A_x, A_y)$ is an arrow with a length and a direction. Its components are its shadows on the $x$ and $y$ axes.",
           "measures": "A move across flat ground: how far east, how far north, and the straight-line distance, all in meters.",
           "why": "Space has no preferred direction, so physical laws are written for arrows, not single numbers. Splitting an arrow into components turns one 2D problem into two independent 1D problems.",
-          "bridge": "Resolving a load on a pipe support into horizontal and vertical parts, then sizing for each part separately, is the same split.",
+          "everyday": "A city street grid works in components. Five blocks east and twelve blocks north puts you thirteen blocks away as the crow flies, even though you walked seventeen.",
           "equation": "|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}, \\qquad A_x = |\\vec{A}|\\cos\\theta, \\quad A_y = |\\vec{A}|\\sin\\theta",
           "equationNote": "The angle $\\theta$ is measured from the $x$ axis. Cosine gives the shadow along $x$, sine the shadow along $y$.",
           "names": [
@@ -241,6 +468,28 @@
             "kind": "scaling",
             "ask": "Check the scaling: how long is $(60, 80)$ m?",
             "answer": "100 m. Multiply both components by 10 and the length goes up by 10, while the triangle's shape and angle stay the same."
+          },
+          "plan": {
+            "find": "The length of the displacement.",
+            "known": ["$x$ component: 6 m", "$y$ component: 8 m"],
+            "pick": [
+              {
+                "eq": "eq-magnitude",
+                "use": true,
+                "why": "The length of an arrow from its two perpendicular components is Pythagoras."
+              },
+              {
+                "eq": "eq-vector-add",
+                "use": false,
+                "why": "There is only one arrow here, so there is nothing to add."
+              },
+              {
+                "eq": "eq-components",
+                "use": false,
+                "why": "That goes from a length and an angle to components. You already have the components."
+              }
+            ],
+            "strategy": ["Square and add: $36 + 64 = 100$.", "Take the square root, or spot the 3-4-5 triangle doubled."]
           }
         },
         {
@@ -259,7 +508,7 @@
           "what": "The sum $\\vec{A} + \\vec{B}$ means: walk along $\\vec{A}$, then along $\\vec{B}$. The sum is the shortcut arrow from start to finish.",
           "measures": "Two moves, or two forces, and the single arrow that does the job of both.",
           "why": "Displacements, velocities and forces all add this way. The net force is the vector sum of every push and pull, and that single arrow decides the motion.",
-          "bridge": "A force balance on a vessel and its supports is this sum set to zero: added tip to tail, every load closes the loop.",
+          "everyday": "A plane's speed over the ground is a vector sum: its velocity through the air plus the wind's velocity, tip to tail. A crosswind pushes the sum sideways, which is why pilots point the nose a little into the wind.",
           "equation": "\\vec{A} + \\vec{B} = (A_x + B_x,\\; A_y + B_y)",
           "names": [
             {
@@ -303,7 +552,8 @@
             "target": [3, 4],
             "answerText": "a sum of $(3, 4)$, for example $\\vec{A} = (3, 0)$ and $\\vec{B} = (0, 4)$"
           },
-          "explanation": "Components add independently, so infinitely many pairs reach $(3, 4)$. The sum always has length 5: the 3-4-5 triangle again."
+          "explanation": "Components add independently, so infinitely many pairs reach $(3, 4)$. The sum always has length 5: the 3-4-5 triangle again.",
+          "equations": ["eq-vector-add", "eq-magnitude"]
         },
         {
           "id": "m01-l2-d2",
@@ -311,7 +561,8 @@
           "prompt": "You walk 3 km east, then 4 km north. How far are you from where you started?",
           "choices": ["7 km", "5 km", "1 km", "25 km"],
           "answer": 1,
-          "shortcut": "Distances in different directions do not add like plain numbers. Straight-line distance is $\\sqrt{9 + 16} = 5$ km. The 7 km is how far you walked, not how far you got."
+          "shortcut": "Distances in different directions do not add like plain numbers. Straight-line distance is $\\sqrt{9 + 16} = 5$ km. The 7 km is how far you walked, not how far you got.",
+          "equations": ["eq-vector-add", "eq-magnitude"]
         },
         {
           "id": "m01-l2-p2",
@@ -331,7 +582,8 @@
             }
           },
           "goal": { "key": "sum", "target": [0, 0], "answerText": "$\\vec{F}_2 = (-4, 2)$ N" },
-          "explanation": "Equilibrium means the vector sum is zero, so $\\vec{F}_2 = -\\vec{F}_1 = (-4, 2)$ N. Drawn tip to tail, balanced forces close into a loop back to the start."
+          "explanation": "Equilibrium means the vector sum is zero, so $\\vec{F}_2 = -\\vec{F}_1 = (-4, 2)$ N. Drawn tip to tail, balanced forces close into a loop back to the start.",
+          "equations": ["eq-vector-add"]
         },
         {
           "id": "m01-l2-d3",
@@ -344,9 +596,72 @@
             "kind": "limit",
             "ask": "Check the extremes: what is $v_y$ at 0° and at 90°?",
             "answer": "0 at 0°, where all the motion is sideways, and the full 10 m/s at 90°, straight up. Your 5 m/s at 30° sits sensibly between them."
+          },
+          "plan": {
+            "find": "The vertical component $v_y$.",
+            "known": ["Speed: 10 m/s", "Angle: 30° above horizontal"],
+            "pick": [
+              {
+                "eq": "eq-components",
+                "use": true,
+                "why": "Turns a length and an angle into components. The vertical one uses sine when the angle is measured from the horizontal."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": false,
+                "why": "That builds a length from components. You have the length and want a component."
+              },
+              {
+                "eq": "eq-vector-add",
+                "use": false,
+                "why": "There is only one velocity, so there is nothing to add."
+              }
+            ],
+            "strategy": [
+              "The angle is measured from the horizontal, so the vertical part uses $\\sin\\theta$.",
+              "$\\sin 30^\\circ = \\tfrac{1}{2}$, so halve the speed."
+            ]
           }
         }
-      ]
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "What makes something a vector",
+            "body": [
+              "A vector is more than a pair of numbers. It is a quantity whose components change in a specific way when you rotate your axes, while its length and direction in space stay put. Displacement, velocity, acceleration and force behave this way. Temperature and mass do not, which makes them scalars.",
+              "This is why physical laws are written with vectors. If a law holds in one set of axes, writing it as an equation between vectors guarantees it holds in every rotated set too."
+            ]
+          },
+          {
+            "title": "Components turn 2D problems into 1D problems",
+            "body": [
+              "Once an arrow is split into perpendicular components, each component can be handled on its own. Adding vectors becomes adding numbers along $x$ and, separately, along $y$. The projectile lesson uses this: gravity changes only the vertical part.",
+              "The formulas $A_x = |\\vec{A}|\\cos\\theta$ and $A_y = |\\vec{A}|\\sin\\theta$ assume $\\theta$ is measured from the $x$ axis. If a problem measures the angle from the vertical, sine and cosine swap roles. Sketch the triangle before you choose."
+            ]
+          },
+          {
+            "title": "Numbers worth knowing by heart",
+            "body": [
+              "$\\sin 30^\\circ = \\cos 60^\\circ = \\tfrac{1}{2}$, $\\sin 45^\\circ = \\cos 45^\\circ = \\tfrac{\\sqrt{2}}{2} \\approx 0.71$, and $\\cos 30^\\circ = \\sin 60^\\circ = \\tfrac{\\sqrt{3}}{2} \\approx 0.87$. Together with the triangles 3-4-5, 5-12-13 and 8-15-17 they cover most mental-math vector problems."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 11: Vectors",
+            "why": "Feynman explains vectors through symmetry: why a law written with arrows works the same in every rotated set of axes.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_11.html"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 4.1: Displacement and Velocity Vectors",
+            "why": "Vectors used in motion problems, with components in two and three dimensions.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/4-1-displacement-and-velocity-vectors"
+          }
+        ]
+      }
     },
     {
       "id": "m01-l3",
@@ -379,7 +694,7 @@
           "what": "Projectile motion splits into constant velocity along $x$ and constant acceleration $-g$ along $y$. The same time $t$ runs both.",
           "measures": "Where the ball is at each moment: its sideways distance and its height, both in meters, on one shared clock.",
           "why": "Gravity pulls only downward, so it cannot change $v_x$. That independence of perpendicular components is the vector idea from Lesson 2 doing real work. We use $g = 10$ m/s² so the numbers stay clean.",
-          "bridge": "A liquid jet leaving a horizontal pipe follows this same curve, which is why measuring where an open discharge lands gives a rough flow estimate.",
+          "everyday": "A basketball free throw follows this curve. The ball keeps the same sideways speed all the way to the hoop while gravity bends its path down, and a higher arc buys more time in the air.",
           "equation": "x(t) = v_x\\,t, \\qquad y(t) = v_y\\,t - \\tfrac{1}{2} g t^2",
           "equationNote": "The $y$ equation is Lesson 1's area result with an initial velocity added: the area under a $v_y(t)$ line that starts at $v_y$ and falls with slope $-g$.",
           "names": [
@@ -405,7 +720,37 @@
           "prompt": "A ball is launched with $v_y = 20$ m/s and $g = 10$ m/s². How long until it reaches the top?",
           "answer": 2,
           "unit": "s",
-          "shortcut": "At the top $v_y = 0$. Gravity removes 10 m/s every second, so 20 m/s is gone after 2 s."
+          "shortcut": "At the top $v_y = 0$. Gravity removes 10 m/s every second, so 20 m/s is gone after 2 s.",
+          "plan": {
+            "find": "The time to reach the top.",
+            "known": [
+              "$v_y = 20$ m/s upward at launch",
+              "$g = 10$ m/s² downward",
+              "At the top the vertical velocity is zero"
+            ],
+            "pick": [
+              {
+                "eq": "eq-accel",
+                "use": true,
+                "why": "Vertical velocity falls at a steady rate $g$. Set it to zero and solve for $t$."
+              },
+              {
+                "eq": "eq-projectile",
+                "use": false,
+                "why": "It gives position, not velocity. The top is where the vertical velocity reaches zero, which the velocity equation gives directly."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": false,
+                "why": "The sideways speed does not affect the vertical timing, so there is nothing to combine."
+              }
+            ],
+            "strategy": [
+              "Vertical direction only: $v = v_y - g t$.",
+              "Set $v = 0$ at the top: $t = v_y / g$.",
+              "$20 / 10$."
+            ]
+          }
         },
         {
           "id": "m01-l3-d2",
@@ -418,6 +763,49 @@
             "kind": "scaling",
             "ask": "Check it on the Moon, where gravity is about 1/6 of Earth's. Same launch: what range?",
             "answer": "About 240 m, 6 times farther. The flight time grows 6 times and the sideways speed does not change."
+          },
+          "plan": {
+            "find": "The range: horizontal distance when the ball lands.",
+            "known": ["$v_y = 20$ m/s", "$v_x = 10$ m/s", "$g = 10$ m/s²", "Lands at launch height"],
+            "pick": [
+              {
+                "eq": "eq-projectile",
+                "use": true,
+                "why": "Gives both coordinates on one clock: $y = 0$ again finds the landing time, and $x$ at that time is the range."
+              },
+              {
+                "eq": "eq-accel",
+                "use": "alt",
+                "why": "Another route: the time to the top from $v = v_y - gt$, doubled because the flight is symmetric."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": false,
+                "why": "The launch speed $\\sqrt{v_x^2 + v_y^2}$ is not needed. The two components already split the problem."
+              }
+            ],
+            "strategy": [
+              "Set $y = 0$ to find when it lands: $t = 2v_y/g$.",
+              "Multiply by the steady sideways speed: $R = v_x t$.",
+              "Plug in: $2 \\times 10 \\times 20 / 10$."
+            ],
+            "derive": {
+              "prompt": "Derive the range on level ground from $x = v_x t$ and $y = v_y t - \\tfrac{1}{2}gt^2$. Which is it?",
+              "choices": [
+                "$R = \\dfrac{2 v_x v_y}{g}$",
+                "$R = \\dfrac{v_x v_y}{g}$",
+                "$R = \\dfrac{v_x v_y}{2g}$",
+                "$R = \\dfrac{2 v_y^2}{g}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "y = 0 \\;\\Rightarrow\\; t\\,(v_y - \\tfrac{1}{2} g t) = 0",
+                "t_{\\text{land}} = \\frac{2 v_y}{g}",
+                "R = v_x\\, t_{\\text{land}} = \\frac{2 v_x v_y}{g}"
+              ],
+              "result": "R = \\frac{2 v_x v_y}{g}",
+              "explanation": "Landing means $y = 0$ again. One root is the launch, $t = 0$; the other is the landing time $2v_y/g$. Multiply by the steady sideways speed. The $2v_y^2/g$ choice has the right units but ignores $v_x$, so it would give a range even for a ball thrown straight up."
+            }
           }
         },
         {
@@ -426,7 +814,50 @@
           "prompt": "What is the maximum height for $v_y = 20$ m/s?",
           "answer": 20,
           "unit": "m",
-          "shortcut": "Average vertical speed on the way up is 10 m/s (halfway between 20 and 0) for 2 s: 20 m. Same as $v_y^2 / 2g = 400/20$."
+          "shortcut": "Average vertical speed on the way up is 10 m/s (halfway between 20 and 0) for 2 s: 20 m. Same as $v_y^2 / 2g = 400/20$.",
+          "plan": {
+            "find": "The peak height $H$.",
+            "known": ["$v_y = 20$ m/s", "$g = 10$ m/s²", "At the top the vertical velocity is zero"],
+            "pick": [
+              {
+                "eq": "eq-accel",
+                "use": true,
+                "why": "Gives the time to the top, when the vertical velocity reaches zero."
+              },
+              {
+                "eq": "eq-const-accel",
+                "use": true,
+                "why": "Turns that rise time into a height, with $a = -g$."
+              },
+              {
+                "eq": "eq-components",
+                "use": false,
+                "why": "The launch is already split into components, so there is no angle to resolve."
+              }
+            ],
+            "strategy": [
+              "Rise time: $t = v_y/g = 2$ s.",
+              "Put it in the height equation, or use the average speed $v_y/2$ for that time.",
+              "$H = 20^2 / (2 \\times 10)$."
+            ],
+            "derive": {
+              "prompt": "Combine $v = v_y - g t$ and $\\Delta y = v_y t - \\tfrac{1}{2} g t^2$ to get the peak height. Which is it?",
+              "choices": [
+                "$H = \\dfrac{v_y^2}{2g}$",
+                "$H = \\dfrac{v_y^2}{g}$",
+                "$H = \\dfrac{2 v_y^2}{g}$",
+                "$H = \\dfrac{v_y}{2g}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "v = 0 \\;\\Rightarrow\\; t_{\\text{top}} = \\frac{v_y}{g}",
+                "H = v_y \\cdot \\frac{v_y}{g} - \\tfrac{1}{2} g \\left(\\frac{v_y}{g}\\right)^2",
+                "H = \\frac{v_y^2}{g} - \\frac{v_y^2}{2g} = \\frac{v_y^2}{2g}"
+              ],
+              "result": "H = \\frac{v_y^2}{2g}",
+              "explanation": "Find the rise time first, then put it into the height equation. It matches the shortcut: average upward speed $v_y/2$ times the rise time $v_y/g$. The $v_y/(2g)$ choice fails a units check, since it comes out in seconds."
+            }
+          }
         },
         {
           "id": "m01-l3-p1",
@@ -449,7 +880,8 @@
             "notReady": "Tap Launch first, then Check.",
             "answerText": "$v_x v_y = 200$, for example $(10, 20)$ or $(20, 10)$ m/s"
           },
-          "explanation": "With $g = 10$, a 40 m range needs $v_x v_y = 200$. Both $(10, 20)$ and $(20, 10)$ work: a steep shot and a shallow shot can share the same range."
+          "explanation": "With $g = 10$, a 40 m range needs $v_x v_y = 200$. Both $(10, 20)$ and $(20, 10)$ work: a steep shot and a shallow shot can share the same range.",
+          "equations": ["eq-range", "eq-projectile"]
         },
         {
           "id": "m01-l3-p2",
@@ -464,7 +896,8 @@
             "It is largest at exactly 90°"
           ],
           "answer": 1,
-          "explanation": "At 90° all the velocity is vertical, $v_x = 0$, and the ball lands where it started. At 0° it never leaves the ground. Range is zero at both ends, so the best angle sits in between (45° without air). Checking the extremes catches most formula errors."
+          "explanation": "At 90° all the velocity is vertical, $v_x = 0$, and the ball lands where it started. At 0° it never leaves the ground. Range is zero at both ends, so the best angle sits in between (45° without air). Checking the extremes catches most formula errors.",
+          "equations": ["eq-components", "eq-range"]
         },
         {
           "id": "m01-l3-p3",
@@ -473,7 +906,8 @@
           "prompt": "Dimensional analysis: using only a speed $v$ (m/s) and $g$ (m/s²), which combination has units of time?",
           "choices": ["$v \\cdot g$", "$v / g$", "$v^2 / g$", "$g / v$"],
           "answer": 1,
-          "explanation": "$\\frac{\\text{m/s}}{\\text{m/s}^2} = \\text{s}$. So every flight time must look like (number) $\\times\\, v/g$, and every length like (number) $\\times\\, v^2/g$. Units alone fix the shape of the answer."
+          "explanation": "$\\frac{\\text{m/s}}{\\text{m/s}^2} = \\text{s}$. So every flight time must look like (number) $\\times\\, v/g$, and every length like (number) $\\times\\, v^2/g$. Units alone fix the shape of the answer.",
+          "equations": ["eq-projectile"]
         },
         {
           "id": "m01-l3-p4",
@@ -482,9 +916,307 @@
           "prompt": "Double the launch speed at the same angle. The range becomes...",
           "choices": ["2 times larger", "4 times larger", "8 times larger", "Unchanged"],
           "answer": 1,
-          "explanation": "Range must scale like $v^2/g$ (previous question), so doubling $v$ gives $2^2 = 4$ times the range. Check: $2 v_x v_y / g$ has two velocity factors, each doubled."
+          "explanation": "Range must scale like $v^2/g$ (previous question), so doubling $v$ gives $2^2 = 4$ times the range. Check: $2 v_x v_y / g$ has two velocity factors, each doubled.",
+          "equations": ["eq-range", "eq-components"]
         }
-      ]
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Perpendicular motions do not interfere",
+            "body": [
+              "Gravity pulls straight down, so it changes only the vertical component of velocity. The sideways component stays fixed for the whole flight (ignoring air). That is why a ball dropped and a ball thrown level from the same height land at the same moment: their vertical motions are identical.",
+              "Galileo argued this in his Two New Sciences of 1638. It lets you solve every projectile problem as two one-dimensional problems sharing one clock: $x = v_x t$ and $y = v_y t - \\tfrac{1}{2} g t^2$."
+            ]
+          },
+          {
+            "title": "Range, height and the 45 degree rule",
+            "body": [
+              "Landing on level ground takes $t = 2v_y/g$, so the range is $R = 2v_xv_y/g$. With launch speed $v$ at angle $\\theta$, $v_x v_y = v^2 \\sin\\theta\\cos\\theta = \\tfrac{1}{2}v^2 \\sin 2\\theta$, so $R = v^2 \\sin 2\\theta / g$. That is largest when $2\\theta = 90^\\circ$, so at $\\theta = 45^\\circ$, and angles that add to 90° (such as 30° and 60°) give the same range.",
+              "Air resistance changes the answer. With drag, the best launch angle drops below 45°, because drag costs more on a long, high flight."
+            ]
+          },
+          {
+            "title": "Units and limits as first checks",
+            "body": [
+              "Every flight time must be a number times $v/g$, and every length a number times $v^2/g$, because those are the only combinations of a speed and $g$ with the right units. Check that your formula has this shape before plugging in. It catches a missing square or an upside-down fraction in seconds.",
+              "Limiting cases are the second check. Let $g \\to 0$ and the range should grow without bound; set the angle to 0° or 90° and the range should vanish. A formula that passes both checks is very likely right."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 4.3: Projectile Motion",
+            "why": "Projectiles with full worked examples, including launches from a height.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 9: Newton's Laws of Dynamics",
+            "why": "Components of velocity and force, and Feynman's step-by-step numerical way of following a motion.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_09.html"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 1: Strategies for solving problems",
+            "why": "A short chapter on checking units and limiting cases, the two Feynman sanity checks, used on real problems."
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "exam": {
+    "passMark": 0.8,
+    "minutes": 15,
+    "questions": [
+      {
+        "id": "m01-x1",
+        "type": "drill",
+        "prompt": "A ball is thrown straight up at 30 m/s ($g = 10$ m/s²). How long until it comes back to your hand?",
+        "answer": 6,
+        "unit": "s",
+        "shortcut": "Up for 3 s and down for 3 s. Gravity removes 10 m/s every second, so 30 m/s is gone after 3 s, and the fall mirrors the rise.",
+        "plan": {
+          "find": "The total time in the air.",
+          "known": ["Launch speed 30 m/s upward", "$g = 10$ m/s²", "Returns to launch height"],
+          "pick": [
+            {
+              "eq": "eq-accel",
+              "use": true,
+              "why": "Gives the time for gravity to cancel the upward speed, and the flight is twice that."
+            },
+            {
+              "eq": "eq-const-accel",
+              "use": "alt",
+              "why": "Another route: set $\\Delta y = 0$ and solve for the nonzero time."
+            },
+            {
+              "eq": "eq-magnitude",
+              "use": false,
+              "why": "The motion is along one vertical line, so there is nothing to combine."
+            }
+          ],
+          "strategy": [
+            "Set the displacement to zero for the return.",
+            "Solve: $t = 2u/g$.",
+            "Plug in $u = 30$, $g = 10$."
+          ],
+          "derive": {
+            "prompt": "Derive the total flight time for a ball thrown straight up at speed $u$ that returns to launch height.",
+            "choices": ["$t = \\dfrac{2u}{g}$", "$t = \\dfrac{u}{g}$", "$t = \\dfrac{u}{2g}$", "$t = \\dfrac{2u^2}{g}$"],
+            "answer": 0,
+            "steps": [
+              "\\Delta y = u t - \\tfrac{1}{2} g t^2 = 0",
+              "t\\left(u - \\tfrac{1}{2} g t\\right) = 0",
+              "t = \\frac{2u}{g}"
+            ],
+            "result": "t = \\frac{2u}{g}",
+            "explanation": "The flight is symmetric: $u/g$ up and $u/g$ down. The $2u^2/g$ choice fails the units check, since it comes out in meters."
+          }
+        }
+      },
+      {
+        "id": "m01-x2",
+        "type": "drill",
+        "prompt": "A car speeds up steadily from 10 m/s to 30 m/s in 4 s. How far does it travel in that time?",
+        "answer": 80,
+        "unit": "m",
+        "shortcut": "Average speed is 20 m/s (halfway between 10 and 30) for 4 s: 80 m. That is the area of the trapezoid under $v(t)$.",
+        "sanity": {
+          "kind": "limit",
+          "ask": "Check the limit: if the car does not speed up and holds 10 m/s, what does your method give?",
+          "answer": "40 m, just $v_0 t$. The triangle on top of the trapezoid vanishes and the formula falls back to steady motion."
+        },
+        "plan": {
+          "find": "The distance covered while speeding up.",
+          "known": ["$v_0 = 10$ m/s", "$v = 30$ m/s", "$t = 4$ s", "Steady acceleration"],
+          "pick": [
+            { "eq": "eq-accel", "use": true, "why": "Gives the acceleration: $a = (30 - 10)/4 = 5$ m/s²." },
+            { "eq": "eq-const-accel", "use": true, "why": "Turns $v_0$, $a$ and $t$ into a distance." },
+            {
+              "eq": "eq-area",
+              "use": "alt",
+              "why": "Another route: the area of the trapezoid under $v(t)$ is the average speed, 20 m/s, times 4 s."
+            },
+            {
+              "eq": "eq-components",
+              "use": false,
+              "why": "Straight-line motion, so there is nothing to resolve."
+            }
+          ],
+          "strategy": [
+            "Find $a = (v - v_0)/t$.",
+            "Use $\\Delta x = v_0 t + \\tfrac{1}{2} a t^2$.",
+            "Check: average speed $(10 + 30)/2$ times 4 s."
+          ]
+        }
+      },
+      {
+        "id": "m01-x3",
+        "type": "drill",
+        "prompt": "A hiker walks 12 km east, then 5 km north. What is the straight-line distance back to the start?",
+        "answer": 13,
+        "unit": "km",
+        "shortcut": "The 5-12-13 triangle: $\\sqrt{144 + 25} = \\sqrt{169} = 13$ km. The walk is 17 km; the displacement is only 13 km.",
+        "plan": {
+          "find": "The straight-line distance from the start.",
+          "known": ["12 km east", "5 km north"],
+          "pick": [
+            {
+              "eq": "eq-vector-add",
+              "use": true,
+              "why": "The two legs add tip to tail into one displacement, $(12, 5)$ km."
+            },
+            {
+              "eq": "eq-magnitude",
+              "use": true,
+              "why": "The length of that displacement is the straight-line distance."
+            },
+            {
+              "eq": "eq-velocity",
+              "use": false,
+              "why": "No times are given, and the question is about distance, not speed."
+            }
+          ],
+          "strategy": [
+            "Add the legs as components: $(12, 5)$ km.",
+            "Length: $\\sqrt{144 + 25}$.",
+            "Spot the 5-12-13 triangle."
+          ]
+        }
+      },
+      {
+        "id": "m01-x4",
+        "type": "drill",
+        "prompt": "A ball rolls off a 20 m high cliff at 15 m/s horizontally ($g = 10$ m/s²). How far from the base of the cliff does it land?",
+        "answer": 30,
+        "unit": "m",
+        "shortcut": "It falls 20 m in 2 s (5 m in the first second, 20 m after two) while gliding at 15 m/s the whole time: 30 m.",
+        "sanity": {
+          "kind": "scaling",
+          "ask": "Check the scaling: from a cliff 4 times higher, how far out does it land?",
+          "answer": "Twice as far, 60 m. The fall time grows as $\\sqrt{h}$, so 4 times the height doubles the time."
+        },
+        "plan": {
+          "find": "The horizontal landing distance.",
+          "known": ["Launched level: $v_x = 15$ m/s, $v_y = 0$", "Drop height 20 m", "$g = 10$ m/s²"],
+          "pick": [
+            {
+              "eq": "eq-projectile",
+              "use": true,
+              "why": "The vertical equation gives the fall time; the horizontal one turns it into distance."
+            },
+            {
+              "eq": "eq-range",
+              "use": false,
+              "why": "That formula is for an upward launch landing at launch height. Here the ball starts level and drops 20 m."
+            },
+            {
+              "eq": "eq-max-height",
+              "use": false,
+              "why": "There is no rise, so there is no peak height to find."
+            }
+          ],
+          "strategy": ["Fall time from $20 = \\tfrac{1}{2}(10)t^2$: $t = 2$ s.", "Sideways distance: $x = 15 \\times 2$."],
+          "derive": {
+            "prompt": "Derive the landing distance for a ball launched level at speed $u$ from height $h$.",
+            "choices": [
+              "$x = u\\sqrt{\\dfrac{2h}{g}}$",
+              "$x = u\\sqrt{\\dfrac{h}{2g}}$",
+              "$x = \\dfrac{2uh}{g}$",
+              "$x = \\dfrac{u^2}{2g}$"
+            ],
+            "answer": 0,
+            "steps": [
+              "h = \\tfrac{1}{2} g t^2 \\;\\Rightarrow\\; t = \\sqrt{\\frac{2h}{g}}",
+              "x = u\\,t = u\\sqrt{\\frac{2h}{g}}"
+            ],
+            "result": "x = u\\sqrt{\\frac{2h}{g}}",
+            "explanation": "The fall time comes from the vertical motion alone, which starts with zero vertical speed. The sideways speed never changes the fall time; it only sets how far the ball goes in that time. The $2uh/g$ choice fails units: it comes out in meter-seconds."
+          }
+        }
+      },
+      {
+        "id": "m01-x5",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "On a planet with twice Earth's gravity, you launch a ball at the same speed and angle. The peak height becomes...",
+        "choices": ["Twice as high", "Half as high", "A quarter as high", "Unchanged"],
+        "answer": 1,
+        "explanation": "$H = v_y^2/2g$, so doubling $g$ halves the peak. The rise time halves too, at the same average upward speed.",
+        "equations": ["eq-projectile", "eq-accel"]
+      },
+      {
+        "id": "m01-x6",
+        "type": "puzzle",
+        "kind": "limiting-case",
+        "limit": "v_y \\to 0",
+        "prompt": "Keep $v_x$ fixed and let the upward launch speed $v_y$ shrink to zero. What happens to the range on level ground?",
+        "choices": [
+          "It goes to zero: the ball never leaves the ground",
+          "It grows without limit",
+          "It stays at $v_x$ times one second",
+          "It depends on the ball's mass"
+        ],
+        "answer": 0,
+        "explanation": "With no upward speed the flight time $2v_y/g$ is zero, so the ball covers no distance through the air. A range formula that did not vanish here would be wrong.",
+        "equations": ["eq-range", "eq-projectile"]
+      },
+      {
+        "id": "m01-x7",
+        "type": "drill",
+        "prompt": "A cart starts from rest and covers 32 m in 4 s at constant acceleration. What is its acceleration?",
+        "answer": 4,
+        "unit": "m/s²",
+        "shortcut": "$a = 2d/t^2 = 64/16 = 4$ m/s². Check: an average speed of 8 m/s means it ends at 16 m/s, gaining 4 m/s each second.",
+        "plan": {
+          "find": "The acceleration.",
+          "known": ["Starts from rest: $v_0 = 0$", "$d = 32$ m", "$t = 4$ s"],
+          "pick": [
+            {
+              "eq": "eq-const-accel",
+              "use": true,
+              "why": "Links distance, time and acceleration, with the $v_0 t$ term gone."
+            },
+            {
+              "eq": "eq-velocity",
+              "use": "alt",
+              "why": "Another route: the average speed $32/4 = 8$ m/s means a final speed of 16 m/s from rest."
+            },
+            { "eq": "eq-accel", "use": "alt", "why": "Finishes that route: $a = 16/4$." },
+            {
+              "eq": "eq-components",
+              "use": false,
+              "why": "One straight line of motion, so there is no angle to resolve."
+            }
+          ],
+          "strategy": ["From rest, $d = \\tfrac{1}{2}at^2$.", "Solve: $a = 2d/t^2$.", "Plug in: $2 \\times 32 / 16$."],
+          "derive": {
+            "prompt": "Derive the acceleration of an object that starts from rest and covers distance $d$ in time $t$.",
+            "choices": [
+              "$a = \\dfrac{2d}{t^2}$",
+              "$a = \\dfrac{d}{t^2}$",
+              "$a = \\dfrac{d}{2t^2}$",
+              "$a = \\dfrac{2d}{t}$"
+            ],
+            "answer": 0,
+            "steps": ["d = \\tfrac{1}{2} a t^2", "a = \\frac{2d}{t^2}"],
+            "result": "a = \\frac{2d}{t^2}",
+            "explanation": "Starting from rest leaves only the $\\tfrac{1}{2}at^2$ term; solve it for $a$. The $2d/t$ choice fails units: m/s is a speed, not an acceleration."
+          }
+        }
+      },
+      {
+        "id": "m01-x8",
+        "type": "puzzle",
+        "kind": "concept",
+        "prompt": "A ball launched level and a ball dropped leave the same height at the same moment. Which lands first (no air)?",
+        "choices": ["The dropped ball", "The launched ball", "They land together", "It depends on the launch speed"],
+        "answer": 2,
+        "explanation": "Both start with zero vertical velocity and fall with the same acceleration, so their vertical motions are identical. The sideways speed changes where the launched ball lands, never when.",
+        "equations": ["eq-projectile"]
+      }
+    ]
+  }
 }

@@ -129,7 +129,7 @@
       "phase": "phase2",
       "title": "Thermodynamics & Statistical Mechanics",
       "concepts": "Entropy (S = k_B ln Ω), Boltzmann distribution, ensembles, partition functions",
-      "mathRefresher": "Combinatorics and logarithms for counting microstates (connecting to ChemE thermo)",
+      "mathRefresher": "Combinatorics and logarithms for counting microstates",
       "simulation": "Particle box simulator showing macrostate entropy and Boltzmann energy histograms",
       "plannedLessons": 3
     },

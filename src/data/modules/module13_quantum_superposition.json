@@ -6,6 +6,108 @@
   "subtitle": "Preview: superposition, probability amplitudes and the Born rule",
   "preview": true,
   "prerequisites": ["module12"],
+  "equations": [
+    {
+      "id": "eq-intensity",
+      "lesson": "m13-l1",
+      "name": "Waves add, then square",
+      "tex": "I \\propto (y_1 + y_2)^2",
+      "meaning": "Detectors respond to the squared total amplitude, so overlapping waves create an interference term.",
+      "diagram": "superpose"
+    },
+    {
+      "id": "eq-two-path",
+      "lesson": "m13-l1",
+      "name": "Two-path probability",
+      "tex": "P = |\\psi_1|^2 + |\\psi_2|^2 + 2|\\psi_1||\\psi_2|\\cos\\Delta\\phi",
+      "meaning": "Add the two amplitude arrows, then square the total length. The cosine term is the interference.",
+      "diagram": "phasor"
+    },
+    {
+      "id": "eq-equal-amps",
+      "lesson": "m13-l1",
+      "name": "Two equal paths",
+      "tex": "P = 4a^2\\cos^2\\!\\left(\\tfrac{\\Delta\\phi}{2}\\right)",
+      "meaning": "Two equal amplitudes give 4 times one path's probability in step and zero when opposed.",
+      "diagram": "cos-squared",
+      "derivedIn": "m13-l1-d2"
+    },
+    {
+      "id": "eq-de-broglie",
+      "lesson": "m13-l1",
+      "name": "De Broglie wavelength",
+      "tex": "\\lambda = \\frac{h}{p}",
+      "meaning": "Every particle has a wavelength, shorter for larger momentum.",
+      "diagram": "wavelength"
+    },
+    {
+      "id": "eq-path-phase",
+      "lesson": "m13-l1",
+      "name": "Phase from path difference",
+      "tex": "\\Delta\\phi = 2\\pi\\,\\frac{\\Delta}{\\lambda}",
+      "meaning": "Each extra wavelength of path turns the amplitude arrow one full circle, $2\\pi$.",
+      "diagram": "path-difference",
+      "derivedIn": "m13-l1-d3"
+    },
+    {
+      "id": "eq-born",
+      "lesson": "m13-l2",
+      "name": "Born rule",
+      "tex": "P(L) = |\\alpha|^2 = \\alpha^*\\alpha",
+      "meaning": "The chance of an outcome is its amplitude's squared length.",
+      "diagram": "born-bars"
+    },
+    {
+      "id": "eq-mod-square",
+      "lesson": "m13-l2",
+      "name": "Squared length of a complex number",
+      "tex": "|a + bi|^2 = (a - bi)(a + bi) = a^2 + b^2",
+      "meaning": "Multiplying by the conjugate gives Pythagoras on the real and imaginary parts.",
+      "diagram": "complex-arrow"
+    },
+    {
+      "id": "eq-normalization",
+      "lesson": "m13-l2",
+      "name": "Normalization",
+      "tex": "|\\alpha|^2 + |\\beta|^2 = 1",
+      "meaning": "The probabilities of all outcomes add to 1, so the state arrow has length 1.",
+      "diagram": "unit-circle"
+    },
+    {
+      "id": "eq-normalize",
+      "lesson": "m13-l2",
+      "name": "Probability from unnormalized amplitudes",
+      "tex": "P(R) = \\frac{|\\beta|^2}{|\\alpha|^2 + |\\beta|^2}",
+      "meaning": "Divide each squared amplitude by the total, so the shares add to 1.",
+      "diagram": "normalize",
+      "derivedIn": "m13-l2-d2"
+    },
+    {
+      "id": "eq-frequency",
+      "lesson": "m13-l2",
+      "name": "Frequency approaches probability",
+      "tex": "\\frac{\\text{count}}{N} \\to P \\quad (N \\to \\infty)",
+      "meaning": "Over many looks, the fraction of each result settles on its Born-rule probability.",
+      "diagram": "histogram"
+    },
+    {
+      "id": "eq-scatter",
+      "lesson": "m13-l2",
+      "name": "Typical scatter in a count",
+      "tex": "\\sigma_{\\text{count}} = \\sqrt{N p (1 - p)}",
+      "meaning": "Counts wobble around $Np$ by about this much from run to run.",
+      "diagram": "bell"
+    },
+    {
+      "id": "eq-precision",
+      "lesson": "m13-l2",
+      "name": "Looks needed for a precision",
+      "tex": "N = \\frac{p(1 - p)}{\\sigma_p^2}",
+      "meaning": "To halve the error on a measured probability, take four times as many looks.",
+      "diagram": "sqrt-n",
+      "derivedIn": "m13-l2-d4"
+    }
+  ],
   "lessons": [
     {
       "id": "m13-l1",
@@ -45,7 +147,7 @@
           "what": "When two waves overlap, their displacements add point by point: $y = y_1 + y_2$. What a detector measures (energy, brightness) goes as the square of the total amplitude.",
           "measures": "The brightness at the detector, which tracks the energy arriving there.",
           "why": "Squaring after adding creates a cross term, the interference term. Two equal waves in phase give 4 times the intensity of one, not 2. That extra piece is the fingerprint of waves, and quantum mechanics keeps it.",
-          "bridge": "An FTIR spectrometer runs on this: a moving mirror changes the path difference, and the detector records the bright and dark swings.",
+          "everyday": "The rainbow colors on a soap bubble, or on an oil film on a wet road, are interference. Light reflected from the top and bottom of the thin film adds in step for some colors and cancels for others, depending on the film's thickness.",
           "equation": "I \\propto (y_1 + y_2)^2 = y_1^2 + y_2^2 + \\underbrace{2\\,y_1 y_2}_{\\text{interference}}",
           "equationNote": "Averaged over time, the interference term is $+$ when the waves are in step and $-$ when they are opposed. It is the only part that depends on the phase difference.",
           "names": [
@@ -70,7 +172,33 @@
           "type": "drill",
           "prompt": "Two identical waves each give intensity 1 on their own. In phase, the amplitudes add to double. What is the combined intensity?",
           "answer": 4,
-          "shortcut": "Intensity goes as amplitude squared: $2^2 = 4$, not $1 + 1 = 2$. The extra 2 is the interference term. Energy is not created: it is borrowed from the dark fringes, which get 0."
+          "shortcut": "Intensity goes as amplitude squared: $2^2 = 4$, not $1 + 1 = 2$. The extra 2 is the interference term. Energy is not created: it is borrowed from the dark fringes, which get 0.",
+          "plan": {
+            "find": "The combined intensity when the waves arrive in step.",
+            "known": ["Each wave alone gives intensity 1", "In step, the amplitudes add to double"],
+            "pick": [
+              {
+                "eq": "eq-intensity",
+                "use": true,
+                "why": "Intensity follows the squared total amplitude, which is the whole point here."
+              },
+              {
+                "eq": "eq-two-path",
+                "use": "alt",
+                "why": "The same rule written for amplitude arrows: $1 + 1 + 2\\cos 0 = 4$."
+              },
+              {
+                "eq": "eq-de-broglie",
+                "use": false,
+                "why": "No wavelength or momentum is involved; the waves are already in step."
+              }
+            ],
+            "strategy": [
+              "Add amplitudes first: $1 + 1 = 2$.",
+              "Then square: $2^2$.",
+              "Compare with adding intensities, $1 + 1 = 2$. The extra 2 is the interference term."
+            ]
+          }
         },
         {
           "id": "m13-l1-p1",
@@ -94,7 +222,8 @@
             ]
           },
           "goal": { "key": "amplitude", "target": 0, "tol": 0.02, "answerText": "$\\lambda/2$ (or $3\\lambda/2$)" },
-          "explanation": "Cancellation needs one wave half a cycle behind: path difference $\\lambda/2$, so crest meets trough. Any odd multiple works too: $\\lambda/2, 3\\lambda/2, \\ldots$ This is the dark-fringe condition of the double-slit experiment."
+          "explanation": "Cancellation needs one wave half a cycle behind: path difference $\\lambda/2$, so crest meets trough. Any odd multiple works too: $\\lambda/2, 3\\lambda/2, \\ldots$ This is the dark-fringe condition of the double-slit experiment.",
+          "equations": ["eq-intensity"]
         },
         {
           "id": "m13-l1-i2",
@@ -109,6 +238,7 @@
           "what": "In quantum mechanics each way a particle can reach a detector gets a complex number, its probability amplitude $\\psi$. A complex number is a 2D arrow with a length and a phase angle. The probability is the squared length of the total arrow.",
           "measures": "The probability that a detector clicks when the particle has two ways to get there.",
           "why": "This is the double-slit experiment in one picture. Electrons sent one at a time still build fringes, because the amplitudes for the two slits add as arrows before squaring. De Broglie's rule $\\lambda = h/p$ gives the electron the wavelength that sets the phase difference.",
+          "everyday": "Electron microscopes depend on electrons behaving as waves. Their wavelengths are far shorter than visible light's, which is why these microscopes can image details as small as a single virus.",
           "equation": "P = |\\psi_1 + \\psi_2|^2 = |\\psi_1|^2 + |\\psi_2|^2 + 2|\\psi_1||\\psi_2|\\cos\\Delta\\phi",
           "equationNote": "The $\\cos\\Delta\\phi$ term is the interference. It runs from $+1$ (arrows aligned) to $-1$ (arrows opposed). It is the wave equation from the last card, now for probabilities.",
           "names": [
@@ -133,7 +263,50 @@
           "type": "drill",
           "prompt": "Two amplitudes of length 1 meet with a phase difference of 90°. What is $|\\psi_1 + \\psi_2|^2$?",
           "answer": 2,
-          "shortcut": "Perpendicular arrows: $\\cos 90^\\circ = 0$, so $P = 1 + 1 + 0 = 2$. Pythagoras on the arrows gives the same: length $\\sqrt{2}$, squared is 2. At 90° the quantum and classical answers agree."
+          "shortcut": "Perpendicular arrows: $\\cos 90^\\circ = 0$, so $P = 1 + 1 + 0 = 2$. Pythagoras on the arrows gives the same: length $\\sqrt{2}$, squared is 2. At 90° the quantum and classical answers agree.",
+          "plan": {
+            "find": "$|\\psi_1 + \\psi_2|^2$ at a 90° phase difference.",
+            "known": ["Both amplitudes have length 1", "$\\Delta\\phi = 90^\\circ$"],
+            "pick": [
+              {
+                "eq": "eq-two-path",
+                "use": true,
+                "why": "Built for exactly this: two amplitudes and the phase between them."
+              },
+              {
+                "eq": "eq-intensity",
+                "use": false,
+                "why": "That is the classical version with real wave heights. Here you have amplitude arrows and a phase angle."
+              },
+              {
+                "eq": "eq-de-broglie",
+                "use": false,
+                "why": "The phase difference is given, so there is no need to work it out from a wavelength."
+              }
+            ],
+            "strategy": [
+              "Write the two-path formula with both lengths equal.",
+              "Simplify to $4a^2\\cos^2(\\Delta\\phi/2)$.",
+              "At 90°: $\\cos^2 45^\\circ = \\tfrac{1}{2}$, so $P = 4 \\times \\tfrac{1}{2}$."
+            ],
+            "derive": {
+              "prompt": "Derive $P$ for two equal amplitudes of length $a$ with phase difference $\\Delta\\phi$. Which form is it?",
+              "choices": [
+                "$P = 4a^2\\cos^2(\\Delta\\phi/2)$",
+                "$P = 2a^2\\cos^2(\\Delta\\phi/2)$",
+                "$P = 4a^2\\cos\\Delta\\phi$",
+                "$P = 2a^2 + \\cos\\Delta\\phi$"
+              ],
+              "answer": 0,
+              "steps": [
+                "P = a^2 + a^2 + 2a^2\\cos\\Delta\\phi = 2a^2(1 + \\cos\\Delta\\phi)",
+                "1 + \\cos\\Delta\\phi = 2\\cos^2(\\Delta\\phi/2)",
+                "P = 4a^2\\cos^2(\\Delta\\phi/2)"
+              ],
+              "result": "P = 4a^2\\cos^2(\\Delta\\phi/2)",
+              "explanation": "Set both lengths to $a$ in the two-path formula, then use the half-angle identity. Check the limits: in step it gives $4a^2$, opposed it gives 0. The $4a^2\\cos\\Delta\\phi$ choice goes negative at 180°, which no probability can do."
+            }
+          }
         },
         {
           "id": "m13-l1-p2",
@@ -142,7 +315,68 @@
           "prompt": "Make this detector outcome impossible: drag $\\psi_2$ until the quantum probability is zero.",
           "sim": { "type": "phasor-add", "params": { "r1": 1, "r2": 1, "phase": 90 } },
           "goal": { "key": "pQuantum", "target": 0, "tol": 0.01, "answerText": "$\\Delta\\phi = 180^\\circ$" },
-          "explanation": "At $\\Delta\\phi = 180^\\circ$ the arrows point opposite ways and cancel: $P = 1 + 1 - 2 = 0$. Opening a second path made the detector less likely to click. No classical probability can do that."
+          "explanation": "At $\\Delta\\phi = 180^\\circ$ the arrows point opposite ways and cancel: $P = 1 + 1 - 2 = 0$. Opening a second path made the detector less likely to click. No classical probability can do that.",
+          "equations": ["eq-two-path"]
+        },
+        {
+          "id": "m13-l1-d3",
+          "type": "drill",
+          "prompt": "Two paths to a detector differ in length by 1.25 μm, the light's wavelength is 0.5 μm, and each path alone gives probability 1. What is the probability at the detector?",
+          "answer": 0,
+          "answerText": "0 (a dark fringe)",
+          "shortcut": "Extra path $= 1.25/0.5 = 2.5$ wavelengths, so $\\Delta\\phi = 5\\pi$ and the arrows point opposite ways: $P = 4\\cos^2(5\\pi/2) = 0$. A half-integer number of wavelengths always gives a dark fringe.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "Check the limit: shrink the path difference to zero. What should $P$ be?",
+            "answer": "4, the in-step maximum. With no extra path the arrows line up, and the formula gives $4\\cos^2 0 = 4$."
+          },
+          "plan": {
+            "find": "The probability at the detector.",
+            "known": [
+              "Path difference: 1.25 μm",
+              "Wavelength: 0.5 μm",
+              "Each path alone gives probability 1, so each amplitude has length 1"
+            ],
+            "pick": [
+              {
+                "eq": "eq-equal-amps",
+                "use": true,
+                "why": "Two equal amplitudes: once you know $\\Delta\\phi$, this gives $P$ directly."
+              },
+              {
+                "eq": "eq-two-path",
+                "use": "alt",
+                "why": "The general form works too, with both lengths set to 1."
+              },
+              {
+                "eq": "eq-de-broglie",
+                "use": false,
+                "why": "The wavelength is given, so there is no momentum to convert."
+              }
+            ],
+            "strategy": [
+              "Derive $\\Delta\\phi$ from the path difference.",
+              "$\\Delta/\\lambda = 2.5$, so $\\Delta\\phi = 5\\pi$.",
+              "$P = 4\\cos^2(5\\pi/2) = 0$: a dark fringe."
+            ],
+            "derive": {
+              "prompt": "One extra wavelength of path turns an amplitude arrow one full circle. Derive the phase difference for a path difference $\\Delta$.",
+              "choices": [
+                "$\\Delta\\phi = 2\\pi\\,\\Delta/\\lambda$",
+                "$\\Delta\\phi = \\Delta/\\lambda$",
+                "$\\Delta\\phi = 2\\pi\\,\\lambda/\\Delta$",
+                "$\\Delta\\phi = \\pi\\,\\Delta/\\lambda$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\text{extra wavelengths} = \\frac{\\Delta}{\\lambda}",
+                "\\text{one wavelength} \\;\\leftrightarrow\\; 2\\pi",
+                "\\Delta\\phi = 2\\pi\\,\\frac{\\Delta}{\\lambda}"
+              ],
+              "result": "\\Delta\\phi = 2\\pi\\,\\frac{\\Delta}{\\lambda}",
+              "explanation": "Count the extra wavelengths, then turn full circles into radians. $\\Delta/\\lambda$ alone counts circles, not radians, and the upside-down choice would grow as the path difference shrinks, which fails the limit check."
+            }
+          }
         },
         {
           "id": "m13-l1-p3",
@@ -151,7 +385,8 @@
           "prompt": "De Broglie: a particle's wavelength is $\\lambda = h/p$. Double an electron's momentum. Its wavelength becomes...",
           "choices": ["Twice as long", "Half as long", "A quarter as long", "Unchanged"],
           "answer": 1,
-          "explanation": "$\\lambda \\propto 1/p$, so doubling $p$ halves $\\lambda$, and the double-slit fringes squeeze closer together. Short wavelengths resolve small details, which is why electron microscopes beat light microscopes."
+          "explanation": "$\\lambda \\propto 1/p$, so doubling $p$ halves $\\lambda$, and the double-slit fringes squeeze closer together. Short wavelengths resolve small details, which is why electron microscopes beat light microscopes.",
+          "equations": ["eq-de-broglie"]
         },
         {
           "id": "m13-l1-p4",
@@ -166,9 +401,59 @@
             "Nothing at all"
           ],
           "answer": 1,
-          "explanation": "The average of $\\cos\\Delta\\phi$ over random phases is zero, so the interference term washes out and the classical sum returns. Losing the phase relationship makes quantum behavior look classical. That is decoherence (Module 17)."
+          "explanation": "The average of $\\cos\\Delta\\phi$ over random phases is zero, so the interference term washes out and the classical sum returns. Losing the phase relationship makes quantum behavior look classical. That is decoherence (Module 17).",
+          "equations": ["eq-two-path"]
         }
-      ]
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why amplitudes, and why squares",
+            "body": [
+              "Classical probabilities add: two independent ways to reach a detector give $P_1 + P_2$. Quantum mechanics gives each way an amplitude, a complex number, and adds those instead. The probability is the squared length of the total, $|\\psi_1 + \\psi_2|^2$, which carries a cross term the classical rule does not have.",
+              "That cross term is the whole difference between a wave and a stream of marbles. It can be positive (bright fringes) or negative (dark fringes), and it averages to zero when the phase between the paths is scrambled."
+            ]
+          },
+          {
+            "title": "Electrons one at a time",
+            "body": [
+              "The double-slit pattern does not come from electrons interfering with each other. In 1989 Akira Tonomura's team at Hitachi sent electrons through an electron biprism one at a time and watched the fringes build up dot by dot. Each electron's two amplitudes interfere with each other.",
+              "If anything records which path an electron took, the fringes disappear. A record makes the two paths distinguishable, so their amplitudes no longer add. This is the decoherence idea from the last puzzle, and Module 17 takes it further."
+            ]
+          },
+          {
+            "title": "De Broglie and the size of things",
+            "body": [
+              "$\\lambda = h/p$, with $h \\approx 6.6 \\times 10^{-34}$ J·s. For a thrown baseball the wavelength is around $10^{-34}$ m, far too small to ever show fringes. For an electron moving at a couple of million meters per second it is a few tenths of a nanometer, about the spacing of atoms in a crystal, which is why crystals diffract electrons."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "The Feynman Lectures on Physics, Vol. III",
+            "where": "Chapter 1: Quantum Behavior",
+            "why": "The double-slit experiment with bullets, water waves and electrons, the starting point of this lesson.",
+            "url": "https://www.feynmanlectures.caltech.edu/III_01.html"
+          },
+          {
+            "source": "Richard Feynman, QED: The Strange Theory of Light and Matter",
+            "where": "Chapter 2: Photons: Particles of Light",
+            "why": "Feynman's arrows-and-stopwatch method, the picture used in this lesson, worked through for reflection and interference."
+          },
+          {
+            "source": "OpenStax University Physics Volume 3",
+            "where": "Section 3.1: Young's Double-Slit Interference",
+            "why": "Bright and dark fringe conditions in terms of path difference, with worked numbers.",
+            "url": "https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference"
+          },
+          {
+            "source": "OpenStax University Physics Volume 3",
+            "where": "Section 6.5: De Broglie's Matter Waves",
+            "why": "Wavelengths of electrons and other particles, and the experiments that confirmed them.",
+            "url": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves"
+          }
+        ]
+      }
     },
     {
       "id": "m13-l2",
@@ -194,7 +479,7 @@
           "what": "A wavefunction gives an amplitude to every place a particle could be found. The simplest case is a particle shared between a Left and a Right box: $\\psi = \\alpha\\,|L\\rangle + \\beta\\,|R\\rangle$. The Born rule says the chance of finding it in a box is that box's amplitude, squared.",
           "measures": "The chance of finding the particle in the Left box or the Right box when you look.",
           "why": "The particle is not secretly in one box. The state is one definite arrow pointing between the axes, and only a measurement forces a single answer. Total probability 1 means the arrow must have length 1: normalization is Pythagoras again.",
-          "bridge": "Same bookkeeping as mole fractions: each one is a share of the whole, and together they must add to exactly 1.",
+          "everyday": "Polarized sunglasses run on the Born rule. Each photon of glare meets the filter at some angle, and its chance of getting through is the squared shadow of its polarization on the filter's axis, $\\cos^2\\theta$.",
           "equation": "P(L) = |\\alpha|^2 = \\alpha^*\\alpha, \\qquad |\\alpha|^2 + |\\beta|^2 = 1",
           "equationNote": "For a continuous wavefunction the same rule reads $\\int |\\psi(x)|^2\\,dx = 1$: the total area under the probability density is 1. The $\\alpha^*\\alpha$ form matters once amplitudes are complex, as in Lesson 1. The $|L\\rangle$ notation gets its full treatment in Module 15.",
           "names": [
@@ -224,6 +509,28 @@
             "kind": "scaling",
             "ask": "Check the scaling: what is $|6 + 8i|^2$?",
             "answer": "100, four times 25. Doubling an amplitude quadruples its squared length."
+          },
+          "plan": {
+            "find": "$|\\psi|^2$ for $\\psi = 3 + 4i$.",
+            "known": ["Real part: 3", "Imaginary part: 4"],
+            "pick": [
+              {
+                "eq": "eq-mod-square",
+                "use": true,
+                "why": "Multiplying by the conjugate is how a complex amplitude becomes a real, positive number."
+              },
+              { "eq": "eq-born", "use": "alt", "why": "The same rule in Born-rule form, $\\psi^*\\psi$." },
+              {
+                "eq": "eq-normalization",
+                "use": false,
+                "why": "There is only one amplitude here; nothing has to add to 1 yet."
+              }
+            ],
+            "strategy": [
+              "Multiply by the conjugate: $(3 - 4i)(3 + 4i)$.",
+              "The $\\pm 12i$ terms cancel and $-16i^2 = +16$.",
+              "Or Pythagoras on $(3, 4)$: $9 + 16$."
+            ]
           }
         },
         {
@@ -232,7 +539,46 @@
           "prompt": "Before normalizing, the amplitudes are $\\alpha = 3$ (Left) and $\\beta = 4$ (Right). What is the probability of finding the particle on the Right? Enter a fraction.",
           "answer": 0.64,
           "answerText": "16/25",
-          "shortcut": "Divide by the length $\\sqrt{3^2 + 4^2} = 5$ to normalize: $\\beta = 4/5$, so $P(R) = 16/25$. Probabilities are ratios of squared amplitudes: $16/(9 + 16)$."
+          "shortcut": "Divide by the length $\\sqrt{3^2 + 4^2} = 5$ to normalize: $\\beta = 4/5$, so $P(R) = 16/25$. Probabilities are ratios of squared amplitudes: $16/(9 + 16)$.",
+          "plan": {
+            "find": "$P(R)$, the chance of finding the particle on the Right.",
+            "known": ["$\\alpha = 3$ (Left), $\\beta = 4$ (Right)", "Not normalized: $3^2 + 4^2 \\ne 1$"],
+            "pick": [
+              {
+                "eq": "eq-born",
+                "use": true,
+                "why": "Probability is a squared amplitude, once the state is normalized."
+              },
+              {
+                "eq": "eq-normalization",
+                "use": true,
+                "why": "Tells you how to fix the length: the squares must add to 1."
+              },
+              { "eq": "eq-de-broglie", "use": false, "why": "No momentum or wavelength is involved." }
+            ],
+            "strategy": [
+              "Find the length: $\\sqrt{9 + 16} = 5$.",
+              "Normalize: $\\beta = 4/5$.",
+              "Square: $P(R) = 16/25$."
+            ],
+            "derive": {
+              "prompt": "Derive $P(R)$ when the amplitudes $\\alpha$ and $\\beta$ are not yet normalized.",
+              "choices": [
+                "$P(R) = \\dfrac{|\\beta|^2}{|\\alpha|^2 + |\\beta|^2}$",
+                "$P(R) = \\dfrac{|\\beta|}{|\\alpha| + |\\beta|}$",
+                "$P(R) = |\\beta|^2$",
+                "$P(R) = \\dfrac{|\\beta|^2}{|\\alpha|^2}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\text{length} = \\sqrt{|\\alpha|^2 + |\\beta|^2}",
+                "\\beta' = \\frac{\\beta}{\\sqrt{|\\alpha|^2 + |\\beta|^2}}",
+                "P(R) = |\\beta'|^2 = \\frac{|\\beta|^2}{|\\alpha|^2 + |\\beta|^2}"
+              ],
+              "result": "P(R) = \\frac{|\\beta|^2}{|\\alpha|^2 + |\\beta|^2}",
+              "explanation": "Divide the state by its length so it lands on the unit circle, then square. A ratio of plain amplitudes skips the squaring, and $|\\beta|^2$ on its own can be bigger than 1."
+            }
+          }
         },
         {
           "id": "m13-l2-p1",
@@ -247,7 +593,8 @@
             "tol": 0.005,
             "answerText": "$\\theta = 30^\\circ$ (or 150°, 210°, 330°)"
           },
-          "explanation": "$\\sin\\theta = 1/2$ gives $\\theta = 30^\\circ$, so $\\beta = 1/2$ and $P(R) = 1/4$. The angles 150°, 210° and 330° work too: flipping an amplitude's sign does not change box-by-box probabilities."
+          "explanation": "$\\sin\\theta = 1/2$ gives $\\theta = 30^\\circ$, so $\\beta = 1/2$ and $P(R) = 1/4$. The angles 150°, 210° and 330° work too: flipping an amplitude's sign does not change box-by-box probabilities.",
+          "equations": ["eq-born", "eq-normalization"]
         },
         {
           "id": "m13-l2-i2",
@@ -270,7 +617,7 @@
           "what": "A measurement gives one definite answer, picked at random with Born-rule odds. Afterward the particle is in the box where it was found.",
           "measures": "How often each answer turns up over many looks, compared with the predicted odds.",
           "why": "Amplitudes are never observed directly. They are inferred from many clicks. This is the experimental meaning of $|\\psi|^2$, and the reason quantum computers repeat every run many times.",
-          "bridge": "Same statistics as in-process sampling: an estimate from $N$ samples tightens like $1/\\sqrt{N}$, so quadrupling the samples only halves the error.",
+          "everyday": "Election polls face the same statistics. A poll of 1,000 people has a margin of error of about 3 points, and cutting that to under 1 point takes about 16 times as many people.",
           "equation": "\\frac{\\text{count}(R)}{N} \\;\\longrightarrow\\; |\\beta|^2 \\quad \\text{as } N \\to \\infty",
           "equationNote": "Random scatter shrinks like $1/\\sqrt{N}$: 100 looks pin a probability to within about 5 percentage points, 10,000 looks to about half a point.",
           "names": [
@@ -300,6 +647,87 @@
             "kind": "scaling",
             "ask": "Check the scaling: look 4 times as often, 1,600 times. What happens to the typical scatter?",
             "answer": "It doubles, from about 10 to about 20, while the expected count grows 4 times to 800. As a fraction of the count, the scatter halves from 5% to 2.5%."
+          },
+          "plan": {
+            "find": "The expected number of Right results.",
+            "known": ["$P(R) = 1/2$", "$N = 400$ looks"],
+            "pick": [
+              {
+                "eq": "eq-frequency",
+                "use": true,
+                "why": "Over many looks the fraction of Right results settles on $P(R)$, so the count is about $NP$."
+              },
+              {
+                "eq": "eq-scatter",
+                "use": "alt",
+                "why": "Tells you how far a real run will stray from that count: about 10 either way."
+              },
+              {
+                "eq": "eq-mod-square",
+                "use": false,
+                "why": "The probability is already given, so there is no amplitude to square."
+              }
+            ],
+            "strategy": [
+              "Expected count $= P \\times N$.",
+              "$\\tfrac{1}{2} \\times 400$.",
+              "Real runs land within about $\\pm 10$ of it."
+            ]
+          }
+        },
+        {
+          "id": "m13-l2-d4",
+          "type": "drill",
+          "prompt": "A detector clicks Right about 1 time in 10 ($p \\approx 0.1$). How many looks pin $p$ down to a typical scatter of 0.03?",
+          "answer": 100,
+          "shortcut": "$N = p(1 - p)/\\sigma_p^2 = 0.09/0.0009 = 100$. Outcomes near 0% or 100% are easier to pin in absolute terms, because $p(1 - p)$ is small there.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Check the scaling: to pin it to 0.015 instead, how many looks?",
+            "answer": "400. Halving the scatter takes 4 times the looks, because $N$ goes as $1/\\sigma_p^2$."
+          },
+          "plan": {
+            "find": "The number of looks $N$ that gives a scatter of 0.03 in the measured fraction.",
+            "known": ["$p \\approx 0.1$", "Target scatter: $\\sigma_p = 0.03$"],
+            "pick": [
+              {
+                "eq": "eq-scatter",
+                "use": true,
+                "why": "Gives the scatter in the count. Dividing by $N$ turns it into scatter in the fraction."
+              },
+              {
+                "eq": "eq-frequency",
+                "use": true,
+                "why": "The measured fraction is the count divided by $N$, which is why you divide by $N$."
+              },
+              {
+                "eq": "eq-born",
+                "use": false,
+                "why": "The probability is given; there are no amplitudes to square."
+              }
+            ],
+            "strategy": [
+              "Scatter in the fraction: $\\sigma_p = \\sqrt{p(1 - p)/N}$.",
+              "Solve for $N$: $p(1 - p)/\\sigma_p^2$.",
+              "$0.1 \\times 0.9 / 0.03^2 = 0.09/0.0009$."
+            ],
+            "derive": {
+              "prompt": "The count scatters by $\\sqrt{Np(1 - p)}$. Divide by $N$ to get the scatter in the measured fraction, $\\sigma_p$, then solve for $N$.",
+              "choices": [
+                "$N = \\dfrac{p(1 - p)}{\\sigma_p^2}$",
+                "$N = \\dfrac{p(1 - p)}{\\sigma_p}$",
+                "$N = \\dfrac{\\sigma_p^2}{p(1 - p)}$",
+                "$N = \\sqrt{\\dfrac{p(1 - p)}{\\sigma_p}}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\sigma_p = \\frac{\\sqrt{Np(1 - p)}}{N} = \\sqrt{\\frac{p(1 - p)}{N}}",
+                "\\sigma_p^2 = \\frac{p(1 - p)}{N}",
+                "N = \\frac{p(1 - p)}{\\sigma_p^2}"
+              ],
+              "result": "N = \\frac{p(1 - p)}{\\sigma_p^2}",
+              "explanation": "Scatter in the fraction shrinks like $1/\\sqrt{N}$, so the looks needed grow like $1/\\sigma_p^2$. The upside-down choice would need fewer looks for better precision, which fails the limit check."
+            }
           }
         },
         {
@@ -310,7 +738,8 @@
           "prompt": "Rotate the state arrow all the way onto the $|L\\rangle$ axis. What does every measurement give?",
           "choices": ["Left, every time", "Left and Right equally often", "Right, every time", "Unpredictable results"],
           "answer": 0,
-          "explanation": "At $\\theta = 0$, $\\alpha = 1$ and $\\beta = 0$, so $P(L) = 1$. A definite state is the limiting case of a superposition. Randomness appears only when the state points between the measurement axes."
+          "explanation": "At $\\theta = 0$, $\\alpha = 1$ and $\\beta = 0$, so $P(L) = 1$. A definite state is the limiting case of a superposition. Randomness appears only when the state points between the measurement axes.",
+          "equations": ["eq-born", "eq-normalization"]
         },
         {
           "id": "m13-l2-p3",
@@ -324,9 +753,319 @@
             "The minus sign makes the second impossible to measure"
           ],
           "answer": 0,
-          "explanation": "Squaring removes the sign, so both give 50/50 box by box. The sign is a relative phase, and it shows up only when the two amplitudes are recombined, as in the interference of Lesson 1. That hidden phase is what quantum algorithms exploit."
+          "explanation": "Squaring removes the sign, so both give 50/50 box by box. The sign is a relative phase, and it shows up only when the two amplitudes are recombined, as in the interference of Lesson 1. That hidden phase is what quantum algorithms exploit.",
+          "equations": ["eq-born", "eq-two-path"]
         }
-      ]
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "The Born rule",
+            "body": [
+              "Max Born proposed in 1926 that the squared amplitude of the wavefunction is a probability. In standard quantum mechanics it is a postulate, and every experiment so far agrees with it.",
+              "For a particle spread over positions, $|\\psi(x)|^2$ is a probability density. The chance of finding it between $x$ and $x + dx$ is $|\\psi(x)|^2\\,dx$, and normalization says the total area under $|\\psi|^2$ is 1."
+            ]
+          },
+          {
+            "title": "Normalization and overall phase",
+            "body": [
+              "Multiplying a whole state by any number changes nothing you can measure once you divide the length back out, and multiplying by a unit complex number $e^{i\\theta}$ changes nothing at all. Only relative phases between amplitudes are physical, which is the lesson of the last puzzle.",
+              "That is why the state of a two-box particle (or a qubit) can be drawn as an arrow on a circle, and in full generality as a point on a sphere. Module 16 builds that sphere, the Bloch sphere."
+            ]
+          },
+          {
+            "title": "What one measurement can and cannot tell you",
+            "body": [
+              "A single look gives one outcome and almost no information about the amplitudes. Repeating the same preparation many times estimates $|\\alpha|^2$ and $|\\beta|^2$, with the error shrinking like $1/\\sqrt{N}$. Learning the relative phase as well takes measurements along other directions, which Module 15 covers with Stern-Gerlach filters."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "Leonard Susskind and Art Friedman, Quantum Mechanics: The Theoretical Minimum",
+            "where": "Lectures 1 and 2: Systems and Experiments; Quantum States",
+            "why": "A short, math-first build-up of states, measurement and probabilities for a two-state system, the same setting as this lesson."
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. III",
+            "where": "Chapter 3: Probability Amplitudes",
+            "why": "How amplitudes combine for alternative paths and for events in sequence.",
+            "url": "https://www.feynmanlectures.caltech.edu/III_03.html"
+          },
+          {
+            "source": "OpenStax University Physics Volume 3",
+            "where": "Section 7.1: Wave Functions",
+            "why": "Normalization and probability density for continuous wavefunctions, with worked examples.",
+            "url": "https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions"
+          },
+          {
+            "source": "David J. Griffiths, Introduction to Quantum Mechanics",
+            "where": "Chapter 1: The Wave Function",
+            "why": "The standard undergraduate text. Its sections on the statistical interpretation and normalization are the next step after this lesson."
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "exam": {
+    "passMark": 0.8,
+    "minutes": 18,
+    "questions": [
+      {
+        "id": "m13-x1",
+        "type": "drill",
+        "prompt": "Two equal-strength paths reach a detector with a phase difference of 120°. Each path alone gives probability 0.2. What is the probability at the detector?",
+        "answer": 0.2,
+        "tolerance": 0.005,
+        "shortcut": "$P = 2(0.2)(1 - \\tfrac{1}{2}) = 0.2$. At 120° the two paths together give the same probability as one path alone.",
+        "plan": {
+          "find": "The probability at the detector.",
+          "known": ["Each path alone: $P_1 = 0.2$", "$\\Delta\\phi = 120^\\circ$"],
+          "pick": [
+            {
+              "eq": "eq-two-path",
+              "use": true,
+              "why": "Combines two amplitudes with a phase difference between them."
+            },
+            {
+              "eq": "eq-born",
+              "use": true,
+              "why": "Turns each single-path probability back into an amplitude length, $\\sqrt{P_1}$."
+            },
+            {
+              "eq": "eq-normalization",
+              "use": false,
+              "why": "Probabilities over the whole screen add to 1, but the value at one spot does not have to."
+            },
+            { "eq": "eq-de-broglie", "use": false, "why": "The phase difference is given directly." }
+          ],
+          "strategy": [
+            "Each amplitude has length $\\sqrt{0.2}$.",
+            "$P = 2P_1(1 + \\cos\\Delta\\phi)$.",
+            "$\\cos 120^\\circ = -\\tfrac{1}{2}$, so $P = 0.4 \\times \\tfrac{1}{2}$."
+          ],
+          "derive": {
+            "prompt": "Derive $P$ in terms of the single-path probability $P_1$ when both paths are equally strong.",
+            "choices": [
+              "$P = 2P_1(1 + \\cos\\Delta\\phi)$",
+              "$P = 2P_1\\cos\\Delta\\phi$",
+              "$P = P_1(1 + \\cos\\Delta\\phi)$",
+              "$P = 4P_1 + \\cos\\Delta\\phi$"
+            ],
+            "answer": 0,
+            "steps": [
+              "|\\psi_1|^2 = |\\psi_2|^2 = P_1",
+              "P = P_1 + P_1 + 2\\sqrt{P_1}\\sqrt{P_1}\\cos\\Delta\\phi",
+              "P = 2P_1(1 + \\cos\\Delta\\phi)"
+            ],
+            "result": "P = 2P_1(1 + \\cos\\Delta\\phi)",
+            "explanation": "Each amplitude has length $\\sqrt{P_1}$, so the cross term is $2P_1\\cos\\Delta\\phi$. Limits: in step $4P_1$, opposed 0."
+          }
+        }
+      },
+      {
+        "id": "m13-x2",
+        "type": "drill",
+        "prompt": "An electron's kinetic energy is quadrupled. By what factor does its de Broglie wavelength change? (Kinetic energy is $K = p^2/2m$.)",
+        "answer": 0.5,
+        "answerText": "1/2 (half as long)",
+        "shortcut": "$\\lambda = h/\\sqrt{2mK}$, so $\\lambda \\propto 1/\\sqrt{K}$. Four times the energy is twice the momentum, which halves the wavelength.",
+        "sanity": {
+          "kind": "scaling",
+          "ask": "Check the scaling: what kinetic energy factor would shrink the wavelength 10 times?",
+          "answer": "100 times. Since $\\lambda \\propto 1/\\sqrt{K}$, a factor of 10 in $\\lambda$ needs $10^2$ in $K$."
+        },
+        "plan": {
+          "find": "The factor by which $\\lambda$ changes.",
+          "known": ["Kinetic energy multiplied by 4", "Same electron, same mass", "$K = p^2/2m$"],
+          "pick": [
+            {
+              "eq": "eq-de-broglie",
+              "use": true,
+              "why": "Links wavelength to momentum; the kinetic energy formula then links momentum to $K$."
+            },
+            {
+              "eq": "eq-path-phase",
+              "use": false,
+              "why": "That turns a path difference into a phase. No paths are compared here."
+            },
+            { "eq": "eq-two-path", "use": false, "why": "No amplitudes are being combined." }
+          ],
+          "strategy": [
+            "Write $p = \\sqrt{2mK}$, so $\\lambda \\propto 1/\\sqrt{K}$.",
+            "Quadrupling $K$ doubles $p$.",
+            "So $\\lambda$ halves."
+          ],
+          "derive": {
+            "prompt": "Using $K = p^2/2m$, derive $\\lambda$ in terms of the kinetic energy $K$.",
+            "choices": [
+              "$\\lambda = \\dfrac{h}{\\sqrt{2mK}}$",
+              "$\\lambda = \\dfrac{h}{2mK}$",
+              "$\\lambda = \\dfrac{h\\sqrt{2mK}}{m}$",
+              "$\\lambda = \\dfrac{hK}{2m}$"
+            ],
+            "answer": 0,
+            "steps": [
+              "K = \\frac{p^2}{2m} \\;\\Rightarrow\\; p = \\sqrt{2mK}",
+              "\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2mK}}"
+            ],
+            "result": "\\lambda = \\frac{h}{\\sqrt{2mK}}",
+            "explanation": "Kinetic energy grows with the square of momentum, so momentum grows as $\\sqrt{K}$ and the wavelength shrinks as $1/\\sqrt{K}$."
+          }
+        }
+      },
+      {
+        "id": "m13-x3",
+        "type": "drill",
+        "prompt": "A state is $\\psi = \\tfrac{1}{2}|L\\rangle + \\tfrac{\\sqrt{3}}{2}|R\\rangle$. In 1,000 looks, how many Left results do you expect?",
+        "answer": 250,
+        "shortcut": "$|\\tfrac{1}{2}|^2 = \\tfrac{1}{4}$, and a quarter of 1,000 is 250. Real runs scatter by about $\\sqrt{1000 \\cdot \\tfrac{1}{4} \\cdot \\tfrac{3}{4}} \\approx 14$.",
+        "plan": {
+          "find": "The expected Left count in 1,000 looks.",
+          "known": ["$\\alpha = \\tfrac{1}{2}$", "$\\beta = \\tfrac{\\sqrt{3}}{2}$", "$N = 1000$"],
+          "pick": [
+            { "eq": "eq-born", "use": true, "why": "Gives $P(L) = |\\alpha|^2$." },
+            { "eq": "eq-frequency", "use": true, "why": "Turns a probability into an expected count, $NP$." },
+            {
+              "eq": "eq-normalize",
+              "use": false,
+              "why": "The state is already normalized: $\\tfrac{1}{4} + \\tfrac{3}{4} = 1$."
+            },
+            { "eq": "eq-de-broglie", "use": false, "why": "No wavelengths are involved." }
+          ],
+          "strategy": ["$P(L) = (\\tfrac{1}{2})^2 = \\tfrac{1}{4}$.", "Expected count $= 1000 \\times \\tfrac{1}{4}$."]
+        }
+      },
+      {
+        "id": "m13-x4",
+        "type": "drill",
+        "prompt": "A state has unnormalized amplitudes $\\alpha = 1 + i$ (Left) and $\\beta = 2$ (Right). What is $P(L)$? Enter a fraction.",
+        "answer": 0.3333,
+        "tolerance": 0.005,
+        "answerText": "1/3",
+        "shortcut": "$|1 + i|^2 = 2$ and $|2|^2 = 4$, so $P(L) = 2/6 = 1/3$.",
+        "plan": {
+          "find": "$P(L)$.",
+          "known": ["$\\alpha = 1 + i$", "$\\beta = 2$", "Not normalized"],
+          "pick": [
+            {
+              "eq": "eq-mod-square",
+              "use": true,
+              "why": "Turns the complex amplitude into its squared length."
+            },
+            { "eq": "eq-normalize", "use": true, "why": "Divides by the total, so the probabilities add to 1." },
+            {
+              "eq": "eq-scatter",
+              "use": false,
+              "why": "That is about repeated looks. This question asks for the probability itself."
+            }
+          ],
+          "strategy": ["$|1 + i|^2 = 1 + 1 = 2$.", "$|\\beta|^2 = 4$.", "$P(L) = 2/(2 + 4)$."],
+          "derive": {
+            "prompt": "Derive $P(L)$ for unnormalized amplitudes $\\alpha = a + bi$ and a real $\\beta$.",
+            "choices": [
+              "$P(L) = \\dfrac{a^2 + b^2}{a^2 + b^2 + \\beta^2}$",
+              "$P(L) = \\dfrac{a + b}{a + b + \\beta}$",
+              "$P(L) = \\dfrac{a^2 - b^2}{a^2 - b^2 + \\beta^2}$",
+              "$P(L) = a^2 + b^2$"
+            ],
+            "answer": 0,
+            "steps": [
+              "|\\alpha|^2 = (a - bi)(a + bi) = a^2 + b^2",
+              "P(L) = \\frac{|\\alpha|^2}{|\\alpha|^2 + |\\beta|^2} = \\frac{a^2 + b^2}{a^2 + b^2 + \\beta^2}"
+            ],
+            "result": "P(L) = \\frac{a^2 + b^2}{a^2 + b^2 + \\beta^2}",
+            "explanation": "Square with the conjugate first, so the $i$ terms cancel and $-b^2i^2$ becomes $+b^2$. Then normalize. The $a^2 - b^2$ choice comes from squaring without the conjugate."
+          }
+        }
+      },
+      {
+        "id": "m13-x5",
+        "type": "drill",
+        "prompt": "A detector clicks with $p \\approx 0.2$. How many looks keep the relative error $r = \\sigma_p / p$ down to 10%?",
+        "answer": 400,
+        "shortcut": "$N = (1 - p)/(p\\,r^2) = 0.8/(0.2 \\times 0.01) = 400$. Same as asking for $\\sigma_p = 0.02$: $0.16/0.0004 = 400$.",
+        "plan": {
+          "find": "The looks needed for 10% relative error.",
+          "known": ["$p \\approx 0.2$", "$r = \\sigma_p / p = 0.1$"],
+          "pick": [
+            {
+              "eq": "eq-precision",
+              "use": true,
+              "why": "Already links $N$, $p$ and the absolute scatter $\\sigma_p$. Replace $\\sigma_p$ with $rp$."
+            },
+            {
+              "eq": "eq-scatter",
+              "use": "alt",
+              "why": "The starting point if you rebuild the precision formula from the count scatter."
+            },
+            { "eq": "eq-born", "use": false, "why": "The probability is given; there are no amplitudes." }
+          ],
+          "strategy": [
+            "Allowed absolute scatter: $\\sigma_p = rp = 0.02$.",
+            "$N = p(1 - p)/\\sigma_p^2 = 0.16/0.0004$.",
+            "Or directly $N = (1 - p)/(p\\,r^2)$."
+          ],
+          "derive": {
+            "prompt": "Derive the looks needed for a relative error $r = \\sigma_p/p$.",
+            "choices": [
+              "$N = \\dfrac{1 - p}{p\\,r^2}$",
+              "$N = \\dfrac{p}{(1 - p)\\,r^2}$",
+              "$N = \\dfrac{1 - p}{p\\,r}$",
+              "$N = \\dfrac{p(1 - p)}{r^2}$"
+            ],
+            "answer": 0,
+            "steps": [
+              "\\sigma_p = \\sqrt{\\frac{p(1 - p)}{N}}",
+              "r = \\frac{\\sigma_p}{p} = \\sqrt{\\frac{1 - p}{pN}}",
+              "N = \\frac{1 - p}{p\\,r^2}"
+            ],
+            "result": "N = \\frac{1 - p}{p\\,r^2}",
+            "explanation": "Relative error divides the scatter by $p$ itself. Rare outcomes need many more looks for the same relative precision: as $p \\to 0$ the required $N$ grows without bound."
+          }
+        }
+      },
+      {
+        "id": "m13-x6",
+        "type": "puzzle",
+        "kind": "limiting-case",
+        "limit": "\\text{which-path record} \\to 100\\%",
+        "prompt": "A detector records which slit each electron used, for a growing fraction of electrons. As that fraction reaches 100%, what happens to the fringes?",
+        "choices": [
+          "They vanish: the screen shows the classical sum",
+          "They get sharper",
+          "They shift by half a fringe",
+          "Nothing changes"
+        ],
+        "answer": 0,
+        "explanation": "A full record makes the two paths distinguishable, so their amplitudes no longer add and the cross term disappears. A partial record gives partly washed-out fringes.",
+        "equations": ["eq-two-path"]
+      },
+      {
+        "id": "m13-x7",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "Electrons pass through two slits. You double their momentum. The spacing between bright fringes on a distant screen becomes...",
+        "choices": ["Twice as wide", "Half as wide", "Four times as wide", "Unchanged"],
+        "answer": 1,
+        "explanation": "Bright fringes sit where the path difference is a whole number of wavelengths, so their spacing is proportional to $\\lambda$. Doubling $p$ halves $\\lambda = h/p$, so the fringes squeeze to half the spacing.",
+        "equations": ["eq-de-broglie", "eq-path-phase"]
+      },
+      {
+        "id": "m13-x8",
+        "type": "puzzle",
+        "kind": "concept",
+        "prompt": "Compare $\\tfrac{1}{\\sqrt{2}}(|L\\rangle + i|R\\rangle)$ with $\\tfrac{1}{\\sqrt{2}}(|L\\rangle + |R\\rangle)$, measured box by box. Which statement is true?",
+        "choices": [
+          "Both give 50/50; they differ only in relative phase",
+          "The first gives Left more often",
+          "The first cannot be normalized",
+          "The $i$ makes the Right outcome impossible"
+        ],
+        "answer": 0,
+        "explanation": "$|i/\\sqrt{2}|^2 = \\tfrac{1}{2}$, the same as $|1/\\sqrt{2}|^2$. A relative phase of 90° shows up only when the amplitudes are recombined.",
+        "equations": ["eq-born", "eq-mod-square"]
+      }
+    ]
+  }
 }

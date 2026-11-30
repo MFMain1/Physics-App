@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Atom, Sigma, Ruler, Eye, ToyBrick, Tag, FlaskConical } from 'lucide-react'
+import { Atom, Sigma, Ruler, Eye, ToyBrick, Tag, House } from 'lucide-react'
 import { RichText, TeX } from '../ui/MathText.jsx'
 import SanityCheck from '../ui/SanityCheck.jsx'
 import StepFrame, { PrimaryButton, StepChip } from './StepFrame.jsx'
@@ -23,10 +23,10 @@ function Block({ icon: Icon, title, text, color }) {
 /**
  * What, How & Why card, in Feynman's plain-words style. It follows the Geometric Truth card, so
  * the learner already has the picture. Order: a toy model, what the operation is, what we are
- * measuring, why we care, and an optional bridge to chemical engineering. The equation stays
- * hidden until asked for, followed by the names for the ideas and the Feynman sanity checks.
+ * measuring, why we care, and where you meet it in everyday life. The equation stays hidden
+ * until asked for, followed by the names for the ideas and the Feynman sanity checks.
  *
- * step (from an "intuition" step): { title, toy, what, measures, why, bridge, equation,
+ * step (from an "intuition" step): { title, toy, what, measures, why, everyday, equation,
  *                                    equationNote, names, sanity }
  */
 export default function MathCard({ step, onContinue }) {
@@ -57,7 +57,7 @@ export default function MathCard({ step, onContinue }) {
         <Block icon={Sigma} title="What the operation is" text={step.what} color="text-cyan-300" />
         {step.measures && <Block icon={Ruler} title="What we are measuring" text={step.measures} color="text-amber-300" />}
         <Block icon={Atom} title="Why we care" text={step.why} color="text-pink-300" />
-        {step.bridge && <Block icon={FlaskConical} title="ChemE bridge" text={step.bridge} color="text-sky-300" />}
+        {step.everyday && <Block icon={House} title="In everyday life" text={step.everyday} color="text-sky-300" />}
       </div>
 
       {revealed && step.equation && (

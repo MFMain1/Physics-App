@@ -8,6 +8,9 @@
 import roadmap from '../data/curriculum.json'
 import { getLessonRecord, lessonKey } from './storage.js'
 
+/** Steps of these types are graded and get an SM-2 card. */
+export const GRADED_TYPES = new Set(['drill', 'puzzle'])
+
 /** Id of the opening screen the engine builds from a lesson's "hook". */
 export const hookId = (lessonId) => `${lessonId}-hook`
 
@@ -48,9 +51,6 @@ const loaded = Object.entries(files).map(([path, mod]) => ({
   sourceFile: path.split('/').pop(),
   lessons: (mod.lessons ?? []).map(buildLesson),
 }))
-
-/** Steps of these types are graded and get an SM-2 card. */
-export const GRADED_TYPES = new Set(['drill', 'puzzle'])
 
 const slots = roadmap.modules.map((slot) => {
   const content = loaded.find((m) => m.id === slot.id)
@@ -178,5 +178,103 @@ export function followingLesson(save, moduleId, lessonId) {
 }
 
 export const totalAvailableLessons = modules.reduce((acc, m) => acc + (m.available ? m.lessons.length : 0), 0)
+
+/* ---------------- equation sheet ---------------- */
+
+/**
+ * Every module lists its equations once, in "equations": { id, lesson, name, tex, meaning, diagram }.
+ * An equation joins the reference sheet when its lesson is complete. Inside that lesson it shows
+ * from the start, unless "derivedIn" names a question that asks you to derive it.
+ */
+export const equationIndex = {}
+for (const m of modules) {
+  for (const eq of m.equations ?? []) equationIndex[eq.id] = { ...eq, moduleId: m.id }
+}
+
+export const getEquations = (ids = []) => ids.map((id) => equationIndex[id]).filter(Boolean)
+
+/**
+ * The sheet as groups of { module, lesson, equations, open }. A lesson's equations are open once
+ * the lesson is complete; the lesson being played (current) shows its non-derived ones early.
+ */
+export function equationSheet(save, current = null) {
+  const groups = []
+  for (const m of modules) {
+    if (!m.available || !m.equations?.length) continue
+    for (const lesson of m.lessons) {
+      const all = m.equations.filter((e) => e.lesson === lesson.id).map((e) => equationIndex[e.id])
+      if (!all.length) continue
+      const done = isLessonComplete(save, m.id, lesson.id)
+      const isCurrent = current && current.moduleId === m.id && current.lessonId === lesson.id
+      const equations = done ? all : isCurrent ? all.filter((e) => !e.derivedIn) : []
+      groups.push({ module: m, lesson, equations, total: all.length, open: done, current: !!isCurrent && !done })
+    }
+  }
+  return groups
+}
+
+export const unlockedEquationCount = (save) => equationSheet(save).reduce((n, g) => n + g.equations.length, 0)
+export const totalEquationCount = Object.keys(equationIndex).length
+
+/* ---------------- exams ---------------- */
+
+/**
+ * Module exams live inside the module file ("exam"); phase exams live in src/data/exams/.
+ * Exam questions use the drill and puzzle schema, are never re-queued, and give no feedback
+ * until the results screen. They do not enter spaced review.
+ */
+const phaseExamFiles = import.meta.glob('../data/exams/*.json', { eager: true, import: 'default' })
+
+export const exams = []
+for (const m of modules) {
+  if (!m.available || !m.exam) continue
+  exams.push({
+    ...m.exam,
+    id: `${m.id}-exam`,
+    kind: 'module',
+    moduleId: m.id,
+    phase: m.phase,
+    title: `${moduleLabel(m)} exam`,
+    subtitle: m.title,
+  })
+}
+for (const ex of Object.values(phaseExamFiles)) {
+  const ph = roadmap.phases.find((p) => p.id === ex.phase)
+  exams.push({ ...ex, kind: 'phase', title: `Phase ${ph?.number ?? '?'} exam`, subtitle: ph?.title ?? '' })
+}
+
+export const examsById = Object.fromEntries(exams.map((e) => [e.id, e]))
+export const moduleExam = (moduleId) => examsById[`${moduleId}-exam`] ?? null
+export const phaseExam = (phaseId) => exams.find((e) => e.kind === 'phase' && e.phase === phaseId) ?? null
+
+/** questionId -> { step, exam } for every exam question. */
+export const examStepIndex = {}
+for (const ex of exams) {
+  for (const step of ex.questions ?? []) examStepIndex[step.id] = { step, exam: ex }
+}
+
+export const examRecord = (save, examId) => save?.exams?.[examId] ?? null
+export const isExamPassed = (save, examId) => !!examRecord(save, examId)?.passedAt
+
+/** What still stands between the learner and this exam, or null when it is open. */
+export function examLock(save, exam) {
+  if (!exam) return 'Not written yet'
+  if (exam.kind === 'module') {
+    const m = getModule(exam.moduleId)
+    const left = m.lessons.length - lessonsDone(save, m)
+    return left > 0 ? `Finish ${left} more ${left === 1 ? 'lesson' : 'lessons'} to open this exam` : null
+  }
+  const ph = phasesById[exam.phase]
+  const range = `Modules ${pad2(ph.modules[0].number)} to ${pad2(ph.modules.at(-1).number)}`
+  const ready = ph.modules.every((m) => isModuleComplete(save, m) && (!moduleExam(m.id) || isExamPassed(save, `${m.id}-exam`)))
+  return ready ? null : `Opens when ${range} are complete and their exams are passed`
+}
+
+export const isExamUnlocked = (save, exam) => !examLock(save, exam)
+
+/** First open exam not yet passed, module exams first. */
+export function nextExam(save) {
+  return exams.find((e) => isExamUnlocked(save, e) && !isExamPassed(save, e.id)) ?? null
+}
 
 export { lessonKey }

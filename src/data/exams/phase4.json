@@ -1,0 +1,212 @@
+{
+  "id": "phase4-exam",
+  "phase": "phase4",
+  "passMark": 0.8,
+  "minutes": 15,
+  "questions": [
+    {
+      "id": "p4-x1",
+      "type": "drill",
+      "module": "module13",
+      "prompt": "One path alone gives probability 0.4 at a detector and the other gives 0.1. What is the fringe visibility $V = (P_{\\max} - P_{\\min})/(P_{\\max} + P_{\\min})$?",
+      "answer": 0.8,
+      "tolerance": 0.005,
+      "shortcut": "$V = 2\\sqrt{0.4 \\times 0.1}/(0.4 + 0.1) = 2(0.2)/0.5 = 0.8$. Unequal paths still interfere strongly.",
+      "sanity": {
+        "kind": "limit",
+        "ask": "Check the limit: let the second path vanish. What visibility should you get?",
+        "answer": "Zero. With one path there is nothing to interfere with, and the formula gives $0/|\\psi_1|^2 = 0$."
+      },
+      "plan": {
+        "find": "The fringe visibility.",
+        "known": ["$|\\psi_1|^2 = 0.4$", "$|\\psi_2|^2 = 0.1$"],
+        "pick": [
+          {
+            "eq": "eq-two-path",
+            "use": true,
+            "why": "Its cosine term swings between $+1$ and $-1$, which sets $P_{\\max}$ and $P_{\\min}$."
+          },
+          {
+            "eq": "eq-born",
+            "use": true,
+            "why": "Turns each single-path probability into an amplitude length."
+          },
+          {
+            "eq": "eq-equal-amps",
+            "use": false,
+            "why": "The two paths are not equal here, so the equal-amplitude form does not apply."
+          }
+        ],
+        "strategy": [
+          "$P_{\\max}$ and $P_{\\min}$ come from $\\cos\\Delta\\phi = \\pm 1$.",
+          "Difference over sum: $V = 2|\\psi_1||\\psi_2|/(|\\psi_1|^2 + |\\psi_2|^2)$.",
+          "$|\\psi_1||\\psi_2| = \\sqrt{0.04} = 0.2$, so $V = 0.4/0.5$."
+        ],
+        "derive": {
+          "prompt": "Derive the fringe visibility for two paths of unequal strength.",
+          "choices": [
+            "$V = \\dfrac{2|\\psi_1||\\psi_2|}{|\\psi_1|^2 + |\\psi_2|^2}$",
+            "$V = \\dfrac{|\\psi_1||\\psi_2|}{|\\psi_1|^2 + |\\psi_2|^2}$",
+            "$V = \\dfrac{|\\psi_1|^2 - |\\psi_2|^2}{|\\psi_1|^2 + |\\psi_2|^2}$",
+            "$V = 2|\\psi_1||\\psi_2|$"
+          ],
+          "answer": 0,
+          "steps": [
+            "P_{\\max} = |\\psi_1|^2 + |\\psi_2|^2 + 2|\\psi_1||\\psi_2|",
+            "P_{\\min} = |\\psi_1|^2 + |\\psi_2|^2 - 2|\\psi_1||\\psi_2|",
+            "V = \\frac{2|\\psi_1||\\psi_2|}{|\\psi_1|^2 + |\\psi_2|^2}"
+          ],
+          "result": "V = \\frac{2|\\psi_1||\\psi_2|}{|\\psi_1|^2 + |\\psi_2|^2}",
+          "explanation": "Take the brightest and darkest values of the two-path formula, then form difference over sum. Equal paths give $V = 1$, full contrast."
+        }
+      }
+    },
+    {
+      "id": "p4-x2",
+      "type": "drill",
+      "module": "module13",
+      "prompt": "A particle can be found in one of three boxes, with $\\psi = c\\,(|1\\rangle + 2|2\\rangle + 2i|3\\rangle)$. What is the probability of box 3? Enter a fraction.",
+      "answer": 0.4444,
+      "tolerance": 0.005,
+      "answerText": "4/9",
+      "shortcut": "Squared lengths $1 + 4 + 4 = 9$, so $c = 1/3$ and $P(3) = |2i/3|^2 = 4/9$.",
+      "plan": {
+        "find": "$P(3)$.",
+        "known": ["Amplitudes in the ratio $1 : 2 : 2i$", "The constant $c$ is not given"],
+        "pick": [
+          {
+            "eq": "eq-normalization",
+            "use": true,
+            "why": "Fixes $c$: all the squared lengths must add to 1. With three boxes it has three terms."
+          },
+          { "eq": "eq-mod-square", "use": true, "why": "Gives $|2i|^2$ correctly, through the conjugate." },
+          { "eq": "eq-de-broglie", "use": false, "why": "No momentum or wavelength is involved." }
+        ],
+        "strategy": ["Add the squared lengths: $1 + 4 + 4 = 9$, so $c = 1/3$.", "$P(3) = |2i/3|^2$.", "$= 4/9$."],
+        "derive": {
+          "prompt": "Find the constant $c$ that normalizes $\\psi = c\\,(|1\\rangle + 2|2\\rangle + 2i|3\\rangle)$.",
+          "choices": ["$c = \\tfrac{1}{3}$", "$c = \\tfrac{1}{5}$", "$c = \\tfrac{1}{\\sqrt{5}}$", "$c = \\tfrac{1}{9}$"],
+          "answer": 0,
+          "steps": [
+            "|c|^2\\left(1 + 4 + |2i|^2\\right) = 1",
+            "|2i|^2 = (-2i)(2i) = 4",
+            "9|c|^2 = 1 \\;\\Rightarrow\\; c = \\tfrac{1}{3}"
+          ],
+          "result": "c = \\tfrac{1}{3}",
+          "explanation": "Every amplitude's squared length counts, including the complex one: $|2i|^2 = 4$. Dropping the third box gives $1/\\sqrt{5}$, and forgetting the square root gives $1/9$."
+        }
+      }
+    },
+    {
+      "id": "p4-x3",
+      "type": "drill",
+      "module": "module13",
+      "prompt": "A proton and an electron have the same de Broglie wavelength. What is the ratio $K_{\\text{electron}}/K_{\\text{proton}}$ of their kinetic energies? (The proton's mass is about 1836 electron masses, and $K = p^2/2m$.)",
+      "answer": 1836,
+      "tolerance": 1,
+      "shortcut": "Same wavelength means same momentum, and $K = p^2/2m$, so the lighter particle carries 1836 times the energy.",
+      "plan": {
+        "find": "$K_e / K_p$ at equal wavelength.",
+        "known": ["Same $\\lambda$", "$m_p \\approx 1836\\, m_e$", "$K = p^2/2m$"],
+        "pick": [
+          { "eq": "eq-de-broglie", "use": true, "why": "Equal wavelengths mean equal momenta." },
+          { "eq": "eq-two-path", "use": false, "why": "No amplitudes are being combined." },
+          { "eq": "eq-born", "use": false, "why": "No probabilities are asked for." }
+        ],
+        "strategy": [
+          "Same $\\lambda$, so the same $p$.",
+          "$K = p^2/2m$, so $K \\propto 1/m$.",
+          "The ratio is the mass ratio, 1836."
+        ],
+        "derive": {
+          "prompt": "Using $K = p^2/2m$, derive the kinetic energy of a particle with de Broglie wavelength $\\lambda$.",
+          "choices": [
+            "$K = \\dfrac{h^2}{2m\\lambda^2}$",
+            "$K = \\dfrac{h}{2m\\lambda}$",
+            "$K = \\dfrac{h^2}{m\\lambda^2}$",
+            "$K = \\dfrac{2m\\lambda^2}{h^2}$"
+          ],
+          "answer": 0,
+          "steps": ["p = \\frac{h}{\\lambda}", "K = \\frac{p^2}{2m} = \\frac{h^2}{2m\\lambda^2}"],
+          "result": "K = \\frac{h^2}{2m\\lambda^2}",
+          "explanation": "Swap $p$ for $h/\\lambda$ in the kinetic energy. At fixed $\\lambda$, $K \\propto 1/m$, so lighter particles carry more energy at the same wavelength."
+        }
+      }
+    },
+    {
+      "id": "p4-x4",
+      "type": "drill",
+      "module": "module13",
+      "prompt": "Electrons with wavelength 0.4 nm take two equal-strength paths to a detector. What is the smallest path difference, in nm, that makes the detector go dark?",
+      "answer": 0.2,
+      "unit": "nm",
+      "tolerance": 0.005,
+      "shortcut": "Dark needs $\\Delta\\phi = \\pi$ at least, which is half a wavelength of extra path: $0.4/2 = 0.2$ nm.",
+      "plan": {
+        "find": "The smallest path difference for a dark spot.",
+        "known": ["$\\lambda = 0.4$ nm", "Equal-strength paths"],
+        "pick": [
+          {
+            "eq": "eq-equal-amps",
+            "use": true,
+            "why": "Tells you when $P = 0$: when $\\cos(\\Delta\\phi/2) = 0$."
+          },
+          { "eq": "eq-path-phase", "use": true, "why": "Turns that phase difference into a path difference." },
+          {
+            "eq": "eq-de-broglie",
+            "use": false,
+            "why": "The wavelength is given directly, so there is no momentum to convert."
+          }
+        ],
+        "strategy": [
+          "$P = 0$ needs $\\Delta\\phi = (2n + 1)\\pi$.",
+          "Convert: $\\Delta = (n + \\tfrac{1}{2})\\lambda$.",
+          "Smallest: $n = 0$, $\\Delta = \\lambda/2$."
+        ],
+        "derive": {
+          "prompt": "For two equal-strength paths, derive the path differences that give a dark detector.",
+          "choices": [
+            "$\\Delta = (n + \\tfrac{1}{2})\\lambda$",
+            "$\\Delta = n\\lambda$",
+            "$\\Delta = 2n\\lambda$",
+            "$\\Delta = (n + \\tfrac{1}{2})\\lambda/2$"
+          ],
+          "answer": 0,
+          "steps": [
+            "P = 4a^2\\cos^2(\\Delta\\phi/2) = 0 \\;\\Rightarrow\\; \\Delta\\phi = (2n + 1)\\pi",
+            "\\Delta\\phi = 2\\pi\\,\\frac{\\Delta}{\\lambda} \\;\\Rightarrow\\; \\Delta = \\left(n + \\tfrac{1}{2}\\right)\\lambda"
+          ],
+          "result": "\\Delta = \\left(n + \\tfrac{1}{2}\\right)\\lambda",
+          "explanation": "Dark spots need the arrows opposed, an odd multiple of $\\pi$. Whole wavelengths ($n\\lambda$) are the bright fringes."
+        }
+      }
+    },
+    {
+      "id": "p4-x5",
+      "type": "drill",
+      "module": "module13",
+      "prompt": "You look 900 times at a state with $P(R) = 0.1$. By about how much does the Right count typically stray from its expected value?",
+      "answer": 9,
+      "shortcut": "$\\sigma = \\sqrt{900 \\times 0.1 \\times 0.9} = \\sqrt{81} = 9$, around an expected 90.",
+      "sanity": {
+        "kind": "scaling",
+        "ask": "Look 4 times as often, 3,600 times. What is the typical scatter now?",
+        "answer": "18, twice as big, while the expected count grows 4 times to 360. As a fraction of the count, the scatter halves."
+      },
+      "plan": {
+        "find": "The typical scatter in the Right count.",
+        "known": ["$N = 900$", "$P(R) = 0.1$"],
+        "pick": [
+          { "eq": "eq-scatter", "use": true, "why": "This is exactly the typical scatter of a count." },
+          {
+            "eq": "eq-frequency",
+            "use": "alt",
+            "why": "Gives the expected count, 90, that the scatter is measured from."
+          },
+          { "eq": "eq-normalize", "use": false, "why": "The probability is given and already normalized." }
+        ],
+        "strategy": ["$\\sigma = \\sqrt{Np(1 - p)}$.", "$900 \\times 0.1 \\times 0.9 = 81$.", "$\\sqrt{81} = 9$."]
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Lock, Check, Play, ChevronDown, Sparkles, Clock } from 'lucide-react'
+import { Lock, Check, Play, ChevronDown, Sparkles, Clock, GraduationCap, Award } from 'lucide-react'
 import ProgressRing from './ui/ProgressRing.jsx'
 import {
   phases,
@@ -12,13 +12,52 @@ import {
   lessonsDone,
   nextLesson,
   pad2,
+  moduleExam,
+  phaseExam,
+  examLock,
+  examRecord,
 } from '../utils/curriculum.js'
 import { getLessonRecord } from '../utils/storage.js'
 import { pct } from '../utils/format.js'
 
 const PHASE_COLORS = ['#22d3ee', '#a3e635', '#fbbf24', '#a78bfa', '#f472b6']
 
-function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, last }) {
+/** Exam row: locked with the reason, open, or passed with the best score. */
+function ExamRow({ exam, save, onStartExam, big = false }) {
+  const lock = examLock(save, exam)
+  const rec = examRecord(save, exam.id)
+  const passed = !!rec?.passedAt
+  const derivations = exam.questions.filter((q) => q.plan?.derive).length
+  return (
+    <button
+      type="button"
+      disabled={!!lock}
+      onClick={() => onStartExam(exam.id)}
+      className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-3 py-2 text-left active:scale-[0.99] disabled:opacity-60 ${
+        passed ? 'border-emerald-400/25 bg-emerald-400/10' : lock ? 'border-white/5 bg-ink-850' : 'border-amber-400/30 bg-amber-400/10'
+      } ${big ? 'py-3' : ''}`}
+    >
+      <span
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+          passed ? 'bg-emerald-400/20 text-emerald-300' : lock ? 'bg-white/5 text-slate-500' : 'bg-amber-400/20 text-amber-200'
+        }`}
+      >
+        {passed ? <Award size={18} /> : lock ? <Lock size={14} /> : <GraduationCap size={18} />}
+      </span>
+      <span className="flex-1">
+        <span className="block text-sm font-semibold text-white">{exam.title}</span>
+        <span className="block text-xs text-slate-400">
+          {lock
+            ? lock
+            : `${exam.questions.length} questions · ${derivations} derivations · pass ${pct(exam.passMark)}${rec ? ` · best ${pct(rec.bestScore)}` : ''}${passed ? ' · passed' : ''}`}
+        </span>
+      </span>
+      {!lock && <Play size={16} className={passed ? 'text-emerald-300' : 'text-amber-200'} fill="currentColor" />}
+    </button>
+  )
+}
+
+function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStartExam, last }) {
   const unlocked = isModuleUnlocked(save, m)
   const complete = isModuleComplete(save, m)
   const mastery = moduleMastery(save, m)
@@ -29,7 +68,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, last })
   if (!m.available) status = { text: 'Coming soon', cls: 'bg-white/5 text-slate-400' }
   else if (complete) status = { text: 'Complete', cls: 'bg-emerald-400/15 text-emerald-300' }
   else if (m.preview) status = { text: 'Preview', cls: 'bg-violet-400/15 text-violet-300' }
-  else if (unlocked) status = { text: done ? 'In progress' : 'Unlocked', cls: 'bg-cyan-400/15 text-cyan-300' }
+  else if (unlocked) status = { text: done ? 'In progress' : 'Open', cls: 'bg-cyan-400/15 text-cyan-300' }
   else status = { text: 'Locked', cls: 'bg-white/5 text-slate-400' }
 
   return (
@@ -88,8 +127,8 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, last })
               {m.simulation}
             </p>
             {!m.available && <p className="mt-2 text-slate-500">Lessons for this module are not written yet.</p>}
-            {m.available && !unlocked && <p className="mt-2 text-slate-500">Complete Module {pad2(m.number - 1)} to unlock.</p>}
-            {m.preview && <p className="mt-2 text-violet-300">Preview module: unlocked early so you can try quantum mechanics now.</p>}
+            {m.available && !unlocked && <p className="mt-2 text-slate-500">Complete Module {pad2(m.number - 1)} to open it.</p>}
+            {m.preview && <p className="mt-2 text-violet-300">Preview module: open early so you can try quantum mechanics now.</p>}
           </div>
           {m.available &&
             m.lessons.map((l, i) => {
@@ -122,6 +161,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, last })
                 </button>
               )
             })}
+          {m.available && moduleExam(m.id) && <ExamRow exam={moduleExam(m.id)} save={save} onStartExam={onStartExam} />}
         </div>
       )}
     </li>
@@ -129,7 +169,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, last })
 }
 
 /** Skill-tree curriculum map: one vertical, thumb-friendly path through all five phases. */
-export default function SkillTree({ save, onStartLesson }) {
+export default function SkillTree({ save, onStartLesson, onStartExam }) {
   const nl = nextLesson(save)
   const [expanded, setExpanded] = useState(() => new Set(nl ? [nl.module.id] : []))
   const toggle = (id) =>
@@ -180,10 +220,16 @@ export default function SkillTree({ save, onStartLesson }) {
                   expanded={expanded.has(m.id)}
                   onToggle={() => toggle(m.id)}
                   onStartLesson={onStartLesson}
+                  onStartExam={onStartExam}
                   last={mi === ph.modules.length - 1}
                 />
               ))}
             </ol>
+            {phaseExam(ph.id) && (
+              <div className="mt-3">
+                <ExamRow exam={phaseExam(ph.id)} save={save} onStartExam={onStartExam} big />
+              </div>
+            )}
           </section>
         )
       })}

@@ -1,0 +1,159 @@
+{
+  "id": "phase1-exam",
+  "phase": "phase1",
+  "passMark": 0.8,
+  "minutes": 12,
+  "questions": [
+    {
+      "id": "p1-x1",
+      "type": "drill",
+      "module": "module01",
+      "prompt": "A ball is launched at 20 m/s, 45° above level ground ($g = 10$ m/s²). What is its range?",
+      "answer": 40,
+      "unit": "m",
+      "shortcut": "$R = v^2 \\sin 2\\theta / g = 400 \\times 1 / 10 = 40$ m. At 45° the range is as large as it gets for a given speed.",
+      "sanity": {
+        "kind": "limit",
+        "ask": "Check θ = 90°: what range does your formula give?",
+        "answer": "Zero, since $\\sin 180^\\circ = 0$. A ball thrown straight up lands where it started."
+      },
+      "plan": {
+        "find": "The range.",
+        "known": ["$v = 20$ m/s", "$\\theta = 45^\\circ$", "$g = 10$ m/s²"],
+        "pick": [
+          { "eq": "eq-range", "use": true, "why": "Range from the two launch components." },
+          { "eq": "eq-components", "use": true, "why": "Splits the launch speed into $v_x$ and $v_y$." },
+          { "eq": "eq-max-height", "use": false, "why": "Height is not asked, and the range does not need it." }
+        ],
+        "strategy": [
+          "Split the launch: $v_x = v\\cos\\theta$, $v_y = v\\sin\\theta$.",
+          "Put them in $R = 2v_xv_y/g$ and simplify to $v^2\\sin 2\\theta/g$.",
+          "$\\sin 90^\\circ = 1$, so $R = 400/10$."
+        ],
+        "derive": {
+          "prompt": "Derive the range on level ground in terms of the launch speed $v$ and angle $\\theta$.",
+          "choices": [
+            "$R = \\dfrac{v^2 \\sin 2\\theta}{g}$",
+            "$R = \\dfrac{v^2 \\sin\\theta}{g}$",
+            "$R = \\dfrac{2v^2\\cos\\theta}{g}$",
+            "$R = \\dfrac{v \\sin 2\\theta}{g}$"
+          ],
+          "answer": 0,
+          "steps": [
+            "R = \\frac{2 v_x v_y}{g}, \\quad v_x = v\\cos\\theta,\\; v_y = v\\sin\\theta",
+            "R = \\frac{2v^2 \\sin\\theta\\cos\\theta}{g}",
+            "2\\sin\\theta\\cos\\theta = \\sin 2\\theta \\;\\Rightarrow\\; R = \\frac{v^2 \\sin 2\\theta}{g}"
+          ],
+          "result": "R = \\frac{v^2 \\sin 2\\theta}{g}",
+          "explanation": "Substitute the components, then use the double-angle identity. The $v\\sin 2\\theta/g$ choice fails units: it comes out in seconds."
+        }
+      }
+    },
+    {
+      "id": "p1-x2",
+      "type": "drill",
+      "module": "module01",
+      "prompt": "A car braking at 5 m/s² stops from 20 m/s. What is its stopping distance?",
+      "answer": 40,
+      "unit": "m",
+      "shortcut": "$\\Delta x = v_0^2/(2|a|) = 400/10 = 40$ m. Check: it stops in 4 s at an average speed of 10 m/s.",
+      "sanity": {
+        "kind": "scaling",
+        "ask": "Double the starting speed. How does the stopping distance change?",
+        "answer": "It grows 4 times, to 160 m. Stopping distance goes as $v_0^2$, which is why speed matters so much on the highway."
+      },
+      "plan": {
+        "find": "The stopping distance.",
+        "known": ["$v_0 = 20$ m/s", "Final speed: 0", "Braking: $a = -5$ m/s²"],
+        "pick": [
+          {
+            "eq": "eq-accel",
+            "use": true,
+            "why": "Gives the stopping time, or lets you eliminate time altogether."
+          },
+          { "eq": "eq-const-accel", "use": true, "why": "Turns that time into a distance." },
+          { "eq": "eq-area", "use": "alt", "why": "Another route: the area of the triangle under $v(t)$." },
+          {
+            "eq": "eq-components",
+            "use": false,
+            "why": "Straight-line motion, so there is nothing to resolve."
+          }
+        ],
+        "strategy": [
+          "Eliminate $t$ to get $v^2 = v_0^2 + 2a\\,\\Delta x$.",
+          "Set $v = 0$: $\\Delta x = v_0^2/(2|a|)$.",
+          "$400/10$."
+        ],
+        "derive": {
+          "prompt": "Eliminate the time from the constant-acceleration equations. Which relation do you get?",
+          "choices": [
+            "$v^2 = v_0^2 + 2a\\,\\Delta x$",
+            "$v^2 = v_0^2 + a\\,\\Delta x$",
+            "$v = v_0 + 2a\\,\\Delta x$",
+            "$v^2 = v_0^2 + 2a\\,t$"
+          ],
+          "answer": 0,
+          "steps": [
+            "t = \\frac{v - v_0}{a}",
+            "\\Delta x = \\frac{v_0 + v}{2}\\,t = \\frac{(v + v_0)(v - v_0)}{2a}",
+            "v^2 = v_0^2 + 2a\\,\\Delta x"
+          ],
+          "result": "v^2 = v_0^2 + 2a\\,\\Delta x",
+          "explanation": "Get $t$ from the velocity equation and put it into average speed times time. The $2a\\,t$ choice fails units: it is a speed, while $v^2$ is a speed squared."
+        }
+      }
+    },
+    {
+      "id": "p1-x3",
+      "type": "drill",
+      "module": "module01",
+      "prompt": "A boat points straight across an 80 m wide river and moves at 4 m/s through the water, while the current carries it downstream at 3 m/s. How long does the crossing take?",
+      "answer": 20,
+      "unit": "s",
+      "shortcut": "The current is perpendicular to the crossing, so it cannot speed it up or slow it down: 80/4 = 20 s, landing 60 m downstream.",
+      "plan": {
+        "find": "The crossing time.",
+        "known": ["Velocity across: 4 m/s", "Current downstream: 3 m/s", "Width: 80 m"],
+        "pick": [
+          {
+            "eq": "eq-vector-add",
+            "use": true,
+            "why": "The boat's velocity over the ground is its own velocity plus the current's."
+          },
+          {
+            "eq": "eq-velocity",
+            "use": true,
+            "why": "Time from distance and speed, using only the across component."
+          },
+          {
+            "eq": "eq-magnitude",
+            "use": false,
+            "why": "The 5 m/s ground speed is real, but only the across component carries the boat over the 80 m."
+          }
+        ],
+        "strategy": [
+          "Only the across component matters for crossing: 4 m/s.",
+          "$t = 80/4$.",
+          "The current changes where the boat lands (60 m downstream), not when."
+        ]
+      }
+    },
+    {
+      "id": "p1-x4",
+      "type": "puzzle",
+      "kind": "limiting-case",
+      "module": "module01",
+      "limit": "t \\to 0",
+      "prompt": "In $\\Delta x = v_0 t + \\tfrac{1}{2}at^2$, which term wins for very short times?",
+      "choices": [
+        "The $v_0 t$ term: over a short window the motion looks steady",
+        "The $\\tfrac{1}{2}at^2$ term",
+        "Both terms are equal",
+        "The displacement grows without limit"
+      ],
+      "answer": 0,
+      "explanation": "For small $t$, $t^2$ shrinks much faster than $t$, so over a short enough window any smooth motion looks like steady velocity. That is why the slope of $x(t)$ is the velocity at an instant.",
+      "equations": ["eq-const-accel", "eq-velocity"]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Timer, Calculator } from 'lucide-react'
 import Keypad from '../ui/Keypad.jsx'
 import { parseAnswer } from '../../utils/answers.js'
@@ -38,25 +38,32 @@ export function ChoiceList({ choices, selected, onSelect, locked, answer }) {
   )
 }
 
-/** Mental math drill: a clean-number problem, an in-app keypad or choices, and the physical shortcut. */
-export default function DrillCard({ step, onAnswer, onContinue, xpFor }) {
+/**
+ * Mental math drill: a clean-number problem, an in-app keypad or choices, and the physical shortcut.
+ * aside: the equations panel shown under the prompt. exam: no feedback, the answer is just locked in.
+ * getPausedMs: time spent with a sheet open, which never counts toward the speed bonus.
+ */
+export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = null, exam = false, getPausedMs = () => 0, chipPrefix = null, note = null }) {
   const [input, setInput] = useState('')
   const [choice, setChoice] = useState(null)
   const [result, setResult] = useState(null)
   const [elapsed, setElapsed] = useState(0)
   const [startedAt] = useState(() => performance.now())
+  // Only sheet time from after this card appeared comes off its clock.
+  const [pausedBefore] = useState(() => getPausedMs())
+  const activeMs = useCallback(() => Math.max(0, performance.now() - startedAt - (getPausedMs() - pausedBefore)), [startedAt, getPausedMs, pausedBefore])
 
   useEffect(() => {
     if (result) return
-    const id = setInterval(() => setElapsed(Math.floor((performance.now() - startedAt) / 1000)), 500)
+    const id = setInterval(() => setElapsed(Math.floor(activeMs() / 1000)), 500)
     return () => clearInterval(id)
-  }, [result, startedAt])
+  }, [result, activeMs])
 
   const hasChoices = Array.isArray(step.choices)
   const ready = hasChoices ? choice !== null : Number.isFinite(parseAnswer(input))
 
   const check = () => {
-    const seconds = (performance.now() - startedAt) / 1000
+    const seconds = activeMs() / 1000
     let correct
     if (hasChoices) {
       correct = choice === step.answer
@@ -66,7 +73,8 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor }) {
       const tol = step.tolerance ?? 1e-6
       correct = targets.some((t) => Math.abs(v - t) <= tol + 1e-9 * Math.abs(t))
     }
-    const res = { correct, seconds, xp: xpFor({ correct, seconds, type: 'drill' }) }
+    const response = hasChoices ? { choice } : { value: parseAnswer(input), text: input }
+    const res = { correct, seconds, response, xp: exam ? 0 : xpFor({ correct, seconds, type: 'drill' }) }
     setResult(res)
     onAnswer(res)
   }
@@ -77,8 +85,12 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor }) {
     <StepFrame
       footer={
         <>
-          {result && <Feedback correct={result.correct} answerText={answerText} explanation={step.shortcut} xp={result.xp} sanity={step.sanity} />}
-          {result ? (
+          {result && !exam && <Feedback correct={result.correct} answerText={answerText} explanation={step.shortcut} xp={result.xp} sanity={step.sanity} note={note} />}
+          {exam ? (
+            <PrimaryButton onClick={check} disabled={!ready || !!result}>
+              Submit answer
+            </PrimaryButton>
+          ) : result ? (
             <PrimaryButton tone={result.correct ? 'good' : 'retry'} onClick={() => onContinue()}>
               Continue
             </PrimaryButton>
@@ -91,7 +103,7 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor }) {
       }
     >
       <div className="flex items-center justify-between">
-        <StepChip icon={Calculator} label="Mental math" color="text-amber-300" />
+        <StepChip icon={Calculator} label={chipPrefix ? `${chipPrefix} · The numbers` : 'Mental math'} color="text-amber-300" />
         <div className="mb-3 flex items-center gap-1 text-sm tabular-nums text-slate-400">
           <Timer size={14} /> {result ? Math.round(result.seconds) : elapsed}s
         </div>
@@ -99,15 +111,16 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor }) {
       <p className="text-lg font-medium leading-relaxed text-white">
         <RichText text={step.prompt} />
       </p>
+      {aside}
 
       <div className="mt-5">
         {hasChoices ? (
-          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result} answer={step.answer} />
+          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} />
         ) : (
           <>
             <div
               className={`mb-3 flex min-h-14 items-center justify-between rounded-2xl border px-4 text-2xl font-semibold tabular-nums ${
-                result ? (result.correct ? 'border-emerald-400/50 text-emerald-200' : 'border-amber-400/50 text-amber-200') : 'border-white/10 text-white'
+                result && !exam ? (result.correct ? 'border-emerald-400/50 text-emerald-200' : 'border-amber-400/50 text-amber-200') : 'border-white/10 text-white'
               }`}
               aria-live="polite"
             >

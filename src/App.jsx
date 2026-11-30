@@ -1,22 +1,43 @@
 /**
  * App.jsx: the app shell.
- * Three tabs (Home, Path, Progress) with a bottom tab bar in the thumb zone, plus a full-screen
- * lesson player. All progress comes from the IndexedDB-backed store in utils/storage.js.
+ * Four tabs (Home, Path, Equations, Progress) with a bottom tab bar in the thumb zone, plus a
+ * full-screen lesson player and exam player. All progress comes from the IndexedDB-backed store
+ * in utils/storage.js.
  */
 import { useCallback, useState, useSyncExternalStore } from 'react'
-import { House, Route, ChartColumn, Atom } from 'lucide-react'
+import { House, Route, ChartColumn, Atom, Sigma } from 'lucide-react'
 import Dashboard from './components/Dashboard.jsx'
 import SkillTree from './components/SkillTree.jsx'
 import ProgressView from './components/ProgressView.jsx'
+import ReferenceView from './components/ReferenceView.jsx'
 import LessonPlayer from './components/LessonPlayer.jsx'
+import ExamPlayer from './components/ExamPlayer.jsx'
 import { subscribe, getSnapshot, saveSessionPointer, getDueQuestionIds, dayKey } from './utils/storage.js'
-import { getModule, getLesson, stepIndex, moduleLabel, lessonNumber, mathId } from './utils/curriculum.js'
+import { getModule, getLesson, stepIndex, examStepIndex, examsById, isExamUnlocked, moduleLabel, lessonNumber, mathId } from './utils/curriculum.js'
 
 const TABS = [
   { id: 'home', label: 'Home', icon: House },
   { id: 'path', label: 'Path', icon: Route },
+  { id: 'reference', label: 'Equations', icon: Sigma },
   { id: 'progress', label: 'Progress', icon: ChartColumn },
 ]
+
+function newExamSession(exam) {
+  return {
+    mode: 'exam',
+    examId: exam.id,
+    moduleId: exam.moduleId ?? exam.phase,
+    lessonId: 'exam',
+    title: `${exam.title} · ${exam.subtitle}`,
+    queue: exam.questions.map((q) => q.id),
+    questionIndex: 0,
+    answers: {},
+    started: false,
+    xp: 0,
+    startedAt: Date.now(),
+    elapsedMs: 0,
+  }
+}
 
 function newLessonSession(module, lesson) {
   return {
@@ -55,6 +76,12 @@ function newReviewSession(ids) {
  */
 function sanitize(session) {
   if (!session) return null
+  if (session.mode === 'exam') {
+    if (!examsById[session.examId]) return null
+    const queue = session.queue.filter((id) => examStepIndex[id])
+    if (queue.length !== session.queue.length) return null // the exam changed: start it fresh
+    return { ...session, answers: session.answers ?? {} }
+  }
   const queue = []
   let questionIndex = 0
   session.queue.forEach((id, i) => {
@@ -114,12 +141,36 @@ export default function App() {
     play(newReviewSession(ids))
   }
 
+  const startExam = (examId) => {
+    const exam = examsById[examId]
+    if (!exam || !isExamUnlocked(save, exam)) return
+    const existing = sanitize(save.session)
+    if (existing?.mode === 'exam' && existing.examId === examId) return play(existing)
+    play(newExamSession(exam))
+  }
+
   const resume = () => {
     const s = sanitize(save.session)
     if (s) play(s)
   }
 
   if (!status.ready || !save) return <Splash />
+
+  if (active?.mode === 'exam') {
+    return (
+      <ExamPlayer
+        key={active.key}
+        session={active}
+        save={save}
+        onExit={() => setActive(null)}
+        onRetake={() => {
+          const id = active.examId
+          setActive(null)
+          setTimeout(() => play(newExamSession(examsById[id])), 0)
+        }}
+      />
+    )
+  }
 
   if (active) {
     return (
@@ -141,9 +192,10 @@ export default function App() {
     <div className="flex h-dvh flex-col bg-ink-900">
       <main className="scroll-area min-h-0 flex-1 pt-[env(safe-area-inset-top)]">
         {tab === 'home' && (
-          <Dashboard save={save} onResume={resume} onStartLesson={startLesson} onStartReview={startReview} onOpenMap={() => setTab('path')} />
+          <Dashboard save={save} onResume={resume} onStartLesson={startLesson} onStartReview={startReview} onStartExam={startExam} onOpenMap={() => setTab('path')} />
         )}
-        {tab === 'path' && <SkillTree save={save} onStartLesson={startLesson} />}
+        {tab === 'path' && <SkillTree save={save} onStartLesson={startLesson} onStartExam={startExam} />}
+        {tab === 'reference' && <ReferenceView save={save} />}
         {tab === 'progress' && <ProgressView save={save} storageStatus={status} notify={notify} />}
       </main>
 
