@@ -24,6 +24,9 @@ import circular from './circular.js'
 import incline from './incline.js'
 import stepper from './stepper.js'
 import elevator from './elevator.js'
+import potential from './potential.js'
+import work from './work.js'
+import fluid from './fluid.js'
 
 export const SIMS = {
   'motion-graph': motionGraph,
@@ -36,4 +39,7 @@ export const SIMS = {
   incline,
   stepper,
   elevator,
+  potential,
+  work,
+  fluid,
 }

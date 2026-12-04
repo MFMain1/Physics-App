@@ -198,7 +198,9 @@ export default function SkillTree({ save, onStartLesson, onStartExam }) {
     <div className="mx-auto max-w-xl px-4 pb-8">
       <div className="pt-3">
         <h1 className="text-2xl font-bold tracking-tight text-white">Curriculum Path</h1>
-        <p className="text-xs text-slate-400">18 modules in 5 phases, from classical intuition to quantum frontiers</p>
+        <p className="text-xs text-slate-400">
+          {phases.reduce((n, ph) => n + ph.modules.length, 0)} modules in {phases.length} phases, from classical intuition to quantum frontiers
+        </p>
       </div>
 
       {phases.map((ph, pi) => {
