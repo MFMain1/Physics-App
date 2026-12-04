@@ -1,0 +1,2184 @@
+{
+  "id": "module05",
+  "number": 5,
+  "phase": "phase1",
+  "title": "Rotational Dynamics, Angular Momentum & Orbits",
+  "subtitle": "Torque, moment of inertia, angular momentum and its conservation, Kepler's laws from Newton, and gyroscopes",
+  "prerequisites": [
+    "module04"
+  ],
+  "equations": [
+    {
+      "id": "eq-torque",
+      "lesson": "m05-l1",
+      "name": "Torque",
+      "tex": "\\tau = rF\\sin\\theta = F\\,d_\\perp",
+      "meaning": "The turning effect of a force: arm times force times the sine of the angle between them, or force times lever arm.",
+      "diagram": "torque"
+    },
+    {
+      "id": "eq-cross",
+      "lesson": "m05-l1",
+      "name": "Torque as a cross product",
+      "tex": "\\vec\\tau = \\vec r \\times \\vec F",
+      "meaning": "An arrow along the turning axis, as long as the area of the parallelogram of $\\vec r$ and $\\vec F$. Right-hand rule for direction.",
+      "diagram": "cross"
+    },
+    {
+      "id": "eq-lever",
+      "lesson": "m05-l1",
+      "name": "Law of the lever",
+      "tex": "m_1 d_1 = m_2 d_2",
+      "meaning": "A beam balances when the turning effects cancel: the heavier mass sits closer to the pivot.",
+      "diagram": "lever",
+      "derivedIn": "m05-l1-d1"
+    },
+    {
+      "id": "eq-rot-ke",
+      "lesson": "m05-l2",
+      "name": "Rotational kinetic energy",
+      "tex": "K_{\\text{rot}} = \\tfrac{1}{2}I\\omega^2",
+      "meaning": "The sum of $\\tfrac{1}{2}mv^2$ over every bit of a spinning body, with $v = \\omega r$ for each.",
+      "diagram": "rot-ke",
+      "derivedIn": "m05-l2-d1"
+    },
+    {
+      "id": "eq-inertia",
+      "lesson": "m05-l2",
+      "name": "Moment of inertia",
+      "tex": "I = \\sum m r^2",
+      "meaning": "Mass weighted by distance from the axis squared. Hoop $MR^2$, disk $\\tfrac{1}{2}MR^2$, solid ball $\\tfrac{2}{5}MR^2$.",
+      "diagram": "inertia"
+    },
+    {
+      "id": "eq-roll",
+      "lesson": "m05-l2",
+      "name": "Rolling without slipping",
+      "tex": "v = \\omega R",
+      "meaning": "The contact point is momentarily at rest, so the center moves at $\\omega R$ and the top at twice that.",
+      "diagram": "roll"
+    },
+    {
+      "id": "eq-roll-speed",
+      "lesson": "m05-l2",
+      "name": "Speed after rolling down a height h",
+      "tex": "v = \\sqrt{\\frac{2gh}{1 + c}}, \\qquad c = \\frac{I}{mR^2}",
+      "meaning": "Part of the energy goes into spin. Mass and size cancel; only the shape number $c$ matters.",
+      "diagram": "roll-speed",
+      "derivedIn": "m05-l2-d2"
+    },
+    {
+      "id": "eq-ang-mom",
+      "lesson": "m05-l3",
+      "name": "Angular momentum",
+      "tex": "L = I\\omega, \\qquad L = m v r_\\perp",
+      "meaning": "Moment of inertia times spin rate for a rigid body; mass times speed times lever arm for a particle.",
+      "diagram": "ang-mom"
+    },
+    {
+      "id": "eq-torque-dl",
+      "lesson": "m05-l3",
+      "name": "Torque changes angular momentum",
+      "tex": "\\vec\\tau = \\frac{d\\vec L}{dt}",
+      "meaning": "Rotation's second law. With a fixed axis and fixed $I$ it reads $\\tau = I\\alpha$.",
+      "diagram": "torque-dl"
+    },
+    {
+      "id": "eq-ang-cons",
+      "lesson": "m05-l3",
+      "name": "Conservation of angular momentum",
+      "tex": "I_1\\omega_1 = I_2\\omega_2",
+      "meaning": "With no outside torque, $L$ is fixed: shrink the moment of inertia and the spin speeds up in proportion.",
+      "diagram": "ang-cons",
+      "derivedIn": "m05-l3-d1"
+    },
+    {
+      "id": "eq-ke-l",
+      "lesson": "m05-l3",
+      "name": "Kinetic energy at fixed L",
+      "tex": "K = \\frac{L^2}{2I}",
+      "meaning": "The twin of $p^2/2m$. With $L$ fixed, pulling in raises the energy: the pull does work.",
+      "diagram": "ke-l",
+      "derivedIn": "m05-l3-d2"
+    },
+    {
+      "id": "eq-circ-orbit",
+      "lesson": "m05-l4",
+      "name": "Circular orbit speed",
+      "tex": "v = \\sqrt{\\frac{GM}{r}}",
+      "meaning": "Gravity supplies exactly the centripetal pull. The orbiting mass cancels; farther out is slower.",
+      "diagram": "circ-orbit",
+      "derivedIn": "m05-l4-d1"
+    },
+    {
+      "id": "eq-kepler2",
+      "lesson": "m05-l4",
+      "name": "Kepler's second law",
+      "tex": "\\frac{dA}{dt} = \\tfrac{1}{2}v r_\\perp = \\frac{L}{2m}",
+      "meaning": "The line to the planet sweeps equal areas in equal times, because a pull aimed at the center has no torque.",
+      "diagram": "kepler2",
+      "derivedIn": "m05-l4-d2"
+    },
+    {
+      "id": "eq-kepler3",
+      "lesson": "m05-l4",
+      "name": "Kepler's third law",
+      "tex": "T^2 = \\frac{4\\pi^2}{GM}\\,a^3",
+      "meaning": "The period squared grows as the orbit size cubed. Four times farther out, eight times longer.",
+      "diagram": "kepler3",
+      "derivedIn": "m05-l4-d3"
+    },
+    {
+      "id": "eq-swing",
+      "lesson": "m05-l5",
+      "name": "Turning an arrow sideways",
+      "tex": "d\\varphi = \\frac{|d\\vec L|}{L} = \\frac{\\tau\\,dt}{L}",
+      "meaning": "A change at right angles to $\\vec L$ turns it without lengthening it, by the change over the length.",
+      "diagram": "swing"
+    },
+    {
+      "id": "eq-precession",
+      "lesson": "m05-l5",
+      "name": "Precession rate",
+      "tex": "\\Omega = \\frac{\\tau}{L} = \\frac{mgd}{I\\omega}",
+      "meaning": "The rate the spin axis swings around. More spin, slower swing; more torque, faster swing.",
+      "diagram": "precession",
+      "derivedIn": "m05-l5-d1"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "m05-l1",
+      "title": "Torque: the cross product as a lever",
+      "summary": "Torque as force times lever arm, the cross product as a parallelogram, and balance",
+      "minutes": 5,
+      "hook": {
+        "image": "Archimedes said that with a long enough lever and a place to stand he could move the Earth. A door handle sits far from the hinges for the same reason: push near the hinge and the door barely moves, push at the edge and it swings at a touch.",
+        "wonder": "The same push can turn a bolt or do nothing at all, depending only on where it lands and which way it points. Turning is a matter of geometry as much as of force.",
+        "relational": "A torque only exists relative to a chosen pivot. Move the pivot and the same force has a different torque, so physics lets you pick the pivot that makes the problem simple."
+      },
+      "steps": [
+        {
+          "id": "m05-l1-i1",
+          "type": "intuition",
+          "title": "The area that turns the bolt",
+          "doing": "Drag the green arrow tip to change the push. Slide where you push along the handle. Try to loosen the bolt, which needs 30 N·m.",
+          "sim": {
+            "type": "lever",
+            "params": {},
+            "controls": [
+              {
+                "type": "slider",
+                "param": "r",
+                "label": "Where you push along the handle",
+                "min": 0.25,
+                "max": 1,
+                "step": 0.25,
+                "unit": "m"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The shaded parallelogram spanned by the handle arrow and the force arrow changes as you drag, and the torque readout always matches its area. Pushing straight along the handle flattens it to nothing. Pushing at right angles, as far out as you can, gives the biggest area. The dashed purple line, the lever arm, tells the same story: only the distance from the bolt to the force's line matters."
+          },
+          "what": "Torque is the turning effect of a force about a pivot: $\\tau = rF\\sin\\theta$, where $\\theta$ is the angle between the arm $\\vec r$ and the force $\\vec F$. As a vector it is the cross product $\\vec\\tau = \\vec r \\times \\vec F$, whose length is the area of the parallelogram the two arrows span and whose direction is the axis it turns about.",
+          "measures": "Newton meters (N·m): force times distance, but a turning effect, not work.",
+          "why": "Rotation needs its own version of force. Torque decides whether things turn, from wrenches and doors to planets and spinning tops.",
+          "everyday": "A long breaker bar loosens a rusted wheel nut that a short wrench cannot: the same push at twice the distance gives twice the torque.",
+          "equation": "\\tau = rF\\sin\\theta = F\\,d_\\perp, \\qquad \\vec\\tau = \\vec r \\times \\vec F",
+          "names": [
+            {
+              "term": "torque",
+              "plain": "the turning effect of a force about a pivot"
+            },
+            {
+              "term": "lever arm",
+              "plain": "the perpendicular distance from the pivot to the line of the force"
+            },
+            {
+              "term": "cross product",
+              "plain": "an arrow at right angles to two arrows, as long as the area of their parallelogram"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Point the force straight at the bolt. What torque do you get?",
+              "answer": "Zero. $\\sin 0 = 0$: the parallelogram is flat and the force has no lever arm."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Push twice as far out along the handle with the same force. How does the torque change?",
+              "answer": "It doubles, since $\\tau$ is proportional to $r$."
+            }
+          ]
+        },
+        {
+          "id": "m05-l1-d1",
+          "type": "drill",
+          "prompt": "A 30 kg child sits 1 m from the pivot of a seesaw. How far from the pivot, on the other side, must a 20 kg child sit to balance?",
+          "answer": 1.5,
+          "unit": "m",
+          "shortcut": "Torques balance: $30 \\times 1 = 20 \\times d$, so $d = 1.5$ m.",
+          "plan": {
+            "find": "The balancing distance.",
+            "known": [
+              "30 kg at 1 m",
+              "20 kg on the other side",
+              "Pivot at the center of the plank"
+            ],
+            "pick": [
+              {
+                "eq": "eq-torque",
+                "use": true,
+                "why": "Each weight turns the plank about the pivot with $mg$ times its distance."
+              },
+              {
+                "eq": "eq-weight",
+                "use": true,
+                "why": "The force from each child is $mg$."
+              },
+              {
+                "eq": "eq-cm",
+                "use": "alt",
+                "why": "Balance means the center of mass sits over the pivot, which gives the same equation."
+              },
+              {
+                "eq": "eq-momentum-cons",
+                "use": false,
+                "why": "Nothing collides; this is a balance of turning effects."
+              }
+            ],
+            "strategy": [
+              "One side: $300 \\times 1 = 300$ N·m.",
+              "Other side: $200 \\times d = 300$."
+            ],
+            "derive": {
+              "prompt": "For the plank not to start turning, the torques about the pivot must cancel. With weights $m_1g$ at $d_1$ and $m_2g$ at $d_2$ on opposite sides, what is the balance condition?",
+              "choices": [
+                "$m_1d_1 = m_2d_2$",
+                "$m_1 + d_1 = m_2 + d_2$",
+                "$m_1d_2 = m_2d_1$",
+                "$m_1d_1^2 = m_2d_2^2$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\tau_1 = m_1 g\\,d_1 \\text{ one way}",
+                "\\tau_2 = m_2 g\\,d_2 \\text{ the other way}",
+                "m_1 g\\,d_1 = m_2 g\\,d_2 \\;\\Rightarrow\\; m_1 d_1 = m_2 d_2"
+              ],
+              "result": "m_1 d_1 = m_2 d_2",
+              "explanation": "Archimedes' law of the lever. The $g$ cancels, so the same seesaw balances on the Moon."
+            }
+          }
+        },
+        {
+          "id": "m05-l1-d2",
+          "type": "drill",
+          "prompt": "You push on a door 0.8 m from the hinges with 20 N, at 30° to the face of the door. What torque do you apply, in N·m?",
+          "answer": 8,
+          "unit": "N·m",
+          "shortcut": "$0.8 \\times 20 \\times \\tfrac{1}{2} = 8$ N·m.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "Push the door at right angles instead. What is the torque?",
+            "answer": "16 N·m, the most this push can give, since $\\sin 90° = 1$."
+          },
+          "plan": {
+            "find": "The torque about the hinges.",
+            "known": [
+              "r = 0.8 m",
+              "F = 20 N",
+              "30° between the push and the door"
+            ],
+            "pick": [
+              {
+                "eq": "eq-torque",
+                "use": true,
+                "why": "Arm, force and the angle between them."
+              },
+              {
+                "eq": "eq-components",
+                "use": "alt",
+                "why": "Only the part of the push at right angles to the door turns it: $20\\sin 30° = 10$ N, times 0.8 m."
+              },
+              {
+                "eq": "eq-work",
+                "use": false,
+                "why": "Work needs a distance moved; its unit only looks the same."
+              }
+            ],
+            "strategy": [
+              "$\\sin 30° = \\tfrac{1}{2}$.",
+              "$\\tau = 0.8 \\times 20 \\times \\tfrac{1}{2}$."
+            ]
+          }
+        },
+        {
+          "id": "m05-l1-c1",
+          "type": "puzzle",
+          "kind": "concept",
+          "prompt": "You tighten a bolt by turning the wrench clockwise as you look at the bolt head. Which way does the torque vector point?",
+          "choices": [
+            "Away from you, into the bolt",
+            "Toward you, out of the bolt",
+            "Along the handle",
+            "Along the force"
+          ],
+          "answer": 0,
+          "explanation": "Curl the fingers of your right hand in the direction of turning, clockwise as you see it, and your thumb points away from you, into the bolt. That is also the way a standard bolt moves as it tightens, which is no accident: threads are cut to follow the right-hand rule.",
+          "equations": [
+            "eq-cross"
+          ]
+        },
+        {
+          "id": "m05-l1-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "r \\to 0",
+          "prompt": "Push on the wrench right at the bolt, r → 0, as hard as you like. The torque is...",
+          "choices": [
+            "Zero",
+            "Very large",
+            "The same as at the end of the handle",
+            "Equal to the force"
+          ],
+          "answer": 0,
+          "explanation": "Zero for any force: $\\tau = rF\\sin\\theta$ vanishes with $r$. Pushing on a door at its hinges does nothing, however hard you shove.",
+          "equations": [
+            "eq-torque"
+          ]
+        },
+        {
+          "id": "m05-l1-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A mechanic swaps a 0.25 m wrench for a 1 m breaker bar and pushes with the same force, at right angles. The torque is...",
+          "choices": [
+            "4 times as large",
+            "Twice as large",
+            "16 times as large",
+            "The same"
+          ],
+          "answer": 0,
+          "explanation": "Four times as large: $\\tau = rF$ at right angles, and $r$ went up four times.",
+          "equations": [
+            "eq-torque"
+          ]
+        },
+        {
+          "id": "m05-l1-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "A 3 kg block sits 1 m left of the pivot. Drag the 2 kg block along the right arm until the beam balances, then Check.",
+          "hint": "The products of mass and distance must match on the two sides.",
+          "sim": {
+            "type": "lever",
+            "params": {
+              "mode": "seesaw"
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "x2",
+            "target": 1.5,
+            "tol": 0.01,
+            "answerText": "1.5 m from the pivot"
+          },
+          "explanation": "Balance needs $3 \\times 1 = 2 \\times d$, so $d = 1.5$ m. The lighter block sits farther out.",
+          "equations": [
+            "eq-lever",
+            "eq-torque"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why a cross product",
+            "body": [
+              "Torque needs a direction as well as a size: the axis the force tries to turn about. The cross product $\\vec r \\times \\vec F$ packs both into one arrow, at right angles to $\\vec r$ and $\\vec F$, as long as the area of their parallelogram. Curl the fingers of your right hand from $\\vec r$ toward $\\vec F$ and your thumb points along it.",
+              "In components, $\\tau_z = xF_y - yF_x$: the same area computed from coordinates. Swap the order and the arrow flips, $\\vec F \\times \\vec r = -\\vec r \\times \\vec F$. Compare the dot product of Module 03, which keeps the part of a force along the motion; the cross product keeps the part across the arm."
+            ]
+          },
+          {
+            "title": "Balance needs two conditions",
+            "body": [
+              "A body at rest needs zero net force, so it does not start sliding, and zero net torque, so it does not start turning. With zero net force, zero torque about one point guarantees zero torque about every point, so you can choose the pivot that removes the most unknown forces.",
+              "A tower crane carries a heavy concrete counterweight on its short arm so that the torque of a load on the long arm is balanced. The crane operator watches a load chart that is nothing more than the law of the lever."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 10.6: Torque",
+            "why": "Torque as a cross product, lever arms and the right-hand rule.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/10-6-torque"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 12.1: Conditions for Static Equilibrium",
+            "why": "Balance of forces and torques, with levers and beams.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 18: Rotation in Two Dimensions, sections 18-2 and 18-3",
+            "why": "Feynman builds torque from work done in a small rotation.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_18.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m05-l2",
+      "title": "Moment of inertia and rolling races",
+      "summary": "Rotational kinetic energy, moment of inertia, and why a hoop loses to a ball",
+      "minutes": 5,
+      "hook": {
+        "image": "Let a soup can and a ring of the same size roll down the same ramp, and the can wins every time, even if the ring is made of solid gold. Speed downhill depends on where an object keeps its mass, not on how much it has.",
+        "wonder": "Mass, size and material all drop out of the race. Only the shape decides, through one pure number: how far out the mass sits.",
+        "relational": "Spinning energy is motion relative to the object's own center. A rolling wheel moves in two ways at once, along the ramp and around its axle, and gravity has to pay for both."
+      },
+      "steps": [
+        {
+          "id": "m05-l2-i1",
+          "type": "intuition",
+          "title": "A race that shape decides",
+          "doing": "Tap Race and watch four racers go down the same ramp: a block that slides without friction, a solid ball, a solid disk and a hoop. Watch the energy bars underneath. Change the ramp height and race again.",
+          "sim": {
+            "type": "rolling",
+            "params": {},
+            "controls": [
+              {
+                "type": "slider",
+                "param": "h",
+                "label": "Ramp height",
+                "min": 0.2,
+                "max": 1,
+                "step": 0.2,
+                "unit": "m"
+              },
+              {
+                "type": "button",
+                "action": "race",
+                "label": "Race",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The block wins, then the ball, the disk and finally the hoop, at every height. The bars show why: each racer gets the same energy from the drop, but the rolling ones must put part of it into spinning, the pink part. The hoop, with all its mass at the rim, puts in half, so it has the least left for moving along."
+          },
+          "what": "A spinning body's kinetic energy is the sum of $\\tfrac{1}{2}mv^2$ over all its bits, and a bit at radius $r$ moves at $v = \\omega r$. That sum is $\\tfrac{1}{2}I\\omega^2$, where the moment of inertia $I = \\sum m r^2$ measures how far out the mass sits.",
+          "measures": "Moment of inertia in kg·m². Rotational kinetic energy in joules.",
+          "why": "Moment of inertia is rotation's version of mass: the resistance to being spun up. It grows with the square of the distance, so mass far from the axis counts for much more.",
+          "everyday": "A flywheel stores energy in a heavy rim. Figure skaters, divers and cats all change their moment of inertia to control their spin.",
+          "equation": "K_{\\text{rot}} = \\tfrac{1}{2}I\\omega^2, \\qquad I = \\sum m r^2",
+          "names": [
+            {
+              "term": "moment of inertia",
+              "plain": "each bit's mass times its distance from the axis squared, added up"
+            },
+            {
+              "term": "rolling without slipping",
+              "plain": "the contact point is momentarily at rest, so $v = \\omega R$"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Shrink a hoop's radius toward zero, keeping its mass. What happens to its moment of inertia?",
+              "answer": "It goes to zero: all the mass sits on the axis, and spinning costs no energy."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double a disk's radius at the same mass. How does its moment of inertia change?",
+              "answer": "Four times as large: $I$ grows as $R^2$."
+            }
+          ]
+        },
+        {
+          "id": "m05-l2-d1",
+          "type": "drill",
+          "prompt": "A 2 kg hoop of radius 0.5 m spins at 4 rad/s about its center. What is its kinetic energy, in joules?",
+          "answer": 4,
+          "unit": "J",
+          "shortcut": "Every bit of a hoop moves at $\\omega R = 2$ m/s, so $K = \\tfrac{1}{2} \\times 2 \\times 2^2 = 4$ J.",
+          "plan": {
+            "find": "The spinning kinetic energy.",
+            "known": [
+              "Hoop: 2 kg, radius 0.5 m",
+              "ω = 4 rad/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "Kinetic energy of each moving bit."
+              },
+              {
+                "eq": "eq-radian",
+                "use": true,
+                "why": "Each bit at radius $r$ moves at $v = \\omega r$."
+              },
+              {
+                "eq": "eq-centripetal",
+                "use": false,
+                "why": "That gives the inward pull holding the hoop together, not its energy."
+              }
+            ],
+            "strategy": [
+              "Rim speed: $v = \\omega R = 2$ m/s.",
+              "All the mass moves at that speed: $\\tfrac{1}{2}(2)(2^2) = 4$ J."
+            ],
+            "derive": {
+              "prompt": "A spinning body is made of bits $m_i$ at radii $r_i$, each moving at $\\omega r_i$. Add up their kinetic energies. What is the total?",
+              "choices": [
+                "$\\tfrac{1}{2}\\left(\\sum m_i r_i^2\\right)\\omega^2$",
+                "$\\tfrac{1}{2}\\left(\\sum m_i\\right)\\omega^2$",
+                "$\\tfrac{1}{2}\\left(\\sum m_i r_i\\right)\\omega^2$",
+                "$\\left(\\sum m_i r_i^2\\right)\\omega$"
+              ],
+              "answer": 0,
+              "steps": [
+                "K = \\sum \\tfrac{1}{2} m_i v_i^2",
+                "v_i = \\omega r_i",
+                "K = \\tfrac{1}{2}\\Big(\\sum m_i r_i^2\\Big)\\omega^2 = \\tfrac{1}{2}I\\omega^2"
+              ],
+              "result": "K_{\\text{rot}} = \\tfrac{1}{2}I\\omega^2",
+              "explanation": "The same $\\omega$ for every bit pulls out of the sum, leaving the moment of inertia: mass weighted by distance squared."
+            }
+          }
+        },
+        {
+          "id": "m05-l2-d2",
+          "type": "drill",
+          "prompt": "A solid disk, a wheel of even thickness with $I = \\tfrac{1}{2}mR^2$, rolls from rest down a slope, dropping 1.2 m. How fast is it moving at the bottom?",
+          "answer": 4,
+          "unit": "m/s",
+          "shortcut": "For a disk $v^2 = \\tfrac{4}{3}gh = \\tfrac{4}{3} \\times 10 \\times 1.2 = 16$, so $v = 4$ m/s.",
+          "plan": {
+            "find": "The speed at the bottom.",
+            "known": [
+              "Solid disk, $I = \\tfrac{1}{2}mR^2$",
+              "From rest",
+              "Drop of 1.2 m",
+              "Rolls without slipping"
+            ],
+            "pick": [
+              {
+                "eq": "eq-energy-cons",
+                "use": true,
+                "why": "Rolling without slipping loses no energy: the contact point does not slide."
+              },
+              {
+                "eq": "eq-rot-ke",
+                "use": true,
+                "why": "The spinning share of the kinetic energy."
+              },
+              {
+                "eq": "eq-roll",
+                "use": true,
+                "why": "Links spin to speed: $\\omega = v/R$."
+              },
+              {
+                "eq": "eq-drop-speed",
+                "use": false,
+                "why": "$\\sqrt{2gh}$ ignores the spin; it would give 4.9 m/s, too fast."
+              }
+            ],
+            "strategy": [
+              "$mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}\\left(\\tfrac{1}{2}mR^2\\right)\\left(\\tfrac{v}{R}\\right)^2 = \\tfrac{3}{4}mv^2$.",
+              "$v^2 = \\tfrac{4}{3}gh = 16$."
+            ],
+            "derive": {
+              "prompt": "Write $I = c\\,mR^2$ and $\\omega = v/R$. Energy gives $mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2$. What is $v$?",
+              "choices": [
+                "$\\sqrt{\\dfrac{2gh}{1 + c}}$",
+                "$\\sqrt{2gh(1 + c)}$",
+                "$\\sqrt{\\dfrac{2gh}{c}}$",
+                "$\\sqrt{2gh}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mR^2 \\cdot \\frac{v^2}{R^2} = \\tfrac{1}{2}c\\,mv^2",
+                "mgh = \\tfrac{1}{2}(1 + c)\\,mv^2",
+                "v = \\sqrt{\\frac{2gh}{1 + c}}"
+              ],
+              "result": "v = \\sqrt{\\frac{2gh}{1 + c}}",
+              "explanation": "Mass and radius cancel; only the shape number c survives. That is why the race order never depends on size or material."
+            }
+          }
+        },
+        {
+          "id": "m05-l2-d3",
+          "type": "drill",
+          "prompt": "A 4 kg solid disk flywheel of radius 0.5 m spins at 20 rad/s. How much energy does it store, in joules?",
+          "answer": 100,
+          "unit": "J",
+          "shortcut": "$I = \\tfrac{1}{2}(4)(0.25) = 0.5$ kg·m², so $K = \\tfrac{1}{2}(0.5)(400) = 100$ J.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Spin the flywheel twice as fast. How much energy does it store?",
+            "answer": "Four times as much, 400 J: $K$ grows as $\\omega^2$."
+          },
+          "plan": {
+            "find": "The stored energy.",
+            "known": [
+              "Disk: 4 kg, radius 0.5 m",
+              "ω = 20 rad/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-inertia",
+                "use": true,
+                "why": "A solid disk has $I = \\tfrac{1}{2}MR^2$."
+              },
+              {
+                "eq": "eq-rot-ke",
+                "use": true,
+                "why": "Energy of the spin."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "The disk's center is not moving, so $\\tfrac{1}{2}mv^2$ of the whole is zero."
+              }
+            ],
+            "strategy": [
+              "$I = 0.5$ kg·m².",
+              "$K = \\tfrac{1}{2}I\\omega^2 = 100$ J."
+            ]
+          }
+        },
+        {
+          "id": "m05-l2-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "c \\to 0",
+          "prompt": "Imagine a racer with all its mass on the axle, so c → 0, rolling down the ramp. It finishes...",
+          "choices": [
+            "Tied with the sliding block",
+            "Tied with the hoop",
+            "Last",
+            "It never starts rolling"
+          ],
+          "answer": 0,
+          "explanation": "Tied with the sliding block. With $c = 0$, $v = \\sqrt{2gh}$: no energy goes into spin.",
+          "equations": [
+            "eq-roll-speed"
+          ]
+        },
+        {
+          "id": "m05-l2-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A hoop twice as wide and three times as heavy races the original hoop down the same ramp. Who wins?",
+          "choices": [
+            "A tie",
+            "The bigger hoop",
+            "The smaller hoop",
+            "It depends on the height"
+          ],
+          "answer": 0,
+          "explanation": "A tie. Every hoop has $c = 1$, so $v = \\sqrt{gh}$ whatever its mass and radius.",
+          "equations": [
+            "eq-roll-speed",
+            "eq-inertia"
+          ]
+        },
+        {
+          "id": "m05-l2-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the ramp height so the hoop leaves the bottom at exactly 2 m/s. Race, then Check.",
+          "hint": "For a hoop half the energy goes into spin. Which height gives $v^2 = 4$?",
+          "sim": {
+            "type": "rolling",
+            "params": {
+              "h": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "h",
+                "label": "Ramp height",
+                "min": 0.2,
+                "max": 1,
+                "step": 0.2,
+                "unit": "m"
+              },
+              {
+                "type": "button",
+                "action": "race",
+                "label": "Race",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "vHoop",
+            "target": 2,
+            "tol": 0.01,
+            "notReady": "Tap Race and let the hoop reach the bottom first.",
+            "answerText": "a ramp 0.4 m high"
+          },
+          "explanation": "For a hoop $c = 1$, so $v^2 = gh$. For 2 m/s, $h = 4/10 = 0.4$ m.",
+          "equations": [
+            "eq-roll-speed"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Two motions at once",
+            "body": [
+              "A rolling wheel's kinetic energy splits cleanly: $K = \\tfrac{1}{2}Mv_{\\text{cm}}^2 + \\tfrac{1}{2}I_{\\text{cm}}\\omega^2$, motion of the center plus spin about the center. It is the same split as Module 04's kinetic energy of the center of mass plus motion relative to it.",
+              "The contact point of a rolling wheel is momentarily at rest, so friction there does no work. That is why rolling without slipping loses no energy, and why a good tire grips without wearing away."
+            ]
+          },
+          {
+            "title": "Where the mass sits",
+            "body": [
+              "Common shapes of mass $M$ and radius $R$: hoop $MR^2$, solid disk $\\tfrac{1}{2}MR^2$, solid ball $\\tfrac{2}{5}MR^2$, hollow ball $\\tfrac{2}{3}MR^2$, thin rod about its center $\\tfrac{1}{12}ML^2$. Each is an integral of $r^2\\,dm$; only the distribution matters.",
+              "The parallel axis theorem moves the axis: $I = I_{\\text{cm}} + Md^2$ for an axis a distance $d$ from the center of mass. A rod swung from its end has $\\tfrac{1}{12}ML^2 + M(L/2)^2 = \\tfrac{1}{3}ML^2$."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 10.4 and 10.5: Moment of Inertia and Rotational Kinetic Energy; Calculating Moments of Inertia",
+            "why": "The sum over r², tables of shapes and the parallel axis theorem.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 11.1: Rolling Motion",
+            "why": "Rolling without slipping and the ramp race.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 19: Center of Mass; Moment of Inertia",
+            "why": "Feynman computes moments of inertia and explains the rolling race.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_19.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m05-l3",
+      "title": "Angular momentum conservation",
+      "summary": "Angular momentum, torque as its rate of change, and the spinning skater",
+      "minutes": 5,
+      "hook": {
+        "image": "A figure skater spinning with arms wide pulls them in and suddenly whirls three times faster, with nothing to push against. A falling cat twists itself feet-down in midair under the same rules.",
+        "wonder": "Nothing outside speeds the skater up, yet the spin rate jumps. Something stays fixed while the shape changes, and the speed has to adjust to keep it.",
+        "relational": "Angular momentum is measured about a point, and its conservation comes from a symmetry: the laws of physics do not care which way a system faces."
+      },
+      "steps": [
+        {
+          "id": "m05-l3-i1",
+          "type": "intuition",
+          "title": "Pull in, spin up",
+          "doing": "Tap Spin, then slide the masses inward with the slider. Watch the spin rate and the two bars. Then push the masses back out.",
+          "sim": {
+            "type": "spinner",
+            "params": {},
+            "controls": [
+              {
+                "type": "slider",
+                "param": "r",
+                "label": "Distance of the masses from the axle",
+                "min": 0.5,
+                "max": 1,
+                "step": 0.25,
+                "unit": "m"
+              },
+              {
+                "type": "button",
+                "action": "spin",
+                "label": "Spin",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Pulling the masses from 1 m to 0.5 m makes the turntable spin four times faster, from 2 to 8 rad/s, while the pink bar, the angular momentum, does not move at all. The green energy bar grows fourfold: your pull on the masses does work. Push them back out and both the spin and the energy return."
+          },
+          "what": "Angular momentum is the rotational version of momentum. For a body spinning about a fixed axis $L = I\\omega$; for a single particle $L = mvr_\\perp$. Torque is its rate of change, $\\tau = dL/dt$, just as force is the rate of change of momentum. With no outside torque, $L$ stays fixed.",
+          "measures": "Angular momentum in kg·m²/s.",
+          "why": "When the shape changes, the moment of inertia changes, and with L fixed the spin rate must follow. This one rule governs skaters, collapsing stars, hurricanes and the orbits of planets.",
+          "everyday": "A spinning office chair speeds up when you pull your feet in. Tuck tight and you whirl; stick your legs out and you slow down.",
+          "equation": "L = I\\omega, \\qquad \\tau = \\frac{dL}{dt}",
+          "names": [
+            {
+              "term": "angular momentum",
+              "plain": "moment of inertia times spin rate: the amount of rotation"
+            },
+            {
+              "term": "isolated",
+              "plain": "no outside torque acts"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Spread the masses farther and farther out, so the moment of inertia grows without limit. What happens to the spin rate?",
+              "answer": "It slows toward zero, since $\\omega = L/I$. A tightrope walker carries a long pole for this reason: its huge moment of inertia slows any accidental twist."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Halve the masses' distance from the axle. By what factor does the spin rate change?",
+              "answer": "Four times faster: $I$ scales as $r^2$, so $\\omega$ scales as $1/r^2$."
+            }
+          ]
+        },
+        {
+          "id": "m05-l3-d1",
+          "type": "drill",
+          "prompt": "A skater spins at 1 revolution per second with arms out, where the moment of inertia is 6 kg·m², then pulls in to 2 kg·m². How many revolutions per second now?",
+          "answer": 3,
+          "unit": "rev/s",
+          "shortcut": "$6 \\times 1 = 2 \\times \\omega$, so 3 revolutions per second.",
+          "plan": {
+            "find": "The new spin rate.",
+            "known": [
+              "I from 6 to 2 kg·m²",
+              "Start at 1 rev/s",
+              "Smooth ice: no outside twist"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ang-mom",
+                "use": true,
+                "why": "$L = I\\omega$ before and after."
+              },
+              {
+                "eq": "eq-torque-dl",
+                "use": true,
+                "why": "With no outside torque, L cannot change."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "Kinetic energy is not conserved here; the skater's arms do work pulling in."
+              }
+            ],
+            "strategy": [
+              "$L$ before: $6 \\times 1 = 6$.",
+              "$2\\,\\omega = 6$, so $\\omega = 3$ rev/s."
+            ],
+            "derive": {
+              "prompt": "No outside torque acts, so $\\tau = dL/dt = 0$. The moment of inertia changes from $I_1$ to $I_2$. What links the spin rates?",
+              "choices": [
+                "$I_1\\omega_1 = I_2\\omega_2$",
+                "$I_1\\omega_1^2 = I_2\\omega_2^2$",
+                "$\\omega_1 = \\omega_2$",
+                "$I_1\\omega_2 = I_2\\omega_1$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\frac{dL}{dt} = 0 \\;\\Rightarrow\\; L \\text{ constant}",
+                "L = I\\omega",
+                "I_1\\omega_1 = I_2\\omega_2"
+              ],
+              "result": "I_1\\omega_1 = I_2\\omega_2",
+              "explanation": "The spin rate scales inversely with the moment of inertia. Energy is not conserved: pulling in takes work."
+            }
+          }
+        },
+        {
+          "id": "m05-l3-d2",
+          "type": "drill",
+          "prompt": "In that spin the skater's kinetic energy changes too. By what factor does it grow when the moment of inertia drops from 6 to 2 kg·m²?",
+          "answer": 3,
+          "shortcut": "$K = L^2/2I$ with $L$ fixed, so a third of the moment of inertia gives three times the energy.",
+          "plan": {
+            "find": "The ratio of kinetic energies.",
+            "known": [
+              "L fixed",
+              "I from 6 to 2 kg·m²"
+            ],
+            "pick": [
+              {
+                "eq": "eq-rot-ke",
+                "use": true,
+                "why": "$K = \\tfrac{1}{2}I\\omega^2$."
+              },
+              {
+                "eq": "eq-ang-cons",
+                "use": true,
+                "why": "Gives the new spin rate."
+              },
+              {
+                "eq": "eq-work-energy",
+                "use": "alt",
+                "why": "The extra energy equals the work the arms did pulling in."
+              },
+              {
+                "eq": "eq-momentum-cons",
+                "use": false,
+                "why": "Linear momentum is zero throughout; it says nothing about spin."
+              }
+            ],
+            "strategy": [
+              "Write $\\omega = L/I$ in $K = \\tfrac{1}{2}I\\omega^2$.",
+              "$K = L^2/2I$: a third of $I$ means three times $K$."
+            ],
+            "derive": {
+              "prompt": "Substitute $\\omega = L/I$ into $K = \\tfrac{1}{2}I\\omega^2$. What do you get?",
+              "choices": [
+                "$\\dfrac{L^2}{2I}$",
+                "$\\tfrac{1}{2}IL^2$",
+                "$\\dfrac{L}{2I}$",
+                "$\\dfrac{L^2}{I^2}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "K = \\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}I\\left(\\frac{L}{I}\\right)^2",
+                "K = \\frac{L^2}{2I}"
+              ],
+              "result": "K = \\frac{L^2}{2I}",
+              "explanation": "The rotational twin of $K = p^2/2m$. With L fixed, the energy grows as I shrinks; the skater's muscles supply it."
+            }
+          }
+        },
+        {
+          "id": "m05-l3-d3",
+          "type": "drill",
+          "prompt": "A 2 kg ball on a string whirls in a circle of radius 0.5 m at 3 m/s on a smooth table. The string is pulled down through a hole at the center until the radius is 0.25 m. How fast is the ball moving now?",
+          "answer": 6,
+          "unit": "m/s",
+          "shortcut": "$L = mvr$ stays fixed: halving $r$ doubles $v$, to 6 m/s.",
+          "plan": {
+            "find": "The new speed.",
+            "known": [
+              "2 kg at 3 m/s, radius 0.5 m",
+              "Pulled in to 0.25 m",
+              "The string pulls toward the hole"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ang-mom",
+                "use": true,
+                "why": "For a particle, $L = mvr_\\perp$."
+              },
+              {
+                "eq": "eq-torque",
+                "use": true,
+                "why": "The string pulls straight at the hole, so $\\theta = 0$ and its torque about the hole is zero."
+              },
+              {
+                "eq": "eq-momentum-cons",
+                "use": false,
+                "why": "The string's pull changes the linear momentum all the time."
+              }
+            ],
+            "strategy": [
+              "Zero torque about the hole, so $mvr$ is fixed.",
+              "$v_2 = 3 \\times \\dfrac{0.5}{0.25} = 6$ m/s."
+            ]
+          }
+        },
+        {
+          "id": "m05-l3-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "r \\to 0",
+          "prompt": "Two masses on a turntable are pulled all the way to the axle, r → 0. The turntable itself has a small moment of inertia $I_0$. The spin rate approaches...",
+          "choices": [
+            "$L/I_0$",
+            "Infinity",
+            "Zero",
+            "Its starting value"
+          ],
+          "answer": 0,
+          "explanation": "$L/I_0$: large but finite. The masses' share of the moment of inertia vanishes, leaving only the turntable's own.",
+          "equations": [
+            "eq-ang-cons",
+            "eq-inertia"
+          ]
+        },
+        {
+          "id": "m05-l3-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A star the size of the Sun, about 700,000 km across in radius, collapses with no outside torque into a neutron star of radius 10 km. Its spin rate grows by roughly...",
+          "choices": [
+            "5 billion times",
+            "70,000 times",
+            "700 times",
+            "Not at all"
+          ],
+          "answer": 0,
+          "explanation": "$I \\propto MR^2$, so $\\omega \\propto 1/R^2$: the radius shrinks 70,000 times, so the spin grows $(70{,}000)^2 \\approx 5$ billion times. A star turning once a month ends up spinning thousands of times a second. Real pulsars spin up to about 700 times a second.",
+          "equations": [
+            "eq-ang-cons",
+            "eq-inertia"
+          ]
+        },
+        {
+          "id": "m05-l3-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Tap Spin to give the turntable 4 kg·m²/s of angular momentum, then move the masses until it spins at exactly 8 rad/s. Check.",
+          "hint": "Write $I$ for two 1 kg masses at distance $r$, then use $L = I\\omega$.",
+          "sim": {
+            "type": "spinner",
+            "params": {},
+            "controls": [
+              {
+                "type": "slider",
+                "param": "r",
+                "label": "Distance of the masses from the axle",
+                "min": 0.5,
+                "max": 1,
+                "step": 0.25,
+                "unit": "m"
+              },
+              {
+                "type": "button",
+                "action": "spin",
+                "label": "Spin",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "omega",
+            "target": 8,
+            "tol": 0.01,
+            "notReady": "Tap Spin first, and let the masses settle.",
+            "answerText": "masses at 0.5 m"
+          },
+          "explanation": "Each mass is 1 kg, so $I = 2r^2$ and $\\omega = 4/(2r^2)$. For 8 rad/s, $r^2 = 0.25$, so $r = 0.5$ m.",
+          "equations": [
+            "eq-ang-mom",
+            "eq-ang-cons",
+            "eq-inertia"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Rotation's mirror of Newton",
+            "body": [
+              "Every straight-line quantity has a rotational twin: velocity $v$ and spin rate $\\omega$, mass $m$ and moment of inertia $I$, momentum $p = mv$ and $L = I\\omega$, force and torque, $F = dp/dt$ and $\\tau = dL/dt$, kinetic energy $p^2/2m$ and $L^2/2I$. Learn one column and you have the other.",
+              "For a fixed axis and a fixed $I$, $\\tau = dL/dt$ becomes $\\tau = I\\alpha$, where $\\alpha = d\\omega/dt$ is the angular acceleration: the rotational $F = ma$."
+            ]
+          },
+          {
+            "title": "Symmetry again",
+            "body": [
+              "Momentum is conserved because the laws are the same everywhere. Angular momentum is conserved because they are the same in every direction: rotate an isolated system and nothing about its physics changes. This is the second case of Noether's theorem, proved in Module 12.",
+              "A falling cat seems to break the rule by turning over with zero angular momentum. It does not: it twists its front and back halves in opposite directions, tucking one and spreading the other, so the total stays zero while its orientation changes. Shape changes can turn a body, but they cannot make it keep spinning."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 11.2 and 11.3: Angular Momentum; Conservation of Angular Momentum",
+            "why": "L = r × p, torque as dL/dt and the spinning skater.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 18: Rotation in Two Dimensions",
+            "why": "Torque, angular momentum and their conservation, from the ground up.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_18.html"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 7: Angular Momentum and Fixed Axis Rotation",
+            "why": "The rotational twins of Newton's laws with careful problems."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m05-l4",
+      "title": "Gravitation and orbits: Kepler from Newton",
+      "summary": "Circular orbits, Kepler's equal areas from angular momentum, and the period law",
+      "minutes": 5,
+      "hook": {
+        "image": "The Moon is falling toward the Earth right now, and has been for four billion years. It moves sideways so fast that by the time it has fallen a little, the Earth has curved away beneath it.",
+        "wonder": "Newton saw that the pull that drops an apple also holds the Moon, and from that one idea he drew out all three of Kepler's laws of the planets, rules that had taken decades of naked-eye astronomy to find.",
+        "relational": "An orbit is a relation between two bodies: each circles their shared center of mass. The Earth wobbles around a point inside itself as the Moon goes around."
+      },
+      "steps": [
+        {
+          "id": "m05-l4-i1",
+          "type": "intuition",
+          "title": "Throw it sideways",
+          "doing": "Set the launch speed and tap Launch. Try 4, then slower and faster. Turn on Equal areas and launch an ellipse.",
+          "sim": {
+            "type": "orbit",
+            "params": {
+              "v0": 4
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "v0",
+                "label": "Launch speed",
+                "min": 1,
+                "max": 6,
+                "step": 0.5
+              },
+              {
+                "type": "toggle",
+                "param": "showAreas",
+                "label": "Equal areas"
+              },
+              {
+                "type": "button",
+                "action": "launch",
+                "label": "Launch",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "At exactly 4 the satellite circles at a steady speed: gravity bends its path just enough. Slower launches fall into an ellipse inside the starting circle, and below about 3 it hits the planet. Faster ones swing out into a longer ellipse, and from about 5.7 up it never comes back. With the wedges on, every colored slice takes the same time and has the same area: short and wide close in, long and thin far out."
+          },
+          "what": "For a circle, gravity supplies the centripetal pull: $GMm/r^2 = mv^2/r$, so $v = \\sqrt{GM/r}$. Gravity always points at the planet, so it has no torque about it, and the satellite's angular momentum stays fixed. Drawn as geometry, that is Kepler's second law: the line to the planet sweeps equal areas in equal times.",
+          "measures": "Orbital speed in m/s; area swept per second in m²/s.",
+          "why": "Orbits are where rotation, energy and gravity meet. The same rules explain satellites, planets, binary stars and galaxies, and they were the first proof that the sky and the ground obey one physics.",
+          "everyday": "GPS satellites circle about 20,000 km up, where the circular speed is near 4 km/s and one lap takes 12 hours, so each passes over the same ground track twice a day.",
+          "equation": "v = \\sqrt{\\frac{GM}{r}}, \\qquad \\frac{dA}{dt} = \\frac{L}{2m}",
+          "names": [
+            {
+              "term": "orbit",
+              "plain": "falling while moving sideways fast enough to keep missing"
+            },
+            {
+              "term": "ellipse",
+              "plain": "a stretched circle; the planet sits at one of its two foci"
+            },
+            {
+              "term": "period",
+              "plain": "the time for one full orbit"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Launch with almost no sideways speed, v → 0. What path does it take?",
+              "answer": "Straight down into the planet: a squashed ellipse with nothing to keep it missing."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Launch at √2 times the circular speed. What happens?",
+              "answer": "It escapes. Twice the kinetic energy of the circular orbit is just enough to climb out of the well: the escape speed of Module 03."
+            }
+          ]
+        },
+        {
+          "id": "m05-l4-d1",
+          "type": "drill",
+          "prompt": "In the simulation GM = 64, in its own units. What is the circular orbit speed at r = 16?",
+          "answer": 2,
+          "shortcut": "$\\sqrt{64/16} = \\sqrt{4} = 2$.",
+          "plan": {
+            "find": "The circular orbit speed.",
+            "known": [
+              "GM = 64",
+              "r = 16"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton-gravity",
+                "use": true,
+                "why": "The pull of the planet."
+              },
+              {
+                "eq": "eq-centripetal",
+                "use": true,
+                "why": "The pull a circle needs."
+              },
+              {
+                "eq": "eq-escape",
+                "use": false,
+                "why": "That is the speed to leave for good, √2 times larger."
+              }
+            ],
+            "strategy": [
+              "Set $GMm/r^2 = mv^2/r$.",
+              "$v^2 = GM/r = 4$."
+            ],
+            "derive": {
+              "prompt": "For a circular orbit, gravity is the centripetal pull: $\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$. What is $v$?",
+              "choices": [
+                "$\\sqrt{GM/r}$",
+                "$\\sqrt{2GM/r}$",
+                "$GM/r$",
+                "$\\sqrt{GMr}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\frac{GMm}{r^2} = \\frac{mv^2}{r}",
+                "v^2 = \\frac{GM}{r}",
+                "v = \\sqrt{\\frac{GM}{r}}"
+              ],
+              "result": "v = \\sqrt{\\frac{GM}{r}}",
+              "explanation": "The satellite's own mass cancels: a feather and a space station circle at the same speed. Farther out is slower."
+            }
+          }
+        },
+        {
+          "id": "m05-l4-d2",
+          "type": "drill",
+          "prompt": "A comet passes closest to the Sun at 0.5 AU, moving at 60 km/s. At its farthest point, 15 AU out, how fast is it moving, in km/s?",
+          "answer": 2,
+          "unit": "km/s",
+          "shortcut": "$v_1 r_1 = v_2 r_2$: $60 \\times 0.5 = v \\times 15$, so $v = 2$ km/s.",
+          "plan": {
+            "find": "The speed at the far point.",
+            "known": [
+              "Near point 0.5 AU at 60 km/s",
+              "Far point 15 AU",
+              "At both points the velocity is at right angles to the line to the Sun"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ang-mom",
+                "use": true,
+                "why": "For a particle, $L = mvr_\\perp$."
+              },
+              {
+                "eq": "eq-torque",
+                "use": true,
+                "why": "Gravity points at the Sun, so its torque about the Sun is zero and L is fixed."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": "alt",
+                "why": "Energy also works but needs the Sun's GM; angular momentum is quicker."
+              },
+              {
+                "eq": "eq-circ-orbit",
+                "use": false,
+                "why": "The comet is not on a circle."
+              }
+            ],
+            "strategy": [
+              "$L$ is fixed: $mv_1r_1 = mv_2r_2$.",
+              "$v_2 = 60 \\times 0.5/15$."
+            ],
+            "derive": {
+              "prompt": "In a short time $dt$ the line to the Sun sweeps a thin triangle with base $v\\,dt$ and height $r_\\perp$. How fast does it sweep area?",
+              "choices": [
+                "$\\dfrac{dA}{dt} = \\tfrac{1}{2}vr_\\perp = \\dfrac{L}{2m}$",
+                "$\\dfrac{dA}{dt} = vr_\\perp = \\dfrac{L}{m}$",
+                "$\\dfrac{dA}{dt} = \\tfrac{1}{2}v^2$",
+                "$\\dfrac{dA}{dt} = \\pi r^2$"
+              ],
+              "answer": 0,
+              "steps": [
+                "dA = \\tfrac{1}{2}\\,r_\\perp\\,(v\\,dt)",
+                "\\frac{dA}{dt} = \\tfrac{1}{2}vr_\\perp = \\frac{L}{2m}",
+                "L \\text{ fixed} \\;\\Rightarrow\\; \\text{equal areas in equal times}"
+              ],
+              "result": "\\frac{dA}{dt} = \\frac{L}{2m}",
+              "explanation": "Kepler's second law is angular momentum conservation drawn as geometry. It holds for any pull aimed at the center, not only gravity; Newton proved it in the Principia with triangles."
+            }
+          }
+        },
+        {
+          "id": "m05-l4-d3",
+          "type": "drill",
+          "prompt": "A satellite circles a planet at radius r with a period of 2 hours. Another circles the same planet at radius 4r. What is its period, in hours?",
+          "answer": 16,
+          "unit": "h",
+          "shortcut": "$T \\propto r^{3/2}$, and $4^{3/2} = 8$, so $2 \\times 8 = 16$ hours.",
+          "plan": {
+            "find": "The period of the outer orbit.",
+            "known": [
+              "Inner: radius r, period 2 h",
+              "Outer: radius 4r"
+            ],
+            "pick": [
+              {
+                "eq": "eq-circ-orbit",
+                "use": true,
+                "why": "Speed at each radius."
+              },
+              {
+                "eq": "eq-period",
+                "use": true,
+                "why": "One lap: $T = 2\\pi r/v$."
+              },
+              {
+                "eq": "eq-escape",
+                "use": false,
+                "why": "Nothing escapes."
+              }
+            ],
+            "strategy": [
+              "$T = 2\\pi r/v = 2\\pi r^{3/2}/\\sqrt{GM}$.",
+              "Four times the radius: $4^{3/2} = 8$ times the period."
+            ],
+            "derive": {
+              "prompt": "Combine $T = 2\\pi r/v$ with $v = \\sqrt{GM/r}$. What is $T^2$?",
+              "choices": [
+                "$\\dfrac{4\\pi^2}{GM}\\,r^3$",
+                "$\\dfrac{4\\pi^2}{GM}\\,r^2$",
+                "$\\dfrac{2\\pi}{GM}\\,r^3$",
+                "$4\\pi^2 GM\\,r^3$"
+              ],
+              "answer": 0,
+              "steps": [
+                "T = \\frac{2\\pi r}{v} = 2\\pi r\\sqrt{\\frac{r}{GM}}",
+                "T^2 = \\frac{4\\pi^2}{GM}\\,r^3"
+              ],
+              "result": "T^2 = \\frac{4\\pi^2}{GM}\\,r^3",
+              "explanation": "Kepler's third law. For an ellipse, $r$ becomes the semi-major axis $a$, half the longest width. Time any moon and measure its distance, and you have weighed its planet."
+            }
+          }
+        },
+        {
+          "id": "m05-l4-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "v \\to \\sqrt{2}\\,v_{\\text{circ}}",
+          "prompt": "A satellite is launched sideways faster and faster, approaching √2 times the circular speed. Its ellipse...",
+          "choices": [
+            "Stretches without limit and stops closing",
+            "Shrinks to a smaller circle",
+            "Stays the same size",
+            "Falls into the planet"
+          ],
+          "answer": 0,
+          "explanation": "Stretches without limit, and at $\\sqrt{2}\\,v_{\\text{circ}}$ it never closes. The far point recedes to infinity: that speed is the escape speed $\\sqrt{2GM/r}$ from Module 03.",
+          "equations": [
+            "eq-circ-orbit",
+            "eq-escape"
+          ]
+        },
+        {
+          "id": "m05-l4-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A planet orbits a star of four times the Sun's mass, at the Earth's distance. Its year is...",
+          "choices": [
+            "Half as long",
+            "Four times as long",
+            "A quarter as long",
+            "The same"
+          ],
+          "answer": 0,
+          "explanation": "Half as long. $T^2 \\propto 1/M$ at a fixed distance, so four times the mass gives half the period.",
+          "equations": [
+            "eq-kepler3"
+          ]
+        },
+        {
+          "id": "m05-l4-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Find a circular orbit that takes exactly 8 times as long as the circle at r = 4. Set the start radius and the speed, Launch, then Check.",
+          "hint": "Which radius ratio, raised to the 3/2 power, gives 8? Then find the circular speed there.",
+          "sim": {
+            "type": "orbit",
+            "params": {
+              "v0": 4,
+              "r0": 4
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "r0",
+                "label": "Start radius",
+                "min": 4,
+                "max": 16,
+                "step": 4
+              },
+              {
+                "type": "slider",
+                "param": "v0",
+                "label": "Launch speed",
+                "min": 1,
+                "max": 6,
+                "step": 0.5
+              },
+              {
+                "type": "button",
+                "action": "launch",
+                "label": "Launch",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "periodRatio",
+            "target": 8,
+            "tol": 0.05,
+            "notReady": "Launch a circular orbit first. If the path is not a circle, adjust the speed.",
+            "answerText": "radius 16 at speed 2"
+          },
+          "explanation": "$T \\propto r^{3/2}$, so 8 times the period needs 4 times the radius: $r = 16$. The circular speed there is $\\sqrt{64/16} = 2$.",
+          "equations": [
+            "eq-kepler3",
+            "eq-circ-orbit"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Newton's triangles",
+            "body": [
+              "In the Principia, Newton proved the equal-area law with nothing but triangles. In each short time the body moves along a straight side, then gets a kick toward the center. The kick does not change the area swept, because triangles on the same base between the same parallels are equal. Shrink the time steps and the polygon becomes the orbit.",
+              "He then showed that an inverse-square pull gives exactly Kepler's ellipses, with the Sun at one focus, and that the energy $E = -GMm/2a$ fixes the long axis $a$ whatever the shape."
+            ]
+          },
+          {
+            "title": "Weighing the sky",
+            "body": [
+              "Kepler's third law, $T^2 = 4\\pi^2 a^3/GM$, turns timing into weighing. The Moon's month and distance give the Earth's mass; the Earth's year gives the Sun's. Stars orbiting the center of our galaxy give about four million Suns packed into a region smaller than the solar system: a black hole.",
+              "The same method applied to stars far out in galaxies gives more mass than we can see, one of the main clues to dark matter, a Phase 5 frontier."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 13.4 and 13.5: Satellite Orbits and Energy; Kepler's Laws of Planetary Motion",
+            "why": "Circular speeds, the energy of orbits and all three of Kepler's laws.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 7: The Theory of Gravitation",
+            "why": "Feynman tells the story from Kepler to Newton and beyond.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_07.html"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 7: Central Forces",
+            "why": "The orbit equation and effective potentials, for a deeper treatment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m05-l5",
+      "title": "Precession and gyroscopes",
+      "summary": "Why a spinning wheel does not fall, and how torque turns angular momentum sideways",
+      "minutes": 5,
+      "hook": {
+        "image": "Hang a spinning bicycle wheel by one end of its axle and, instead of flopping down, it calmly swings around in a level circle. The Earth does the same thing, slowly: its axis traces a circle in the sky every 26,000 years.",
+        "wonder": "Gravity pulls the wheel down, yet it moves sideways. A torque does not shove angular momentum the way a force shoves a ball; it adds a small arrow to it, and here that arrow points across.",
+        "relational": "The wheel's angular momentum is measured about the pivot, and so is the torque from gravity. Change the pivot and the bookkeeping changes, but the motion does not."
+      },
+      "steps": [
+        {
+          "id": "m05-l5-i1",
+          "type": "intuition",
+          "title": "The wheel that will not fall",
+          "doing": "Watch the wheel swing around the post. Change the spin rate and the distance from the post. Then set the spin to zero.",
+          "sim": {
+            "type": "gyro",
+            "params": {},
+            "controls": [
+              {
+                "type": "slider",
+                "param": "spin",
+                "label": "Spin rate",
+                "min": 0,
+                "max": 40,
+                "step": 10,
+                "unit": "rad/s"
+              },
+              {
+                "type": "slider",
+                "param": "d",
+                "label": "Distance from the post",
+                "min": 0.1,
+                "max": 0.4,
+                "step": 0.1,
+                "unit": "m"
+              },
+              {
+                "type": "toggle",
+                "param": "showInset",
+                "label": "View from above"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Spinning, the wheel does not fall; its axle swings around the post. The view from above shows why: the torque arrow sits at the tip of L, at right angles to it, so it turns L without making it longer. Faster spin means a longer L and a slower swing. A longer axle means more torque and a faster swing. With no spin there is no L to turn, and the wheel simply falls."
+          },
+          "what": "Torque is the rate of change of angular momentum, $\\tau = dL/dt$. Here gravity's torque is level and at right angles to $L$, so in a time $dt$ it adds $\\tau\\,dt$ sideways. That turns $L$ through an angle $\\tau\\,dt/L$ without changing its length, so the axle swings around at the precession rate $\\Omega = \\tau/L$.",
+          "measures": "Precession rate in radians per second; torque in N·m; angular momentum in kg·m²/s.",
+          "why": "Precession is torque acting on angular momentum that already exists. It keeps spinning tops up, points telescopes and spacecraft, and slowly moves the north star.",
+          "everyday": "A rolling coin leans and curves instead of falling over: gravity's torque swings its spin sideways. A bicycle's spinning front wheel does the same in part, turning into a lean.",
+          "equation": "\\Omega = \\frac{\\tau}{L} = \\frac{mgd}{I\\omega}",
+          "names": [
+            {
+              "term": "precession",
+              "plain": "the slow swing of a spin axis around a fixed direction"
+            },
+            {
+              "term": "gyroscope",
+              "plain": "a fast spinner whose axis resists changes of direction"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Turn the spin rate toward zero. What happens to the predicted precession rate, and does the formula still describe the wheel?",
+              "answer": "$\\Omega = \\tau/L$ grows without limit, a sign that the formula has stopped applying. It assumes a fast spin; with no spin the wheel just falls."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the spin rate. How does the precession rate change?",
+              "answer": "It halves: L doubles while the torque stays the same."
+            }
+          ]
+        },
+        {
+          "id": "m05-l5-d1",
+          "type": "drill",
+          "prompt": "A wheel with I = 0.2 kg·m² spins at 20 rad/s on an axle resting on a post. The torque from gravity about the post is 4 N·m. What is the precession rate, in rad/s?",
+          "answer": 1,
+          "unit": "rad/s",
+          "shortcut": "$L = 0.2 \\times 20 = 4$, so $\\Omega = 4/4 = 1$ rad/s.",
+          "plan": {
+            "find": "The precession rate.",
+            "known": [
+              "I = 0.2 kg·m²",
+              "ω = 20 rad/s",
+              "τ = 4 N·m, level and at right angles to L"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ang-mom",
+                "use": true,
+                "why": "The spin's $L = I\\omega$."
+              },
+              {
+                "eq": "eq-torque-dl",
+                "use": true,
+                "why": "Torque gives the change of L each second."
+              },
+              {
+                "eq": "eq-swing",
+                "use": true,
+                "why": "A sideways change turns L by the change over its length."
+              },
+              {
+                "eq": "eq-ang-cons",
+                "use": false,
+                "why": "There is an outside torque, so L changes, in direction."
+              }
+            ],
+            "strategy": [
+              "$L = 4$ kg·m²/s.",
+              "$\\Omega = \\tau/L = 1$ rad/s."
+            ],
+            "derive": {
+              "prompt": "In time $dt$ the torque adds $\\tau\\,dt$ to $\\vec L$, at right angles to it. Through what angle does $\\vec L$ turn, and so how fast?",
+              "choices": [
+                "$d\\varphi = \\dfrac{\\tau\\,dt}{L}$, so $\\Omega = \\dfrac{\\tau}{L}$",
+                "$d\\varphi = \\tau L\\,dt$, so $\\Omega = \\tau L$",
+                "$d\\varphi = \\dfrac{L\\,dt}{\\tau}$, so $\\Omega = \\dfrac{L}{\\tau}$",
+                "$\\vec L$ does not turn; it grows"
+              ],
+              "answer": 0,
+              "steps": [
+                "|d\\vec L| = \\tau\\,dt, \\text{ at right angles to } \\vec L",
+                "d\\varphi = \\frac{|d\\vec L|}{L} = \\frac{\\tau\\,dt}{L}",
+                "\\Omega = \\frac{d\\varphi}{dt} = \\frac{\\tau}{L} = \\frac{mgd}{I\\omega}"
+              ],
+              "result": "\\Omega = \\frac{\\tau}{L}",
+              "explanation": "A small sideways change turns an arrow without lengthening it, just as a sideways force turns a velocity in circular motion. Here the arrow is the angular momentum."
+            }
+          }
+        },
+        {
+          "id": "m05-l5-d2",
+          "type": "drill",
+          "prompt": "A 2 kg wheel with I = 0.2 kg·m² sits 0.3 m from the post on a level axle. How fast must it spin, in rad/s, to precess at 1 rad/s?",
+          "answer": 30,
+          "unit": "rad/s",
+          "shortcut": "$\\tau = 2 \\times 10 \\times 0.3 = 6$ N·m, so $L = \\tau/\\Omega = 6$ and $\\omega = 6/0.2 = 30$ rad/s.",
+          "plan": {
+            "find": "The spin rate needed.",
+            "known": [
+              "m = 2 kg, I = 0.2 kg·m²",
+              "d = 0.3 m",
+              "Ω = 1 rad/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-torque",
+                "use": true,
+                "why": "Gravity's torque about the post, $mgd$, since the axle is level."
+              },
+              {
+                "eq": "eq-precession",
+                "use": true,
+                "why": "$\\Omega = \\tau/L$."
+              },
+              {
+                "eq": "eq-ang-mom",
+                "use": true,
+                "why": "$L = I\\omega$."
+              },
+              {
+                "eq": "eq-rot-ke",
+                "use": false,
+                "why": "Energy does not set the precession rate."
+              }
+            ],
+            "strategy": [
+              "$\\tau = 6$ N·m, so $L = 6$ kg·m²/s.",
+              "$\\omega = L/I = 30$ rad/s."
+            ]
+          }
+        },
+        {
+          "id": "m05-l5-c1",
+          "type": "puzzle",
+          "kind": "concept",
+          "prompt": "Why does the Earth's spin axis precess, once every 26,000 years?",
+          "choices": [
+            "The Sun and Moon pull on its equatorial bulge: a torque on a spinning body",
+            "Its orbit is an ellipse",
+            "The Earth is slowly losing spin",
+            "Its magnetic field drifts"
+          ],
+          "answer": 0,
+          "explanation": "The Earth bulges at the equator, and the Sun and Moon pull harder on the near side of the bulge, trying to tip the axis upright. Acting on the spinning Earth, that torque swings the axis around instead. In about 12,000 years the north pole will point near the bright star Vega.",
+          "equations": [
+            "eq-precession"
+          ]
+        },
+        {
+          "id": "m05-l5-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\omega \\to \\infty",
+          "prompt": "Spin the wheel faster and faster, ω → ∞. The precession rate...",
+          "choices": [
+            "Goes to zero: the axle stays put",
+            "Grows without limit",
+            "Stays the same",
+            "Reverses"
+          ],
+          "answer": 0,
+          "explanation": "Goes to zero: $\\Omega = \\tau/I\\omega$. A very fast gyroscope barely responds to torques, which is why aircraft and spacecraft use them to hold a direction.",
+          "equations": [
+            "eq-precession"
+          ]
+        },
+        {
+          "id": "m05-l5-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Move the wheel twice as far from the post, at the same spin. The precession rate...",
+          "choices": [
+            "Doubles",
+            "Halves",
+            "Quadruples",
+            "Stays the same"
+          ],
+          "answer": 0,
+          "explanation": "Doubles: the torque $mgd$ doubles while $L$ stays the same.",
+          "equations": [
+            "eq-precession",
+            "eq-torque"
+          ]
+        },
+        {
+          "id": "m05-l5-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Make the wheel swing around the post at exactly 0.5 rad/s. The wheel has m = 2 kg and I = 0.2 kg·m². Set the spin and the distance, then Check.",
+          "hint": "Write $\\Omega = mgd/(I\\omega)$ with the numbers in, then look for a pair that works.",
+          "sim": {
+            "type": "gyro",
+            "params": {
+              "spin": 10,
+              "d": 0.3,
+              "showInset": true
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "spin",
+                "label": "Spin rate",
+                "min": 0,
+                "max": 40,
+                "step": 10,
+                "unit": "rad/s"
+              },
+              {
+                "type": "slider",
+                "param": "d",
+                "label": "Distance from the post",
+                "min": 0.1,
+                "max": 0.4,
+                "step": 0.1,
+                "unit": "m"
+              }
+            ]
+          },
+          "goal": {
+            "key": "Omega",
+            "target": 0.5,
+            "tol": 0.01,
+            "notReady": "Give the wheel some spin first.",
+            "answerText": "20 rad/s at 0.1 m, or 40 rad/s at 0.2 m"
+          },
+          "explanation": "$\\Omega = mgd/I\\omega = 20d/(0.2\\,\\omega) = 100\\,d/\\omega$. For 0.5 you need $d/\\omega = 1/200$: 0.1 m at 20 rad/s, or 0.2 m at 40 rad/s.",
+          "equations": [
+            "eq-precession"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why it does not fall",
+            "body": [
+              "It seems like magic that a torque pulling down makes the wheel move sideways. Think of $\\vec L$ as an arrow that can only change by having $\\tau\\,dt$ added at its tip. Gravity's torque is level, so it can only swing the arrow around in a level circle. The wheel does sag slightly when first released, which starts the swing, then bobs in a small nodding motion called nutation.",
+              "The same picture explains circular motion: a force always at right angles to the velocity turns it without speeding it up. Precession is circular motion of the angular momentum arrow."
+            ]
+          },
+          {
+            "title": "Gyroscopes at work",
+            "body": [
+              "A gyroscope spinning fast in frictionless mounts keeps pointing the same way in space, whatever its housing does. Aircraft instruments and the Hubble telescope's pointing system rely on this, and the motion sensors in a phone are tiny vibrating cousins.",
+              "The Earth's precession shifts the seasons against the stars: the dates in old star charts have drifted by about a month in the two thousand years since they were set down."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 11.4: Precession of a Gyroscope",
+            "why": "The precession rate from τ = dL/dt, with the Earth's axis as an example.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/11-4-precession-of-a-gyroscope"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 20: Rotation in Space",
+            "why": "Feynman's treatment of the gyroscope and why it seems to defy gravity.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_20.html"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 8: Rigid Body Motion",
+            "why": "Gyroscopes and nutation, worked carefully."
+          }
+        ]
+      }
+    }
+  ],
+  "exam": {
+    "passMark": 0.8,
+    "minutes": 16,
+    "questions": [
+      {
+        "id": "m05-x1",
+        "type": "drill",
+        "prompt": "A nut needs 60 N·m to loosen, and you can push with 200 N at right angles to the wrench. What is the shortest wrench that works, in meters?",
+        "answer": 0.3,
+        "unit": "m",
+        "shortcut": "$r = \\tau/F = 60/200 = 0.3$ m.",
+        "plan": {
+          "find": "The shortest arm.",
+          "known": [
+            "Need 60 N·m",
+            "Push 200 N at right angles"
+          ],
+          "pick": [
+            {
+              "eq": "eq-torque",
+              "use": true,
+              "why": "At right angles, $\\tau = rF$."
+            },
+            {
+              "eq": "eq-cross",
+              "use": "alt",
+              "why": "The same size: $rF\\sin 90°$."
+            },
+            {
+              "eq": "eq-work",
+              "use": false,
+              "why": "The nut has not moved yet; torque, not work, decides whether it turns."
+            }
+          ],
+          "strategy": [
+            "$\\tau = rF$.",
+            "$r = 60/200$."
+          ]
+        }
+      },
+      {
+        "id": "m05-x2",
+        "type": "drill",
+        "prompt": "A hoop rolls from rest down a ramp 1.6 m high. How fast is it moving at the bottom?",
+        "answer": 4,
+        "unit": "m/s",
+        "shortcut": "For a hoop $v^2 = gh = 16$, so $v = 4$ m/s.",
+        "plan": {
+          "find": "The speed at the bottom.",
+          "known": [
+            "Hoop: I = mR²",
+            "Drop 1.6 m",
+            "Rolls without slipping"
+          ],
+          "pick": [
+            {
+              "eq": "eq-roll-speed",
+              "use": true,
+              "why": "With c = 1 for a hoop."
+            },
+            {
+              "eq": "eq-energy-cons",
+              "use": "alt",
+              "why": "Write out the moving and spinning energies directly."
+            },
+            {
+              "eq": "eq-drop-speed",
+              "use": false,
+              "why": "Ignores the spin; it would give 5.7 m/s."
+            }
+          ],
+          "strategy": [
+            "$c = 1$: $v^2 = 2gh/2 = gh$.",
+            "$v = \\sqrt{16} = 4$ m/s."
+          ],
+          "derive": {
+            "prompt": "For a hoop $I = mR^2$. With $\\omega = v/R$, energy gives $mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2$. What is $v$?",
+            "choices": [
+              "$\\sqrt{gh}$",
+              "$\\sqrt{2gh}$",
+              "$\\sqrt{gh/2}$",
+              "$2\\sqrt{gh}$"
+            ],
+            "answer": 0,
+            "steps": [
+              "\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}mR^2\\,\\frac{v^2}{R^2} = \\tfrac{1}{2}mv^2",
+              "mgh = mv^2",
+              "v = \\sqrt{gh}"
+            ],
+            "result": "v = \\sqrt{gh}",
+            "explanation": "A hoop puts half its energy into spin, so it reaches the bottom √2 times slower than a sliding block."
+          }
+        }
+      },
+      {
+        "id": "m05-x3",
+        "type": "drill",
+        "prompt": "A merry-go-round with I = 200 kg·m² spins at 2 rad/s. A 50 kg child steps on at the rim, 2 m from the center. What is the new spin rate, in rad/s?",
+        "answer": 1,
+        "unit": "rad/s",
+        "shortcut": "The child adds $50 \\times 2^2 = 200$ kg·m², doubling $I$, so the spin halves to 1 rad/s.",
+        "plan": {
+          "find": "The new spin rate.",
+          "known": [
+            "I = 200 kg·m² at 2 rad/s",
+            "Child 50 kg at 2 m"
+          ],
+          "pick": [
+            {
+              "eq": "eq-ang-cons",
+              "use": true,
+              "why": "No outside torque about the axle."
+            },
+            {
+              "eq": "eq-inertia",
+              "use": true,
+              "why": "The child adds $mr^2 = 200$ kg·m²."
+            },
+            {
+              "eq": "eq-momentum-cons",
+              "use": false,
+              "why": "Linear momentum is not the conserved quantity for a spin."
+            }
+          ],
+          "strategy": [
+            "$L = 200 \\times 2 = 400$.",
+            "$I_2 = 400$, so $\\omega_2 = 1$ rad/s."
+          ]
+        }
+      },
+      {
+        "id": "m05-x4",
+        "type": "drill",
+        "prompt": "A satellite circles a planet 8,000 km from its center at 7 km/s. How fast would it move on a circle 32,000 km from the center, in km/s?",
+        "answer": 3.5,
+        "unit": "km/s",
+        "shortcut": "$v \\propto 1/\\sqrt{r}$: four times the radius gives half the speed, 3.5 km/s.",
+        "plan": {
+          "find": "The new circular speed.",
+          "known": [
+            "8,000 km at 7 km/s",
+            "New radius 32,000 km"
+          ],
+          "pick": [
+            {
+              "eq": "eq-circ-orbit",
+              "use": true,
+              "why": "$v = \\sqrt{GM/r}$."
+            },
+            {
+              "eq": "eq-kepler3",
+              "use": "alt",
+              "why": "The period grows 8 times while the circumference grows 4 times."
+            },
+            {
+              "eq": "eq-escape",
+              "use": false,
+              "why": "Nothing is escaping."
+            }
+          ],
+          "strategy": [
+            "Radius ratio 4, so speed ratio $1/\\sqrt{4} = \\tfrac{1}{2}$.",
+            "$7/2 = 3.5$ km/s."
+          ]
+        }
+      },
+      {
+        "id": "m05-x5",
+        "type": "puzzle",
+        "kind": "limiting-case",
+        "limit": "\\omega \\to 0",
+        "prompt": "A spinning top slows down because of friction, ω → 0. Its precession...",
+        "choices": [
+          "Speeds up, until the top falls",
+          "Slows down to a stop",
+          "Stays the same",
+          "Reverses direction"
+        ],
+        "answer": 0,
+        "explanation": "Speeds up, since $\\Omega = \\tau/I\\omega$, until the fast-spin picture fails and the top wobbles and falls. Watch a dying top: its slow sweep turns into a fast wobble just before it topples.",
+        "equations": [
+          "eq-precession"
+        ]
+      },
+      {
+        "id": "m05-x6",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "Planet A orbits a star at 1 AU in one year. Planet B orbits the same star at 9 AU. How long is its year?",
+        "choices": [
+          "27 years",
+          "9 years",
+          "81 years",
+          "3 years"
+        ],
+        "answer": 0,
+        "explanation": "$T \\propto a^{3/2}$, and $9^{3/2} = 27$: 27 years.",
+        "equations": [
+          "eq-kepler3"
+        ]
+      },
+      {
+        "id": "m05-x7",
+        "type": "drill",
+        "prompt": "A gyroscope with I = 0.01 kg·m² spins at 200 rad/s, and gravity gives it a torque of 1 N·m about its pivot. How many seconds does one full precession lap take? Use π ≈ 3.",
+        "answer": 12,
+        "unit": "s",
+        "tolerance": 0.6,
+        "shortcut": "$L = 2$, $\\Omega = 1/2$ rad/s, so one lap takes $2\\pi/0.5 = 4\\pi \\approx 12$ s.",
+        "plan": {
+          "find": "The time for one lap.",
+          "known": [
+            "I = 0.01 kg·m², ω = 200 rad/s",
+            "τ = 1 N·m"
+          ],
+          "pick": [
+            {
+              "eq": "eq-ang-mom",
+              "use": true,
+              "why": "$L = I\\omega = 2$."
+            },
+            {
+              "eq": "eq-precession",
+              "use": true,
+              "why": "$\\Omega = \\tau/L$."
+            },
+            {
+              "eq": "eq-period",
+              "use": "alt",
+              "why": "A full turn at rate $\\Omega$ takes $2\\pi/\\Omega$."
+            },
+            {
+              "eq": "eq-ang-cons",
+              "use": false,
+              "why": "The torque changes L, in direction."
+            }
+          ],
+          "strategy": [
+            "$\\Omega = 1/2$ rad/s.",
+            "$T = 2\\pi/\\Omega = 4\\pi$."
+          ],
+          "derive": {
+            "prompt": "With $\\Omega = \\tau/L$, what is the time for one full lap?",
+            "choices": [
+              "$\\dfrac{2\\pi L}{\\tau}$",
+              "$\\dfrac{2\\pi\\tau}{L}$",
+              "$\\dfrac{L}{\\tau}$",
+              "$2\\pi L\\tau$"
+            ],
+            "answer": 0,
+            "steps": [
+              "\\Omega = \\frac{\\tau}{L}",
+              "T = \\frac{2\\pi}{\\Omega} = \\frac{2\\pi L}{\\tau}"
+            ],
+            "result": "T = \\frac{2\\pi L}{\\tau}",
+            "explanation": "More spin, slower lap: a fast gyroscope holds its direction."
+          }
+        }
+      },
+      {
+        "id": "m05-x8",
+        "type": "drill",
+        "prompt": "A 2 kg solid ball, with $I = \\tfrac{2}{5}mR^2$, rolls without slipping at 5 m/s. What is its total kinetic energy, in joules?",
+        "answer": 35,
+        "unit": "J",
+        "shortcut": "Moving along: $\\tfrac{1}{2}(2)(25) = 25$ J. Spinning: $\\tfrac{2}{5}$ of that, 10 J. Total 35 J.",
+        "plan": {
+          "find": "The total kinetic energy.",
+          "known": [
+            "2 kg solid ball",
+            "5 m/s, rolling without slipping"
+          ],
+          "pick": [
+            {
+              "eq": "eq-ke",
+              "use": true,
+              "why": "Motion of the center: 25 J."
+            },
+            {
+              "eq": "eq-rot-ke",
+              "use": true,
+              "why": "Spin about the center."
+            },
+            {
+              "eq": "eq-roll",
+              "use": true,
+              "why": "$\\omega = v/R$."
+            },
+            {
+              "eq": "eq-momentum",
+              "use": false,
+              "why": "Momentum is not energy."
+            }
+          ],
+          "strategy": [
+            "$\\tfrac{1}{2}mv^2 = 25$ J.",
+            "$\\tfrac{1}{2}\\left(\\tfrac{2}{5}mR^2\\right)(v/R)^2 = \\tfrac{2}{5} \\times 25 = 10$ J."
+          ]
+        }
+      },
+      {
+        "id": "m05-x9",
+        "type": "puzzle",
+        "kind": "concept",
+        "prompt": "Why is the angular momentum of an isolated system conserved?",
+        "choices": [
+          "The laws of physics are the same in every direction",
+          "Energy is conserved",
+          "Momentum is conserved",
+          "Every body has a fixed moment of inertia"
+        ],
+        "answer": 0,
+        "explanation": "Because the laws of physics are the same in every direction: turning the whole system does not change its energy, so its internal forces exert no net torque. This is Noether's theorem for rotations.",
+        "equations": [
+          "eq-ang-cons"
+        ]
+      },
+      {
+        "id": "m05-x10",
+        "type": "drill",
+        "prompt": "A 4 m plank balances on a pivot at its middle. A 20 kg child sits at one end. How far from the pivot, on the other side, must a 40 kg adult sit, in meters?",
+        "answer": 1,
+        "unit": "m",
+        "shortcut": "$20 \\times 2 = 40 \\times d$, so $d = 1$ m.",
+        "plan": {
+          "find": "The balancing distance.",
+          "known": [
+            "Plank 4 m, pivot in the middle",
+            "20 kg at 2 m",
+            "40 kg on the other side"
+          ],
+          "pick": [
+            {
+              "eq": "eq-lever",
+              "use": true,
+              "why": "$m_1d_1 = m_2d_2$."
+            },
+            {
+              "eq": "eq-torque",
+              "use": "alt",
+              "why": "Write out the two torques and set them equal."
+            },
+            {
+              "eq": "eq-ang-cons",
+              "use": false,
+              "why": "Nothing is spinning."
+            }
+          ],
+          "strategy": [
+            "The child is at the end: 2 m out.",
+            "$40\\,d = 40$."
+          ]
+        }
+      }
+    ]
+  }
+}
