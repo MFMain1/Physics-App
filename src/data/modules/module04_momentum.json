@@ -1,0 +1,2310 @@
+{
+  "id": "module04",
+  "number": 4,
+  "phase": "phase1",
+  "title": "Momentum, Collisions & Center of Mass",
+  "subtitle": "Impulse, conservation of momentum, elastic and inelastic collisions, the zero-momentum frame, and collisions in two dimensions",
+  "prerequisites": [
+    "module03"
+  ],
+  "equations": [
+    {
+      "id": "eq-momentum",
+      "lesson": "m04-l1",
+      "name": "Momentum",
+      "tex": "\\vec p = m\\vec v",
+      "meaning": "Mass times velocity: an arrow along the motion. Newton wrote his second law as $\\vec F = d\\vec p/dt$.",
+      "diagram": "momentum"
+    },
+    {
+      "id": "eq-impulse",
+      "lesson": "m04-l1",
+      "name": "Impulse",
+      "tex": "J = \\int F\\,dt = \\Delta p",
+      "meaning": "The area under a force against time graph equals the change in momentum, however brief or violent the force.",
+      "diagram": "impulse",
+      "derivedIn": "m04-l1-d1"
+    },
+    {
+      "id": "eq-momentum-cons",
+      "lesson": "m04-l2",
+      "name": "Conservation of momentum",
+      "tex": "m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'",
+      "meaning": "With no outside push, the total momentum before equals the total after, whatever happens in between.",
+      "diagram": "momentum-cons",
+      "derivedIn": "m04-l2-d1"
+    },
+    {
+      "id": "eq-elastic",
+      "lesson": "m04-l3",
+      "name": "Elastic collision with a target at rest",
+      "tex": "v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1, \\qquad v_2' = \\frac{2m_1}{m_1 + m_2}\\,v_1",
+      "meaning": "Momentum and kinetic energy both conserved. Equal masses swap speeds; a heavy striker sends a light target off at twice its speed.",
+      "diagram": "elastic"
+    },
+    {
+      "id": "eq-inelastic",
+      "lesson": "m04-l3",
+      "name": "Perfectly inelastic collision",
+      "tex": "v' = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}",
+      "meaning": "The bodies stick and share one velocity: the total momentum over the total mass. The most kinetic energy is lost.",
+      "diagram": "inelastic",
+      "derivedIn": "m04-l3-d1"
+    },
+    {
+      "id": "eq-restitution",
+      "lesson": "m04-l3",
+      "name": "Bounciness (coefficient of restitution)",
+      "tex": "e = \\frac{v_2' - v_1'}{v_1 - v_2}",
+      "meaning": "Separation speed over approach speed: 1 for a perfectly elastic collision, 0 when the bodies stick.",
+      "diagram": "restitution"
+    },
+    {
+      "id": "eq-cm",
+      "lesson": "m04-l4",
+      "name": "Center of mass",
+      "tex": "x_{\\text{cm}} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}",
+      "meaning": "The mass-weighted average position: the balance point, nearer the heavier mass.",
+      "diagram": "cm"
+    },
+    {
+      "id": "eq-vcm",
+      "lesson": "m04-l4",
+      "name": "Velocity of the center of mass",
+      "tex": "v_{\\text{cm}} = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2} = \\frac{P}{M}",
+      "meaning": "Total momentum over total mass. No internal force can change it, so it is steady through any collision.",
+      "diagram": "vcm",
+      "derivedIn": "m04-l4-d2"
+    },
+    {
+      "id": "eq-ke-cm",
+      "lesson": "m04-l4",
+      "name": "Kinetic energy split",
+      "tex": "K = \\tfrac{1}{2}Mv_{\\text{cm}}^2 + K_{\\text{cm}}",
+      "meaning": "Motion of the whole plus motion relative to the center of mass. Only $K_{\\text{cm}}$ can be lost in a collision.",
+      "diagram": "ke-split"
+    },
+    {
+      "id": "eq-momentum-2d",
+      "lesson": "m04-l5",
+      "name": "Momentum as a vector",
+      "tex": "\\sum \\vec p_{\\text{before}} = \\sum \\vec p_{\\text{after}}",
+      "meaning": "Conserved in each direction separately: the outgoing momenta add tip to tail to the incoming total.",
+      "diagram": "momentum-2d"
+    },
+    {
+      "id": "eq-right-angle",
+      "lesson": "m04-l5",
+      "name": "Equal masses, elastic, one at rest",
+      "tex": "\\vec v_1' \\cdot \\vec v_2' = 0",
+      "meaning": "The two leave at a right angle, unless the hit is head-on and the first one stops dead.",
+      "diagram": "right-angle",
+      "derivedIn": "m04-l5-d2"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "m04-l1",
+      "title": "Impulse: the area under a force spike",
+      "summary": "Momentum, force as its rate of change, and why soft landings are safe",
+      "minutes": 5,
+      "hook": {
+        "image": "An egg dropped on a pillow survives the same fall that shatters it on a kitchen floor. Pillow and floor must take away exactly the same momentum; the pillow simply takes longer about it. Airbags, bike helmets and bent knees after a jump all work by stretching out that time.",
+        "wonder": "The force on a golf ball during impact rises and falls in less than a thousandth of a second, too fast to see, yet its total effect is fixed by one number you can measure afterward: the change in the ball's momentum.",
+        "relational": "Momentum is mass times velocity, and velocity is always measured relative to some frame. Impulse is what passes between two bodies in contact: whatever momentum one gains, the other loses."
+      },
+      "steps": [
+        {
+          "id": "m04-l1-i1",
+          "type": "intuition",
+          "title": "Same area, different spike",
+          "doing": "Tap Throw and watch the force graph as the ball hits the pad. Make the pad stiffer and throw again. Then turn off the bounce and throw once more.",
+          "sim": {
+            "type": "impulse",
+            "params": {
+              "k": 50
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "k",
+                "label": "Pad stiffness",
+                "min": 50,
+                "max": 800,
+                "step": 150,
+                "unit": "N/m"
+              },
+              {
+                "type": "toggle",
+                "param": "bounce",
+                "label": "Bounce"
+              },
+              {
+                "type": "button",
+                "action": "throw",
+                "label": "Throw",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "A soft pad gives a long, low hump of force; a stiff pad gives a short, tall spike. The shaded areas come out equal, and so does the change in the ball's momentum. With the bounce off, the ball stops dead and the area is half as big, because reversing the ball takes twice the momentum change of stopping it."
+          },
+          "what": "Momentum is mass times velocity, $\\vec p = m\\vec v$. Newton's second law says force is the rate of change of momentum, $\\vec F = d\\vec p/dt$, so the area under a force against time graph, the impulse $J = \\int F\\,dt$, equals the change in momentum.",
+          "measures": "Momentum in kilogram meters per second. Impulse in newton seconds, the same unit.",
+          "why": "In a collision the force is complicated and brief, but its area is fixed by the momentum change. Spread the same area over a longer time and the peak force drops. That is the design principle of every safety device.",
+          "everyday": "A car's crumple zone stretches a crash from a few hundredths of a second to about a tenth. The momentum change is the same, so the average force on the passengers drops several times.",
+          "equation": "\\vec p = m\\vec v, \\qquad J = \\int F\\,dt = \\Delta p",
+          "names": [
+            {
+              "term": "momentum",
+              "plain": "mass times velocity, an arrow"
+            },
+            {
+              "term": "impulse",
+              "plain": "force multiplied by the time it acts: the area under the force spike"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Make the pad infinitely stiff. What happens to the contact time and the peak force?",
+              "answer": "The time shrinks toward zero and the peak force grows without limit, while the area stays fixed. That is why a hard floor breaks eggs."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Throw the ball twice as fast at the same pad. How does the impulse change?",
+              "answer": "It doubles, since the momentum change doubles."
+            }
+          ]
+        },
+        {
+          "id": "m04-l1-d1",
+          "type": "drill",
+          "prompt": "A 0.5 kg ball moving at 4 m/s hits a wall and bounces straight back at 4 m/s. How large an impulse does the wall give it, in N·s?",
+          "answer": 4,
+          "unit": "N·s",
+          "shortcut": "A full reversal doubles the change: from $+2$ to $-2$ kg·m/s is a change of 4 N·s.",
+          "plan": {
+            "find": "The size of the impulse.",
+            "known": [
+              "Mass 0.5 kg",
+              "In at 4 m/s, out at 4 m/s the other way"
+            ],
+            "pick": [
+              {
+                "eq": "eq-momentum",
+                "use": true,
+                "why": "Momentum before and after, with signs for direction."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Written as $F = dp/dt$, it links the force over time to the momentum change."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "The kinetic energy is the same before and after, yet the momentum flips; energy alone cannot give the impulse."
+              }
+            ],
+            "strategy": [
+              "Before: $p = 0.5 \\times 4 = +2$ kg·m/s.",
+              "After: $-2$ kg·m/s. Change: $-2 - 2 = -4$, size 4 N·s."
+            ],
+            "derive": {
+              "prompt": "Write Newton's second law with $a = dv/dt$ and a constant mass, then add up both sides over the contact time. What is $\\int F\\,dt$?",
+              "choices": [
+                "$\\Delta(mv)$",
+                "$\\Delta\\left(\\tfrac{1}{2}mv^2\\right)$",
+                "$m\\,\\Delta t$",
+                "$F\\,\\Delta x$"
+              ],
+              "answer": 0,
+              "steps": [
+                "F = ma = m\\frac{dv}{dt} = \\frac{d(mv)}{dt}",
+                "\\int F\\,dt = \\int d(mv) = mv_{\\text{after}} - mv_{\\text{before}}",
+                "J = \\Delta p"
+              ],
+              "result": "J = \\int F\\,dt = \\Delta p",
+              "explanation": "Adding up force over time gives the change in momentum; adding up force over distance gave the change in kinetic energy (Module 03). Two areas under the same force, two different accounts."
+            }
+          }
+        },
+        {
+          "id": "m04-l1-d2",
+          "type": "drill",
+          "prompt": "A 0.2 kg ball moving at 30 m/s is caught and brought to rest in 0.05 s. What average force does it push on the catcher's hand with, in newtons?",
+          "answer": 120,
+          "unit": "N",
+          "shortcut": "$\\Delta p = 0.2 \\times 30 = 6$ kg·m/s, spread over 0.05 s: $6/0.05 = 120$ N.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Pull your hand back so the catch takes 0.1 s instead. What is the average force?",
+            "answer": "Half, 60 N. The same momentum change over twice the time."
+          },
+          "plan": {
+            "find": "The average force during the catch.",
+            "known": [
+              "Mass 0.2 kg at 30 m/s",
+              "Stopped in 0.05 s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-impulse",
+                "use": true,
+                "why": "Average force times time equals the momentum change."
+              },
+              {
+                "eq": "eq-momentum",
+                "use": true,
+                "why": "The momentum to be removed."
+              },
+              {
+                "eq": "eq-work-energy",
+                "use": false,
+                "why": "That would need the stopping distance, which is not given."
+              }
+            ],
+            "strategy": [
+              "$\\Delta p = 6$ kg·m/s.",
+              "$F_{\\text{avg}} = 6/0.05$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l1-d3",
+          "type": "drill",
+          "prompt": "A kick pushes a 0.1 kg ball, at rest, with a force that rises steadily from 0 to 400 N and falls back to 0, all within 0.02 s. How fast does the ball leave?",
+          "answer": 40,
+          "unit": "m/s",
+          "shortcut": "The force graph is a triangle with area $\\tfrac{1}{2} \\times 400 \\times 0.02 = 4$ N·s, so $v = 4/0.1 = 40$ m/s.",
+          "plan": {
+            "find": "The speed after the kick.",
+            "known": [
+              "Mass 0.1 kg, from rest",
+              "Force a triangle: peak 400 N, lasting 0.02 s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-impulse",
+                "use": true,
+                "why": "The area under the force graph is the momentum gained."
+              },
+              {
+                "eq": "eq-momentum",
+                "use": true,
+                "why": "Turns momentum into speed."
+              },
+              {
+                "eq": "eq-work",
+                "use": false,
+                "why": "No distance is given, and work would give energy, not momentum."
+              }
+            ],
+            "strategy": [
+              "Area: $\\tfrac{1}{2} \\times 400 \\times 0.02 = 4$ N·s.",
+              "$v = 4/0.1$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l1-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\Delta t \\to \\infty",
+          "prompt": "A car hits a barrier at the same speed twice: once a concrete wall, once a row of water-filled barrels that stretches the crash out longer and longer. As the crash time grows, the average force on the car...",
+          "choices": [
+            "Shrinks toward zero",
+            "Stays the same",
+            "Grows",
+            "Depends only on the car's mass"
+          ],
+          "answer": 0,
+          "explanation": "The momentum change is the same either way, so $F_{\\text{avg}} = \\Delta p/\\Delta t$ shrinks as $\\Delta t$ grows. That is why highway crash cushions are built to crumple slowly.",
+          "equations": [
+            "eq-impulse"
+          ]
+        },
+        {
+          "id": "m04-l1-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A ball of twice the mass is thrown at the same speed at the same wall and bounces back the same way. The impulse from the wall is...",
+          "choices": [
+            "Twice as large",
+            "The same",
+            "Four times as large",
+            "Half as large"
+          ],
+          "answer": 0,
+          "explanation": "$J = \\Delta p = 2mv$ for a full reversal, which doubles with the mass.",
+          "equations": [
+            "eq-impulse",
+            "eq-momentum"
+          ]
+        },
+        {
+          "id": "m04-l1-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "The 0.5 kg ball arrives at 4 m/s. Make the pad deliver an impulse of exactly 2 N·s. Adjust, Throw, then Check.",
+          "hint": "Compare the ball's momentum with the change needed to stop it, and to send it back.",
+          "sim": {
+            "type": "impulse",
+            "params": {
+              "k": 200
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "k",
+                "label": "Pad stiffness",
+                "min": 50,
+                "max": 800,
+                "step": 150,
+                "unit": "N/m"
+              },
+              {
+                "type": "toggle",
+                "param": "bounce",
+                "label": "Bounce"
+              },
+              {
+                "type": "button",
+                "action": "throw",
+                "label": "Throw",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "impulse",
+            "target": 2,
+            "tol": 0.05,
+            "notReady": "Throw the ball and let the collision finish first.",
+            "answerText": "bounce off, at any stiffness"
+          },
+          "explanation": "The ball carries $0.5 \\times 4 = 2$ kg·m/s. Stopping it takes 2 N·s; bouncing it back takes 4. Turn the bounce off, at any stiffness.",
+          "equations": [
+            "eq-impulse",
+            "eq-momentum"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Two areas under one force",
+            "body": [
+              "Add up a force over time and you get the change in momentum, $\\int F\\,dt = \\Delta p$. Add up the same force over distance and you get the change in kinetic energy, $\\int F\\,dx = \\Delta K$. A collision with a wall shows the difference: a perfect bounce changes the momentum a great deal and the kinetic energy not at all.",
+              "Newton's own statement of the second law was in momentum form: the change of motion is proportional to the force impressed. The form $\\vec F = d\\vec p/dt$ also holds when the mass changes, as for a rocket burning fuel."
+            ]
+          },
+          {
+            "title": "Safety is a time problem",
+            "body": [
+              "Every protective device has the same job: given a fixed momentum change, stretch the time and lower the peak force. Bending your knees on landing turns a 5 ms jolt into a 200 ms squat, which cuts the average force forty times.",
+              "Bike helmets use crushable foam for this reason, and a helmet that has crushed once has spent its stretching ability and should be replaced."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 9.1 and 9.2: Linear Momentum; Impulse and Collisions",
+            "why": "Momentum, impulse as an area, and average forces in impacts.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 10: Conservation of Momentum",
+            "why": "Feynman starts from the third law and arrives at momentum conservation.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_10.html"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 4: Momentum",
+            "why": "Impulse and momentum with careful worked problems."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m04-l2",
+      "title": "Conservation of momentum",
+      "summary": "Why total momentum never changes in a closed system, and how recoil works",
+      "minutes": 5,
+      "hook": {
+        "image": "An astronaut floating in the middle of a space station, out of reach of every wall, cannot get anywhere by flailing. Throw a wrench one way, though, and the astronaut drifts the other way, forever. Every rocket ever flown works by that one trick: throw mass backward and you move forward.",
+        "wonder": "Inside a closed system the forces can be as violent as an explosion, and the total momentum still comes out exactly the same.",
+        "relational": "Momentum is never created, only passed between bodies. When a skater pushes off a wall, the Earth recoils by an amount far too small to notice, and the two momenta add to zero."
+      },
+      "steps": [
+        {
+          "id": "m04-l2-i1",
+          "type": "intuition",
+          "title": "The total bar never moves",
+          "doing": "Tap Go and watch the momentum bars before and after the crash. Change the masses and the bounciness and run it again.",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "m1": 2,
+              "m2": 1,
+              "v1": 3,
+              "e": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m1",
+                "label": "Mass of cart 1",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Mass of cart 2",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "e",
+                "label": "Bounciness",
+                "min": 0,
+                "max": 1,
+                "step": 0.5
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The carts trade momentum in the collision: one bar shrinks and the other grows by exactly the same amount, so the amber total bar never changes. That holds for every mass and every bounciness, even when the carts stick together. The kinetic energy, by contrast, drops whenever the carts are less than perfectly bouncy."
+          },
+          "what": "With no outside push, the total momentum of a system stays fixed: $m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'$. It follows from the third law: during contact the carts push each other with equal and opposite forces for the same time, so their impulses cancel.",
+          "measures": "Total momentum: the sum of mass times velocity, with a sign for direction.",
+          "why": "Momentum conservation works when the forces are unknown, brief or violent: explosions, crashes, rocket exhaust, particle decays. You only need before and after.",
+          "everyday": "A fire hose kicks back hard enough that it can take two firefighters to hold it. The water leaving at high speed carries momentum forward, and the hose takes the equal and opposite share.",
+          "equation": "m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'",
+          "names": [
+            {
+              "term": "system",
+              "plain": "the objects you choose to track together"
+            },
+            {
+              "term": "closed system",
+              "plain": "one with no net outside force"
+            },
+            {
+              "term": "recoil",
+              "plain": "the backward motion of a launcher, sharing zero total momentum with what it launched"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Make the second cart enormously heavy, like a wall. What happens to the first cart in a fully bouncy collision?",
+              "answer": "It bounces straight back at the same speed, and the heavy cart barely moves."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double both masses and keep the speeds. How do the speeds after the collision change?",
+              "answer": "They stay the same. Only the mass ratio matters."
+            }
+          ]
+        },
+        {
+          "id": "m04-l2-d1",
+          "type": "drill",
+          "prompt": "A 60 kg skater at rest on smooth ice throws a 3 kg ball forward at 10 m/s. How fast does the skater recoil, in m/s?",
+          "answer": 0.5,
+          "unit": "m/s",
+          "shortcut": "Total momentum stays zero: $3 \\times 10 = 60\\,v$, so $v = 0.5$ m/s backward.",
+          "plan": {
+            "find": "The recoil speed.",
+            "known": [
+              "Skater 60 kg, ball 3 kg",
+              "Both at rest at first",
+              "Ball thrown at 10 m/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-third",
+                "use": true,
+                "why": "Skater and ball push each other with equal and opposite forces."
+              },
+              {
+                "eq": "eq-impulse",
+                "use": true,
+                "why": "Equal and opposite forces for the same time give equal and opposite momentum changes."
+              },
+              {
+                "eq": "eq-momentum",
+                "use": true,
+                "why": "Momentum of each body after the throw."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "Kinetic energy is not conserved here: the skater's muscles add it."
+              }
+            ],
+            "strategy": [
+              "Before: total momentum 0.",
+              "After: $3 \\times 10 - 60\\,v = 0$."
+            ],
+            "derive": {
+              "prompt": "During the throw the skater pushes the ball with $F$ and the ball pushes the skater with $-F$, for the same time $\\Delta t$. What happens to the total momentum?",
+              "choices": [
+                "$\\Delta p_{\\text{total}} = 0$",
+                "$\\Delta p_{\\text{total}} = F\\Delta t$",
+                "$\\Delta p_{\\text{total}} = 2F\\Delta t$",
+                "It depends on the force"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\Delta p_{\\text{ball}} = F\\,\\Delta t",
+                "\\Delta p_{\\text{skater}} = -F\\,\\Delta t",
+                "\\Delta p_{\\text{ball}} + \\Delta p_{\\text{skater}} = 0"
+              ],
+              "result": "m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'",
+              "explanation": "Equal and opposite forces for equal times give equal and opposite impulses, so the total momentum cannot change, however large or complicated the forces were."
+            }
+          }
+        },
+        {
+          "id": "m04-l2-d2",
+          "type": "drill",
+          "prompt": "A 2 kg cart at 3 m/s hits a 1 kg cart at rest. Afterward the 2 kg cart moves on at 1 m/s. How fast is the 1 kg cart moving?",
+          "answer": 4,
+          "unit": "m/s",
+          "shortcut": "$2 \\times 3 = 2 \\times 1 + 1 \\times v$, so $v = 4$ m/s.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "Check the energy: before, 9 J. After?",
+            "answer": "$\\tfrac{1}{2}(2)(1) + \\tfrac{1}{2}(1)(16) = 9$ J. Kinetic energy was kept too, so this collision was perfectly elastic."
+          },
+          "plan": {
+            "find": "The speed of the 1 kg cart after the collision.",
+            "known": [
+              "2 kg at 3 m/s, 1 kg at rest",
+              "2 kg cart at 1 m/s afterward"
+            ],
+            "pick": [
+              {
+                "eq": "eq-momentum-cons",
+                "use": true,
+                "why": "Total momentum before equals total after."
+              },
+              {
+                "eq": "eq-impulse",
+                "use": "alt",
+                "why": "The 2 kg cart lost 4 kg·m/s, so the 1 kg cart gained 4 kg·m/s."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "You do not know whether kinetic energy was kept, and you do not need to."
+              }
+            ],
+            "strategy": [
+              "Before: $6$ kg·m/s.",
+              "After: $2 + v = 6$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l2-d3",
+          "type": "drill",
+          "prompt": "A 200 kg cannon on frictionless wheels fires a 4 kg ball at 100 m/s. How fast does the cannon roll back, in m/s?",
+          "answer": 2,
+          "unit": "m/s",
+          "shortcut": "$4 \\times 100 = 200\\,v$, so $v = 2$ m/s.",
+          "plan": {
+            "find": "The recoil speed of the cannon.",
+            "known": [
+              "Cannon 200 kg, ball 4 kg, both at rest",
+              "Ball leaves at 100 m/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-momentum-cons",
+                "use": true,
+                "why": "The total stays zero."
+              },
+              {
+                "eq": "eq-impulse",
+                "use": "alt",
+                "why": "The gas pushes ball and cannon with equal and opposite impulses."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "The powder adds energy, so kinetic energy is not conserved."
+              }
+            ],
+            "strategy": [
+              "Before: 0.",
+              "$4 \\times 100 = 200\\,v$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l2-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "M \\to \\infty",
+          "prompt": "A ball of mass m bounces elastically off a wall of mass M. As M grows without limit, the wall's recoil speed goes to zero. The momentum the wall receives approaches...",
+          "choices": [
+            "$2mv$",
+            "Zero",
+            "$mv$",
+            "Infinity"
+          ],
+          "answer": 0,
+          "explanation": "The ball reverses, so it changes by $2mv$, and the wall must receive exactly that. A tiny speed times an enormous mass can carry any momentum. The wall gains almost no kinetic energy, $p^2/2M \\to 0$, which is why the bounce is elastic.",
+          "equations": [
+            "eq-momentum-cons",
+            "eq-impulse"
+          ]
+        },
+        {
+          "id": "m04-l2-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Two carts at rest are pushed apart by a spring between them. Cart A has three times the mass of cart B. Afterward cart B moves...",
+          "choices": [
+            "Three times as fast as A",
+            "As fast as A",
+            "A third as fast as A",
+            "Nine times as fast as A"
+          ],
+          "answer": 0,
+          "explanation": "The total stays zero, so $m_A v_A = m_B v_B$: the lighter cart moves three times as fast.",
+          "equations": [
+            "eq-momentum-cons"
+          ]
+        },
+        {
+          "id": "m04-l2-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Cart 1 moves at 3 m/s into cart 2 at rest, and they stick together. Set the masses so the pair moves off at exactly 1 m/s. Tap Go, then Check.",
+          "hint": "The pair carries the same momentum as cart 1 did. What total mass makes that 1 m/s?",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "m1": 2,
+              "m2": 1,
+              "v1": 3,
+              "e": 0
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m1",
+                "label": "Mass of cart 1",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Mass of cart 2",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "v1After",
+            "target": 1,
+            "tol": 0.01,
+            "notReady": "Tap Go and let the carts collide first.",
+            "answerText": "cart 2 twice as heavy as cart 1, for example 1 kg and 2 kg"
+          },
+          "explanation": "Momentum: $3m_1 = (m_1 + m_2) \\times 1$, so $m_2 = 2m_1$. For example, 1 kg and 2 kg, or 2 kg and 4 kg.",
+          "equations": [
+            "eq-momentum-cons"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "From the third law to conservation",
+            "body": [
+              "For two bodies, $\\vec F_{12} = -\\vec F_{21}$ at every instant, so $d\\vec p_1/dt + d\\vec p_2/dt = 0$ and the total cannot change. For many bodies the internal forces cancel in pairs, and only outside forces can change the total: $d\\vec P/dt = \\vec F_{\\text{ext}}$.",
+              "Outside forces that act only briefly or weakly can often be ignored during a collision. Gravity acts on two colliding billiard balls, but over a thousandth of a second its impulse is tiny next to the impact."
+            ]
+          },
+          {
+            "title": "Rockets",
+            "body": [
+              "A rocket pushes exhaust backward at speed $u$ relative to itself. Each bit of fuel $dm$ thrown back gives the rocket a forward kick: $M\\,dv = u\\,dm$. Adding up gives the rocket equation, $\\Delta v = u \\ln(M_0/M_f)$. The logarithm is why rockets are mostly fuel: to double the speed gain you must square the mass ratio.",
+              "Module 09 revisits momentum at speeds near light, where it is no longer simply mass times velocity but still conserved."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 9.3: Conservation of Linear Momentum",
+            "why": "Closed systems, recoil and worked examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 9.7: Rocket Propulsion",
+            "why": "The rocket equation derived from momentum conservation.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 5: Conservation of Energy and Momentum, sections 5.5 to 5.8",
+            "why": "Momentum conservation and collisions, with many problems."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m04-l3",
+      "title": "Elastic and inelastic collisions",
+      "summary": "When kinetic energy survives a collision, when it does not, and what bounciness measures",
+      "minutes": 5,
+      "hook": {
+        "image": "Newton's cradle, the desk toy of five steel balls, seems to know arithmetic. Lift one ball and let it strike, and exactly one ball flies off the far end; lift two and exactly two fly off. Momentum alone would allow two balls to leave at half speed, so a second rule, conservation of kinetic energy, is quietly at work.",
+        "wonder": "In a perfectly bouncy collision between equal masses, the moving one stops dead and hands its whole motion to the other, as if the two had passed through each other.",
+        "relational": "Whether a collision loses energy depends on what happens inside the bodies: bending metal, heat, sound. Seen from the frame of the center of mass, a perfectly bouncy collision simply reverses both velocities."
+      },
+      "steps": [
+        {
+          "id": "m04-l3-i1",
+          "type": "intuition",
+          "title": "Bouncy, sticky and in between",
+          "doing": "Set equal masses with full bounciness and tap Go. Then try a heavy cart hitting a light one, and a light one hitting a heavy one. Finally set the bounciness to zero.",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "m1": 1,
+              "m2": 1,
+              "v1": 3,
+              "e": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m1",
+                "label": "Mass of cart 1",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Mass of cart 2",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "e",
+                "label": "Bounciness",
+                "min": 0,
+                "max": 1,
+                "step": 0.5
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Equal masses, fully bouncy: the first cart stops dead and the second leaves at the first one's speed. A heavy cart barely slows and knocks a light one ahead at nearly twice its own speed. A light cart bounces back off a heavy one. With zero bounciness the carts stick and move together, and the most kinetic energy is lost, though the momentum total is untouched every time."
+          },
+          "what": "An elastic collision keeps kinetic energy as well as momentum. For a cart hitting one at rest, $v_1' = \\dfrac{m_1 - m_2}{m_1 + m_2}v_1$ and $v_2' = \\dfrac{2m_1}{m_1 + m_2}v_1$. A perfectly inelastic collision sticks the bodies together: $v' = \\dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$.",
+          "measures": "The bounciness $e$ (coefficient of restitution) is the speed of separation divided by the speed of approach: 1 for perfectly elastic, 0 for sticking.",
+          "why": "These two extremes bracket every real collision, from billiard balls (nearly elastic) to car crashes (nearly sticking). Particle physicists use the same rules to work out what happened inside a detector.",
+          "everyday": "A golf club head is several times heavier than the ball, so the ball leaves at roughly one and a half times the club head's speed, heading toward the factor of two this rule gives for a very heavy striker.",
+          "equation": "v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1, \\qquad v_2' = \\frac{2m_1}{m_1 + m_2}v_1",
+          "names": [
+            {
+              "term": "elastic collision",
+              "plain": "kinetic energy is kept as well as momentum"
+            },
+            {
+              "term": "perfectly inelastic collision",
+              "plain": "the bodies stick together; the most kinetic energy is lost"
+            },
+            {
+              "term": "coefficient of restitution e",
+              "plain": "separation speed over approach speed"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Let $m_1 \\gg m_2$, a bowling ball hitting a ping-pong ball at rest. What are the speeds after?",
+              "answer": "$v_1' \\approx v_1$ and $v_2' \\approx 2v_1$: the bowling ball barely notices, and the ping-pong ball leaves at twice its speed."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the first cart's speed in an elastic collision. What happens to both speeds afterward?",
+              "answer": "Both double. The formulas are proportional to the incoming speed."
+            }
+          ]
+        },
+        {
+          "id": "m04-l3-d1",
+          "type": "drill",
+          "prompt": "A 1500 kg car at 20 m/s rear-ends a 1000 kg car at rest, and the two lock together. How fast do they move just after the crash?",
+          "answer": 12,
+          "unit": "m/s",
+          "shortcut": "$\\dfrac{1500 \\times 20}{2500} = \\dfrac{30{,}000}{2500} = 12$ m/s.",
+          "plan": {
+            "find": "The common speed after the crash.",
+            "known": [
+              "1500 kg at 20 m/s",
+              "1000 kg at rest",
+              "They lock together"
+            ],
+            "pick": [
+              {
+                "eq": "eq-momentum-cons",
+                "use": true,
+                "why": "The total momentum is the same just before and just after."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "Kinetic energy is lost crumpling metal, so it cannot be used."
+              },
+              {
+                "eq": "eq-impulse",
+                "use": false,
+                "why": "The crash forces are unknown, and momentum conservation makes them unnecessary."
+              }
+            ],
+            "strategy": [
+              "Before: $1500 \\times 20 = 30{,}000$ kg·m/s.",
+              "After: $2500\\,v = 30{,}000$."
+            ],
+            "derive": {
+              "prompt": "In a perfectly inelastic collision both bodies share one final velocity $v'$. Using momentum conservation, what is $v'$?",
+              "choices": [
+                "$\\dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$",
+                "$\\dfrac{v_1 + v_2}{2}$",
+                "$\\dfrac{m_1 v_1 - m_2 v_2}{m_1 + m_2}$",
+                "$\\dfrac{m_1 v_1}{m_2}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "m_1 v_1 + m_2 v_2 = (m_1 + m_2)\\,v'",
+                "v' = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}"
+              ],
+              "result": "v' = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}",
+              "explanation": "The shared velocity is the momentum-weighted average. The plain average of the speeds would only be right for equal masses."
+            }
+          }
+        },
+        {
+          "id": "m04-l3-d2",
+          "type": "drill",
+          "prompt": "In that crash (1500 kg at 20 m/s locking onto 1000 kg at rest, then moving at 12 m/s), what percentage of the kinetic energy is lost?",
+          "answer": 40,
+          "unit": "%",
+          "shortcut": "Before: $\\tfrac{1}{2}(1500)(400) = 300$ kJ. After: $\\tfrac{1}{2}(2500)(144) = 180$ kJ. Lost: 120 kJ, 40%. Shortcut: for a target at rest the lost fraction is $m_2/(m_1 + m_2) = 1000/2500$.",
+          "plan": {
+            "find": "The fraction of kinetic energy lost.",
+            "known": [
+              "Before: 1500 kg at 20 m/s",
+              "After: 2500 kg at 12 m/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "Kinetic energy before and after."
+              },
+              {
+                "eq": "eq-inelastic",
+                "use": true,
+                "why": "Gives the 12 m/s after the crash."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "Mechanical energy is not conserved; the missing part went into crumpling and heat."
+              }
+            ],
+            "strategy": [
+              "$K_{\\text{before}} = 300$ kJ, $K_{\\text{after}} = 180$ kJ.",
+              "Lost: $120/300$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l3-d3",
+          "type": "drill",
+          "prompt": "A 3 kg ball at 4 m/s hits a 1 kg ball at rest in a perfectly elastic collision. How fast does the 1 kg ball leave?",
+          "answer": 6,
+          "unit": "m/s",
+          "shortcut": "$v_2' = \\dfrac{2 \\times 3}{3 + 1} \\times 4 = 6$ m/s. The 3 kg ball continues at $\\dfrac{3 - 1}{4} \\times 4 = 2$ m/s.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "What would the 1 kg ball do if the striker were a 1 kg ball too?",
+            "answer": "Leave at exactly 4 m/s, while the striker stops dead."
+          },
+          "plan": {
+            "find": "The speed of the 1 kg ball.",
+            "known": [
+              "3 kg at 4 m/s, 1 kg at rest",
+              "Perfectly elastic"
+            ],
+            "pick": [
+              {
+                "eq": "eq-elastic",
+                "use": true,
+                "why": "Momentum and kinetic energy both conserved, target at rest."
+              },
+              {
+                "eq": "eq-momentum-cons",
+                "use": "alt",
+                "why": "Solve momentum and energy conservation together; the formula is that solution."
+              },
+              {
+                "eq": "eq-inelastic",
+                "use": false,
+                "why": "The balls bounce apart; they do not stick."
+              }
+            ],
+            "strategy": [
+              "$v_2' = \\dfrac{2m_1}{m_1 + m_2}v_1$.",
+              "$\\dfrac{6}{4} \\times 4$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l3-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "m_1/m_2 \\to 0",
+          "prompt": "A light ball hits a much heavier ball at rest, elastically. As the mass ratio m₁/m₂ goes to zero, the light ball...",
+          "choices": [
+            "Bounces back at its incoming speed",
+            "Stops dead",
+            "Continues at half speed",
+            "Sticks to the heavy ball"
+          ],
+          "answer": 0,
+          "explanation": "$v_1' = \\dfrac{m_1 - m_2}{m_1 + m_2}v_1 \\to -v_1$: it bounces straight back at its incoming speed, as off a wall.",
+          "equations": [
+            "eq-elastic"
+          ]
+        },
+        {
+          "id": "m04-l3-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A cart sticks to an identical cart at rest. What fraction of the kinetic energy is lost?",
+          "choices": [
+            "Half",
+            "A quarter",
+            "Three quarters",
+            "None"
+          ],
+          "answer": 0,
+          "explanation": "They move off at half speed. Twice the mass at half the speed has $2 \\times \\tfrac{1}{4} = \\tfrac{1}{2}$ the kinetic energy, so half is lost.",
+          "equations": [
+            "eq-inelastic",
+            "eq-ke"
+          ]
+        },
+        {
+          "id": "m04-l3-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the masses so that, in a fully bouncy collision, the moving cart stops dead. Tap Go, then Check.",
+          "hint": "Look at the top of the fraction in the formula for the first cart.",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "m1": 3,
+              "m2": 1,
+              "v1": 3,
+              "e": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m1",
+                "label": "Mass of cart 1",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Mass of cart 2",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "v1After",
+            "target": 0,
+            "tol": 0.01,
+            "notReady": "Tap Go and let the carts collide first.",
+            "answerText": "equal masses"
+          },
+          "explanation": "$v_1' = \\dfrac{m_1 - m_2}{m_1 + m_2}v_1$ is zero when $m_1 = m_2$: equal masses swap velocities, as in Newton's cradle.",
+          "equations": [
+            "eq-elastic"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Solving the elastic collision without algebra pain",
+            "body": [
+              "Conserving momentum and energy gives two equations, one of them quadratic. Here is the trick: write energy as $m_1(v_1^2 - v_1'^2) = m_2(v_2'^2 - v_2^2)$ and momentum as $m_1(v_1 - v_1') = m_2(v_2' - v_2)$. Divide one by the other and the squares factor away: $v_1 + v_1' = v_2 + v_2'$, so $v_1 - v_2 = v_2' - v_1'$. The relative speed is the same before and after, only reversed. That is $e = 1$.",
+              "With that linear equation and momentum, the formulas for the speeds follow in two lines."
+            ]
+          },
+          {
+            "title": "Where the lost energy goes",
+            "body": [
+              "In an inelastic collision kinetic energy becomes vibrations, heat, sound and permanent bending. A car crumple zone is designed to absorb as much as possible in the metal, rather than handing it to the passengers.",
+              "A real ball has a bounciness between 0 and 1. Drop it on a hard floor and it rebounds to $e^2$ of its starting height, which is an easy way to measure $e$: a tennis ball that falls 1 m and rises 0.5 m has $e \\approx 0.7$."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 9.4: Types of Collisions",
+            "why": "Elastic, inelastic and perfectly inelastic, with examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/9-4-types-of-collisions"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 4: Momentum, collisions",
+            "why": "Elastic collisions in one dimension worked out carefully."
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 5: Conservation of Energy and Momentum, section 5.6",
+            "why": "The relative-speed trick and harder collision problems."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m04-l4",
+      "title": "Center of mass and the zero-momentum frame",
+      "summary": "The balance point that moves steadily, and the frame where every collision looks symmetric",
+      "minutes": 5,
+      "hook": {
+        "image": "Throw a wrench spinning across a frozen pond and every point on it wobbles in loops, except one. That one point, the center of mass, glides in a straight line at steady speed, as if the whole wrench were a single particle there. A firework that bursts in midair does the same: its fragments scatter, but their center of mass finishes the arc the shell was on.",
+        "wonder": "Ride along with the center of mass of any collision and the whole event becomes symmetric: the bodies come in with equal and opposite momenta and leave with equal and opposite momenta.",
+        "relational": "The zero-momentum frame is the viewpoint every observer can agree to single out: the frame in which the system as a whole is at rest. Particle physicists quote collision energies in that frame because only that energy can be turned into new particles."
+      },
+      "steps": [
+        {
+          "id": "m04-l4-i1",
+          "type": "intuition",
+          "title": "Riding with the center of mass",
+          "doing": "Tap Go and watch the small triangle marking the center of mass. Then turn on the zero-momentum view and run it again. Try a sticky collision too.",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "m1": 2,
+              "m2": 1,
+              "v1": 3,
+              "e": 1,
+              "showCM": true
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m1",
+                "label": "Mass of cart 1",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Mass of cart 2",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "toggle",
+                "param": "zmf",
+                "label": "Zero-momentum view"
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              },
+              {
+                "type": "slider",
+                "param": "e",
+                "label": "Bounciness",
+                "min": 0,
+                "max": 1,
+                "step": 0.5
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The triangle moves at a steady speed through the whole collision, never jolted. In the zero-momentum view it stands still in the middle, and the carts approach it from both sides with equal and opposite momenta, then leave with equal and opposite momenta. A bouncy collision simply reverses both velocities in this view; a sticky one brings both to rest."
+          },
+          "what": "The center of mass is the mass-weighted average position, $x_{\\text{cm}} = \\dfrac{m_1x_1 + m_2x_2}{m_1 + m_2}$. Its velocity is the total momentum over the total mass, $v_{\\text{cm}} = P/M$, which no internal force can change. In the frame moving at $v_{\\text{cm}}$ the total momentum is zero.",
+          "measures": "The balance point of the masses, and the velocity of the system as a whole.",
+          "why": "Splitting motion into the center of mass plus motion around it makes collisions symmetric, separates rotation from travel (Module 05) and simplifies every many-body problem.",
+          "everyday": "A high jumper using the Fosbury flop arches over the bar so that the center of mass can pass just under it while every part of the body clears it in turn.",
+          "equation": "x_{\\text{cm}} = \\frac{m_1x_1 + m_2x_2}{m_1 + m_2}, \\qquad v_{\\text{cm}} = \\frac{P}{M}",
+          "names": [
+            {
+              "term": "center of mass",
+              "plain": "the mass-weighted average position"
+            },
+            {
+              "term": "zero-momentum frame",
+              "plain": "the frame moving with the center of mass, where the total momentum is zero"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Let one cart be far heavier than the other. Where is the center of mass?",
+              "answer": "Almost at the heavy cart. The zero-momentum frame is then nearly the heavy cart's own frame."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the speed of the moving cart. How does the velocity of the center of mass change?",
+              "answer": "It doubles, since it is the total momentum divided by the total mass."
+            }
+          ]
+        },
+        {
+          "id": "m04-l4-d1",
+          "type": "drill",
+          "prompt": "Cart A (2 kg) sits at x = 0 and cart B (6 kg) at x = 4 m. Where is their center of mass, in meters?",
+          "answer": 3,
+          "unit": "m",
+          "shortcut": "$\\dfrac{2 \\times 0 + 6 \\times 4}{8} = 3$ m, three quarters of the way toward the heavier cart.",
+          "plan": {
+            "find": "The position of the center of mass.",
+            "known": [
+              "2 kg at 0 m",
+              "6 kg at 4 m"
+            ],
+            "pick": [
+              {
+                "eq": "eq-cm",
+                "use": true,
+                "why": "The mass-weighted average position."
+              },
+              {
+                "eq": "eq-momentum",
+                "use": false,
+                "why": "Nothing is moving; only positions matter."
+              },
+              {
+                "eq": "eq-weight",
+                "use": "alt",
+                "why": "Balance the weights on a seesaw: $20 \\times d = 60 \\times (4 - d)$ gives the same point."
+              }
+            ],
+            "strategy": [
+              "$\\sum mx = 24$ kg·m, $M = 8$ kg.",
+              "$24/8$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l4-d2",
+          "type": "drill",
+          "prompt": "A 4 kg cart at 5 m/s approaches a 1 kg cart at rest. How fast does the zero-momentum frame move, in m/s?",
+          "answer": 4,
+          "unit": "m/s",
+          "shortcut": "$v_{\\text{cm}} = \\dfrac{4 \\times 5}{5} = 4$ m/s.",
+          "plan": {
+            "find": "The velocity of the center of mass.",
+            "known": [
+              "4 kg at 5 m/s",
+              "1 kg at rest"
+            ],
+            "pick": [
+              {
+                "eq": "eq-cm",
+                "use": true,
+                "why": "Its time derivative gives the velocity of the center of mass."
+              },
+              {
+                "eq": "eq-momentum",
+                "use": true,
+                "why": "The total momentum, 20 kg·m/s."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "Energy is not needed to locate the frame."
+              }
+            ],
+            "strategy": [
+              "$P = 20$ kg·m/s, $M = 5$ kg.",
+              "$v_{\\text{cm}} = 20/5$."
+            ],
+            "derive": {
+              "prompt": "Take the time derivative of $x_{\\text{cm}} = (m_1x_1 + m_2x_2)/M$. What is $v_{\\text{cm}}$?",
+              "choices": [
+                "$P/M$",
+                "$(v_1 + v_2)/2$",
+                "$PM$",
+                "$(m_1v_1 - m_2v_2)/M$"
+              ],
+              "answer": 0,
+              "steps": [
+                "v_{\\text{cm}} = \\frac{m_1\\dot x_1 + m_2\\dot x_2}{M}",
+                "= \\frac{m_1v_1 + m_2v_2}{M} = \\frac{P}{M}"
+              ],
+              "result": "v_{\\text{cm}} = \\frac{P}{M}",
+              "explanation": "Since the total momentum is conserved, the center of mass moves at a constant velocity through any collision, which is what the triangle showed."
+            }
+          }
+        },
+        {
+          "id": "m04-l4-d3",
+          "type": "drill",
+          "prompt": "In that collision (4 kg at 5 m/s, 1 kg at rest), what is the 1 kg cart's velocity in the zero-momentum frame before the collision, in m/s?",
+          "answer": -4,
+          "unit": "m/s",
+          "shortcut": "Subtract the frame velocity: $0 - 4 = -4$ m/s. The 4 kg cart moves at $5 - 4 = +1$ m/s. Check: $4 \\times 1 + 1 \\times (-4) = 0$.",
+          "plan": {
+            "find": "The 1 kg cart's velocity in the moving frame.",
+            "known": [
+              "$v_{\\text{cm}} = 4$ m/s",
+              "1 kg cart at rest in the lab"
+            ],
+            "pick": [
+              {
+                "eq": "eq-vcm",
+                "use": true,
+                "why": "The frame moves at 4 m/s."
+              },
+              {
+                "eq": "eq-relative",
+                "use": true,
+                "why": "A velocity seen from a moving frame: subtract the frame velocity."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "Only a velocity is asked."
+              }
+            ],
+            "strategy": [
+              "Frame velocity: 4 m/s.",
+              "$0 - 4 = -4$ m/s."
+            ]
+          }
+        },
+        {
+          "id": "m04-l4-d4",
+          "type": "drill",
+          "prompt": "Same carts: 4 kg at 5 m/s and 1 kg at rest, so 50 J of kinetic energy in the lab. How much kinetic energy do they have in the zero-momentum frame, in joules?",
+          "answer": 10,
+          "unit": "J",
+          "shortcut": "Frame velocities $+1$ and $-4$ m/s: $\\tfrac{1}{2}(4)(1) + \\tfrac{1}{2}(1)(16) = 2 + 8 = 10$ J. The other 40 J is $\\tfrac{1}{2}Mv_{\\text{cm}}^2 = \\tfrac{1}{2}(5)(16)$, the motion of the whole.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "How much of that 10 J could a crash turn into heat at most?",
+            "answer": "All 10 J, if the carts stick. The 40 J of motion of the whole must survive, because the momentum must."
+          },
+          "plan": {
+            "find": "The kinetic energy in the zero-momentum frame.",
+            "known": [
+              "Frame velocities +1 m/s (4 kg) and −4 m/s (1 kg)"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "Add the kinetic energies of the two carts in that frame."
+              },
+              {
+                "eq": "eq-ke-cm",
+                "use": "alt",
+                "why": "Subtract the motion of the whole: $50 - \\tfrac{1}{2}(5)(4^2) = 10$ J."
+              },
+              {
+                "eq": "eq-cm",
+                "use": false,
+                "why": "Positions are not needed."
+              }
+            ],
+            "strategy": [
+              "$\\tfrac{1}{2}(4)(1^2) = 2$ J.",
+              "$\\tfrac{1}{2}(1)(4^2) = 8$ J."
+            ]
+          }
+        },
+        {
+          "id": "m04-l4-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "e \\to 0",
+          "prompt": "Two carts collide and stick together. In the zero-momentum frame, what is their kinetic energy after the collision?",
+          "choices": [
+            "Zero",
+            "The same as before",
+            "Half of what it was",
+            "It depends on the masses"
+          ],
+          "answer": 0,
+          "explanation": "Zero. Stuck together, they share the velocity of the center of mass, so in that frame both are at rest. All the energy relative to the center of mass has gone into heat and bending: the most any collision can remove.",
+          "equations": [
+            "eq-ke-cm",
+            "eq-inelastic"
+          ]
+        },
+        {
+          "id": "m04-l4-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Double the speeds of both carts in a collision, in every frame. The kinetic energy available in the zero-momentum frame...",
+          "choices": [
+            "Quadruples",
+            "Doubles",
+            "Stays the same",
+            "Halves"
+          ],
+          "answer": 0,
+          "explanation": "Every velocity relative to the center of mass doubles, so $K_{\\text{cm}}$, which goes as speed squared, quadruples.",
+          "equations": [
+            "eq-ke-cm"
+          ]
+        },
+        {
+          "id": "m04-l4-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the masses and speeds so the center of mass does not move at all in the lab. Then Check (you can tap Go to watch).",
+          "hint": "$v_{\\text{cm}} = P/M$. Make the two momenta cancel.",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "m1": 2,
+              "m2": 1,
+              "v1": 3,
+              "v2": 0,
+              "e": 1,
+              "showCM": true
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m1",
+                "label": "Mass of cart 1",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Mass of cart 2",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "v1",
+                "label": "Speed of cart 1",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "m/s"
+              },
+              {
+                "type": "slider",
+                "param": "v2",
+                "label": "Speed of cart 2",
+                "min": -4,
+                "max": 0,
+                "step": 1,
+                "unit": "m/s"
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "vcm",
+            "target": 0,
+            "tol": 0.01,
+            "answerText": "equal and opposite momenta, for example 2 kg at 2 m/s and 1 kg at −4 m/s"
+          },
+          "explanation": "The center of mass stays put when the total momentum is zero: $m_1v_1 + m_2v_2 = 0$. For example 2 kg at 2 m/s against 1 kg at −4 m/s.",
+          "equations": [
+            "eq-vcm"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "The frame where collisions are simple",
+            "body": [
+              "In the zero-momentum frame the incoming momenta are equal and opposite, $\\vec p$ and $-\\vec p$. Momentum conservation then forces the outgoing momenta to be equal and opposite too. An elastic collision keeps the energy, so the outgoing momenta also have the same size $p$: the only freedom is the direction. In one dimension that means both velocities simply reverse.",
+              "The recipe for any collision: move to the zero-momentum frame, reverse or rotate the velocities there, and move back. It replaces a quadratic equation with a subtraction."
+            ]
+          },
+          {
+            "title": "Energy you can and cannot spend",
+            "body": [
+              "The kinetic energy splits as $K = \\tfrac{1}{2}Mv_{\\text{cm}}^2 + K_{\\text{cm}}$. The first part belongs to the motion of the whole and must survive, because momentum must. Only $K_{\\text{cm}}$ is available to be turned into heat, bending or, in a particle accelerator, new particles.",
+              "This is why the Large Hadron Collider smashes two beams head-on instead of firing one beam at a fixed target. Head-on, the lab frame is the zero-momentum frame and every joule is available."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 9.6: Center of Mass",
+            "why": "Center of mass of particles and solid objects, and its motion.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 4: Momentum, center of mass coordinates",
+            "why": "The center of mass frame used to simplify collisions."
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 5: Conservation of Energy and Momentum, section 5.7",
+            "why": "Collisions in the center of mass frame."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m04-l5",
+      "title": "Collisions in 2D and the symmetry behind momentum",
+      "summary": "Momentum as an arrow, the right-angle rule, and why momentum is conserved at all",
+      "minutes": 5,
+      "hook": {
+        "image": "On a pool table, a cue ball that strikes a resting ball off center sends the two apart at a right angle, as if the table had a protractor built in. Players use that rule to plan where the cue ball will end up. It comes from nothing more than momentum and energy, written as arrows.",
+        "wonder": "Momentum is conserved because the laws of physics are the same here as one meter to the left. A symmetry of space itself is the reason a quantity never changes.",
+        "relational": "If space had a preferred spot, say a center that pulled everything in, momentum would not be conserved. That is exactly what happens to a planet near the Sun, whose momentum changes all the time. Conservation is a statement about the relation between a system and the space it lives in."
+      },
+      "steps": [
+        {
+          "id": "m04-l5-i1",
+          "type": "intuition",
+          "title": "Arrows that always add up",
+          "doing": "Set the aim offset and tap Go. Watch the outgoing paths and the momentum arrows drawn tip to tail in the corner. Try different offsets, then a heavier target or less bounce.",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "mode": "2d",
+              "m1": 1,
+              "m2": 1,
+              "v1": 4,
+              "b": 0.6,
+              "e": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "b",
+                "label": "Aim offset",
+                "min": 0,
+                "max": 1.2,
+                "step": 0.2,
+                "unit": "m"
+              },
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Target mass",
+                "min": 1,
+                "max": 3,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "e",
+                "label": "Bounciness",
+                "min": 0,
+                "max": 1,
+                "step": 0.5
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Whatever the aim, the two outgoing momentum arrows add tip to tail to the incoming one, the dashed arrow. With equal masses and full bounciness the pucks always leave at a right angle. A head-on hit, zero offset, stops the first puck dead. A heavier target or less bounce changes the angle, but never the sum."
+          },
+          "what": "Momentum is a vector, conserved in each direction separately: $\\sum \\vec p_{\\text{before}} = \\sum \\vec p_{\\text{after}}$. For equal masses in an elastic collision with one at rest, $\\vec v_1' \\cdot \\vec v_2' = 0$: the paths are perpendicular.",
+          "measures": "Each component of the total momentum separately: along the table and across it.",
+          "why": "Particle detectors find invisible particles from missing momentum: if the visible tracks do not add up, something unseen carried the rest. The neutrino was first proposed from missing energy and momentum in radioactive decay.",
+          "everyday": "In pool, a cue ball that hits an object ball without spin heads off at a right angle to the object ball's path, which is how players avoid following it into the pocket.",
+          "equation": "\\sum \\vec p_{\\text{before}} = \\sum \\vec p_{\\text{after}}, \\qquad \\vec v_1' \\cdot \\vec v_2' = 0",
+          "names": [
+            {
+              "term": "aim offset (impact parameter)",
+              "plain": "how far off center the incoming path is"
+            },
+            {
+              "term": "dot product",
+              "plain": "multiply matching components and add; zero when two arrows are perpendicular"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Aim so the pucks barely graze, the largest offset. What happens?",
+              "answer": "The first puck goes on nearly straight at almost full speed, and the second barely moves, sideways. Still a right angle."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the incoming speed. What happens to the angle between the outgoing paths?",
+              "answer": "Nothing. Every speed doubles, but the directions are set by the aim alone."
+            }
+          ]
+        },
+        {
+          "id": "m04-l5-d1",
+          "type": "drill",
+          "prompt": "A 2 kg puck slides east at 3 m/s and hits a 1 kg puck at rest. Afterward the 2 kg puck moves at 2 m/s east and 1 m/s north. What is the north component of the 1 kg puck's velocity, in m/s? (Negative means south.)",
+          "answer": -2,
+          "unit": "m/s",
+          "shortcut": "North momentum before: 0. After: $2 \\times 1 + 1 \\times v_y = 0$, so $v_y = -2$ m/s: it heads south of east.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "What is its east component?",
+            "answer": "East: $6 = 2 \\times 2 + 1 \\times v_x$, so $v_x = 2$ m/s."
+          },
+          "plan": {
+            "find": "The north component of the 1 kg puck's velocity.",
+            "known": [
+              "2 kg at (3, 0) m/s before",
+              "1 kg at rest",
+              "2 kg at (2, 1) m/s after"
+            ],
+            "pick": [
+              {
+                "eq": "eq-momentum-cons",
+                "use": true,
+                "why": "Applied to the north components on their own."
+              },
+              {
+                "eq": "eq-vector-add",
+                "use": true,
+                "why": "Momentum adds as arrows, component by component."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "Momentum fixes each component; energy is not needed."
+              }
+            ],
+            "strategy": [
+              "North before: 0.",
+              "North after: $2 \\times 1 + 1 \\times v_y = 0$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l5-d2",
+          "type": "drill",
+          "prompt": "Two equal pucks collide elastically, one initially at rest. The moving puck comes in at 5 m/s and leaves at 3 m/s. How fast does the other puck leave?",
+          "answer": 4,
+          "unit": "m/s",
+          "shortcut": "The paths are perpendicular, so the speeds form a right triangle: $5^2 = 3^2 + 4^2$.",
+          "plan": {
+            "find": "The speed of the struck puck.",
+            "known": [
+              "Equal masses",
+              "Elastic",
+              "In at 5 m/s, out at 3 m/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-momentum-2d",
+                "use": true,
+                "why": "With equal masses, $\\vec v = \\vec v_1' + \\vec v_2'$."
+              },
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "Energy: $v^2 = v_1'^2 + v_2'^2$."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": true,
+                "why": "Squaring the vector sum brings in the dot product."
+              },
+              {
+                "eq": "eq-inelastic",
+                "use": false,
+                "why": "The pucks do not stick."
+              }
+            ],
+            "strategy": [
+              "Energy: $25 = 9 + v_2'^2$.",
+              "$v_2' = 4$ m/s."
+            ],
+            "derive": {
+              "prompt": "Momentum with equal masses gives $\\vec v = \\vec v_1' + \\vec v_2'$. Square both sides and compare with energy, $v^2 = v_1'^2 + v_2'^2$. What must $\\vec v_1' \\cdot \\vec v_2'$ be?",
+              "choices": [
+                "$0$",
+                "$v_1' v_2'$",
+                "$-v_1' v_2'$",
+                "$v^2/2$"
+              ],
+              "answer": 0,
+              "steps": [
+                "v^2 = (\\vec v_1' + \\vec v_2')\\cdot(\\vec v_1' + \\vec v_2') = v_1'^2 + v_2'^2 + 2\\,\\vec v_1'\\cdot\\vec v_2'",
+                "v^2 = v_1'^2 + v_2'^2 \\quad \\text{(energy)}",
+                "\\vec v_1' \\cdot \\vec v_2' = 0"
+              ],
+              "result": "\\vec v_1' \\cdot \\vec v_2' = 0",
+              "explanation": "The cross term must vanish, so the outgoing velocities are perpendicular, or one of them is zero (a head-on hit). It is Pythagoras' theorem in disguise: momentum makes the triangle, energy makes it a right triangle."
+            }
+          }
+        },
+        {
+          "id": "m04-l5-d3",
+          "type": "drill",
+          "prompt": "Two identical 1000 kg cars collide at an intersection and lock together. One was heading east at 30 m/s, the other north at 40 m/s. How fast is the wreck moving just after the crash?",
+          "answer": 25,
+          "unit": "m/s",
+          "shortcut": "Each component of momentum is shared by twice the mass: (15, 20) m/s, and $\\sqrt{15^2 + 20^2} = 25$ m/s.",
+          "plan": {
+            "find": "The speed of the wreck.",
+            "known": [
+              "Two 1000 kg cars",
+              "East 30 m/s and north 40 m/s",
+              "They lock together"
+            ],
+            "pick": [
+              {
+                "eq": "eq-momentum-2d",
+                "use": true,
+                "why": "Conserve east and north momentum separately."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": true,
+                "why": "Combine the two components into a speed."
+              },
+              {
+                "eq": "eq-inelastic",
+                "use": "alt",
+                "why": "The sticking formula applied to each component."
+              },
+              {
+                "eq": "eq-elastic",
+                "use": false,
+                "why": "The cars lock together, so the collision is not elastic."
+              }
+            ],
+            "strategy": [
+              "Components: $(30{,}000,\\ 40{,}000)/2000 = (15, 20)$ m/s.",
+              "$\\sqrt{15^2 + 20^2}$."
+            ]
+          }
+        },
+        {
+          "id": "m04-l5-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "b \\to 0",
+          "prompt": "Shrink the aim offset to zero for two equal pucks in an elastic collision: a perfectly head-on hit. The first puck...",
+          "choices": [
+            "Stops dead",
+            "Bounces straight back",
+            "Leaves at 45°",
+            "Continues at half speed"
+          ],
+          "answer": 0,
+          "explanation": "It stops dead and the second leaves along the same line at the full incoming speed: the one-dimensional result. The right-angle rule still holds in the limit, because one of the two velocities is zero.",
+          "equations": [
+            "eq-right-angle",
+            "eq-elastic"
+          ]
+        },
+        {
+          "id": "m04-l5-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "In a 2D collision between equal pucks, the incoming speed is tripled and the aim stays the same. The angle between the outgoing paths...",
+          "choices": [
+            "Stays the same",
+            "Triples",
+            "Shrinks to a third",
+            "Becomes 180°"
+          ],
+          "answer": 0,
+          "explanation": "Stays 90°. Tripling every velocity is just a change of scale; directions set by the geometry of the hit do not change.",
+          "equations": [
+            "eq-right-angle",
+            "eq-momentum-2d"
+          ]
+        },
+        {
+          "id": "m04-l5-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Both pucks have radius 0.6 m. Aim so the struck puck leaves at exactly 30° from the incoming direction. Tap Go, then Check.",
+          "hint": "Draw the two circles touching. The line between their centers sets the struck puck's direction.",
+          "sim": {
+            "type": "collider",
+            "params": {
+              "mode": "2d",
+              "m1": 1,
+              "m2": 1,
+              "v1": 4,
+              "b": 0.2,
+              "e": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "b",
+                "label": "Aim offset",
+                "min": 0,
+                "max": 1.2,
+                "step": 0.2,
+                "unit": "m"
+              },
+              {
+                "type": "button",
+                "action": "go",
+                "label": "Go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "angle2",
+            "target": 30,
+            "tol": 0.5,
+            "notReady": "Tap Go and let the pucks collide first.",
+            "answerText": "an offset of 0.6 m"
+          },
+          "explanation": "The struck puck is pushed along the line between the centers at contact. That line makes an angle with $\\sin\\varphi = b/(2r)$, so 30° needs $b = 2 \\times 0.6 \\times \\tfrac{1}{2} = 0.6$ m. The striker then leaves at 60° on the other side.",
+          "equations": [
+            "eq-momentum-2d"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Momentum from a symmetry",
+            "body": [
+              "Suppose two particles interact through an energy that depends only on their separation, $U(x_2 - x_1)$. Slide both by the same amount and nothing changes: the laws do not care where the pair sits. Then $F_1 = -\\partial U/\\partial x_1$ and $F_2 = -\\partial U/\\partial x_2$ are equal and opposite, which is the third law, and the total momentum is conserved.",
+              "This is the simplest case of Noether's theorem: every continuous symmetry of the laws gives a conserved quantity. Sameness in space gives momentum, sameness in time gives energy, sameness in direction gives angular momentum. Module 12 proves it in general."
+            ]
+          },
+          {
+            "title": "Reading the invisible",
+            "body": [
+              "Because momentum adds as arrows, a collision that seems to lose momentum is a clue that something unseen took it. In 1930 Wolfgang Pauli proposed an invisible particle to balance the books in beta decay; it was detected in 1956 and named the neutrino.",
+              "Particle detectors still use the same bookkeeping: missing transverse momentum is how experiments search for dark matter particles produced in collisions."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 9.5: Collisions in Multiple Dimensions",
+            "why": "Component-by-component conservation and the right-angle rule.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/9-5-collisions-in-multiple-dimensions"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 10: Conservation of Momentum, sections 10-4 and 10-5",
+            "why": "Feynman connects momentum conservation to the sameness of physics in moving frames.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_10.html"
+          },
+          {
+            "source": "Leonard Susskind and George Hrabovsky, The Theoretical Minimum: Classical Mechanics",
+            "where": "Lecture 7: Symmetries and Conservation Laws",
+            "why": "A first look at Noether's theorem, used again in Module 12."
+          }
+        ]
+      }
+    }
+  ],
+  "exam": {
+    "passMark": 0.8,
+    "minutes": 16,
+    "questions": [
+      {
+        "id": "m04-x1",
+        "type": "drill",
+        "prompt": "A 0.15 kg baseball arrives at 40 m/s and leaves the bat at 40 m/s in the opposite direction. Contact lasts 0.002 s. What is the average force on the ball, in newtons?",
+        "answer": 6000,
+        "unit": "N",
+        "shortcut": "$\\Delta p = 0.15 \\times 80 = 12$ kg·m/s, over 0.002 s: 6000 N, about four thousand times the ball's weight.",
+        "plan": {
+          "find": "The average force from the bat.",
+          "known": [
+            "0.15 kg",
+            "40 m/s in, 40 m/s out the other way",
+            "Contact 0.002 s"
+          ],
+          "pick": [
+            {
+              "eq": "eq-momentum",
+              "use": true,
+              "why": "Momentum before and after, with signs."
+            },
+            {
+              "eq": "eq-impulse",
+              "use": true,
+              "why": "Average force times time equals the change."
+            },
+            {
+              "eq": "eq-ke",
+              "use": false,
+              "why": "Kinetic energy is unchanged; it says nothing about the force."
+            }
+          ],
+          "strategy": [
+            "$\\Delta p = 0.15 \\times (40 - (-40)) = 12$.",
+            "$12/0.002$."
+          ]
+        }
+      },
+      {
+        "id": "m04-x2",
+        "type": "drill",
+        "prompt": "A 2 kg lump of clay at 6 m/s hits and sticks to a 4 kg cart at rest on a frictionless track. How fast do they move afterward?",
+        "answer": 2,
+        "unit": "m/s",
+        "shortcut": "$\\dfrac{2 \\times 6}{6} = 2$ m/s.",
+        "plan": {
+          "find": "The common speed.",
+          "known": [
+            "Clay 2 kg at 6 m/s",
+            "Cart 4 kg at rest",
+            "They stick"
+          ],
+          "pick": [
+            {
+              "eq": "eq-momentum-cons",
+              "use": true,
+              "why": "Total momentum before equals after."
+            },
+            {
+              "eq": "eq-ke",
+              "use": false,
+              "why": "Energy is lost when the clay sticks."
+            },
+            {
+              "eq": "eq-elastic",
+              "use": false,
+              "why": "The collision is not elastic."
+            }
+          ],
+          "strategy": [
+            "Before: 12 kg·m/s.",
+            "$6\\,v = 12$."
+          ],
+          "derive": {
+            "prompt": "With both bodies sharing $v'$ after the collision, what does momentum conservation give?",
+            "choices": [
+              "$v' = \\dfrac{m_1v_1 + m_2v_2}{m_1 + m_2}$",
+              "$v' = \\dfrac{v_1 + v_2}{2}$",
+              "$v' = \\dfrac{m_1v_1}{m_2}$",
+              "$v' = v_1$"
+            ],
+            "answer": 0,
+            "steps": [
+              "m_1v_1 + m_2v_2 = (m_1 + m_2)\\,v'",
+              "v' = \\frac{m_1v_1 + m_2v_2}{m_1 + m_2}"
+            ],
+            "result": "v' = \\frac{m_1v_1 + m_2v_2}{m_1 + m_2}",
+            "explanation": "The shared velocity is the velocity of the center of mass."
+          }
+        }
+      },
+      {
+        "id": "m04-x3",
+        "type": "drill",
+        "prompt": "A 1 kg ball at 6 m/s hits a 2 kg ball at rest, perfectly elastically. What is the 1 kg ball's velocity afterward, in m/s? (Positive means its original direction.)",
+        "answer": -2,
+        "unit": "m/s",
+        "shortcut": "$v_1' = \\dfrac{1 - 2}{3} \\times 6 = -2$ m/s: it bounces back. The 2 kg ball leaves at $\\dfrac{2}{3} \\times 6 = 4$ m/s.",
+        "plan": {
+          "find": "The striker's velocity after the collision.",
+          "known": [
+            "1 kg at 6 m/s",
+            "2 kg at rest",
+            "Elastic"
+          ],
+          "pick": [
+            {
+              "eq": "eq-elastic",
+              "use": true,
+              "why": "Target at rest, elastic."
+            },
+            {
+              "eq": "eq-momentum-cons",
+              "use": "alt",
+              "why": "Momentum plus the relative-speed rule gives the same."
+            },
+            {
+              "eq": "eq-inelastic",
+              "use": false,
+              "why": "They bounce apart."
+            }
+          ],
+          "strategy": [
+            "$v_1' = \\dfrac{m_1 - m_2}{m_1 + m_2}v_1$.",
+            "$-\\tfrac{1}{3} \\times 6$."
+          ]
+        }
+      },
+      {
+        "id": "m04-x4",
+        "type": "drill",
+        "prompt": "A 3 kg mass sits at x = 0 and a 1 kg mass at x = 8 m. Where is their center of mass, in meters?",
+        "answer": 2,
+        "unit": "m",
+        "shortcut": "$\\dfrac{3 \\times 0 + 1 \\times 8}{4} = 2$ m.",
+        "plan": {
+          "find": "The center of mass.",
+          "known": [
+            "3 kg at 0",
+            "1 kg at 8 m"
+          ],
+          "pick": [
+            {
+              "eq": "eq-cm",
+              "use": true,
+              "why": "Mass-weighted average."
+            },
+            {
+              "eq": "eq-vcm",
+              "use": false,
+              "why": "Nothing is moving."
+            },
+            {
+              "eq": "eq-momentum",
+              "use": false,
+              "why": "Only positions are involved."
+            }
+          ],
+          "strategy": [
+            "$\\sum mx = 8$ kg·m, $M = 4$ kg.",
+            "$8/4$."
+          ]
+        }
+      },
+      {
+        "id": "m04-x5",
+        "type": "puzzle",
+        "kind": "limiting-case",
+        "limit": "e \\to 0",
+        "prompt": "A ball hits a wall at speed v and rebounds with bounciness e. As e goes from 1 down to 0, the impulse from the wall goes from...",
+        "choices": [
+          "$2mv$ down to $mv$",
+          "$mv$ down to 0",
+          "$2mv$ down to 0",
+          "It stays the same"
+        ],
+        "answer": 0,
+        "explanation": "The rebound speed is $ev$, so $J = m(v + ev) = (1 + e)mv$: from $2mv$ for a perfect bounce down to $mv$ when it stops dead.",
+        "equations": [
+          "eq-impulse",
+          "eq-restitution"
+        ]
+      },
+      {
+        "id": "m04-x6",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "A 1 kg cart sticks to a 3 kg cart at rest. What fraction of the kinetic energy survives?",
+        "choices": [
+          "25%",
+          "50%",
+          "75%",
+          "100%"
+        ],
+        "answer": 0,
+        "explanation": "For a target at rest the surviving fraction is $m_1/(m_1 + m_2) = 1/4$.",
+        "equations": [
+          "eq-inelastic",
+          "eq-ke"
+        ]
+      },
+      {
+        "id": "m04-x7",
+        "type": "drill",
+        "prompt": "Two equal pucks collide elastically, one at rest. The moving puck arrives at 10 m/s and leaves at 6 m/s. How fast does the other leave?",
+        "answer": 8,
+        "unit": "m/s",
+        "shortcut": "Perpendicular paths: $10^2 = 6^2 + 8^2$.",
+        "plan": {
+          "find": "The struck puck's speed.",
+          "known": [
+            "Equal masses",
+            "Elastic",
+            "10 m/s in, 6 m/s out"
+          ],
+          "pick": [
+            {
+              "eq": "eq-momentum-2d",
+              "use": true,
+              "why": "The outgoing velocities add to the incoming one."
+            },
+            {
+              "eq": "eq-ke",
+              "use": true,
+              "why": "Energy is conserved."
+            },
+            {
+              "eq": "eq-magnitude",
+              "use": true,
+              "why": "Squares of the vector lengths."
+            },
+            {
+              "eq": "eq-inelastic",
+              "use": false,
+              "why": "They do not stick."
+            }
+          ],
+          "strategy": [
+            "$100 = 36 + v_2'^2$.",
+            "$v_2' = 8$."
+          ],
+          "derive": {
+            "prompt": "With $\\vec v = \\vec v_1' + \\vec v_2'$ and $v^2 = v_1'^2 + v_2'^2$, what is $\\vec v_1' \\cdot \\vec v_2'$?",
+            "choices": [
+              "$0$",
+              "$v_1'v_2'$",
+              "$v^2$",
+              "$-v_1'v_2'$"
+            ],
+            "answer": 0,
+            "steps": [
+              "v^2 = v_1'^2 + v_2'^2 + 2\\,\\vec v_1' \\cdot \\vec v_2'",
+              "\\vec v_1' \\cdot \\vec v_2' = 0"
+            ],
+            "result": "\\vec v_1' \\cdot \\vec v_2' = 0",
+            "explanation": "Momentum makes a triangle of the velocities; energy makes it a right triangle."
+          }
+        }
+      },
+      {
+        "id": "m04-x8",
+        "type": "drill",
+        "prompt": "A 3 kg cart at 4 m/s approaches a 1 kg cart at rest. How fast does the zero-momentum frame move, in m/s?",
+        "answer": 3,
+        "unit": "m/s",
+        "shortcut": "$\\dfrac{3 \\times 4}{4} = 3$ m/s.",
+        "plan": {
+          "find": "The velocity of the center of mass.",
+          "known": [
+            "3 kg at 4 m/s",
+            "1 kg at rest"
+          ],
+          "pick": [
+            {
+              "eq": "eq-vcm",
+              "use": true,
+              "why": "Total momentum over total mass."
+            },
+            {
+              "eq": "eq-ke-cm",
+              "use": false,
+              "why": "Energy is not asked."
+            },
+            {
+              "eq": "eq-cm",
+              "use": "alt",
+              "why": "Track the center of mass position over one second."
+            }
+          ],
+          "strategy": [
+            "$P = 12$ kg·m/s, $M = 4$ kg.",
+            "$12/4$."
+          ]
+        }
+      },
+      {
+        "id": "m04-x9",
+        "type": "puzzle",
+        "kind": "concept",
+        "prompt": "Why is the total momentum of an isolated system conserved?",
+        "choices": [
+          "The laws of physics are the same at every place",
+          "Energy is conserved",
+          "Every collision is elastic",
+          "Mass is conserved"
+        ],
+        "answer": 0,
+        "explanation": "Because the laws of physics are the same at every location: shifting the whole system does not change its energy, so internal forces come in equal and opposite pairs. This is Noether's theorem for translations.",
+        "equations": [
+          "eq-momentum-cons"
+        ]
+      },
+      {
+        "id": "m04-x10",
+        "type": "drill",
+        "prompt": "An 80 kg astronaut floating at rest throws a 2 kg wrench at 8 m/s. How fast does the astronaut drift the other way, in m/s?",
+        "answer": 0.2,
+        "unit": "m/s",
+        "shortcut": "$2 \\times 8 = 80\\,v$, so $v = 0.2$ m/s.",
+        "plan": {
+          "find": "The recoil speed.",
+          "known": [
+            "Astronaut 80 kg, wrench 2 kg",
+            "Both at rest",
+            "Wrench at 8 m/s"
+          ],
+          "pick": [
+            {
+              "eq": "eq-momentum-cons",
+              "use": true,
+              "why": "The total stays zero."
+            },
+            {
+              "eq": "eq-energy-cons",
+              "use": false,
+              "why": "Muscles add energy."
+            },
+            {
+              "eq": "eq-impulse",
+              "use": "alt",
+              "why": "Equal and opposite pushes give equal and opposite momenta."
+            }
+          ],
+          "strategy": [
+            "Before: 0.",
+            "$16 = 80\\,v$."
+          ]
+        }
+      }
+    ]
+  }
+}

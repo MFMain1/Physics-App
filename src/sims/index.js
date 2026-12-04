@@ -27,6 +27,8 @@ import elevator from './elevator.js'
 import potential from './potential.js'
 import work from './work.js'
 import fluid from './fluid.js'
+import impulse from './impulse.js'
+import collider from './collider.js'
 
 export const SIMS = {
   'motion-graph': motionGraph,
@@ -42,4 +44,6 @@ export const SIMS = {
   potential,
   work,
   fluid,
+  impulse,
+  collider,
 }
