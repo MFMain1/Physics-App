@@ -85,6 +85,7 @@ function checkTex(tex, where, display = false) {
 function checkStrings(node, where, key = '') {
   if (typeof node === 'string') {
     if (/—|--/.test(node)) errors.push(`${where}: use a comma, period or parentheses instead of an em dash or "--"`)
+    if (/\\'/.test(node)) errors.push(`${where}: stray backslash before an apostrophe in "${node.slice(0, 50)}..."`)
     if (/ChemE/.test(node)) errors.push(`${where}: ChemE bridges were removed (30Nov2026); use an everyday application instead`)
     if (!BANNED_EXEMPT_KEYS.has(key) && BANNED.test(node.replace(/\$[^$]*\$/g, ''))) errors.push(`${where}: banned word "${node.match(BANNED)[0]}" (see the writing rules)`)
     if ((node.match(/\$/g) ?? []).length % 2) errors.push(`${where}: unmatched $ in "${node.slice(0, 50)}..."`)

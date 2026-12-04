@@ -21,6 +21,9 @@ import waveInterference from './waveInterference.js'
 import phasorAdd from './phasorAdd.js'
 import qubit from './qubit.js'
 import circular from './circular.js'
+import incline from './incline.js'
+import stepper from './stepper.js'
+import elevator from './elevator.js'
 
 export const SIMS = {
   'motion-graph': motionGraph,
@@ -30,4 +33,7 @@ export const SIMS = {
   'phasor-add': phasorAdd,
   qubit,
   circular,
+  incline,
+  stepper,
+  elevator,
 }

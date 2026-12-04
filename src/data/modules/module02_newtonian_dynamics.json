@@ -1,0 +1,2296 @@
+{
+  "id": "module02",
+  "number": 2,
+  "phase": "phase1",
+  "title": "Newtonian Dynamics & Frames of Reference",
+  "subtitle": "Forces change motion: free bodies, friction, connected systems, step-by-step prediction and accelerating frames",
+  "prerequisites": [
+    "module01"
+  ],
+  "equations": [
+    {
+      "id": "eq-newton2",
+      "lesson": "m02-l1",
+      "name": "Newton's second law",
+      "tex": "\\vec F_{\\text{net}} = m\\,\\vec a",
+      "meaning": "Add every force as an arrow; the leftover arrow sets the acceleration. No net force means steady velocity.",
+      "diagram": "fbd"
+    },
+    {
+      "id": "eq-weight",
+      "lesson": "m02-l1",
+      "name": "Weight",
+      "tex": "W = mg",
+      "meaning": "The Earth pulls each kilogram with about 10 newtons near the ground.",
+      "diagram": "weight"
+    },
+    {
+      "id": "eq-slope-parts",
+      "lesson": "m02-l2",
+      "name": "Weight on a slope",
+      "tex": "F_\\parallel = mg\\sin\\theta, \\qquad N = mg\\cos\\theta",
+      "meaning": "Tilt by $\\theta$: part of the weight pulls down the slope, the rest presses into it and sets the normal force.",
+      "diagram": "incline"
+    },
+    {
+      "id": "eq-friction",
+      "lesson": "m02-l2",
+      "name": "Friction limit",
+      "tex": "f \\le \\mu N",
+      "meaning": "Friction matches the push up to $\\mu N$, then the surfaces slip. Grippier pairs have larger $\\mu$.",
+      "diagram": "friction"
+    },
+    {
+      "id": "eq-slide",
+      "lesson": "m02-l2",
+      "name": "Sliding down a slope with friction",
+      "tex": "a = g(\\sin\\theta - \\mu\\cos\\theta)",
+      "meaning": "The along-slope pull minus friction, per kilogram. Mass cancels, so heavy and light blocks slide alike.",
+      "diagram": "incline",
+      "derivedIn": "m02-l2-d3"
+    },
+    {
+      "id": "eq-third",
+      "lesson": "m02-l3",
+      "name": "Newton's third law",
+      "tex": "\\vec F_{AB} = -\\vec F_{BA}",
+      "meaning": "Forces come in pairs on two different bodies, equal in size and opposite in direction.",
+      "diagram": "third-law"
+    },
+    {
+      "id": "eq-pulley",
+      "lesson": "m02-l3",
+      "name": "Block pulled by a hanging mass",
+      "tex": "a = \\frac{m_2\\,g}{m_1 + m_2}",
+      "meaning": "The hanging weight drives both masses together. With $m_1 = 0$ it is free fall.",
+      "diagram": "pulley",
+      "derivedIn": "m02-l3-d2"
+    },
+    {
+      "id": "eq-euler",
+      "lesson": "m02-l4",
+      "name": "Euler's step",
+      "tex": "v_{n+1} = v_n + a_n\\,\\Delta t, \\qquad x_{n+1} = x_n + v_n\\,\\Delta t",
+      "meaning": "Use the present rate of change to step a short time ahead, then repeat. Smaller steps track the truth better.",
+      "diagram": "euler"
+    },
+    {
+      "id": "eq-drag",
+      "lesson": "m02-l4",
+      "name": "Falling with air drag",
+      "tex": "a = g - \\frac{b}{m}\\,v",
+      "meaning": "Drag grows with speed and subtracts from gravity, so the acceleration shrinks as the object speeds up.",
+      "diagram": "terminal"
+    },
+    {
+      "id": "eq-terminal",
+      "lesson": "m02-l4",
+      "name": "Terminal speed",
+      "tex": "v_t = \\frac{mg}{b}",
+      "meaning": "The speed where drag equals weight and the acceleration is zero.",
+      "diagram": "terminal",
+      "derivedIn": "m02-l4-d2"
+    },
+    {
+      "id": "eq-fictitious",
+      "lesson": "m02-l5",
+      "name": "Fictitious force",
+      "tex": "\\vec F_{\\text{fict}} = -m\\,\\vec a_{\\text{frame}}",
+      "meaning": "Seen from an accelerating frame, everything seems pushed opposite to the frame's acceleration.",
+      "diagram": "fictitious"
+    },
+    {
+      "id": "eq-apparent",
+      "lesson": "m02-l5",
+      "name": "Apparent weight",
+      "tex": "N = m(g + a)",
+      "meaning": "What a scale reads in a frame accelerating up at $a$. In free fall, $a = -g$, it reads zero.",
+      "diagram": "elevator"
+    },
+    {
+      "id": "eq-centrifugal",
+      "lesson": "m02-l5",
+      "name": "Centrifugal force",
+      "tex": "F_{\\text{cf}} = m\\,\\omega^2 r",
+      "meaning": "In a frame turning at $\\omega$, an outward pull that grows with distance from the axis.",
+      "diagram": "centrifugal"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "m02-l1",
+      "title": "Force changes motion: the first and second laws",
+      "summary": "Net force, mass and acceleration; why things keep moving",
+      "minutes": 5,
+      "hook": {
+        "image": "For two thousand years people agreed with Aristotle that moving things need a push to keep moving, since every cart on every road rolled to a stop. Galileo rolled polished balls down one ramp and up another and saw them climb almost back to their starting height, and the smoother the ramps, the farther they rolled. Newton turned that into a law: left alone, motion simply continues, and force is what changes it.",
+        "wonder": "A puck on perfectly smooth ice would glide forever. Nobody has ever seen that happen, and yet it is the starting point of all of mechanics.",
+        "relational": "Every force acts between two objects: the floor pushing up on a box, the Earth pulling it down. A force is never something an object carries around by itself. A change in velocity, measured relative to a steady observer, is the signal that some other object is pushing or pulling."
+      },
+      "steps": [
+        {
+          "id": "m02-l1-i1",
+          "type": "intuition",
+          "title": "Force changes velocity, not position",
+          "doing": "With the push at zero, tap Kick and watch the readout. Reset, set a push with the slider and tap Release. Then try a heavier block.",
+          "sim": {
+            "type": "incline",
+            "params": {
+              "angle": 0,
+              "mu": 0,
+              "m": 2,
+              "F": 0,
+              "showComponents": false
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "F",
+                "label": "Push",
+                "min": 0,
+                "max": 12,
+                "step": 2,
+                "unit": "N"
+              },
+              {
+                "type": "slider",
+                "param": "m",
+                "label": "Mass",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "button",
+                "action": "release",
+                "label": "Release",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "kick",
+                "label": "Kick"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "With no push the kicked block glides at a steady speed and the velocity readout never changes. With a push, the speed climbs by the same amount every second for as long as the push lasts. The weight and the table's push are equal and opposite, so they cancel, and only the sideways push is left over. It points the way the velocity grows."
+          },
+          "toy": "Push a shopping cart across an empty parking lot. Push twice as hard and it speeds up twice as fast. Load it with twice the groceries and the same push speeds it up half as fast.",
+          "what": "Add all the forces as arrows to get the net force. Newton's second law says the net force sets the acceleration: $\\vec F_{\\text{net}} = m\\vec a$. With no net force, $\\vec a = 0$ and the velocity stays fixed. That is the first law.",
+          "measures": "Force in newtons: one newton gives one kilogram an acceleration of one meter per second, every second. Mass in kilograms measures how hard an object is to speed up or turn.",
+          "why": "This one equation predicts the motion of anything you can draw forces on, from a shopping cart to a planet. Every later module of classical physics is built on it or rewrites it.",
+          "everyday": "On your takeoff roll the engines push with roughly a quarter of the plane's weight, so it speeds up at roughly a quarter of g, a little over 2 m/s². The steady shove into your seat is the second law.",
+          "equation": "\\vec F_{\\text{net}} = m\\,\\vec a",
+          "names": [
+            {
+              "term": "inertia",
+              "plain": "resistance to changes in velocity, measured by mass"
+            },
+            {
+              "term": "net force",
+              "plain": "all the forces added as arrows"
+            },
+            {
+              "term": "newton (N)",
+              "plain": "the force that speeds up 1 kg by 1 m/s every second"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Keep the push and let the mass grow enormous. What happens to the acceleration?",
+              "answer": "It goes toward zero. A parked freight train barely notices your shove, even though the force is real."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the push and halve the mass. How does the acceleration change?",
+              "answer": "Four times larger: twice from the push, twice again from the lighter load."
+            }
+          ]
+        },
+        {
+          "id": "m02-l1-i2",
+          "type": "intuition",
+          "title": "Weight and the floor's push",
+          "doing": "Change the mass with the slider and watch the two vertical arrows.",
+          "sim": {
+            "type": "incline",
+            "params": {
+              "angle": 0,
+              "mu": 0,
+              "m": 2,
+              "F": 0,
+              "showComponents": false
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m",
+                "label": "Mass",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The downward arrow and the upward arrow grow together and stay equal. The block neither sinks into the table nor lifts off, so the vertical forces must balance."
+          },
+          "what": "Weight is the Earth's pull, $W = mg$, about 10 newtons for every kilogram. The table pushes back with the normal force $N$, exactly as hard as needed to stop the block sinking in.",
+          "measures": "The pull of gravity on an object, in newtons, and the push of a surface holding it up.",
+          "why": "Weight is the force behind falling, sliding and every pulley. Mass is the same everywhere; weight depends on which planet you are standing on.",
+          "everyday": "A bathroom scale measures the floor's push on you and divides by 10 to show kilograms. On the Moon the same scale would show about a sixth of your Earth reading, though your mass has not changed.",
+          "equation": "W = mg",
+          "names": [
+            {
+              "term": "normal force",
+              "plain": "the push of a surface, at right angles to it"
+            },
+            {
+              "term": "weight",
+              "plain": "the gravitational pull on a mass, in newtons"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Take the block into deep space, far from any planet, $g \\to 0$. What is its weight, and is it still hard to push?",
+              "answer": "Its weight goes to zero, yet it is exactly as hard to speed up, because mass, not weight, measures inertia."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Triple the mass. What happens to the normal force from the table?",
+              "answer": "It triples. The table pushes back as hard as the weight presses down."
+            }
+          ]
+        },
+        {
+          "id": "m02-l1-d1",
+          "type": "drill",
+          "prompt": "A 2 kg cart on a smooth floor is pushed with a net force of 6 N. What is its acceleration?",
+          "answer": 3,
+          "unit": "m/s²",
+          "shortcut": "$6 / 2 = 3$ m/s². Each second the cart gains 3 m/s.",
+          "plan": {
+            "find": "The acceleration.",
+            "known": [
+              "Mass 2 kg",
+              "Net force 6 N"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Net force divided by mass gives the acceleration directly."
+              },
+              {
+                "eq": "eq-weight",
+                "use": false,
+                "why": "The cart's weight is cancelled by the floor's push; only the horizontal net force matters."
+              },
+              {
+                "eq": "eq-accel",
+                "use": false,
+                "why": "No times or speeds are given, so there is nothing to track over time yet."
+              }
+            ],
+            "strategy": [
+              "$a = F_{\\text{net}}/m$.",
+              "$6/2$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l1-d2",
+          "type": "drill",
+          "prompt": "A 1000 kg car speeds up steadily from rest to 20 m/s in 10 s. What net force acts on it, in newtons?",
+          "answer": 2000,
+          "unit": "N",
+          "shortcut": "Acceleration $20/10 = 2$ m/s², so $F = 1000 \\times 2 = 2000$ N, about a fifth of the car's weight.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Same car, same 10 s, but to 40 m/s. What force does that take?",
+            "answer": "Twice as much, 4000 N: double the change in speed in the same time means double the acceleration."
+          },
+          "plan": {
+            "find": "The net force on the car.",
+            "known": [
+              "Mass 1000 kg",
+              "From 0 to 20 m/s",
+              "In 10 s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-accel",
+                "use": true,
+                "why": "Turns the change in speed over time into an acceleration."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Mass times that acceleration is the net force."
+              },
+              {
+                "eq": "eq-weight",
+                "use": false,
+                "why": "The weight is vertical and cancelled by the road; it does not drive the car forward."
+              }
+            ],
+            "strategy": [
+              "$a = \\Delta v / \\Delta t = 2$ m/s².",
+              "$F = ma = 1000 \\times 2$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l1-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\mu \\to 0",
+          "prompt": "A puck slides across ice that is made smoother and smoother, with friction going to zero. What happens to its velocity?",
+          "choices": [
+            "It slowly drops to zero",
+            "It stays exactly the same forever",
+            "It speeds up",
+            "It drops to zero at once"
+          ],
+          "answer": 1,
+          "explanation": "With no friction there is no net horizontal force, so the acceleration is zero and the velocity never changes: same speed, same direction, forever. That is Newton's first law, and it is the limit Galileo extrapolated to from his ramps.",
+          "equations": [
+            "eq-newton2"
+          ]
+        },
+        {
+          "id": "m02-l1-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "The same push acts on a cart, but the cart is loaded to three times its mass. Its acceleration becomes...",
+          "choices": [
+            "Three times larger",
+            "The same",
+            "One third as large",
+            "One ninth as large"
+          ],
+          "answer": 2,
+          "explanation": "$a = F/m$: three times the mass at the same force gives one third of the acceleration.",
+          "equations": [
+            "eq-newton2"
+          ]
+        },
+        {
+          "id": "m02-l1-d3",
+          "type": "drill",
+          "prompt": "On the Moon, $g$ is about 1.6 m/s². What does a 50 kg astronaut weigh there, in newtons?",
+          "answer": 80,
+          "unit": "N",
+          "shortcut": "$50 \\times 1.6 = 80$ N, a sixth of the 500 N they weigh on Earth. Their mass is still 50 kg.",
+          "plan": {
+            "find": "The astronaut's weight on the Moon.",
+            "known": [
+              "Mass 50 kg",
+              "$g = 1.6$ m/s²"
+            ],
+            "pick": [
+              {
+                "eq": "eq-weight",
+                "use": true,
+                "why": "Weight is mass times the local $g$."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": "alt",
+                "why": "The same idea: weight is the force that would give the mass an acceleration $g$ in free fall."
+              },
+              {
+                "eq": "eq-velocity",
+                "use": false,
+                "why": "Nothing is moving, so speed does not enter."
+              }
+            ],
+            "strategy": [
+              "$W = mg$.",
+              "$50 \\times 1.6$: half of 50 is 25, so 1.6 times 50 is 80."
+            ]
+          }
+        },
+        {
+          "id": "m02-l1-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the push and the mass so the block accelerates at exactly 4 m/s². Release it to watch, then Check.",
+          "hint": "$a = F/m$. For $a = 4$, what push goes with each mass?",
+          "sim": {
+            "type": "incline",
+            "params": {
+              "angle": 0,
+              "mu": 0,
+              "m": 3,
+              "F": 2,
+              "showComponents": false
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "F",
+                "label": "Push",
+                "min": 0,
+                "max": 12,
+                "step": 2,
+                "unit": "N"
+              },
+              {
+                "type": "slider",
+                "param": "m",
+                "label": "Mass",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "button",
+                "action": "release",
+                "label": "Release",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "accel",
+            "target": 4,
+            "tol": 0.01,
+            "answerText": "push = 4 times the mass, for example 8 N on 2 kg"
+          },
+          "explanation": "Any push that is four times the mass works: 4 N on 1 kg, 8 N on 2 kg, 12 N on 3 kg. Force sets acceleration only in proportion to mass.",
+          "equations": [
+            "eq-newton2"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "From Aristotle to Newton",
+            "body": [
+              "Everyday experience says that a push is needed to keep things moving. Galileo saw past it: on his ramps, the slowing came from friction and air, and with less of both the ball rolled farther. Extrapolate to none at all and the ball rolls forever. Newton made that the first law and defined force as whatever changes velocity.",
+              "The second law, $\\vec F_{\\text{net}} = m\\vec a$, is a vector equation: it holds separately along each direction. A ball in flight has a vertical force (gravity) and no horizontal one, which is why its horizontal speed stays fixed while its vertical speed changes, exactly as you saw in Module 01."
+            ]
+          },
+          {
+            "title": "Mass and weight are different things",
+            "body": [
+              "Mass measures inertia, how hard an object is to speed up. Weight is a force, the pull of a planet: $W = mg$. An astronaut in orbit is weightless in the everyday sense, yet pushing a floating 100 kg crate is as hard as pushing it on a frictionless floor on Earth.",
+              "A remarkable fact hides here: the mass in $W = mg$ (how hard gravity pulls) and the mass in $F = ma$ (how hard it is to accelerate) are the same, to better than one part in a trillion in modern tests. That is why everything falls at the same rate, and Einstein made it the foundation of general relativity."
+            ]
+          },
+          {
+            "title": "Drawing free-body diagrams",
+            "body": [
+              "Pick one object. Draw every force on it, each as an arrow starting on the object and labeled with its source: Earth, floor, rope, hand. Add the arrows. If they cancel, the object moves at steady velocity; if not, the leftover arrow points the way the velocity changes. Forces the object exerts on other things do not belong on its diagram."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 5.3: Newton's Second Law",
+            "why": "Net force, mass and acceleration with many worked examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 9: Newton's Laws of Dynamics",
+            "why": "Feynman's statement of the laws, what force means, and why the law is about rates of change.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_09.html"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 2: Newton's Laws",
+            "why": "A careful treatment of inertial frames, mass and force for when you want more rigor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m02-l2",
+      "title": "Inclines, normal force and friction",
+      "summary": "Splitting weight along a slope, the friction limit, and why mass cancels",
+      "minutes": 5,
+      "hook": {
+        "image": "A car parked on a steep hill stays put because of friction, the microscopic catching and sticking of rubber on asphalt. Tilt any surface far enough and whatever sits on it, a book or a boulder, starts to slide at an angle set by a single number. Hillsides of loose rock carry that number in their slopes: the rock piles up until its sides reach the steepest angle that friction can hold.",
+        "wonder": "The slipping angle does not depend on weight. A full cardboard box and an empty one start to slide at the same tilt.",
+        "relational": "Friction exists only between two surfaces, and the same box grips differently on ice, wood or rubber. Even its direction is relational: friction always opposes the sliding of one surface relative to the other."
+      },
+      "steps": [
+        {
+          "id": "m02-l2-i1",
+          "type": "intuition",
+          "title": "Tilting moves weight from pressing to pulling",
+          "doing": "Set the angle and the friction, then tap Release. Find the steepest angle where the block still holds.",
+          "sim": {
+            "type": "incline",
+            "params": {
+              "angle": 30,
+              "mu": 0.5,
+              "m": 2
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "angle",
+                "label": "Angle",
+                "min": 0,
+                "max": 60,
+                "step": 5,
+                "unit": "°"
+              },
+              {
+                "type": "slider",
+                "param": "mu",
+                "label": "Friction coefficient",
+                "min": 0,
+                "max": 1,
+                "step": 0.1
+              },
+              {
+                "type": "button",
+                "action": "release",
+                "label": "Release",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The dashed arrows split the weight into a part along the slope and a part pressing into it. Tilting shifts weight from the pressing part to the pulling part. The block slips when the pull down the slope outgrows what friction can hold, and that limit shrinks as the slope steepens, because the block presses into the surface less."
+          },
+          "what": "Split the weight along and across the slope: $mg\\sin\\theta$ pulls down the slope and $mg\\cos\\theta$ presses into it. The surface pushes back with $N = mg\\cos\\theta$, and friction can supply up to $\\mu N$ along the surface.",
+          "measures": "The friction coefficient measures how grippy two surfaces are: the most friction per newton of pressing force. Rubber on dry asphalt is near 1, ice on ice is near 0.05.",
+          "why": "Almost nothing moves without friction: walking, braking, a nail holding wood. Splitting forces along and across a surface is the move you will use on every ramp, roof and road.",
+          "everyday": "Antilock brakes pump the brakes so the tires keep rolling instead of skidding. A rolling tire can use the full grip of static friction and still steer; a skidding tire gets the weaker sliding friction and cannot steer at all.",
+          "equation": "F_\\parallel = mg\\sin\\theta, \\quad N = mg\\cos\\theta, \\quad f \\le \\mu N",
+          "names": [
+            {
+              "term": "static friction",
+              "plain": "friction that holds things still, up to its limit"
+            },
+            {
+              "term": "kinetic friction",
+              "plain": "friction while sliding, usually a bit weaker (taken equal in this simulation)"
+            },
+            {
+              "term": "coefficient of friction μ",
+              "plain": "friction limit divided by the normal force"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Let the slope go to vertical, $\\theta \\to 90^\\circ$. What do $N$ and friction do?",
+              "answer": "Both go to zero. A wall cannot press on a block sliding past it, so friction cannot help and the block falls freely."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the block's mass. Does it slip at a different angle?",
+              "answer": "No. The pull and the friction limit both double, so the slipping angle stays the same."
+            }
+          ]
+        },
+        {
+          "id": "m02-l2-d1",
+          "type": "drill",
+          "prompt": "A 4 kg box sits on a 30° ramp. How large is the part of its weight pulling it down the slope, in newtons?",
+          "answer": 20,
+          "unit": "N",
+          "shortcut": "$mg\\sin 30^\\circ = 40 \\times \\tfrac{1}{2} = 20$ N. The other part, $40\\cos 30^\\circ \\approx 35$ N, presses into the ramp.",
+          "plan": {
+            "find": "The along-slope part of the weight.",
+            "known": [
+              "Mass 4 kg, so weight 40 N",
+              "Slope 30°"
+            ],
+            "pick": [
+              {
+                "eq": "eq-slope-parts",
+                "use": true,
+                "why": "The along-slope part is $mg\\sin\\theta$."
+              },
+              {
+                "eq": "eq-friction",
+                "use": false,
+                "why": "Friction is not asked; this is only the pull of gravity along the surface."
+              },
+              {
+                "eq": "eq-components",
+                "use": "alt",
+                "why": "The same idea from Module 01: resolve the weight arrow into components along and across the slope."
+              }
+            ],
+            "strategy": [
+              "Weight: 40 N.",
+              "Along the slope: $40 \\sin 30^\\circ = 40 \\times \\tfrac{1}{2}$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l2-d2",
+          "type": "drill",
+          "prompt": "You push a 10 kg crate across a level floor at a steady speed. The friction coefficient is 0.3. How hard are you pushing, in newtons?",
+          "answer": 30,
+          "unit": "N",
+          "shortcut": "Steady speed means zero net force, so your push equals the sliding friction: $\\mu mg = 0.3 \\times 100 = 30$ N.",
+          "plan": {
+            "find": "Your pushing force.",
+            "known": [
+              "Mass 10 kg",
+              "$\\mu = 0.3$",
+              "Level floor",
+              "Steady speed"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Steady speed means zero acceleration, so the forces must balance."
+              },
+              {
+                "eq": "eq-friction",
+                "use": true,
+                "why": "Sliding friction is $\\mu N$, and on a level floor $N = mg$."
+              },
+              {
+                "eq": "eq-accel",
+                "use": false,
+                "why": "The speed is not changing, so there is nothing to compute over time."
+              }
+            ],
+            "strategy": [
+              "Normal force: $N = mg = 100$ N.",
+              "Friction: $\\mu N = 30$ N.",
+              "Balance: push = friction."
+            ]
+          }
+        },
+        {
+          "id": "m02-l2-d3",
+          "type": "drill",
+          "prompt": "A ramp rises 3 m over a 4 m run, so $\\sin\\theta = 0.6$ and $\\cos\\theta = 0.8$. A block slides down it with $\\mu = 0.5$. What is its acceleration?",
+          "answer": 2,
+          "unit": "m/s²",
+          "shortcut": "$10 \\times (0.6 - 0.5 \\times 0.8) = 10 \\times 0.2 = 2$ m/s². Friction eats two thirds of the pull.",
+          "plan": {
+            "find": "The block's acceleration down the ramp.",
+            "known": [
+              "$\\sin\\theta = 0.6$, $\\cos\\theta = 0.8$ (a 3-4-5 slope)",
+              "$\\mu = 0.5$",
+              "$g = 10$ m/s²"
+            ],
+            "pick": [
+              {
+                "eq": "eq-slope-parts",
+                "use": true,
+                "why": "Gives the pull down the slope and the normal force."
+              },
+              {
+                "eq": "eq-friction",
+                "use": true,
+                "why": "Sliding friction is $\\mu N$, pointing up the slope."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Net force along the slope divided by mass gives the acceleration."
+              },
+              {
+                "eq": "eq-weight",
+                "use": false,
+                "why": "You never need the weight in newtons; the mass cancels."
+              }
+            ],
+            "strategy": [
+              "Net force along the slope: $mg\\sin\\theta - \\mu mg\\cos\\theta$.",
+              "Divide by $m$: $a = g(\\sin\\theta - \\mu\\cos\\theta)$.",
+              "$10(0.6 - 0.4)$."
+            ],
+            "derive": {
+              "prompt": "Combine $F_\\parallel = mg\\sin\\theta$, $N = mg\\cos\\theta$, $f = \\mu N$ and $F_{\\text{net}} = ma$. What is the acceleration of a block sliding down?",
+              "choices": [
+                "$a = g(\\sin\\theta - \\mu\\cos\\theta)$",
+                "$a = g(\\cos\\theta - \\mu\\sin\\theta)$",
+                "$a = g\\sin\\theta - \\mu$",
+                "$a = mg(\\sin\\theta - \\mu\\cos\\theta)$"
+              ],
+              "answer": 0,
+              "steps": [
+                "ma = mg\\sin\\theta - \\mu N",
+                "N = mg\\cos\\theta",
+                "ma = mg\\sin\\theta - \\mu mg\\cos\\theta",
+                "a = g(\\sin\\theta - \\mu\\cos\\theta)"
+              ],
+              "result": "a = g(\\sin\\theta - \\mu\\cos\\theta)",
+              "explanation": "Friction points up the slope and subtracts from the pull. The mass cancels, which is why the slipping angle does not depend on weight. The choice with an extra $m$ fails a units check: it comes out in newtons, not m/s²."
+            }
+          }
+        },
+        {
+          "id": "m02-l2-d4",
+          "type": "drill",
+          "prompt": "A block on a tilting board has $\\mu = 1$. At what angle, in degrees, does it start to slip?",
+          "answer": 45,
+          "unit": "°",
+          "shortcut": "Slipping starts when $mg\\sin\\theta = \\mu mg\\cos\\theta$, that is $\\tan\\theta = \\mu$. $\\tan 45^\\circ = 1$.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "What is the slipping angle as $\\mu \\to 0$, a perfectly slick board?",
+            "answer": "Zero degrees: the slightest tilt starts it sliding."
+          },
+          "plan": {
+            "find": "The slipping angle.",
+            "known": [
+              "$\\mu = 1$",
+              "Block at rest until it slips"
+            ],
+            "pick": [
+              {
+                "eq": "eq-slope-parts",
+                "use": true,
+                "why": "The pull down the slope and the normal force both depend on the angle."
+              },
+              {
+                "eq": "eq-friction",
+                "use": true,
+                "why": "At the slipping point friction is at its limit $\\mu N$."
+              },
+              {
+                "eq": "eq-slide",
+                "use": "alt",
+                "why": "Set $a = 0$ in the sliding formula: $\\sin\\theta = \\mu\\cos\\theta$."
+              },
+              {
+                "eq": "eq-accel",
+                "use": false,
+                "why": "Nothing is moving yet, so there is no motion to track."
+              }
+            ],
+            "strategy": [
+              "Balance at the limit: $mg\\sin\\theta = \\mu mg\\cos\\theta$.",
+              "$\\tan\\theta = \\mu = 1$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l2-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\theta \\to 90^\\circ",
+          "prompt": "Tilt the ramp all the way to vertical. Whatever the friction coefficient, the block's acceleration approaches...",
+          "choices": [
+            "0",
+            "g",
+            "$g(1 - \\mu)$",
+            "$\\mu g$"
+          ],
+          "answer": 1,
+          "explanation": "At $90^\\circ$, $\\sin\\theta = 1$ and $\\cos\\theta = 0$: $a = g(1 - \\mu \\cdot 0) = g$. The wall presses on nothing, so friction vanishes and the block is in free fall.",
+          "equations": [
+            "eq-slide",
+            "eq-slope-parts"
+          ]
+        },
+        {
+          "id": "m02-l2-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Same ramp, same surfaces, but the block has twice the mass. Its acceleration down the slope...",
+          "choices": [
+            "Doubles",
+            "Halves",
+            "Stays the same",
+            "Quadruples"
+          ],
+          "answer": 2,
+          "explanation": "$a = g(\\sin\\theta - \\mu\\cos\\theta)$ has no mass in it. Twice the mass means twice the pull and twice the friction, so the acceleration is unchanged.",
+          "equations": [
+            "eq-slide"
+          ]
+        },
+        {
+          "id": "m02-l2-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the angle and the friction so the block slides down at exactly 5 m/s². Tap Release to watch, then Check.",
+          "hint": "Start with no friction: $a = g\\sin\\theta$. Which angle has a sine of one half?",
+          "sim": {
+            "type": "incline",
+            "params": {
+              "angle": 45,
+              "mu": 0.3,
+              "m": 2
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "angle",
+                "label": "Angle",
+                "min": 0,
+                "max": 60,
+                "step": 5,
+                "unit": "°"
+              },
+              {
+                "type": "slider",
+                "param": "mu",
+                "label": "Friction coefficient",
+                "min": 0,
+                "max": 1,
+                "step": 0.1
+              },
+              {
+                "type": "button",
+                "action": "release",
+                "label": "Release",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "accel",
+            "target": 5,
+            "tol": 0.02,
+            "answerText": "30° with no friction"
+          },
+          "explanation": "With no friction, $a = g\\sin\\theta$, and $\\sin 30^\\circ = \\tfrac{1}{2}$ gives 5 m/s². With the steps this simulation allows, the frictionless 30° slope is the only setting that lands exactly on 5.",
+          "equations": [
+            "eq-slide",
+            "eq-slope-parts"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Choose axes along the surface",
+            "body": [
+              "On a slope, tilt your axes: one along the surface and one at right angles to it. Then the normal force and friction each lie along one axis, and only the weight has to be split: $mg\\sin\\theta$ along, $mg\\cos\\theta$ across. Nothing moves across the surface, so the across forces balance and $N = mg\\cos\\theta$.",
+              "Choosing axes that match the problem is a theme that returns in every module, ending with the generalized coordinates of Module 11."
+            ]
+          },
+          {
+            "title": "Why friction has a limit",
+            "body": [
+              "Static friction is reactive: it supplies exactly as much force as needed to prevent slipping, up to $\\mu_s N$. Push a heavy sofa gently and friction pushes back gently; push harder and it pushes back harder, until the limit, when the sofa lurches. Once sliding, kinetic friction $\\mu_k N$ is usually a bit smaller, which is why it is easier to keep the sofa moving than to start it.",
+              "The slipping angle obeys $\\tan\\theta = \\mu_s$, so tilting a board until a block slips is a quick way to measure $\\mu$. Mass cancels, which is the content of the scaling check above."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 6.2: Friction",
+            "why": "Static and kinetic friction, typical coefficients, and inclined-plane worked examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 12: Characteristics of Force",
+            "why": "Feynman on what friction really is at the microscopic level and why the simple law is only approximate.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_12.html"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 3: Using F = ma",
+            "why": "Harder incline and friction problems, with clean solutions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m02-l3",
+      "title": "Action, reaction and connected bodies",
+      "summary": "Force pairs, tension, and a block pulled by a hanging weight",
+      "minutes": 5,
+      "hook": {
+        "image": "Lean on a wall and the wall pushes back on your hands exactly as hard, which is why you do not fall through it. A rocket in empty space has nothing to push against, so it throws its own exhaust backward, and the exhaust shoves the rocket forward just as hard. Forces always come in pairs, one on each of two bodies, and the pair never cancels, because its two halves act on different things.",
+        "wonder": "When a truck hits a mosquito, the force on the mosquito equals the force on the truck. Everything that differs about the outcome comes from their masses.",
+        "relational": "A force is literally a relation: always the force of A on B, and the third law says the force of B on A is its mirror image. Name both partners for every force you draw and most mistakes in mechanics disappear."
+      },
+      "steps": [
+        {
+          "id": "m02-l3-i1",
+          "type": "intuition",
+          "title": "Two bodies, one string, one acceleration",
+          "doing": "Tap Release and watch the hanging weight drag the block across the table. Change either mass and try again.",
+          "sim": {
+            "type": "incline",
+            "params": {
+              "angle": 0,
+              "mu": 0,
+              "m": 3,
+              "m2": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m2",
+                "label": "Hanging mass",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "m",
+                "label": "Block mass",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "button",
+                "action": "release",
+                "label": "Release",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The string pulls the block toward the pulley and pulls the hanging weight upward, with the same tension at both ends. The two move together, so they share one acceleration. The hanging weight falls more slowly than a dropped ball, because it has to drag the block along."
+          },
+          "toy": "Two skaters stand face to face and push off. Whoever pushes, both roll apart: the lighter skater faster and the heavier one slower, with equal and opposite forces between their hands.",
+          "what": "Third law: the force of A on B is equal and opposite to the force of B on A, $\\vec F_{AB} = -\\vec F_{BA}$. A light string passes one tension $T$ from end to end, pulling each body toward the other.",
+          "measures": "The tension in the string, in newtons, and the one acceleration the linked bodies share.",
+          "why": "Most machines are bodies linked by strings, rods and contacts. The third law lets you split a machine into separate free-body diagrams and still connect them through one shared force.",
+          "everyday": "Elevators hang a counterweight on the other end of the cable, close to the weight of the cabin, so the motor only supplies the difference. That is this lesson's pulley problem.",
+          "equation": "\\vec F_{AB} = -\\vec F_{BA}",
+          "names": [
+            {
+              "term": "tension",
+              "plain": "the pull a rope or string exerts on whatever is tied to it"
+            },
+            {
+              "term": "action-reaction pair",
+              "plain": "the two equal and opposite forces two bodies exert on each other"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Let the block on the table become extremely light, $m_1 \\to 0$. How does the hanging weight move?",
+              "answer": "Like a dropped ball: $a \\to g$, and the string goes slack, $T \\to 0$."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double both masses. What happens to the acceleration?",
+              "answer": "Nothing. Twice the driving weight pulls twice the total mass."
+            }
+          ]
+        },
+        {
+          "id": "m02-l3-p1",
+          "type": "puzzle",
+          "kind": "concept",
+          "prompt": "A heavy truck and a small car collide head-on. During the crash, which one feels the larger force?",
+          "choices": [
+            "The truck",
+            "The car",
+            "Equal forces",
+            "It depends on their speeds"
+          ],
+          "answer": 2,
+          "explanation": "Equal forces, by the third law. The car's passengers fare worse because the same force on a smaller mass means a much larger acceleration.",
+          "equations": [
+            "eq-third",
+            "eq-newton2"
+          ]
+        },
+        {
+          "id": "m02-l3-d2",
+          "type": "drill",
+          "prompt": "A 3 kg block on a frictionless table is tied over a pulley to a hanging 1 kg mass. What is the acceleration?",
+          "answer": 2.5,
+          "unit": "m/s²",
+          "shortcut": "Only the hanging weight, 10 N, drives the whole 4 kg: $10/4 = 2.5$ m/s².",
+          "plan": {
+            "find": "The shared acceleration.",
+            "known": [
+              "Block 3 kg on a frictionless table",
+              "Hanging mass 1 kg",
+              "$g = 10$ m/s²"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Apply it to each body, or to both together as one system."
+              },
+              {
+                "eq": "eq-third",
+                "use": true,
+                "why": "The string pulls each body with the same tension, so the tensions are internal and cancel for the pair."
+              },
+              {
+                "eq": "eq-weight",
+                "use": true,
+                "why": "The hanging weight, 10 N, is the only unbalanced outside force."
+              },
+              {
+                "eq": "eq-slope-parts",
+                "use": false,
+                "why": "The table is level, so the block's weight is cancelled by the table."
+              }
+            ],
+            "strategy": [
+              "Block: $T = m_1 a$. Hanging mass: $m_2 g - T = m_2 a$.",
+              "Add them: $m_2 g = (m_1 + m_2)a$.",
+              "$10/4$."
+            ],
+            "derive": {
+              "prompt": "Block: $T = m_1 a$. Hanging mass: $m_2 g - T = m_2 a$. Solve for $a$.",
+              "choices": [
+                "$a = \\dfrac{m_2 g}{m_1 + m_2}$",
+                "$a = \\dfrac{m_2 g}{m_1}$",
+                "$a = \\dfrac{(m_2 - m_1)g}{m_1 + m_2}$",
+                "$a = g$"
+              ],
+              "answer": 0,
+              "steps": [
+                "T = m_1 a",
+                "m_2 g - m_1 a = m_2 a",
+                "m_2 g = (m_1 + m_2)\\,a",
+                "a = \\frac{m_2 g}{m_1 + m_2}"
+              ],
+              "result": "a = \\frac{m_2 g}{m_1 + m_2}",
+              "explanation": "Adding the two equations cancels the tension, an internal force. The driving force is the hanging weight; the mass being accelerated is everything. The $(m_2 - m_1)$ choice belongs to two masses hanging on either side of a pulley, where both weights fight."
+            }
+          }
+        },
+        {
+          "id": "m02-l3-d3",
+          "type": "drill",
+          "prompt": "Same setup: 3 kg block, 1 kg hanging, acceleration 2.5 m/s². What is the tension in the string, in newtons?",
+          "answer": 7.5,
+          "unit": "N",
+          "shortcut": "The string is the only horizontal force on the block: $T = 3 \\times 2.5 = 7.5$ N. Less than the hanging weight of 10 N, so the hanging mass does accelerate down.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "Check with the hanging mass instead: $m_2 g - T = m_2 a$. Does $10 - 7.5 = 1 \\times 2.5$?",
+            "answer": "Yes. Both bodies give the same tension, which is a strong sign the answer is right."
+          },
+          "plan": {
+            "find": "The string tension.",
+            "known": [
+              "Block 3 kg",
+              "Shared acceleration 2.5 m/s²"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "On the block alone, the tension is the net force: $T = m_1 a$."
+              },
+              {
+                "eq": "eq-pulley",
+                "use": true,
+                "why": "Gives the shared acceleration, already found: 2.5 m/s²."
+              },
+              {
+                "eq": "eq-friction",
+                "use": false,
+                "why": "The table is frictionless."
+              }
+            ],
+            "strategy": [
+              "Free-body diagram of the block: only $T$ acts horizontally.",
+              "$T = 3 \\times 2.5$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l3-d4",
+          "type": "drill",
+          "prompt": "Two boxes, 4 kg and 1 kg, sit side by side on frictionless ice. You push the 4 kg box with 10 N, and it pushes the 1 kg box ahead of it. How hard does the big box push the small one, in newtons?",
+          "answer": 2,
+          "unit": "N",
+          "shortcut": "Both move together at $10/5 = 2$ m/s². The small box needs $1 \\times 2 = 2$ N, and by the third law it pushes back on the big box with 2 N.",
+          "plan": {
+            "find": "The contact force between the boxes.",
+            "known": [
+              "Push 10 N on the 4 kg box",
+              "Small box 1 kg in front",
+              "No friction"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "First on both boxes together to get $a$, then on the small box alone."
+              },
+              {
+                "eq": "eq-third",
+                "use": true,
+                "why": "The small box pushes back on the big one just as hard, which is why the big box feels only 8 N of net force."
+              },
+              {
+                "eq": "eq-friction",
+                "use": false,
+                "why": "The ice is frictionless."
+              }
+            ],
+            "strategy": [
+              "Together: $a = 10/5 = 2$ m/s².",
+              "Small box alone: $F = 1 \\times 2$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l3-p2",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "m_2 \\to \\infty",
+          "prompt": "In the table-and-pulley setup, let the hanging mass grow much larger than the block, $m_2 \\to \\infty$. The acceleration approaches...",
+          "choices": [
+            "0",
+            "$g/2$",
+            "g",
+            "It grows without limit"
+          ],
+          "answer": 2,
+          "explanation": "$a = m_2 g/(m_1 + m_2) \\to g$: the block is a negligible passenger and the hanging mass simply falls. At the other extreme, $m_2 \\to 0$, the acceleration goes to zero.",
+          "equations": [
+            "eq-pulley"
+          ]
+        },
+        {
+          "id": "m02-l3-p3",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Double both the block's mass and the hanging mass. The acceleration...",
+          "choices": [
+            "Doubles",
+            "Stays the same",
+            "Halves",
+            "Quadruples"
+          ],
+          "answer": 1,
+          "explanation": "$a = m_2 g/(m_1 + m_2)$: doubling the top and the bottom leaves it unchanged. Only the ratio of the masses matters, which is why a counterweight is chosen to match the cabin.",
+          "equations": [
+            "eq-pulley"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Pairs act on different bodies",
+            "body": [
+              "The third law is often misread as \"forces cancel\". They never cancel, because the two forces of a pair act on different objects. A horse pulls a cart forward and the cart pulls the horse back equally; the pair moves because the ground pushes the horse forward harder than the ground's friction holds the cart back.",
+              "Check every free-body diagram: each arrow names one body pushing on the body you drew. Its partner arrow lives on the other body's diagram."
+            ]
+          },
+          {
+            "title": "Systems and internal forces",
+            "body": [
+              "Draw a box around several bodies and the forces between them come in canceling pairs, so only outside forces change the motion of the whole group. That is why adding the block and hanging-mass equations cancels $T$. It is also the seed of momentum conservation in Module 04: with no outside force, the total momentum of a group cannot change."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 5.5: Newton's Third Law",
+            "why": "Action-reaction pairs and how to spot them, with examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 6.1: Solving Problems with Newton's Laws",
+            "why": "Pulleys, connected blocks and tension, step by step.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 3: Using F = ma",
+            "why": "The Atwood machine and its variations, a classic set of connected-body problems."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m02-l4",
+      "title": "Predicting the future one step at a time",
+      "summary": "Euler's method, air drag and terminal speed",
+      "minutes": 5,
+      "hook": {
+        "image": "Newton's law does not hand you the whole path of a falling raindrop; it only tells you how the velocity is changing right now. Feynman showed that this is enough: take a small step in time, update the velocity, update the position, and repeat, and the future unrolls from the present. Weather forecasts and spacecraft trajectories are computed exactly this way, millions of small steps at a time.",
+        "wonder": "A raindrop falling from a cloud a kilometer up would reach well over 100 m/s without air. It lands gently instead, because something stops its speed from growing.",
+        "relational": "The law relates the present state, position and velocity, to how fast that state is changing. Give the state and the forces now and the next state follows, so the future is carried forward from the present one step at a time."
+      },
+      "steps": [
+        {
+          "id": "m02-l4-i1",
+          "type": "intuition",
+          "title": "Each step follows the slope it starts with",
+          "doing": "Tap Step a few times and watch each segment follow the amber arrow. Then tap Run. Change the step size or the drag and run again.",
+          "sim": {
+            "type": "stepper",
+            "params": {
+              "dt": 0.5,
+              "c": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "dt",
+                "label": "Step size",
+                "min": 0.25,
+                "max": 1,
+                "step": 0.25,
+                "unit": "s"
+              },
+              {
+                "type": "slider",
+                "param": "c",
+                "label": "Drag rate",
+                "min": 0,
+                "max": 2,
+                "step": 0.5,
+                "unit": "/s"
+              },
+              {
+                "type": "button",
+                "action": "step",
+                "label": "Step",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "run",
+                "label": "Run"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Each step runs straight along the slope it had at the start, then turns. The drag arrow grows with speed until it matches the weight, and the curve flattens onto the terminal line. Big steps overshoot the bend and cut corners; small steps hug the true curve."
+          },
+          "toy": "Walk across a dark room with a flashlight that only lights one step ahead. You cannot see the whole route, but you can see where the next step goes, and step by step you cross the room.",
+          "what": "Euler's method: from the present velocity and acceleration, step a short time $\\Delta t$ ahead: $v_{n+1} = v_n + a_n\\Delta t$ and $x_{n+1} = x_n + v_n\\Delta t$. With air drag, $a = g - (b/m)v$, so the acceleration itself shrinks as the speed grows.",
+          "measures": "The velocity and position at each tick of a clock that ticks every $\\Delta t$ seconds.",
+          "why": "Most force laws (drag, springs, the pull of several planets) lead to equations with no neat formula for the answer. Stepping is how the answer gets computed, and it is how every simulation in this app runs: 120 small steps each second.",
+          "everyday": "A skydiver speeds up for roughly the first ten seconds and then falls at a steady 50 to 55 m/s, about 120 mph. Air drag grows with speed until it matches the weight, and from then on the acceleration is zero.",
+          "equation": "v_{n+1} = v_n + a_n\\,\\Delta t, \\qquad a = g - \\frac{b}{m}\\,v",
+          "names": [
+            {
+              "term": "Euler's method",
+              "plain": "stepping forward with the slope you have now"
+            },
+            {
+              "term": "time step Δt",
+              "plain": "the length of each tick"
+            },
+            {
+              "term": "terminal speed",
+              "plain": "the steady speed where drag balances weight"
+            },
+            {
+              "term": "differential equation",
+              "plain": "an equation for how fast something changes"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Turn the drag off, $b \\to 0$. What do the steps give for the velocity?",
+              "answer": "$a = g$ at every step, so $v$ grows by $g\\Delta t$ each tick: the free fall of Module 01. Since the slope never changes, the velocity steps are exact."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Halve the time step. Roughly how does the error at a fixed time change?",
+              "answer": "It roughly halves. Euler's error shrinks in proportion to the step size, so ten times smaller steps give about ten times smaller errors."
+            }
+          ]
+        },
+        {
+          "id": "m02-l4-d1",
+          "type": "drill",
+          "prompt": "A ball falls from rest with no drag ($g = 10$ m/s²). Using steps of $\\Delta t = 0.5$ s, what is its speed after two Euler steps?",
+          "answer": 10,
+          "unit": "m/s",
+          "shortcut": "Each step adds $g\\Delta t = 5$ m/s: 0, 5, 10. Exact, because the acceleration never changes.",
+          "plan": {
+            "find": "The speed after two steps.",
+            "known": [
+              "Start from rest",
+              "$a = g = 10$ m/s² at every step",
+              "$\\Delta t = 0.5$ s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-euler",
+                "use": true,
+                "why": "Each step adds $a\\,\\Delta t$ to the velocity."
+              },
+              {
+                "eq": "eq-accel",
+                "use": "alt",
+                "why": "With constant acceleration, $v = gt$ at $t = 1$ s gives the same answer."
+              },
+              {
+                "eq": "eq-friction",
+                "use": false,
+                "why": "No surfaces touch; there is no friction or drag here."
+              }
+            ],
+            "strategy": [
+              "Step 1: $0 + 10 \\times 0.5 = 5$.",
+              "Step 2: $5 + 10 \\times 0.5 = 10$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l4-d2",
+          "type": "drill",
+          "prompt": "An object falls with $a = g - (b/m)v$, where $b/m = 0.5$ per second and $g = 10$ m/s². What is its terminal speed?",
+          "answer": 20,
+          "unit": "m/s",
+          "shortcut": "Terminal speed means zero acceleration: $10 = 0.5\\,v$, so $v = 20$ m/s.",
+          "plan": {
+            "find": "The terminal speed.",
+            "known": [
+              "$b/m = 0.5$ per second",
+              "$g = 10$ m/s²"
+            ],
+            "pick": [
+              {
+                "eq": "eq-drag",
+                "use": true,
+                "why": "Terminal speed is where this acceleration reaches zero."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Zero acceleration means the forces balance: drag equals weight."
+              },
+              {
+                "eq": "eq-euler",
+                "use": false,
+                "why": "Stepping would creep toward the answer; setting $a = 0$ jumps straight to it."
+              }
+            ],
+            "strategy": [
+              "Set $a = 0$: $g = (b/m)v$.",
+              "$v = g/(b/m) = 10/0.5$."
+            ],
+            "derive": {
+              "prompt": "Terminal speed is where the drag force $bv$ balances the weight $mg$. What is $v_t$?",
+              "choices": [
+                "$v_t = \\dfrac{mg}{b}$",
+                "$v_t = \\dfrac{b}{mg}$",
+                "$v_t = mgb$",
+                "$v_t = \\sqrt{\\dfrac{mg}{b}}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "a = g - \\frac{b}{m}v = 0",
+                "\\frac{b}{m}v_t = g",
+                "v_t = \\frac{mg}{b}"
+              ],
+              "result": "v_t = \\frac{mg}{b}",
+              "explanation": "Set the acceleration to zero and solve. Heavier objects fall faster through air because their weight needs a larger drag to balance. The square root belongs to drag that grows as $v^2$, typical of fast objects such as skydivers."
+            }
+          }
+        },
+        {
+          "id": "m02-l4-d3",
+          "type": "drill",
+          "prompt": "Same object ($b/m = 0.5$ per second), starting from rest, with steps of $\\Delta t = 1$ s. What speed does Euler's method predict after two steps?",
+          "answer": 15,
+          "unit": "m/s",
+          "shortcut": "Step 1: $a = 10$, so $v = 10$. Step 2: $a = 10 - 0.5 \\times 10 = 5$, so $v = 15$. The true answer at 2 s is about 12.6 m/s: big steps overshoot.",
+          "plan": {
+            "find": "The speed after two steps.",
+            "known": [
+              "$a = 10 - 0.5\\,v$",
+              "$\\Delta t = 1$ s",
+              "Start from rest"
+            ],
+            "pick": [
+              {
+                "eq": "eq-euler",
+                "use": true,
+                "why": "Update the velocity with the acceleration at the start of each step."
+              },
+              {
+                "eq": "eq-drag",
+                "use": true,
+                "why": "Gives the acceleration from the current speed."
+              },
+              {
+                "eq": "eq-terminal",
+                "use": false,
+                "why": "Terminal speed is where it ends up, not where it is after two steps."
+              }
+            ],
+            "strategy": [
+              "Step 1: $a_0 = 10$, $v_1 = 0 + 10 \\times 1$.",
+              "Step 2: $a_1 = 10 - 5 = 5$, $v_2 = 10 + 5 \\times 1$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l4-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "v \\to v_t",
+          "prompt": "As a falling object's speed approaches its terminal speed, its acceleration approaches...",
+          "choices": [
+            "g",
+            "Zero",
+            "$-g$",
+            "It grows without limit"
+          ],
+          "answer": 1,
+          "explanation": "$a = g - (b/m)v$ shrinks to zero as $v \\to v_t$. The speed keeps rising ever more slowly and never quite overshoots in the true motion.",
+          "equations": [
+            "eq-drag",
+            "eq-terminal"
+          ]
+        },
+        {
+          "id": "m02-l4-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Two raindrops feel the same drag coefficient $b$, but one has twice the mass. With linear drag, its terminal speed is...",
+          "choices": [
+            "The same",
+            "Twice as large",
+            "Half as large",
+            "$\\sqrt{2}$ times as large"
+          ],
+          "answer": 1,
+          "explanation": "$v_t = mg/b$: twice the mass, twice the terminal speed. In real air drag grows faster than linearly, but heavier drops of similar size still fall faster.",
+          "equations": [
+            "eq-terminal"
+          ]
+        },
+        {
+          "id": "m02-l4-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Choose a drag rate so the terminal speed is 5 m/s, tap Run, and Check once the run reaches 5 s. Then try the largest step size.",
+          "hint": "Terminal speed is $g$ divided by the drag rate.",
+          "sim": {
+            "type": "stepper",
+            "params": {
+              "dt": 0.25,
+              "c": 0.5
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "dt",
+                "label": "Step size",
+                "min": 0.25,
+                "max": 1,
+                "step": 0.25,
+                "unit": "s"
+              },
+              {
+                "type": "slider",
+                "param": "c",
+                "label": "Drag rate",
+                "min": 0,
+                "max": 2,
+                "step": 0.5,
+                "unit": "/s"
+              },
+              {
+                "type": "button",
+                "action": "run",
+                "label": "Run",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "step",
+                "label": "Step"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "vEnd",
+            "target": 5,
+            "tol": 0.05,
+            "notReady": "Run the steps all the way to 5 s first.",
+            "answerText": "drag rate 2 per second, with a step of 0.5 s or smaller"
+          },
+          "explanation": "Drag rate 2 per second gives $v_t = 10/2 = 5$ m/s. With a small step Euler settles onto 5. With 1 s steps and this much drag it overshoots to 10, then drops to 0, and keeps flipping: too large a step can make a calm system look wild.",
+          "equations": [
+            "eq-terminal",
+            "eq-euler"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Feynman's table",
+            "body": [
+              "In Chapter 9 of his Lectures, Feynman solves a mass on a spring with a pencil and a table of numbers, stepping $\\Delta t = 0.1$ s at a time, and lands within a fraction of a percent of the exact answer. His point: the laws of motion are rules for the next instant, and a computer is just a fast table-maker.",
+              "Euler's rule uses the slope at the start of each step, so on a bending curve it always cuts the corner. Better schemes sample the slope more cleverly. This app uses velocity Verlet, which updates the position using the average of old and new acceleration and stays accurate for orbits and oscillations over long runs."
+            ]
+          },
+          {
+            "title": "Drag and terminal speed",
+            "body": [
+              "Slow, small objects (dust, fine mist, a bead in honey) feel drag roughly proportional to speed, $bv$. Fast, large objects (balls, cars, skydivers) feel drag roughly proportional to $v^2$. Either way, drag grows until it equals the weight, and the speed levels off. For $v^2$ drag the terminal speed grows like the square root of the weight, which is why a mouse can survive a fall that would hurt a person."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 9: Newton's Laws of Dynamics, sections 9-6 and 9-7",
+            "why": "Feynman steps a spring and a planet forward by hand, the method of this lesson.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_09.html"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 6.4: Drag Force and Terminal Speed",
+            "why": "Linear and quadratic drag with worked terminal-speed examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed"
+          },
+          {
+            "source": "Leonard Susskind and George Hrabovsky, The Theoretical Minimum: Classical Mechanics",
+            "where": "Lecture 1: The Nature of Classical Physics",
+            "why": "Susskind starts mechanics with laws that update a state one tick at a time, the same idea in its simplest form."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m02-l5",
+      "title": "Accelerating frames and fictitious forces",
+      "summary": "Elevators, free fall, centrifugal force and the Coriolis effect",
+      "minutes": 5,
+      "hook": {
+        "image": "When an elevator starts upward you feel heavier for a moment, and when it starts down your stomach floats. Astronauts on the space station look weightless even though gravity up there is still about nine tenths as strong as at the ground, because they and the station are falling around the Earth together. The weight you feel depends on how the floor under you is accelerating.",
+        "wonder": "Wake up in a windowless room and you cannot tell whether it rests on the Earth or is accelerating through empty space at g. Einstein decided that no experiment could tell, and built general relativity on that answer.",
+        "relational": "Newton's law holds as written only for observers who are not accelerating. An accelerating observer can keep using it by adding a fictitious force, minus mass times their own acceleration, on everything they see. That force is real in its effects for that observer and absent for everyone else: a relation between the object and the frame."
+      },
+      "steps": [
+        {
+          "id": "m02-l5-i1",
+          "type": "intuition",
+          "title": "Weight depends on the floor",
+          "doing": "Move the acceleration slider and watch the scale. Tap Drop to release the ball. Try the far left, where the cabin falls freely.",
+          "sim": {
+            "type": "elevator",
+            "params": {
+              "a": 2
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "a",
+                "label": "Cabin acceleration",
+                "min": -10,
+                "max": 10,
+                "step": 2,
+                "unit": "m/s²"
+              },
+              {
+                "type": "toggle",
+                "param": "showFictitious",
+                "label": "Show the fictitious force"
+              },
+              {
+                "type": "button",
+                "action": "drop",
+                "label": "Drop",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Accelerating upward, the floor must push harder than the weight to speed the person up, and the scale reads more. Accelerating downward, it pushes less. In free fall the floor stops pushing altogether, the scale reads zero, and the dropped ball hangs in the air beside the person."
+          },
+          "toy": "Stand on a bathroom scale in an elevator. As it starts up at 2 m/s², a 60 kg person reads 72 kg. As it slows to a stop on the way up, the reading drops below 60.",
+          "what": "In a frame accelerating at $\\vec a_{\\text{frame}}$, every object seems to feel an extra force $-m\\vec a_{\\text{frame}}$. Inside the elevator gravity looks like $g + a$, so the scale reads $N = m(g + a)$.",
+          "measures": "Apparent weight: what a scale, or your inner ear, actually reports.",
+          "why": "We live on a spinning planet and ride in cars, planes and elevators. Fictitious forces let you do physics from the seat you are sitting in, and taken seriously they became Einstein's equivalence principle (Module 12B).",
+          "everyday": "On takeoff you feel pressed back into your seat. In the plane's frame a fictitious force points backward, your mass times the plane's forward acceleration, and the surface of a drink on your tray table tilts the same way.",
+          "equation": "\\vec F_{\\text{fict}} = -m\\,\\vec a_{\\text{frame}}, \\qquad N = m(g + a)",
+          "names": [
+            {
+              "term": "inertial frame",
+              "plain": "an observer who is not accelerating; Newton's laws hold as written"
+            },
+            {
+              "term": "fictitious force",
+              "plain": "the extra force an accelerating observer must add, minus mass times the frame's acceleration"
+            },
+            {
+              "term": "apparent weight",
+              "plain": "what a scale reads"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Let the cabin fall freely, $a \\to -g$. What does the scale read?",
+              "answer": "Zero. Floor and person fall together, so the floor has nothing to push against. That is the weightlessness of orbit."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the upward acceleration from 2 to 4 m/s². Does the 60 kg person's reading double?",
+              "answer": "No: from 72 to 84 kg. The reading is $m(g + a)$, and $g$ is still there, so only the extra part doubles."
+            }
+          ]
+        },
+        {
+          "id": "m02-l5-i2",
+          "type": "intuition",
+          "title": "Turning frames: the centrifugal force",
+          "doing": "Watch the ball circle, then tap Let go and watch its path. Picture the same moment as seen by someone riding on the turntable.",
+          "sim": {
+            "type": "circular",
+            "params": {
+              "mode": "circle",
+              "r": 3,
+              "v": 4,
+              "showHodograph": false
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "release",
+                "label": "Let go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "From the ground, the released ball runs straight off along the tangent, with nothing pulling it. A rider turning with the circle sees the same ball move steadily away from the center, as if something flung it outward."
+          },
+          "what": "In a frame turning at $\\omega$, objects seem pushed outward by a centrifugal force $m\\omega^2 r$. Anything moving within the turning frame also feels a sideways Coriolis force.",
+          "measures": "The outward pull a rider on a turning platform feels, in newtons.",
+          "why": "The Earth turns once a day, so weather is described from a turning frame. The Coriolis force sets large storms spinning, counterclockwise in the north and clockwise in the south.",
+          "everyday": "A washing machine's spin cycle: from the drum's point of view, water is flung outward through the holes. From outside, the drum pushes the clothes around a circle and the water simply goes straight on through the holes, like the salad spinner of Module 01.",
+          "equation": "F_{\\text{cf}} = m\\,\\omega^2 r",
+          "names": [
+            {
+              "term": "centrifugal force",
+              "plain": "the outward fictitious force in a turning frame"
+            },
+            {
+              "term": "Coriolis force",
+              "plain": "the sideways fictitious force on things moving within a turning frame"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Let the turning rate go to zero, $\\omega \\to 0$. What happens to the centrifugal force?",
+              "answer": "It vanishes. A platform that is not turning is an ordinary steady frame."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Spin the platform twice as fast. How does the outward pull on a rider change?",
+              "answer": "Four times larger, because it grows as $\\omega^2$."
+            }
+          ]
+        },
+        {
+          "id": "m02-l5-d1",
+          "type": "drill",
+          "prompt": "A 50 kg person stands on a scale in an elevator accelerating upward at 2 m/s². What does the scale read, in newtons?",
+          "answer": 600,
+          "unit": "N",
+          "shortcut": "$50 \\times (10 + 2) = 600$ N. The scale would show 60 kg for a 50 kg person.",
+          "plan": {
+            "find": "The scale reading.",
+            "known": [
+              "Mass 50 kg",
+              "Cabin acceleration 2 m/s² upward"
+            ],
+            "pick": [
+              {
+                "eq": "eq-apparent",
+                "use": true,
+                "why": "The scale reads $m(g + a)$ with $a$ upward."
+              },
+              {
+                "eq": "eq-fictitious",
+                "use": "alt",
+                "why": "In the cabin frame, add $ma = 100$ N downward to the 500 N weight."
+              },
+              {
+                "eq": "eq-friction",
+                "use": false,
+                "why": "Nothing slides; friction plays no part."
+              }
+            ],
+            "strategy": [
+              "$N = m(g + a)$.",
+              "$50 \\times 12$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l5-d2",
+          "type": "drill",
+          "prompt": "The same 50 kg person rides the elevator while it accelerates downward at 2 m/s². What does the scale show, in kilograms?",
+          "answer": 40,
+          "unit": "kg",
+          "shortcut": "The scale reads $50 \\times (10 - 2) = 400$ N and divides by 10: 40 kg.",
+          "plan": {
+            "find": "The scale's kilogram reading.",
+            "known": [
+              "Mass 50 kg",
+              "Cabin acceleration 2 m/s² downward, so $a = -2$",
+              "A scale shows newtons divided by 10"
+            ],
+            "pick": [
+              {
+                "eq": "eq-apparent",
+                "use": true,
+                "why": "With $a = -2$ the floor pushes $m(g - 2)$."
+              },
+              {
+                "eq": "eq-weight",
+                "use": "alt",
+                "why": "Start from the 500 N weight and subtract $m \\times 2 = 100$ N."
+              },
+              {
+                "eq": "eq-centrifugal",
+                "use": false,
+                "why": "Nothing is turning."
+              }
+            ],
+            "strategy": [
+              "$N = 50 \\times 8 = 400$ N.",
+              "Scale shows $400/10$."
+            ]
+          }
+        },
+        {
+          "id": "m02-l5-d3",
+          "type": "drill",
+          "prompt": "A train accelerates forward at 2 m/s². In the train's frame, how large is the fictitious force on a 1 kg bag hanging from a hook, in newtons?",
+          "answer": 2,
+          "unit": "N",
+          "shortcut": "$m a_{\\text{frame}} = 1 \\times 2 = 2$ N, pointing backward. That is why the bag swings back: its string must tilt until it supplies the 2 N forward push.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "The train accelerates twice as hard. How does the bag's tilt change?",
+            "answer": "It tilts more: the backward force doubles while gravity stays the same, so the tangent of the tilt angle doubles, from $2/10$ to $4/10$."
+          },
+          "plan": {
+            "find": "The fictitious force on the bag.",
+            "known": [
+              "Mass 1 kg",
+              "Train acceleration 2 m/s² forward"
+            ],
+            "pick": [
+              {
+                "eq": "eq-fictitious",
+                "use": true,
+                "why": "In the accelerating frame, add $-m\\vec a_{\\text{frame}}$."
+              },
+              {
+                "eq": "eq-apparent",
+                "use": false,
+                "why": "That is for vertical acceleration; this train accelerates sideways."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": "alt",
+                "why": "From the ground: the string must push the bag forward with $ma = 2$ N."
+              }
+            ],
+            "strategy": [
+              "$|\\vec F_{\\text{fict}}| = m a$.",
+              "Pointing opposite the train's acceleration, so backward."
+            ]
+          }
+        },
+        {
+          "id": "m02-l5-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "a \\to -g",
+          "prompt": "An elevator cable snaps and the cabin falls freely. What does a bathroom scale inside read, and what does a dropped ball do?",
+          "choices": [
+            "Normal weight; the ball falls normally",
+            "Zero; the ball floats beside you",
+            "Double weight; the ball falls twice as fast",
+            "Negative; the ball rises"
+          ],
+          "answer": 1,
+          "explanation": "With $a = -g$, $N = m(g - g) = 0$. Person, ball and cabin all fall together, so relative to the cabin nothing falls. Astronauts in orbit are in this state permanently.",
+          "equations": [
+            "eq-apparent",
+            "eq-fictitious"
+          ]
+        },
+        {
+          "id": "m02-l5-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A merry-go-round spins twice as fast. The outward pull you feel at the same seat becomes...",
+          "choices": [
+            "Twice as large",
+            "Four times as large",
+            "The same",
+            "Half as large"
+          ],
+          "answer": 1,
+          "explanation": "$F_{\\text{cf}} = m\\omega^2 r$: twice the spin rate gives four times the pull. Moving to the center, $r \\to 0$, removes it entirely.",
+          "equations": [
+            "eq-centrifugal"
+          ]
+        },
+        {
+          "id": "m02-l5-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the cabin acceleration so the 60 kg person's scale reads exactly 48 kg.",
+          "hint": "The scale shows $m(g + a)/10$. What $g + a$ turns 60 into 48?",
+          "sim": {
+            "type": "elevator",
+            "params": {
+              "a": 0
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "a",
+                "label": "Cabin acceleration",
+                "min": -10,
+                "max": 10,
+                "step": 2,
+                "unit": "m/s²"
+              },
+              {
+                "type": "button",
+                "action": "drop",
+                "label": "Drop",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "scaleKg",
+            "target": 48,
+            "tol": 0.01,
+            "answerText": "2 m/s² downward"
+          },
+          "explanation": "$48 = 60(10 + a)/10$ gives $10 + a = 8$, so $a = -2$ m/s²: accelerating downward at 2 m/s² (or slowing down while going up).",
+          "equations": [
+            "eq-apparent"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Two ways to describe one elevator",
+            "body": [
+              "From the ground (an inertial frame): two forces act on you, weight $mg$ down and the floor's push $N$ up. The cabin accelerates up at $a$, so $N - mg = ma$ and $N = m(g + a)$.",
+              "From the cabin: you are at rest, so the forces on you must balance. The cabin observer adds a fictitious force $ma$ downward, and $N = mg + ma$. Same answer, different bookkeeping. Fictitious forces are always proportional to mass, exactly like gravity, which is the clue Einstein followed."
+            ]
+          },
+          {
+            "title": "Centrifugal and Coriolis on a spinning Earth",
+            "body": [
+              "At the equator the Earth's spin gives a centrifugal acceleration $\\omega^2 R \\approx 0.03$ m/s², about a third of a percent of $g$. You weigh very slightly less there. The Coriolis force on moving air is small too, but it acts for days over thousands of kilometers, enough to set hurricanes spinning. It is far too weak to set the direction of water draining from a sink."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 6.3: Centripetal Force",
+            "why": "Includes inertial and noninertial frames, centrifugal and Coriolis forces with diagrams.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 12: Characteristics of Force, section 12-5 Pseudo forces",
+            "why": "Feynman on fictitious forces and their kinship with gravity.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_12.html"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 9: Noninertial Systems and Fictitious Forces",
+            "why": "The full treatment, including the Coriolis force on the rotating Earth."
+          }
+        ]
+      }
+    }
+  ],
+  "exam": {
+    "passMark": 0.8,
+    "minutes": 15,
+    "questions": [
+      {
+        "id": "m02-x1",
+        "type": "drill",
+        "prompt": "A 1200 kg car brakes steadily from 20 m/s to rest in 4 s. How large is the braking force, in newtons?",
+        "answer": 6000,
+        "unit": "N",
+        "shortcut": "Deceleration $20/4 = 5$ m/s², force $1200 \\times 5 = 6000$ N.",
+        "plan": {
+          "find": "The braking force.",
+          "known": [
+            "Mass 1200 kg",
+            "20 m/s to 0 in 4 s"
+          ],
+          "pick": [
+            {
+              "eq": "eq-accel",
+              "use": true,
+              "why": "Gives the deceleration from the speed change and time."
+            },
+            {
+              "eq": "eq-newton2",
+              "use": true,
+              "why": "Mass times deceleration is the braking force."
+            },
+            {
+              "eq": "eq-friction",
+              "use": false,
+              "why": "No friction coefficient is given; the force follows from the motion alone."
+            }
+          ],
+          "strategy": [
+            "$a = 20/4 = 5$ m/s².",
+            "$F = 1200 \\times 5$."
+          ]
+        }
+      },
+      {
+        "id": "m02-x2",
+        "type": "drill",
+        "prompt": "A sled slides down a frictionless 30° hill. What is its acceleration?",
+        "answer": 5,
+        "unit": "m/s²",
+        "shortcut": "$g\\sin 30^\\circ = 10 \\times \\tfrac{1}{2} = 5$ m/s².",
+        "plan": {
+          "find": "The sled's acceleration.",
+          "known": [
+            "Slope 30°",
+            "No friction"
+          ],
+          "pick": [
+            {
+              "eq": "eq-slope-parts",
+              "use": true,
+              "why": "The along-slope part of the weight, $mg\\sin\\theta$, is the only force along the slope."
+            },
+            {
+              "eq": "eq-newton2",
+              "use": true,
+              "why": "Divide that force by the mass."
+            },
+            {
+              "eq": "eq-friction",
+              "use": false,
+              "why": "The hill is frictionless."
+            }
+          ],
+          "strategy": [
+            "$F = mg\\sin\\theta$.",
+            "$a = g\\sin\\theta = 10 \\times \\tfrac{1}{2}$."
+          ],
+          "derive": {
+            "prompt": "Using $F_\\parallel = mg\\sin\\theta$ and $F = ma$, what is $a$ on a frictionless slope?",
+            "choices": [
+              "$g\\sin\\theta$",
+              "$g\\cos\\theta$",
+              "$g\\tan\\theta$",
+              "$mg\\sin\\theta$"
+            ],
+            "answer": 0,
+            "steps": [
+              "ma = mg\\sin\\theta",
+              "a = g\\sin\\theta"
+            ],
+            "result": "a = g\\sin\\theta",
+            "explanation": "Mass cancels. Check the limits: $0$ on flat ground, $g$ on a vertical wall. Cosine would give $g$ on flat ground, which is clearly wrong."
+          }
+        }
+      },
+      {
+        "id": "m02-x3",
+        "type": "drill",
+        "prompt": "A 2 kg block on a frictionless table is tied over a pulley to a hanging 3 kg mass. What is the acceleration?",
+        "answer": 6,
+        "unit": "m/s²",
+        "shortcut": "$30/5 = 6$ m/s²: the 30 N hanging weight drives all 5 kg.",
+        "plan": {
+          "find": "The shared acceleration.",
+          "known": [
+            "Block 2 kg",
+            "Hanging 3 kg",
+            "No friction"
+          ],
+          "pick": [
+            {
+              "eq": "eq-pulley",
+              "use": true,
+              "why": "Hanging weight over total mass."
+            },
+            {
+              "eq": "eq-third",
+              "use": true,
+              "why": "The tension is internal to the pair and cancels when you add the equations."
+            },
+            {
+              "eq": "eq-slope-parts",
+              "use": false,
+              "why": "The table is level."
+            }
+          ],
+          "strategy": [
+            "$a = m_2 g/(m_1 + m_2)$.",
+            "$30/5$."
+          ],
+          "derive": {
+            "prompt": "With $T = m_1 a$ and $m_2 g - T = m_2 a$, what is $a$?",
+            "choices": [
+              "$\\dfrac{m_2 g}{m_1 + m_2}$",
+              "$\\dfrac{m_1 g}{m_1 + m_2}$",
+              "$\\dfrac{m_2 g}{m_1}$",
+              "$g$"
+            ],
+            "answer": 0,
+            "steps": [
+              "m_2 g - m_1 a = m_2 a",
+              "a = \\frac{m_2 g}{m_1 + m_2}"
+            ],
+            "result": "a = \\frac{m_2 g}{m_1 + m_2}",
+            "explanation": "Add the equations to cancel $T$. The $m_1 g$ choice would let the block on the table drive the motion, but its weight is held up by the table."
+          }
+        }
+      },
+      {
+        "id": "m02-x4",
+        "type": "drill",
+        "prompt": "A 20 kg crate rests on a level floor with $\\mu = 0.4$. What is the smallest horizontal push that starts it sliding, in newtons?",
+        "answer": 80,
+        "unit": "N",
+        "shortcut": "$\\mu mg = 0.4 \\times 200 = 80$ N. Any less and static friction simply matches the push.",
+        "plan": {
+          "find": "The push needed to start sliding.",
+          "known": [
+            "Mass 20 kg",
+            "$\\mu = 0.4$",
+            "Level floor"
+          ],
+          "pick": [
+            {
+              "eq": "eq-friction",
+              "use": true,
+              "why": "Friction holds until the push reaches $\\mu N$."
+            },
+            {
+              "eq": "eq-weight",
+              "use": true,
+              "why": "On a level floor, $N = mg = 200$ N."
+            },
+            {
+              "eq": "eq-slide",
+              "use": false,
+              "why": "That is for a slope; the floor is level."
+            }
+          ],
+          "strategy": [
+            "$N = 200$ N.",
+            "Limit: $0.4 \\times 200$."
+          ]
+        }
+      },
+      {
+        "id": "m02-x5",
+        "type": "puzzle",
+        "kind": "limiting-case",
+        "limit": "\\theta \\to 0",
+        "prompt": "A block rests on a ramp with $\\mu = 0.5$. As the ramp is lowered toward flat, $\\theta \\to 0$, the friction force on the block approaches...",
+        "choices": [
+          "$\\mu mg$",
+          "Zero",
+          "$mg$",
+          "$\\mu mg/2$"
+        ],
+        "answer": 1,
+        "explanation": "Static friction only supplies what is needed. The pull down the slope, $mg\\sin\\theta$, goes to zero, so friction does too, even though its limit $\\mu mg\\cos\\theta$ grows to $\\mu mg$.",
+        "equations": [
+          "eq-friction",
+          "eq-slope-parts"
+        ]
+      },
+      {
+        "id": "m02-x6",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "Two people of 40 kg and 80 kg ride the same accelerating elevator, each on a scale. The heavier person's reading, compared with the lighter person's, is...",
+        "choices": [
+          "The same",
+          "Twice as large",
+          "Four times as large",
+          "It depends on the acceleration"
+        ],
+        "answer": 1,
+        "explanation": "$N = m(g + a)$ is proportional to mass, so the reading is exactly twice as large, whatever the acceleration.",
+        "equations": [
+          "eq-apparent"
+        ]
+      },
+      {
+        "id": "m02-x7",
+        "type": "drill",
+        "prompt": "An elevator accelerates upward at 5 m/s². A 40 kg child stands on a scale. What does it read, in newtons?",
+        "answer": 600,
+        "unit": "N",
+        "shortcut": "$40 \\times 15 = 600$ N: the scale would show 60 kg.",
+        "plan": {
+          "find": "The scale reading.",
+          "known": [
+            "Mass 40 kg",
+            "Cabin acceleration 5 m/s² upward"
+          ],
+          "pick": [
+            {
+              "eq": "eq-apparent",
+              "use": true,
+              "why": "The floor pushes $m(g + a)$."
+            },
+            {
+              "eq": "eq-weight",
+              "use": "alt",
+              "why": "Weight 400 N plus the extra $ma = 200$ N."
+            },
+            {
+              "eq": "eq-centrifugal",
+              "use": false,
+              "why": "Nothing is turning."
+            }
+          ],
+          "strategy": [
+            "$N = m(g + a)$ with $a = 5$ upward.",
+            "$40 \\times 15$."
+          ]
+        }
+      },
+      {
+        "id": "m02-x8",
+        "type": "drill",
+        "prompt": "An object falls from rest with $a = 10 - 0.2\\,v$. With Euler steps of $\\Delta t = 1$ s, what speed is predicted after two steps?",
+        "answer": 18,
+        "unit": "m/s",
+        "shortcut": "Step 1: $v = 10$. Step 2: $a = 10 - 2 = 8$, so $v = 18$ m/s.",
+        "plan": {
+          "find": "The speed after two steps.",
+          "known": [
+            "$a = 10 - 0.2\\,v$",
+            "$\\Delta t = 1$ s",
+            "Start from rest"
+          ],
+          "pick": [
+            {
+              "eq": "eq-euler",
+              "use": true,
+              "why": "Update the velocity using the acceleration at the start of each step."
+            },
+            {
+              "eq": "eq-drag",
+              "use": true,
+              "why": "Gives that acceleration from the current speed."
+            },
+            {
+              "eq": "eq-terminal",
+              "use": false,
+              "why": "Terminal speed (50 m/s here) is the long-run value, not the value after two steps."
+            }
+          ],
+          "strategy": [
+            "$v_1 = 0 + 10 \\times 1 = 10$.",
+            "$a_1 = 10 - 2 = 8$, $v_2 = 10 + 8$."
+          ]
+        }
+      },
+      {
+        "id": "m02-x9",
+        "type": "puzzle",
+        "kind": "concept",
+        "prompt": "The Earth pulls a falling apple down with a force of 1 N. How hard does the apple pull the Earth?",
+        "choices": [
+          "Zero",
+          "Much less than 1 N",
+          "Exactly 1 N",
+          "Much more than 1 N"
+        ],
+        "answer": 2,
+        "explanation": "Exactly 1 N, upward, by the third law. The Earth's acceleration is tiny only because its mass is enormous.",
+        "equations": [
+          "eq-third"
+        ]
+      }
+    ]
+  }
+}
