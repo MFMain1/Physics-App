@@ -685,3 +685,250 @@ export function RightAngle() {
     </Frame>
   )
 }
+
+/* ---------------- Module 05 ---------------- */
+
+export function Torque() {
+  return (
+    <Frame label="A force on a wrench at angle theta, with the lever arm drawn from the pivot to the force's line">
+      <rect x={16} y={33} width={84} height={6} rx={3} fill="#475569" />
+      <circle cx={18} cy={36} r={6} fill="#94a3b8" />
+      <line x1={55} y1={72} x2={106} y2={4} stroke={C.lime} strokeDasharray="2 3" strokeWidth={0.8} />
+      <Arrow x1={82} y1={36} x2={100} y2={12} color={C.lime} width={2.2} />
+      <line x1={18} y1={36} x2={59} y2={66.7} stroke={C.violet} strokeDasharray="3 2" strokeWidth={1.4} />
+      <path d="M90 36 A8 8 0 0 0 86.8 29.6" fill="none" stroke={C.amber} />
+      <Label x={92} y={33} color={C.amber} size={7} italic>θ</Label>
+      <Label x={102} y={12} color={C.lime} italic>F</Label>
+      <Label x={46} y={30} color={C.cyan} italic>r</Label>
+      <Label x={14} y={62} color={C.violet} size={7}>lever arm</Label>
+      <Label x={4} y={12} color={C.text}>τ = rF sin θ</Label>
+    </Frame>
+  )
+}
+
+export function Cross() {
+  return (
+    <Frame label="The parallelogram spanned by r and F; its area is the size of the torque">
+      <polygon points="20,58 76,58 100,22 44,22" fill="rgba(251,191,36,0.25)" stroke={C.amber} strokeDasharray="3 2" strokeWidth={0.8} />
+      <Arrow x1={20} y1={58} x2={76} y2={58} color={C.cyan} width={2.2} />
+      <Arrow x1={76} y1={58} x2={100} y2={22} color={C.lime} width={2.2} />
+      <circle cx={58} cy={40} r={5} fill="none" stroke={C.pink} strokeWidth={1.4} />
+      <circle cx={58} cy={40} r={1.6} fill={C.pink} />
+      <Label x={44} y={68} color={C.cyan} italic>r</Label>
+      <Label x={102} y={44} color={C.lime} italic>F</Label>
+      <Label x={70} y={12} color={C.pink} size={7}>τ: out of page</Label>
+      <Label x={4} y={12} color={C.text}>|r × F| = area</Label>
+    </Frame>
+  )
+}
+
+export function Lever() {
+  return (
+    <Frame label="A beam balanced on a pivot: the heavy mass close in, the light mass far out">
+      <line x1={10} y1={40} x2={110} y2={40} stroke={C.text} strokeWidth={2} />
+      <polygon points="60,40 53,54 67,54" fill="#475569" />
+      <rect x={28} y={26} width={14} height={14} fill="#0e7490" />
+      <rect x={97} y={32} width={8} height={8} fill="#9d174d" />
+      <line x1={35} y1={60} x2={60} y2={60} stroke={C.cyan} strokeWidth={1.4} />
+      <line x1={60} y1={60} x2={101} y2={60} stroke={C.pink} strokeWidth={1.4} />
+      <Label x={47} y={69} anchor="middle" color={C.cyan} size={7}>d₁</Label>
+      <Label x={80} y={69} anchor="middle" color={C.pink} size={7}>d₂</Label>
+      <Label x={35} y={22} anchor="middle" size={7}>m₁</Label>
+      <Label x={101} y={28} anchor="middle" size={7}>m₂</Label>
+      <Label x={4} y={12} color={C.text}>m₁d₁ = m₂d₂</Label>
+    </Frame>
+  )
+}
+
+export function RotKe() {
+  return (
+    <Frame label="A spinning disk: each bit at radius r moves at omega r">
+      <circle cx={44} cy={40} r={26} fill="rgba(148,163,184,0.15)" stroke={C.axis} />
+      <circle cx={44} cy={40} r={2} fill={C.text} />
+      <circle cx={70} cy={40} r={3} fill={C.amber} />
+      <circle cx={57} cy={40} r={3} fill={C.amber} />
+      <Arrow x1={70} y1={40} x2={70} y2={14} color={C.cyan} width={2} />
+      <Arrow x1={57} y1={40} x2={57} y2={27} color={C.cyan} width={2} />
+      <Label x={74} y={22} color={C.cyan} size={7}>v = ωr</Label>
+      <Label x={84} y={50} color={C.text}>K = ½Iω²</Label>
+      <Label x={84} y={62} color={C.text} size={7}>I = Σmr²</Label>
+    </Frame>
+  )
+}
+
+export function Inertia() {
+  return (
+    <Frame label="A hoop, a disk and a sphere of the same mass and radius, with their moments of inertia">
+      <circle cx={20} cy={32} r={13} fill="none" stroke={C.pink} strokeWidth={3} />
+      <circle cx={60} cy={32} r={13} fill={C.amber} />
+      <circle cx={100} cy={32} r={13} fill={C.cyan} />
+      <circle cx={96} cy={28} r={4} fill="rgba(255,255,255,0.35)" />
+      <Label x={20} y={60} anchor="middle" color={C.pink} size={7}>MR²</Label>
+      <Label x={60} y={60} anchor="middle" color={C.amber} size={7}>½MR²</Label>
+      <Label x={100} y={60} anchor="middle" color={C.cyan} size={7}>⅖MR²</Label>
+      <Label x={60} y={70} anchor="middle" size={6}>more mass far out, more I</Label>
+    </Frame>
+  )
+}
+
+export function Roll() {
+  return (
+    <Frame label="A rolling wheel: the contact point is at rest, the center moves at v, the top at 2v">
+      <line x1={4} y1={64} x2={116} y2={64} stroke={C.axis} />
+      <circle cx={50} cy={38} r={26} fill="none" stroke={C.text} strokeWidth={2} />
+      <circle cx={50} cy={64} r={2.5} fill={C.amber} />
+      <Arrow x1={50} y1={38} x2={74} y2={38} color={C.cyan} width={2} />
+      <Arrow x1={50} y1={12} x2={98} y2={12} color={C.cyan} width={2} />
+      <Label x={78} y={41} color={C.cyan} size={7}>v</Label>
+      <Label x={100} y={15} color={C.cyan} size={7}>2v</Label>
+      <Label x={56} y={62} color={C.amber} size={6}>at rest</Label>
+      <Label x={84} y={56} color={C.text}>v = ωR</Label>
+    </Frame>
+  )
+}
+
+export function RollSpeed() {
+  return (
+    <Frame label="A ball rolling down a ramp of height h">
+      <polygon points="8,16 108,62 8,62" fill="rgba(71,85,105,0.5)" />
+      <circle cx={30} cy={18} r={7} fill={C.amber} />
+      <line x1={30} y1={18} x2={34} y2={13} stroke="#0b1020" strokeWidth={1.5} />
+      <line x1={4} y1={16} x2={4} y2={62} stroke={C.text} strokeDasharray="2 2" />
+      <Label x={6} y={42} italic>h</Label>
+      <Label x={46} y={14} color={C.text}>v² = 2gh / (1 + c)</Label>
+      <Label x={60} y={30} size={6}>c = I / mR²</Label>
+    </Frame>
+  )
+}
+
+export function AngMom() {
+  return (
+    <Frame label="A mass moving past a point: its angular momentum is m v times the perpendicular distance">
+      <circle cx={24} cy={56} r={2.5} fill={C.text} />
+      <line x1={10} y1={22} x2={112} y2={22} stroke={C.axis} strokeDasharray="3 3" />
+      <line x1={24} y1={56} x2={24} y2={22} stroke={C.violet} strokeDasharray="3 2" strokeWidth={1.4} />
+      <circle cx={62} cy={22} r={4} fill={C.amber} />
+      <Arrow x1={62} y1={22} x2={96} y2={22} color={C.cyan} width={2} />
+      <Label x={28} y={42} color={C.violet} size={7} italic>r⊥</Label>
+      <Label x={98} y={16} color={C.cyan} size={7} italic>v</Label>
+      <Label x={44} y={50} color={C.text}>L = m v r⊥</Label>
+      <Label x={44} y={62} color={C.text} size={7}>a rigid body: L = Iω</Label>
+    </Frame>
+  )
+}
+
+export function TorqueDl() {
+  return (
+    <Frame label="Torque adds tau dt to the angular momentum, tip to tail">
+      <Arrow x1={14} y1={58} x2={88} y2={40} color={C.pink} width={2.2} />
+      <Arrow x1={88} y1={40} x2={98} y2={16} color={C.lime} width={2} />
+      <Arrow x1={14} y1={58} x2={98} y2={16} color={C.pink} width={1.2} dash="3 2" />
+      <Label x={46} y={60} color={C.pink} italic>L</Label>
+      <Label x={100} y={30} color={C.lime} size={7}>τ dt</Label>
+      <Label x={4} y={12} color={C.text}>τ = dL/dt</Label>
+    </Frame>
+  )
+}
+
+export function AngCons() {
+  return (
+    <Frame label="Masses held out spin slowly; pulled in, the same angular momentum spins fast">
+      <circle cx={30} cy={34} r={3} fill={C.text} />
+      <line x1={8} y1={34} x2={52} y2={34} stroke={C.axis} strokeWidth={1.5} />
+      <circle cx={8} cy={34} r={4} fill={C.amber} />
+      <circle cx={52} cy={34} r={4} fill={C.amber} />
+      <path d="M44 20 A16 16 0 0 1 46 44" fill="none" stroke={C.cyan} strokeWidth={1.2} />
+      <Arrow x1={58} y1={34} x2={66} y2={34} color={C.text} width={1.2} />
+      <circle cx={92} cy={34} r={3} fill={C.text} />
+      <line x1={84} y1={34} x2={100} y2={34} stroke={C.axis} strokeWidth={1.5} />
+      <circle cx={84} cy={34} r={4} fill={C.amber} />
+      <circle cx={100} cy={34} r={4} fill={C.amber} />
+      <path d="M104 22 A16 16 0 1 1 82 22" fill="none" stroke={C.cyan} strokeWidth={2.4} />
+      <Label x={30} y={60} anchor="middle" size={7}>big I, slow</Label>
+      <Label x={92} y={60} anchor="middle" size={7}>small I, fast</Label>
+      <Label x={60} y={70} anchor="middle" color={C.text} size={7}>I₁ω₁ = I₂ω₂</Label>
+    </Frame>
+  )
+}
+
+export function KeL() {
+  return (
+    <Frame label="At fixed angular momentum, kinetic energy L squared over 2I rises as I shrinks">
+      <Axes x="I" y="K" />
+      <path d={curve((x) => 62 - 520 / (x - 4), 14, 110)} fill="none" stroke={C.lime} strokeWidth={2} />
+      <Label x={60} y={20} color={C.text}>K = L² / 2I</Label>
+      <Label x={60} y={32} size={6}>fixed L</Label>
+    </Frame>
+  )
+}
+
+export function CircOrbit() {
+  return (
+    <Frame label="A circular orbit: gravity toward the planet supplies the centripetal pull">
+      <circle cx={44} cy={38} r={26} fill="none" stroke={C.axis} strokeDasharray="3 3" />
+      <circle cx={44} cy={38} r={6} fill="#1d4ed8" />
+      <circle cx={70} cy={38} r={3} fill={C.amber} />
+      <Arrow x1={70} y1={38} x2={70} y2={12} color={C.cyan} width={2} />
+      <Arrow x1={70} y1={38} x2={56} y2={38} color={C.pink} width={2} />
+      <Label x={74} y={18} color={C.cyan} size={7} italic>v</Label>
+      <Label x={116} y={66} anchor="end" color={C.text} size={7}>v = √(GM/r)</Label>
+    </Frame>
+  )
+}
+
+export function Kepler2() {
+  return (
+    <Frame label="An ellipse with two shaded wedges of equal area: short and wide near the planet, long and thin far away">
+      <ellipse cx={60} cy={36} rx={48} ry={26} fill="none" stroke={C.axis} />
+      <path d="M92 36 L108 36 A48 26 0 0 0 104.7 22 Z" fill="rgba(251,191,36,0.4)" />
+      <path d="M92 36 L14 33 A48 26 0 0 0 13.5 41 Z" fill="rgba(167,139,250,0.45)" />
+      <circle cx={92} cy={36} r={4} fill="#1d4ed8" />
+      <Label x={60} y={70} anchor="middle" color={C.text} size={7}>equal areas in equal times</Label>
+    </Frame>
+  )
+}
+
+export function Kepler3() {
+  return (
+    <Frame label="Orbits of radius r and 4r: the outer one takes 8 times as long">
+      <circle cx={40} cy={38} r={30} fill="none" stroke={C.axis} strokeDasharray="3 3" />
+      <circle cx={40} cy={38} r={7.5} fill="none" stroke={C.cyan} strokeWidth={1.5} />
+      <circle cx={40} cy={38} r={3} fill="#1d4ed8" />
+      <Label x={50} y={30} color={C.cyan} size={6}>T</Label>
+      <Label x={60} y={14} color={C.text} size={6}>4r: 8T</Label>
+      <Label x={78} y={44} color={C.text}>T² ∝ r³</Label>
+    </Frame>
+  )
+}
+
+export function Precession() {
+  return (
+    <Frame label="A spinning wheel on a post: L along the axle, torque sideways, so the axle swings around the post">
+      <line x1={30} y1={66} x2={30} y2={30} stroke="#64748b" strokeWidth={3} />
+      <line x1={30} y1={30} x2={66} y2={30} stroke="#cbd5e1" strokeWidth={2} />
+      <ellipse cx={60} cy={30} rx={5} ry={16} fill="none" stroke={C.text} strokeWidth={2} />
+      <Arrow x1={30} y1={30} x2={100} y2={30} color={C.pink} width={2} />
+      <Arrow x1={60} y1={46} x2={60} y2={62} color="#f87171" width={1.6} />
+      <Arrow x1={100} y1={30} x2={108} y2={44} color={C.lime} width={1.8} />
+      <path d="M16 18 A16 6 0 0 0 44 20" fill="none" stroke={C.amber} strokeWidth={1.2} />
+      <Label x={96} y={24} color={C.pink} size={7}>L</Label>
+      <Label x={104} y={56} color={C.lime} size={7}>τ</Label>
+      <Label x={4} y={12} color={C.amber}>Ω = τ / L</Label>
+    </Frame>
+  )
+}
+
+export function Swing() {
+  return (
+    <Frame label="Seen from above, a small sideways change dL turns L through the angle dL over L">
+      <circle cx={30} cy={56} r={2.5} fill={C.text} />
+      <Arrow x1={30} y1={56} x2={96} y2={56} color={C.pink} width={2.2} />
+      <Arrow x1={96} y1={56} x2={96} y2={36} color={C.lime} width={2} />
+      <line x1={30} y1={56} x2={96} y2={36} stroke={C.pink} strokeDasharray="3 2" />
+      <path d="M58 56 A28 28 0 0 0 57 47.6" fill="none" stroke={C.amber} />
+      <Label x={60} y={52} color={C.amber} size={7}>dφ</Label>
+      <Label x={99} y={46} color={C.lime} size={7}>τ dt</Label>
+      <Label x={4} y={12} color={C.text}>dφ = τ dt / L</Label>
+    </Frame>
+  )
+}

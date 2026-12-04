@@ -2,7 +2,7 @@
   "id": "phase1-exam",
   "phase": "phase1",
   "passMark": 0.8,
-  "minutes": 26,
+  "minutes": 32,
   "questions": [
     {
       "id": "p1-x1",
@@ -543,6 +543,115 @@
       "equations": [
         "eq-inelastic",
         "eq-energy-cons"
+      ]
+    },
+    {
+      "id": "p1-x14",
+      "type": "drill",
+      "prompt": "How fast would a satellite need to move to circle the Earth just above the ground, with no air in the way? Use R = 6,400 km and g = 10 m/s². Answer in km/s.",
+      "module": "module05",
+      "answer": 8,
+      "unit": "km/s",
+      "shortcut": "$\\sqrt{gR} = \\sqrt{10 \\times 6.4 \\times 10^6} = \\sqrt{64 \\times 10^6} = 8000$ m/s.",
+      "plan": {
+        "find": "The circular orbit speed at the surface.",
+        "known": [
+          "R = 6,400 km",
+          "g = 10 m/s² at the surface"
+        ],
+        "pick": [
+          {
+            "eq": "eq-circ-orbit",
+            "use": true,
+            "why": "$v = \\sqrt{GM/R}$ for a circle."
+          },
+          {
+            "eq": "eq-newton-gravity",
+            "use": true,
+            "why": "$g = GM/R^2$ trades the unknown $GM$ for $gR^2$."
+          },
+          {
+            "eq": "eq-escape",
+            "use": false,
+            "why": "That is the speed to leave for good, $\\sqrt{2gR} \\approx 11.3$ km/s."
+          }
+        ],
+        "strategy": [
+          "$GM = gR^2$, so $v = \\sqrt{gR}$.",
+          "$\\sqrt{6.4 \\times 10^7} = 8 \\times 10^3$ m/s."
+        ],
+        "derive": {
+          "prompt": "At the surface $g = GM/R^2$. Rewrite the circular orbit speed $\\sqrt{GM/R}$ using $g$.",
+          "choices": [
+            "$\\sqrt{gR}$",
+            "$\\sqrt{2gR}$",
+            "$gR$",
+            "$\\sqrt{g/R}$"
+          ],
+          "answer": 0,
+          "steps": [
+            "GM = gR^2",
+            "v = \\sqrt{\\frac{GM}{R}} = \\sqrt{\\frac{gR^2}{R}} = \\sqrt{gR}"
+          ],
+          "result": "v = \\sqrt{gR}",
+          "explanation": "Newton's cannonball: fired this fast sideways, it falls as fast as the ground curves away, and never lands."
+        }
+      }
+    },
+    {
+      "id": "p1-x15",
+      "type": "drill",
+      "prompt": "A 1 kg puck on a string circles a hole in a frictionless table at radius 0.4 m and 2 m/s. The string is pulled down through the hole until the radius is 0.1 m. How fast is the puck moving now?",
+      "module": "module05",
+      "answer": 8,
+      "unit": "m/s",
+      "shortcut": "$mvr$ is fixed: a quarter of the radius means four times the speed, 8 m/s.",
+      "plan": {
+        "find": "The new speed.",
+        "known": [
+          "1 kg at 2 m/s, radius 0.4 m",
+          "Pulled in to 0.1 m"
+        ],
+        "pick": [
+          {
+            "eq": "eq-ang-mom",
+            "use": true,
+            "why": "$L = mvr_\\perp$ for a particle."
+          },
+          {
+            "eq": "eq-torque",
+            "use": true,
+            "why": "The string pulls straight at the hole, so it exerts no torque about it."
+          },
+          {
+            "eq": "eq-energy-cons",
+            "use": false,
+            "why": "The pull on the string does work, so the kinetic energy grows (from 2 J to 32 J)."
+          }
+        ],
+        "strategy": [
+          "$L = 1 \\times 2 \\times 0.4 = 0.8$.",
+          "$v = 0.8/(1 \\times 0.1) = 8$ m/s."
+        ]
+      }
+    },
+    {
+      "id": "p1-x16",
+      "type": "puzzle",
+      "kind": "concept",
+      "module": "module05",
+      "prompt": "A solid ball and a hollow ball of the same mass and radius race from rest down the same ramp, rolling without slipping. Which wins?",
+      "choices": [
+        "The solid ball",
+        "The hollow ball",
+        "A tie",
+        "It depends on the slope"
+      ],
+      "answer": 0,
+      "explanation": "The solid ball. Its mass sits closer to the center, $I = \\tfrac{2}{5}MR^2$ against $\\tfrac{2}{3}MR^2$, so less of the energy goes into spin and more into moving along.",
+      "equations": [
+        "eq-roll-speed",
+        "eq-inertia"
       ]
     }
   ]

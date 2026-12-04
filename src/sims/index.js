@@ -29,6 +29,11 @@ import work from './work.js'
 import fluid from './fluid.js'
 import impulse from './impulse.js'
 import collider from './collider.js'
+import lever from './lever.js'
+import rolling from './rolling.js'
+import spinner from './spinner.js'
+import orbit from './orbit.js'
+import gyro from './gyro.js'
 
 export const SIMS = {
   'motion-graph': motionGraph,
@@ -46,4 +51,9 @@ export const SIMS = {
   fluid,
   impulse,
   collider,
+  lever,
+  rolling,
+  spinner,
+  orbit,
+  gyro,
 }
