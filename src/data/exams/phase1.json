@@ -2,7 +2,7 @@
   "id": "phase1-exam",
   "phase": "phase1",
   "passMark": 0.8,
-  "minutes": 14,
+  "minutes": 20,
   "questions": [
     {
       "id": "p1-x1",
@@ -302,6 +302,125 @@
       "equations": [
         "eq-third",
         "eq-newton2"
+      ]
+    },
+    {
+      "id": "p1-x8",
+      "type": "drill",
+      "prompt": "A pendulum bob is released from rest 0.8 m above the lowest point of its swing. How fast is it moving at the bottom?",
+      "module": "module03",
+      "answer": 4,
+      "unit": "m/s",
+      "shortcut": "$\\sqrt{2 \\times 10 \\times 0.8} = \\sqrt{16} = 4$ m/s. The string pulls at right angles to the motion, so it does no work.",
+      "plan": {
+        "find": "The speed at the bottom of the swing.",
+        "known": [
+          "From rest",
+          "Drop 0.8 m"
+        ],
+        "pick": [
+          {
+            "eq": "eq-pe-gravity",
+            "use": true,
+            "why": "The height energy lost."
+          },
+          {
+            "eq": "eq-ke",
+            "use": true,
+            "why": "The kinetic energy gained."
+          },
+          {
+            "eq": "eq-energy-cons",
+            "use": true,
+            "why": "The string does no work, so the total is fixed."
+          },
+          {
+            "eq": "eq-centripetal",
+            "use": false,
+            "why": "The circular path sets the string tension, not the speed; only the height drop matters."
+          }
+        ],
+        "strategy": [
+          "$v^2 = 2gh = 16$.",
+          "$v = 4$ m/s."
+        ],
+        "derive": {
+          "prompt": "With $mgh = \\tfrac{1}{2}mv^2$, what is the speed at the bottom?",
+          "choices": [
+            "$\\sqrt{2gh}$",
+            "$\\sqrt{gh}$",
+            "$2gh$",
+            "$\\sqrt{2mgh}$"
+          ],
+          "answer": 0,
+          "steps": [
+            "mgh = \\tfrac{1}{2}mv^2",
+            "v = \\sqrt{2gh}"
+          ],
+          "result": "v = \\sqrt{2gh}",
+          "explanation": "The mass and the length of the string both drop out; only the height matters."
+        }
+      }
+    },
+    {
+      "id": "p1-x9",
+      "type": "drill",
+      "prompt": "A 10 kg crate slides across a floor at 4 m/s and comes to rest by friction, with $\\mu = 0.4$. How far does it slide, in meters?",
+      "module": "module03",
+      "answer": 2,
+      "unit": "m",
+      "shortcut": "It carries $\\tfrac{1}{2}(10)(16) = 80$ J, and friction is $0.4 \\times 100 = 40$ N, so it slides $80/40 = 2$ m.",
+      "plan": {
+        "find": "The sliding distance.",
+        "known": [
+          "Mass 10 kg at 4 m/s",
+          "$\\mu = 0.4$",
+          "Level floor"
+        ],
+        "pick": [
+          {
+            "eq": "eq-ke",
+            "use": true,
+            "why": "The energy friction must remove."
+          },
+          {
+            "eq": "eq-friction",
+            "use": true,
+            "why": "The friction force, $\\mu mg$."
+          },
+          {
+            "eq": "eq-work-energy",
+            "use": true,
+            "why": "Friction work equals the loss of kinetic energy."
+          },
+          {
+            "eq": "eq-pe-gravity",
+            "use": false,
+            "why": "The floor is level."
+          }
+        ],
+        "strategy": [
+          "$K = 80$ J, friction 40 N.",
+          "$40\\,d = 80$."
+        ]
+      }
+    },
+    {
+      "id": "p1-x10",
+      "type": "puzzle",
+      "kind": "concept",
+      "module": "module03",
+      "prompt": "Three balls are thrown from the top of the same cliff at the same speed: one straight up, one level and one straight down. Ignoring air, which one is moving fastest when it reaches the water below?",
+      "choices": [
+        "All the same",
+        "The one thrown down",
+        "The one thrown up",
+        "The one thrown level"
+      ],
+      "answer": 0,
+      "explanation": "All three arrive at the same speed. Each starts with the same kinetic energy and loses the same height, so each ends with the same kinetic energy. Only the direction and the time of flight differ.",
+      "equations": [
+        "eq-energy-cons"
       ]
     }
   ]

@@ -239,3 +239,293 @@ export function Centrifugal() {
     </Frame>
   )
 }
+
+/* ---------------- Module 03 ---------------- */
+
+export function Work() {
+  return (
+    <Frame label="A force at angle theta to the motion; only the part along the motion does work over distance d">
+      <line x1={6} y1={50} x2={114} y2={50} stroke={C.axis} />
+      <Block x={30} y={42} label="m" />
+      <Arrow x1={42} y1={42} x2={72} y2={20} color={C.lime} width={2.2} />
+      <Arrow x1={42} y1={42} x2={72} y2={42} color={C.lime} width={1.6} dash="3 2" />
+      <Arrow x1={22} y1={62} x2={106} y2={62} color={C.cyan} width={1.4} />
+      <Label x={74} y={20} color={C.lime}>F</Label>
+      <Label x={48} y={38} color={C.text} size={7}>θ</Label>
+      <Label x={76} y={45} color={C.lime} size={7}>F cos θ</Label>
+      <Label x={62} y={71} anchor="middle" color={C.cyan}>d</Label>
+    </Frame>
+  )
+}
+
+export function WorkArea() {
+  return (
+    <Frame label="Work is the area under the force against position graph">
+      <Axes x="x" y="F" />
+      <path d={`${curve((x) => 50 - 26 * Math.sin((x - 14) / 30), 24, 96)} L96 62 L24 62 Z`} fill={C.lime} fillOpacity={0.3} />
+      <path d={curve((x) => 50 - 26 * Math.sin((x - 14) / 30), 14, 110)} fill="none" stroke={C.lime} strokeWidth={2} />
+      <Label x={60} y={52} anchor="middle" color={C.text}>W = area</Label>
+    </Frame>
+  )
+}
+
+export function Ke() {
+  return (
+    <Frame label="Kinetic energy grows as the square of the speed">
+      <Axes x="v" y="K" />
+      <path d={curve((x) => 62 - 0.0056 * (x - 14) ** 2, 14, 108)} fill="none" stroke={C.pink} strokeWidth={2.2} />
+      <line x1={50} y1={62} x2={50} y2={54.7} stroke={C.axis} strokeDasharray="2 2" />
+      <line x1={86} y1={62} x2={86} y2={33} stroke={C.axis} strokeDasharray="2 2" />
+      <Label x={44} y={50} color={C.text} size={7}>v</Label>
+      <Label x={76} y={28} color={C.text} size={7}>2v: 4K</Label>
+      <Label x={22} y={14} color={C.pink}>K = ½mv²</Label>
+    </Frame>
+  )
+}
+
+export function WorkEnergy() {
+  return (
+    <Frame label="The net work done equals the change in kinetic energy">
+      <rect x={30} y={18} width={18} height={44} rx={2} fill={C.lime} fillOpacity={0.8} />
+      <rect x={70} y={18} width={18} height={44} rx={2} fill={C.pink} fillOpacity={0.8} />
+      <Label x={39} y={70} anchor="middle" color={C.lime}>W net</Label>
+      <Label x={79} y={70} anchor="middle" color={C.pink}>ΔK</Label>
+      <Label x={59} y={42} anchor="middle" color={C.text} size={11}>=</Label>
+      <Label x={60} y={11} anchor="middle" color={C.text}>always equal</Label>
+    </Frame>
+  )
+}
+
+export function Power() {
+  return (
+    <Frame label="Power is force times velocity: the rate of doing work">
+      <line x1={6} y1={50} x2={114} y2={50} stroke={C.axis} />
+      <Block x={52} y={42} label="m" />
+      <Arrow x1={20} y1={42} x2={40} y2={42} color={C.lime} width={2.2} />
+      <Arrow x1={52} y1={28} x2={84} y2={28} color={C.cyan} width={2} />
+      <Label x={20} y={36} color={C.lime}>F</Label>
+      <Label x={88} y={31} color={C.cyan}>v</Label>
+      <Label x={60} y={66} anchor="middle" color={C.amber}>P = Fv (watts)</Label>
+    </Frame>
+  )
+}
+
+export function PeHeight() {
+  return (
+    <Frame label="Lifting a mass m by height h stores energy m g h">
+      <line x1={6} y1={64} x2={114} y2={64} stroke={C.axis} />
+      <circle cx={40} cy={18} r={6} fill={C.amber} />
+      <circle cx={40} cy={58} r={6} fill="none" stroke={C.amber} strokeDasharray="2 2" />
+      <Arrow x1={54} y1={58} x2={54} y2={18} color={C.text} width={1.2} />
+      <Label x={58} y={42} color={C.text} italic>h</Label>
+      <Label x={70} y={22} color={C.cyan}>U = mgh</Label>
+    </Frame>
+  )
+}
+
+export function Spring() {
+  const coils = Array.from({ length: 9 }, (_, i) => `${16 + i * 6},${i % 2 ? 30 : 42}`).join(' ')
+  return (
+    <Frame label="A spring stretched by x stores energy one half k x squared">
+      <line x1={8} y1={20} x2={8} y2={52} stroke={C.axis} strokeWidth={2} />
+      <polyline points={`8,36 ${coils} 70,36`} fill="none" stroke={C.cyan} strokeWidth={1.6} />
+      <Block x={78} y={36} w={16} h={16} />
+      <line x1={50} y1={56} x2={50} y2={62} stroke={C.axis} />
+      <Arrow x1={50} y1={60} x2={78} y2={60} color={C.text} width={1.2} />
+      <Label x={62} y={70} anchor="middle" color={C.text} italic>x</Label>
+      <Label x={70} y={16} color={C.cyan}>U = ½kx²</Label>
+    </Frame>
+  )
+}
+
+export function EnergyBars() {
+  return (
+    <Frame label="Kinetic and potential energy trade, but their sum stays fixed">
+      {[[14, 36, 8], [48, 22, 22], [82, 6, 38]].map(([x, k, u]) => (
+        <g key={x}>
+          <rect x={x} y={62 - u} width={22} height={u} fill={C.cyan} fillOpacity={0.8} />
+          <rect x={x} y={62 - u - k} width={22} height={k} fill={C.pink} fillOpacity={0.8} />
+        </g>
+      ))}
+      <line x1={8} y1={18} x2={112} y2={18} stroke={C.amber} strokeDasharray="4 3" />
+      <Label x={60} y={12} anchor="middle" color={C.amber}>K + U = E</Label>
+      <Label x={14} y={70} color={C.pink}>K</Label>
+      <Label x={26} y={70} color={C.cyan}>U</Label>
+    </Frame>
+  )
+}
+
+export function Drop() {
+  return (
+    <Frame label="Falling from height h, the speed at the bottom is the square root of 2 g h">
+      <line x1={6} y1={64} x2={114} y2={64} stroke={C.axis} />
+      <circle cx={30} cy={12} r={5} fill={C.amber} />
+      <line x1={30} y1={18} x2={30} y2={52} stroke={C.axis} strokeDasharray="2 3" />
+      <circle cx={30} cy={58} r={5} fill={C.amber} />
+      <Arrow x1={38} y1={46} x2={38} y2={62} color={C.pink} width={2} />
+      <Label x={20} y={38} anchor="end" color={C.text} italic>h</Label>
+      <Label x={50} y={34} color={C.pink}>v = √(2gh)</Label>
+    </Frame>
+  )
+}
+
+export function SlopeForce() {
+  const U = (x) => 60 - 0.017 * (x - 64) ** 2
+  return (
+    <Frame label="The force is minus the slope of the potential energy curve: it points downhill">
+      <Axes x="x" y="U" />
+      <path d={curve(U, 18, 110)} fill="none" stroke={C.cyan} strokeWidth={2} />
+      <line x1={78} y1={60} x2={106} y2={33.4} stroke={C.violet} strokeDasharray="3 2" />
+      <circle cx={92} cy={U(92) - 4} r={4} fill={C.amber} />
+      <Arrow x1={90} y1={34} x2={70} y2={34} color={C.lime} width={2} />
+      <Label x={22} y={12} color={C.lime}>F = −dU/dx</Label>
+    </Frame>
+  )
+}
+
+export function Hooke() {
+  const coils = Array.from({ length: 9 }, (_, i) => `${16 + i * 6},${i % 2 ? 30 : 42}`).join(' ')
+  return (
+    <Frame label="A stretched spring pulls back with force minus k x">
+      <line x1={8} y1={20} x2={8} y2={52} stroke={C.axis} strokeWidth={2} />
+      <polyline points={`8,36 ${coils} 70,36`} fill="none" stroke={C.cyan} strokeWidth={1.6} />
+      <Block x={78} y={36} w={16} h={16} />
+      <Arrow x1={88} y1={36} x2={112} y2={36} color={C.text} width={1} dash="2 2" />
+      <Arrow x1={78} y1={56} x2={54} y2={56} color={C.lime} width={2.2} />
+      <Label x={100} y={30} color={C.text} italic>x</Label>
+      <Label x={20} y={66} color={C.lime}>F = −kx</Label>
+    </Frame>
+  )
+}
+
+export function Turning() {
+  return (
+    <Frame label="Motion is allowed only where the energy line lies above the potential curve; turning points are where they cross">
+      <Axes x="x" y="U" />
+      <path d={curve((x) => 58 - 0.02 * (x - 64) ** 2, 20, 108)} fill="none" stroke={C.cyan} strokeWidth={2} />
+      <line x1={14} y1={30} x2={110} y2={30} stroke={C.amber} strokeDasharray="4 3" />
+      <circle cx={26.6} cy={30} r={3} fill={C.amber} />
+      <circle cx={101.4} cy={30} r={3} fill={C.amber} />
+      <line x1={64} y1={57} x2={64} y2={31} stroke={C.pink} strokeWidth={3} />
+      <Label x={116} y={27} anchor="end" color={C.amber}>E</Label>
+      <Label x={68} y={48} color={C.pink} size={7}>K = E − U</Label>
+      <Label x={22} y={20} color={C.text} size={7}>turning points: U = E</Label>
+    </Frame>
+  )
+}
+
+export function Stability() {
+  return (
+    <Frame label="A valley bottom is stable; a hilltop is unstable; both have zero slope">
+      <path d={curve((x) => 40 + 22 * Math.sin((x - 4) / 18), 4, 116)} fill="none" stroke={C.cyan} strokeWidth={2} />
+      <circle cx={88.8} cy={57} r={4.5} fill={C.amber} />
+      <circle cx={32.3} cy={13} r={4.5} fill={C.amber} />
+      <Label x={88.8} y={47} anchor="middle" color={C.lime} size={7}>stable</Label>
+      <Label x={44} y={12} color={C.pink} size={7}>unstable</Label>
+      <Label x={4} y={70} color={C.text} size={7}>dU/dx = 0 at both</Label>
+    </Frame>
+  )
+}
+
+export function SmallOsc() {
+  return (
+    <Frame label="Near the bottom of any smooth valley the curve is a parabola, so motion there is a simple oscillation">
+      <Axes x="x" y="U" />
+      <path d={curve((x) => 20 + 40 * Math.exp(-(((x - 60) / 24) ** 2)) * 1, 16, 112)} fill="none" stroke={C.cyan} strokeWidth={2} />
+      <path d={curve((x) => 20 + 40 * (1 - ((x - 60) / 24) ** 2), 37, 83)} fill="none" stroke={C.amber} strokeWidth={1.6} strokeDasharray="3 2" />
+      <Label x={62} y={12} anchor="middle" color={C.amber}>ω = √(U″/m)</Label>
+    </Frame>
+  )
+}
+
+export function GravityLaw() {
+  return (
+    <Frame label="Two masses attract with a force proportional to their masses and falling as one over distance squared">
+      <circle cx={26} cy={36} r={14} fill={C.cyan} fillOpacity={0.3} stroke={C.cyan} />
+      <circle cx={94} cy={36} r={5} fill={C.amber} />
+      <Arrow x1={88} y1={36} x2={66} y2={36} color={C.lime} width={2} />
+      <Arrow x1={40} y1={36} x2={58} y2={36} color={C.lime} width={1.4} />
+      <line x1={26} y1={58} x2={94} y2={58} stroke={C.axis} />
+      <Label x={60} y={66} anchor="middle" color={C.text} italic>r</Label>
+      <Label x={60} y={16} anchor="middle" color={C.lime}>F = GMm / r²</Label>
+    </Frame>
+  )
+}
+
+export function GravWell() {
+  return (
+    <Frame label="Gravitational potential energy minus G M m over r: a well that flattens to zero far away">
+      <line x1={14} y1={12} x2={114} y2={12} stroke={C.axis} />
+      <line x1={14} y1={4} x2={14} y2={68} stroke={C.axis} />
+      <path d={curve((x) => 12 + 480 / (x - 8), 18, 112)} fill="none" stroke={C.cyan} strokeWidth={2} />
+      <Label x={110} y={9} anchor="end" color={C.text} size={7}>0 far away</Label>
+      <Label x={40} y={52} color={C.cyan}>U = −GMm / r</Label>
+    </Frame>
+  )
+}
+
+export function Escape() {
+  return (
+    <Frame label="Launch fast enough and the total energy is zero or more, so the object never falls back">
+      <circle cx={10} cy={62} r={40} fill={C.cyan} fillOpacity={0.15} stroke={C.cyan} />
+      <path d="M44 42 Q72 24 112 14" fill="none" stroke={C.lime} strokeDasharray="3 2" />
+      <path d="M40 34 Q58 6 66 34" fill="none" stroke={C.pink} strokeDasharray="3 2" />
+      <circle cx={112} cy={14} r={3} fill={C.lime} />
+      <Label x={70} y={40} color={C.lime} size={7}>v ≥ √(2GM/R)</Label>
+      <Label x={56} y={10} color={C.pink} size={7}>too slow</Label>
+    </Frame>
+  )
+}
+
+export function Pressure() {
+  return (
+    <Frame label="Pressure grows with depth: rho g h more at depth h">
+      <rect x={10} y={10} width={64} height={56} fill={C.cyan} fillOpacity={0.15} stroke={C.axis} />
+      {[22, 36, 50, 62].map((y, i) => (
+        <Arrow key={y} x1={86 + i * 8} x2={76} y1={y} y2={y} color={C.cyan} width={1 + i * 0.4} />
+      ))}
+      <Arrow x1={20} y1={12} x2={20} y2={58} color={C.text} width={1} />
+      <Label x={24} y={40} color={C.text} italic>h</Label>
+      <Label x={36} y={26} color={C.cyan} size={7}>P₀ + ρgh</Label>
+    </Frame>
+  )
+}
+
+export function Buoyancy() {
+  return (
+    <Frame label="The upward push of the liquid equals the weight of the liquid the object displaces">
+      <rect x={4} y={28} width={112} height={42} fill={C.cyan} fillOpacity={0.15} />
+      <line x1={4} y1={28} x2={116} y2={28} stroke={C.cyan} />
+      <rect x={40} y={14} width={26} height={30} rx={2} fill="#a16207" />
+      <Arrow x1={53} y1={64} x2={53} y2={46} color={C.cyan} width={2.2} />
+      <Arrow x1={76} y1={18} x2={76} y2={40} color={C.amber} width={2} />
+      <Label x={58} y={62} color={C.cyan} size={7}>ρ g V(sub)</Label>
+      <Label x={80} y={22} color={C.amber} size={7}>mg</Label>
+    </Frame>
+  )
+}
+
+export function Continuity() {
+  return (
+    <Frame label="Where a pipe narrows the flow speeds up so the volume per second stays the same">
+      <path d="M4 18 L50 18 L70 28 L116 28 M4 54 L50 54 L70 44 L116 44" fill="none" stroke={C.axis} strokeWidth={2} />
+      <Arrow x1={14} y1={36} x2={30} y2={36} color={C.pink} width={2} />
+      <Arrow x1={80} y1={36} x2={112} y2={36} color={C.pink} width={2} />
+      <Label x={10} y={66} color={C.text} size={7}>A₁v₁ = A₂v₂</Label>
+    </Frame>
+  )
+}
+
+export function Bernoulli() {
+  return (
+    <Frame label="Faster flow means lower pressure: the gauge over the narrow part reads less">
+      <path d="M4 46 L50 46 L66 52 L116 52 M4 68 L50 68 L66 62 L116 62" fill="none" stroke={C.axis} strokeWidth={1.6} />
+      <rect x={22} y={8} width={8} height={38} fill="none" stroke={C.axis} />
+      <rect x={23} y={14} width={6} height={32} fill={C.cyan} fillOpacity={0.5} />
+      <rect x={88} y={8} width={8} height={44} fill="none" stroke={C.axis} />
+      <rect x={89} y={36} width={6} height={16} fill={C.cyan} fillOpacity={0.5} />
+      <Label x={36} y={20} color={C.text} size={7}>P + ½ρv²</Label>
+      <Label x={36} y={30} color={C.text} size={7}>= constant</Label>
+    </Frame>
+  )
+}

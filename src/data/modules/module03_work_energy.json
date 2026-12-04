@@ -1,0 +1,2787 @@
+{
+  "id": "module03",
+  "number": 3,
+  "phase": "phase1",
+  "title": "Work, Energy & Potential Landscapes",
+  "subtitle": "Work and kinetic energy, stored energy and its conservation, forces as slopes, wells and stability, gravity's well, and fluids",
+  "prerequisites": [
+    "module02"
+  ],
+  "equations": [
+    {
+      "id": "eq-work",
+      "lesson": "m03-l1",
+      "name": "Work",
+      "tex": "W = Fd\\cos\\theta",
+      "meaning": "Only the part of the force along the motion counts. A push at right angles to the motion does no work.",
+      "diagram": "work"
+    },
+    {
+      "id": "eq-work-area",
+      "lesson": "m03-l1",
+      "name": "Work by a changing force",
+      "tex": "W = \\int F_\\parallel\\,dx",
+      "meaning": "Add up force times each small step: the area under the force against position graph.",
+      "diagram": "work-area"
+    },
+    {
+      "id": "eq-ke",
+      "lesson": "m03-l1",
+      "name": "Kinetic energy",
+      "tex": "K = \\tfrac{1}{2}mv^2",
+      "meaning": "The energy of motion. Twice the speed carries four times the energy.",
+      "diagram": "ke"
+    },
+    {
+      "id": "eq-work-energy",
+      "lesson": "m03-l1",
+      "name": "Work-energy theorem",
+      "tex": "W_{\\text{net}} = \\Delta K = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2",
+      "meaning": "The net work done on an object equals its change in kinetic energy.",
+      "diagram": "work-energy",
+      "derivedIn": "m03-l1-d2"
+    },
+    {
+      "id": "eq-power",
+      "lesson": "m03-l1",
+      "name": "Power",
+      "tex": "P = \\frac{dW}{dt} = F_\\parallel\\,v",
+      "meaning": "How fast work is done, in watts. A steady force delivers more power to a faster object.",
+      "diagram": "power"
+    },
+    {
+      "id": "eq-pe-gravity",
+      "lesson": "m03-l2",
+      "name": "Height energy",
+      "tex": "U = mgh",
+      "meaning": "Energy stored by raising a mass a height $h$ near the ground. Only changes in height matter, so the zero is your choice.",
+      "diagram": "pe-height"
+    },
+    {
+      "id": "eq-pe-spring",
+      "lesson": "m03-l2",
+      "name": "Spring energy",
+      "tex": "U = \\tfrac{1}{2}kx^2",
+      "meaning": "Energy stored in a spring stretched or squeezed by $x$. Twice the stretch stores four times the energy.",
+      "diagram": "spring"
+    },
+    {
+      "id": "eq-energy-cons",
+      "lesson": "m03-l2",
+      "name": "Conservation of energy",
+      "tex": "K + U = E = \\text{constant}",
+      "meaning": "Without friction, kinetic and potential energy trade back and forth but their sum never changes.",
+      "diagram": "energy-bars"
+    },
+    {
+      "id": "eq-drop-speed",
+      "lesson": "m03-l2",
+      "name": "Speed after a drop",
+      "tex": "v = \\sqrt{2gh}",
+      "meaning": "The speed gained by falling a height $h$ from rest, whatever the path. The mass cancels.",
+      "diagram": "drop",
+      "derivedIn": "m03-l2-d1"
+    },
+    {
+      "id": "eq-force-gradient",
+      "lesson": "m03-l3",
+      "name": "Force from potential energy",
+      "tex": "F = -\\frac{dU}{dx}, \\qquad \\vec F = -\\nabla U",
+      "meaning": "The force points downhill on the energy curve, and it is stronger where the curve is steeper.",
+      "diagram": "slope-force"
+    },
+    {
+      "id": "eq-hooke",
+      "lesson": "m03-l3",
+      "name": "Hooke's law",
+      "tex": "F = -kx",
+      "meaning": "A spring pulls back in proportion to its stretch: the slope of its parabola of energy.",
+      "diagram": "hooke",
+      "derivedIn": "m03-l3-d1"
+    },
+    {
+      "id": "eq-turning",
+      "lesson": "m03-l4",
+      "name": "Allowed region and turning points",
+      "tex": "K = E - U(x) \\ge 0",
+      "meaning": "A particle can only be where its energy line is above the curve. It turns around where $U = E$.",
+      "diagram": "turning"
+    },
+    {
+      "id": "eq-stability",
+      "lesson": "m03-l4",
+      "name": "Equilibrium and stability",
+      "tex": "\\frac{dU}{dx} = 0; \\quad \\frac{d^2U}{dx^2} > 0 \\text{ stable}, \\; < 0 \\text{ unstable}",
+      "meaning": "Flat spots are equilibria. A valley bottom pulls a displaced particle back; a hilltop pushes it away.",
+      "diagram": "stability"
+    },
+    {
+      "id": "eq-small-osc",
+      "lesson": "m03-l4",
+      "name": "Small oscillations",
+      "tex": "k_{\\text{eff}} = U''(x_0), \\qquad \\omega = \\sqrt{k_{\\text{eff}}/m}",
+      "meaning": "Near a valley bottom any potential acts like a spring as stiff as its curvature, so it oscillates at this rate.",
+      "diagram": "small-osc",
+      "derivedIn": "m03-l4-d2"
+    },
+    {
+      "id": "eq-newton-gravity",
+      "lesson": "m03-l5",
+      "name": "Newton's law of gravitation",
+      "tex": "F = \\frac{GMm}{r^2}, \\qquad g = \\frac{GM}{R^2}",
+      "meaning": "Every pair of masses attracts, weaker as the square of the distance. At a planet's surface it gives $g$.",
+      "diagram": "gravity-law"
+    },
+    {
+      "id": "eq-grav-pe",
+      "lesson": "m03-l5",
+      "name": "Gravitational potential energy",
+      "tex": "U = -\\frac{GMm}{r}",
+      "meaning": "A well that is zero infinitely far away and negative closer in. Near the ground its slope gives $mgh$.",
+      "diagram": "grav-well"
+    },
+    {
+      "id": "eq-escape",
+      "lesson": "m03-l5",
+      "name": "Escape speed",
+      "tex": "v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}",
+      "meaning": "The launch speed that makes the total energy zero, so the object never falls back. Its mass cancels.",
+      "diagram": "escape",
+      "derivedIn": "m03-l5-d2"
+    },
+    {
+      "id": "eq-pressure-depth",
+      "lesson": "m03-l6",
+      "name": "Pressure at depth",
+      "tex": "P = P_0 + \\rho g h",
+      "meaning": "Each meter of water adds 10 kPa. The pressure at a given depth pushes equally in every direction.",
+      "diagram": "pressure"
+    },
+    {
+      "id": "eq-buoyancy",
+      "lesson": "m03-l6",
+      "name": "Archimedes' principle",
+      "tex": "F_B = \\rho_{\\text{fluid}}\\, g\\, V_{\\text{sub}}",
+      "meaning": "The upward push of a fluid equals the weight of the fluid the object displaces.",
+      "diagram": "buoyancy"
+    },
+    {
+      "id": "eq-continuity",
+      "lesson": "m03-l6",
+      "name": "Continuity",
+      "tex": "A_1 v_1 = A_2 v_2",
+      "meaning": "A liquid cannot pile up or thin out, so it speeds up where the pipe narrows.",
+      "diagram": "continuity"
+    },
+    {
+      "id": "eq-bernoulli",
+      "lesson": "m03-l6",
+      "name": "Bernoulli's equation",
+      "tex": "P + \\tfrac{1}{2}\\rho v^2 + \\rho g y = \\text{constant}",
+      "meaning": "Energy per cubic meter along a smooth flow. Where the fluid speeds up, its pressure drops.",
+      "diagram": "bernoulli",
+      "derivedIn": "m03-l6-d4"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "m03-l1",
+      "title": "Work and kinetic energy",
+      "summary": "Force times distance, the energy of motion, and how fast energy is delivered",
+      "minutes": 5,
+      "hook": {
+        "image": "A hammer swung down drives a nail that a steady push from the same hand could never move. What the hammer carries is energy, built up by the force of your arm acting over the length of the swing. Force multiplied by distance turns out to be the quantity nature keeps track of.",
+        "wonder": "The same push over the same distance always delivers the same energy, whether it takes one second or one minute.",
+        "relational": "Kinetic energy depends on who measures the speed. A coffee cup on a plane's tray table has none relative to you and a great deal relative to the ground, so work and energy are always counted in one chosen frame."
+      },
+      "steps": [
+        {
+          "id": "m03-l1-i1",
+          "type": "intuition",
+          "title": "Work is the area under the push",
+          "doing": "Tap Push and watch the green area under the force graph grow as the cart crosses the push zone. Compare the two bars. Then change the push or the mass and run it again.",
+          "sim": {
+            "type": "work",
+            "params": {
+              "m": 2,
+              "F": 4,
+              "d": 4
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "F",
+                "label": "Push",
+                "min": 0,
+                "max": 12,
+                "step": 2,
+                "unit": "N"
+              },
+              {
+                "type": "slider",
+                "param": "m",
+                "label": "Mass",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "kg"
+              },
+              {
+                "type": "button",
+                "action": "push",
+                "label": "Push",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The shaded area under the force line grows exactly as fast as the cart's kinetic energy bar. A bigger push means more area and more energy at the exit. A heavier cart collects the same energy from the same push but leaves more slowly. Once the cart is past the push zone, the area stops growing and the speed stays fixed."
+          },
+          "toy": "Push a stalled car 10 m with a steady 300 N. You have done 3000 J of work on it, and if nothing fought back it now carries 3000 J of kinetic energy, whatever its mass.",
+          "what": "Work is force along the motion times distance, $W = Fd$, the area under the force against position graph. Kinetic energy is $K = \\tfrac{1}{2}mv^2$. The work-energy theorem says the net work done equals the change in kinetic energy.",
+          "measures": "Work and energy are measured in joules: one joule is one newton pushing over one meter. Lifting an apple 1 m takes about 1 J.",
+          "why": "Energy is the quantity that survives when forces get complicated. You can often find a final speed from the work done without ever finding the acceleration or the time.",
+          "everyday": "Braking distance grows with the square of speed. At 60 mph a car carries four times the kinetic energy it has at 30 mph, so the same brakes need four times the distance to take it all away.",
+          "equation": "W = Fd, \\qquad K = \\tfrac{1}{2}mv^2, \\qquad W_{\\text{net}} = \\Delta K",
+          "names": [
+            {
+              "term": "work",
+              "plain": "force along the motion times distance, in joules"
+            },
+            {
+              "term": "kinetic energy",
+              "plain": "energy of motion, one half m v squared"
+            },
+            {
+              "term": "joule (J)",
+              "plain": "one newton acting over one meter"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Push hard on a wall that does not move. How much work do you do on it?",
+              "answer": "Zero. Your muscles tire, but the wall moves no distance, so no energy goes into it."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the speed of a cart. How much more kinetic energy does it carry?",
+              "answer": "Four times as much, because the speed is squared."
+            }
+          ]
+        },
+        {
+          "id": "m03-l1-i2",
+          "type": "intuition",
+          "title": "Only the part along the motion counts",
+          "doing": "Set the push to 8 N and tilt it with the angle slider. Tap Push at 0, 60 and 90 degrees, and watch the P readout as the cart speeds up.",
+          "sim": {
+            "type": "work",
+            "params": {
+              "m": 2,
+              "F": 8,
+              "d": 4,
+              "angle": 60,
+              "showPower": true
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "angle",
+                "label": "Push angle",
+                "min": 0,
+                "max": 90,
+                "step": 30,
+                "unit": "°"
+              },
+              {
+                "type": "slider",
+                "param": "F",
+                "label": "Push",
+                "min": 0,
+                "max": 12,
+                "step": 2,
+                "unit": "N"
+              },
+              {
+                "type": "button",
+                "action": "push",
+                "label": "Push",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Tilting the push shrinks the dashed part along the track, and only that part shades area on the graph. At 60 degrees the cart collects half the energy. At 90 degrees it collects none, because a push straight up does not move the cart along. The P readout climbs as the cart speeds up: the same force delivers energy faster to a faster cart."
+          },
+          "what": "Only the force component along the motion does work: $W = Fd\\cos\\theta$. Power is the rate of doing work, $P = F_\\parallel v$, measured in watts (joules per second).",
+          "measures": "The cosine picks out the useful fraction of the push. Power measures how quickly energy is delivered.",
+          "why": "Forces at right angles to the motion, like the normal force or the pull that keeps a ball on a circle, do no work at all. That one fact makes many problems easy.",
+          "everyday": "A car's top speed is set by its engine's power. At highway speed the power goes into pushing air aside, and air drag grows so fast with speed that doubling the power raises the top speed by only about a quarter.",
+          "equation": "W = Fd\\cos\\theta, \\qquad P = F_\\parallel\\, v",
+          "names": [
+            {
+              "term": "power",
+              "plain": "work done per second"
+            },
+            {
+              "term": "watt (W)",
+              "plain": "one joule per second"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "How much work does the string do on a ball whirled in a steady circle, where $\\theta = 90^\\circ$ at every instant?",
+              "answer": "None. The pull is always at right angles to the motion, so the speed never changes."
+            },
+            {
+              "kind": "scaling",
+              "ask": "An engine delivers the same force at twice the speed. How does its power change?",
+              "answer": "It doubles, since power is force times speed."
+            }
+          ]
+        },
+        {
+          "id": "m03-l1-d1",
+          "type": "drill",
+          "prompt": "A 4 kg cart starts from rest on a frictionless track and is pushed with a steady 6 N over 3 m. How fast is it moving at the end of the push?",
+          "answer": 3,
+          "unit": "m/s",
+          "shortcut": "Work $6 \\times 3 = 18$ J becomes kinetic energy: $\\tfrac{1}{2}(4)v^2 = 18$, so $v^2 = 9$ and $v = 3$ m/s.",
+          "plan": {
+            "find": "The speed at the end of the push.",
+            "known": [
+              "Mass 4 kg, from rest",
+              "Push 6 N along the track",
+              "Distance 3 m, no friction"
+            ],
+            "pick": [
+              {
+                "eq": "eq-work",
+                "use": true,
+                "why": "The push is along the motion, so the work is force times distance."
+              },
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "All of that work shows up as kinetic energy."
+              },
+              {
+                "eq": "eq-const-accel",
+                "use": "alt",
+                "why": "The force route: $a = 1.5$ m/s², then $3 = \\tfrac{1}{2}(1.5)t^2$ gives $t = 2$ s and $v = at = 3$ m/s. Two steps instead of one."
+              },
+              {
+                "eq": "eq-power",
+                "use": false,
+                "why": "Nothing asks how fast the energy arrives."
+              }
+            ],
+            "strategy": [
+              "Work: $W = 6 \\times 3 = 18$ J.",
+              "Energy: $\\tfrac{1}{2}(4)v^2 = 18$, so $v^2 = 9$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l1-d2",
+          "type": "drill",
+          "prompt": "A 1000 kg car speeds up from 10 m/s to 20 m/s. How much net work was done on it, in kilojoules?",
+          "answer": 150,
+          "unit": "kJ",
+          "shortcut": "$K$ goes from $\\tfrac{1}{2}(1000)(100) = 50$ kJ to $\\tfrac{1}{2}(1000)(400) = 200$ kJ. Net work $= 150$ kJ. Going from 10 to 20 m/s costs three times as much as going from 0 to 10.",
+          "plan": {
+            "find": "The net work done on the car.",
+            "known": [
+              "Mass 1000 kg",
+              "10 m/s to 20 m/s",
+              "No time or distance given"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "The kinetic energy before and after; their difference is the net work."
+              },
+              {
+                "eq": "eq-work",
+                "use": false,
+                "why": "Neither the force nor the distance is given, so $Fd$ cannot be computed directly. It is not needed."
+              },
+              {
+                "eq": "eq-power",
+                "use": false,
+                "why": "No time is given."
+              }
+            ],
+            "strategy": [
+              "$K_0 = \\tfrac{1}{2}(1000)(10^2) = 50$ kJ.",
+              "$K = \\tfrac{1}{2}(1000)(20^2) = 200$ kJ.",
+              "Net work $= 200 - 50 = 150$ kJ."
+            ],
+            "derive": {
+              "prompt": "For a steady force, combine $F = ma$ with the Module 01 rules $v = v_0 + at$ and $d = v_0 t + \\tfrac{1}{2}at^2$ (eliminate $t$). What is $Fd$?",
+              "choices": [
+                "$\\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2$",
+                "$m(v - v_0)\\,d$",
+                "$\\tfrac{1}{2}m(v - v_0)^2$",
+                "$mv^2 - mv_0^2$"
+              ],
+              "answer": 0,
+              "steps": [
+                "t = \\frac{v - v_0}{a}",
+                "d = v_0 t + \\tfrac{1}{2}at^2 = \\frac{v^2 - v_0^2}{2a}",
+                "Fd = ma\\,d = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2"
+              ],
+              "result": "W_{\\text{net}} = \\Delta K = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2",
+              "explanation": "The time drops out, leaving a relation between force, distance and speeds only. The quantity $\\tfrac{1}{2}mv^2$ earns its own name, kinetic energy. The choice $\\tfrac{1}{2}m(v - v_0)^2$ fails a simple test: speeding from 10 to 20 m/s would cost the same as from 0 to 10, and it does not."
+            }
+          }
+        },
+        {
+          "id": "m03-l1-d3",
+          "type": "drill",
+          "prompt": "A 60 kg person climbs 5 m of stairs at a steady pace in 6 s. What average power do their legs deliver, in watts?",
+          "answer": 500,
+          "unit": "W",
+          "shortcut": "Lifting 600 N through 5 m is 3000 J of work. Spread over 6 s that is 500 W, about five old 100 W light bulbs.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Take the same stairs in 3 s instead of 6. What happens to the power?",
+            "answer": "It doubles to 1000 W. Same work, half the time."
+          },
+          "plan": {
+            "find": "The average power.",
+            "known": [
+              "Mass 60 kg, so weight 600 N",
+              "Height 5 m",
+              "Time 6 s, steady pace"
+            ],
+            "pick": [
+              {
+                "eq": "eq-weight",
+                "use": true,
+                "why": "At a steady pace the legs push up with the weight, 600 N."
+              },
+              {
+                "eq": "eq-work",
+                "use": true,
+                "why": "That force acts through 5 m of height."
+              },
+              {
+                "eq": "eq-power",
+                "use": true,
+                "why": "Power is work per second; equally, $P = Fv$ with $v = 5/6$ m/s."
+              },
+              {
+                "eq": "eq-ke",
+                "use": false,
+                "why": "The pace is steady, so the kinetic energy does not change; all the work goes into height."
+              }
+            ],
+            "strategy": [
+              "Work: $600 \\times 5 = 3000$ J.",
+              "Power: $3000/6$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l1-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\theta \\to 90^\\circ",
+          "prompt": "A satellite moves around a circular orbit at steady speed. Gravity pulls it toward the Earth the whole time. How much work does gravity do on it in one orbit?",
+          "choices": [
+            "Zero",
+            "Its weight times the circumference",
+            "A positive amount that speeds it up",
+            "A negative amount that slows it down"
+          ],
+          "answer": 0,
+          "explanation": "Gravity points to the center and the motion is along the circle, so $\\theta = 90^\\circ$ and $\\cos\\theta = 0$ at every instant. No work means no change in kinetic energy, which is why the speed stays steady.",
+          "equations": [
+            "eq-work"
+          ]
+        },
+        {
+          "id": "m03-l1-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A car going 30 m/s needs 45 m to stop. With the same braking force, how far does it need from 60 m/s?",
+          "choices": [
+            "90 m",
+            "135 m",
+            "180 m",
+            "45 m"
+          ],
+          "answer": 2,
+          "explanation": "The brakes must remove all the kinetic energy: $fd = \\tfrac{1}{2}mv^2$, so the distance grows as $v^2$. Twice the speed needs four times the distance, 180 m.",
+          "equations": [
+            "eq-work",
+            "eq-ke",
+            "eq-work-energy"
+          ]
+        },
+        {
+          "id": "m03-l1-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Get the 2 kg cart to leave the 4 m push zone at exactly 4 m/s. Set the push and its angle, tap Push, then Check.",
+          "hint": "Find the energy the cart needs at 4 m/s, then the force along the track that does that much work over 4 m.",
+          "sim": {
+            "type": "work",
+            "params": {
+              "m": 2,
+              "F": 2,
+              "d": 4
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "F",
+                "label": "Push",
+                "min": 0,
+                "max": 12,
+                "step": 2,
+                "unit": "N"
+              },
+              {
+                "type": "slider",
+                "param": "angle",
+                "label": "Push angle",
+                "min": 0,
+                "max": 60,
+                "step": 30,
+                "unit": "°"
+              },
+              {
+                "type": "button",
+                "action": "push",
+                "label": "Push",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "vEnd",
+            "target": 4,
+            "tol": 0.02,
+            "notReady": "Tap Push and let the cart cross the push zone first.",
+            "answerText": "4 N along the track, or 8 N tilted 60°"
+          },
+          "explanation": "The cart needs $\\tfrac{1}{2}(2)(4^2) = 16$ J, so the push along the track must do 16 J over 4 m: 4 N along the track, or 8 N tilted 60° (its along-track part is $8\\cos 60^\\circ = 4$ N).",
+          "equations": [
+            "eq-work",
+            "eq-ke",
+            "eq-work-energy"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Work as an area, and why the square",
+            "body": [
+              "When the force changes along the way, add up force times each small step: $W = \\int F_\\parallel\\,dx$, the area under the force against position graph. For a spring launcher the push fades in a straight line to zero, so the area is a triangle, half the rectangle a steady push would give.",
+              "Why does kinetic energy go as $v^2$? Write $F = m\\,dv/dt$ and multiply both sides by a small step $dx = v\\,dt$: $F\\,dx = mv\\,dv$. Adding up both sides gives $\\int F\\,dx = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2$. A faster object covers more ground during each bit of speeding up, so the same force does more work on it."
+            ]
+          },
+          {
+            "title": "Work depends on the frame",
+            "body": [
+              "Work is force times displacement, and displacement depends on who is watching. In a cruising plane, a cup on the tray table has no kinetic energy. From the ground it carries a great deal. Both accounts are consistent: the work-energy theorem holds in each frame separately, but you may never mix frames within one calculation.",
+              "Module 04 returns to this with momentum, where moving to the frame of zero total momentum makes collisions easy."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 7.1 to 7.3: Work, Kinetic Energy, and the Work-Energy Theorem",
+            "why": "Definitions, work by variable forces as an area, and worked examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/7-1-work"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 7.4: Power",
+            "why": "Average and instantaneous power with everyday examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/7-4-power"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 13: Work and Potential Energy (A)",
+            "why": "Feynman builds work from the ground up, with the energy of a falling body as the first example.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_13.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m03-l2",
+      "title": "Potential energy and conservation",
+      "summary": "Stored energy of height and springs, and the trade that keeps the total fixed",
+      "minutes": 5,
+      "hook": {
+        "image": "A roller coaster's first hill is the only place a motor pulls the train. Every drop, loop and climb after it runs on the energy stored by that one slow lift, traded back and forth between height and speed. No later hill can be taller than the first, because the account that opened at the top can never grow.",
+        "wonder": "Ignore friction and the coaster's speed at any point depends only on how far below the top it is, not on the shape of the track that got it there.",
+        "relational": "Potential energy belongs to a pair, never to one object. The energy of a raised book is stored in the arrangement of the book and the Earth, and only differences in it have meaning; where you put zero is your choice."
+      },
+      "steps": [
+        {
+          "id": "m03-l2-i1",
+          "type": "intuition",
+          "title": "Height and speed trade places",
+          "doing": "Drag the marble up the left slope and let go. Watch the two bars and the dashed energy line. Release it from different heights, including one lower than the hump on the right.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "skate",
+              "start": 1,
+              "showEquilibria": false,
+              "showForce": false
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The marble swaps height for speed and back again. The pink kinetic bar and the blue height bar trade places, but their total never changes, so the dashed energy line stays level. The marble turns around exactly where the curve meets that line, at the height it started from, and it clears the hump only if it started higher than the hump."
+          },
+          "toy": "Lift a 1 kg book 1 m and you store 10 J. Drop it and it lands carrying those same 10 J as motion, at about 4.5 m/s.",
+          "what": "Height stores energy: $U = mgh$. Without friction, kinetic plus potential energy stays constant, $K + U = E$. Dropping a height $h$ turns $mgh$ into $\\tfrac{1}{2}mv^2$.",
+          "measures": "Potential energy is measured in joules from a zero level you choose. Only changes in it matter.",
+          "why": "Conservation of energy turns a motion problem into bookkeeping. You never need the shape of the track, only the heights.",
+          "everyday": "A skateboarder in a half-pipe who stops pumping rises a little less on each pass, as friction drains the account. A pumping skater adds energy with the legs each pass and climbs higher than the starting point.",
+          "equation": "U = mgh, \\qquad K + U = E",
+          "names": [
+            {
+              "term": "potential energy",
+              "plain": "stored energy of position: the work a force would do getting back"
+            },
+            {
+              "term": "conservative force",
+              "plain": "a force whose work depends only on the start and end points, like gravity or a spring"
+            },
+            {
+              "term": "mechanical energy",
+              "plain": "kinetic plus potential energy"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Release the marble exactly at the top of the hump. What happens?",
+              "answer": "It balances there with zero speed. Any less energy and it could not reach the top; any more and it would roll over."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Drop from four times the height. How much faster does the marble arrive at the bottom?",
+              "answer": "Twice as fast: the energy grows with height, and the speed grows with the square root of the energy."
+            }
+          ]
+        },
+        {
+          "id": "m03-l2-i2",
+          "type": "intuition",
+          "title": "A spring stores energy as a bowl",
+          "doing": "This bowl is the stored energy of a spring. Drag the marble 1 m, then 2 m, then 4 m from the bottom and read the energy E each time. Let go and watch it swing.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "bowl",
+              "start": 7,
+              "showEquilibria": false,
+              "showForce": false
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The curve is a parabola. Doubling the stretch quadruples the stored energy: 0.4 J at 1 m, 1.6 J at 2 m, 6.4 J at 4 m. Released, the marble swings between equal heights on both sides, forever, since nothing drains the account."
+          },
+          "what": "A spring stretched or squeezed by $x$ stores $U = \\tfrac{1}{2}kx^2$, where $k$ is its stiffness in newtons per meter. This bowl is a spring with $k = 0.8$ N/m.",
+          "measures": "The spring constant k is how many newtons it takes to stretch the spring one meter.",
+          "why": "Almost every stable system, a bridge, a molecule, a guitar string, behaves like a spring near its resting point. This parabola returns in every oscillation of Module 06.",
+          "everyday": "A trampoline stores your falling energy in its springs and hands it back. Push with your legs at the bottom and you add energy, so each bounce goes higher.",
+          "equation": "U = \\tfrac{1}{2}kx^2",
+          "names": [
+            {
+              "term": "spring constant k",
+              "plain": "stiffness, in newtons per meter"
+            },
+            {
+              "term": "elastic potential energy",
+              "plain": "energy stored in a stretched or squeezed object"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "How much energy does the spring store at its natural length, the bottom of the bowl?",
+              "answer": "None. The bottom of the bowl is the zero of the account."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Swap in a spring twice as stiff and stretch it the same distance. How much energy does it store?",
+              "answer": "Twice as much, since the energy is proportional to k."
+            }
+          ]
+        },
+        {
+          "id": "m03-l2-d1",
+          "type": "drill",
+          "prompt": "A stone falls from rest off a 20 m cliff. Ignoring air, how fast is it moving when it reaches the water?",
+          "answer": 20,
+          "unit": "m/s",
+          "shortcut": "$v = \\sqrt{2 \\times 10 \\times 20} = \\sqrt{400} = 20$ m/s.",
+          "plan": {
+            "find": "The speed after falling 20 m.",
+            "known": [
+              "From rest",
+              "Drop 20 m",
+              "No air resistance"
+            ],
+            "pick": [
+              {
+                "eq": "eq-pe-gravity",
+                "use": true,
+                "why": "The height energy lost is $mgh$."
+              },
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "It reappears as $\\tfrac{1}{2}mv^2$."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": true,
+                "why": "The sum stays fixed, so the two changes are equal."
+              },
+              {
+                "eq": "eq-const-accel",
+                "use": "alt",
+                "why": "Find the fall time from $20 = 5t^2$, then $v = gt$: two steps instead of one."
+              },
+              {
+                "eq": "eq-pe-spring",
+                "use": false,
+                "why": "No spring is involved."
+              }
+            ],
+            "strategy": [
+              "$mgh = \\tfrac{1}{2}mv^2$, so $v^2 = 2gh = 400$.",
+              "$v = \\sqrt{400}$."
+            ],
+            "derive": {
+              "prompt": "Set the height energy lost equal to the kinetic energy gained, $mgh = \\tfrac{1}{2}mv^2$. What is $v$?",
+              "choices": [
+                "$\\sqrt{2gh}$",
+                "$\\sqrt{gh}$",
+                "$2gh$",
+                "$\\sqrt{2mgh}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "mgh = \\tfrac{1}{2}mv^2",
+                "v^2 = 2gh",
+                "v = \\sqrt{2gh}"
+              ],
+              "result": "v = \\sqrt{2gh}",
+              "explanation": "The mass cancels, so a pebble and a boulder land at the same speed. The choice $2gh$ fails a units check (m²/s², not m/s). Cross-check with Module 01: a 20 m fall takes 2 s, and 2 s of free fall gives 20 m/s."
+            }
+          }
+        },
+        {
+          "id": "m03-l2-d2",
+          "type": "drill",
+          "prompt": "A coaster car starts from rest at the top of a 45 m hill and coasts down to a dip 25 m above the ground. Ignoring friction, how fast is it moving in the dip?",
+          "answer": 20,
+          "unit": "m/s",
+          "shortcut": "Only the 20 m drop matters: $v = \\sqrt{2 \\times 10 \\times 20} = 20$ m/s.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "What would the speed be in a dip at 45 m, level with the start?",
+            "answer": "Zero. With no height lost, there is no energy to spend on speed."
+          },
+          "plan": {
+            "find": "The speed in the dip.",
+            "known": [
+              "Start from rest at 45 m",
+              "Dip at 25 m",
+              "No friction"
+            ],
+            "pick": [
+              {
+                "eq": "eq-drop-speed",
+                "use": true,
+                "why": "The speed depends only on the height lost, 20 m."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": true,
+                "why": "Justifies ignoring the shape of the track."
+              },
+              {
+                "eq": "eq-slope-parts",
+                "use": false,
+                "why": "The angles of the track do not matter; energy needs only heights."
+              }
+            ],
+            "strategy": [
+              "Height lost: $45 - 25 = 20$ m.",
+              "$v = \\sqrt{2 \\times 10 \\times 20}$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l2-d3",
+          "type": "drill",
+          "prompt": "A toy launcher has a spring with $k = 400$ N/m, squeezed by 0.1 m. It fires a 40 g ball horizontally. What is the launch speed?",
+          "answer": 10,
+          "unit": "m/s",
+          "shortcut": "Stored energy $\\tfrac{1}{2}(400)(0.01) = 2$ J. Then $\\tfrac{1}{2}(0.04)v^2 = 2$ gives $v^2 = 100$, so $v = 10$ m/s.",
+          "plan": {
+            "find": "The launch speed.",
+            "known": [
+              "$k = 400$ N/m",
+              "Squeezed 0.1 m",
+              "Ball 0.04 kg",
+              "Horizontal launch"
+            ],
+            "pick": [
+              {
+                "eq": "eq-pe-spring",
+                "use": true,
+                "why": "The energy stored in the squeezed spring."
+              },
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "All of it becomes the ball's kinetic energy."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": true,
+                "why": "The total stays fixed during the launch."
+              },
+              {
+                "eq": "eq-pe-gravity",
+                "use": false,
+                "why": "The launch is horizontal, so the height does not change."
+              }
+            ],
+            "strategy": [
+              "Stored: $\\tfrac{1}{2}(400)(0.1)^2 = 2$ J.",
+              "$\\tfrac{1}{2}(0.04)v^2 = 2$, so $v^2 = 100$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l2-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\text{friction} \\to 0",
+          "prompt": "A marble is released from rest at height h on a frictionless track. The track dips far below, then climbs back up. What is the highest point it can reach on the far side?",
+          "choices": [
+            "Exactly h",
+            "Higher than h, if the dip is deep enough",
+            "Lower than h",
+            "It depends on the track shape"
+          ],
+          "answer": 0,
+          "explanation": "Energy is conserved, so at the far turning point all the energy is back in height: exactly h. A deeper dip adds speed on the way down and takes it back on the way up.",
+          "equations": [
+            "eq-energy-cons"
+          ]
+        },
+        {
+          "id": "m03-l2-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Two balls are dropped from the same height, one ten times heavier than the other. Ignoring air, compare their speeds at the ground.",
+          "choices": [
+            "The same",
+            "The heavy one is $\\sqrt{10}$ times faster",
+            "The heavy one is 10 times faster",
+            "The light one is faster"
+          ],
+          "answer": 0,
+          "explanation": "$v = \\sqrt{2gh}$ has no mass in it. The heavy ball has ten times the energy, but also ten times the mass to move.",
+          "equations": [
+            "eq-drop-speed"
+          ]
+        },
+        {
+          "id": "m03-l2-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "The marble has a mass of 1 kg. Make it reach the valley floor (x = 4 m) moving at 4 m/s. Drag it to a starting point, let go, then Check.",
+          "hint": "Find the kinetic energy you want at the bottom. Released from rest, the marble starts with $E = U$.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "skate",
+              "start": 3,
+              "showEquilibria": false,
+              "showForce": false
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "E",
+            "target": 8,
+            "tol": 0.05,
+            "answerText": "release from x = 1 m, where U = 8 J"
+          },
+          "explanation": "At the valley floor $U = 0$, so all of $E$ is kinetic: $\\tfrac{1}{2}(1)(4^2) = 8$ J. Release it from rest where $U = 8$ J, at $x = 1$ m.",
+          "equations": [
+            "eq-energy-cons",
+            "eq-ke"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why some forces store energy and others do not",
+            "body": [
+              "Gravity and springs do the same work on any path between two points, so their work can be stored and handed back. That stored work is the potential energy: $U(B) - U(A) = -W_{A \\to B}$. Friction is different. Drag a box around a loop back to its start and friction has taken energy the whole way, so there is no friction potential energy.",
+              "The energy friction takes is not destroyed; it becomes the random jiggling of atoms we feel as heat. Total energy is conserved, while mechanical energy alone is not. Module 10 makes that precise."
+            ]
+          },
+          {
+            "title": "Zero is a choice",
+            "body": [
+              "Only differences in $U$ appear in any prediction, so set the zero wherever the arithmetic is easiest: the floor, the table, the bottom of the valley. A ball on a shelf has $U = +20$ J measured from the floor and $U = -30$ J measured from the ceiling, and it falls exactly the same way in both descriptions.",
+              "Lesson 5 puts the zero for gravity infinitely far away, which makes every bound orbit carry negative energy."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 8.1: Potential Energy of a System",
+            "why": "Gravitational and elastic potential energy, and why only differences matter.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 8.3: Conservation of Energy",
+            "why": "Worked problems with coasters, pendulums and springs.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 4: Conservation of Energy",
+            "why": "Feynman's parable of the child's blocks: energy as a number that never changes, however it hides.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_04.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m03-l3",
+      "title": "Force is the downhill slope of U(x)",
+      "summary": "Reading forces from an energy curve, springs from parabolas, and gradients in more dimensions",
+      "minutes": 5,
+      "hook": {
+        "image": "Pour water on a hillside and it finds its own way down, always along the steepest line, without any map. A marble on a curved track does the same: at every point it is pushed toward lower energy, harder where the ground is steeper. Knowing the shape of the energy hill is the same as knowing every force.",
+        "wonder": "A single curve, one number at each point, holds all the information that the force arrows carry. Hand someone the energy hill and they can rebuild every push and pull from its slopes.",
+        "relational": "Forces between pairs of objects come from the energy of their arrangement. Two magnets push apart because moving apart lowers the energy they share; the force belongs to the pair, read from how that shared energy changes as they move."
+      },
+      "steps": [
+        {
+          "id": "m03-l3-i1",
+          "type": "intuition",
+          "title": "The force points downhill",
+          "doing": "Drag the marble slowly along the curve and watch the green force arrow and the dashed tangent line. Find the spots where the arrow vanishes.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "double",
+              "start": 2,
+              "showTangent": true,
+              "showEquilibria": false,
+              "hold": true
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The force arrow always points downhill, and its length follows the steepness of the curve: long on the steep outer walls, short on gentle slopes, and zero at the bottoms of the valleys and the top of the middle hump. Where the curve climbs to the right, the push is to the left."
+          },
+          "toy": "Set a ball anywhere inside a soup bowl. It rolls toward the bottom, and it starts fastest from the steep rim.",
+          "what": "The force is minus the slope of the energy curve: $F = -\\dfrac{dU}{dx}$. In two or three dimensions, $\\vec F = -\\nabla U$, an arrow pointing straight down the steepest direction of the energy hill.",
+          "measures": "Slope here is joules per meter, which is the same unit as newtons. The minus sign means the force points toward lower energy.",
+          "why": "From here on, physics is often written with energies instead of forces. Energies are single numbers, easy to add up, and the force comes back from a slope whenever you need it. Quantum mechanics uses only the energy.",
+          "everyday": "A hiking map with contour lines is an energy map for gravity. Where the lines crowd together the slope is steep, and a dropped water bottle rolls fastest there, straight across the lines.",
+          "equation": "F = -\\frac{dU}{dx}, \\qquad \\vec F = -\\nabla U",
+          "names": [
+            {
+              "term": "gradient ∇U",
+              "plain": "the arrow pointing most steeply uphill, as long as the slope is steep"
+            },
+            {
+              "term": "equilibrium",
+              "plain": "a point where the force is zero: a flat spot on the curve"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "At the very bottom of a valley the curve is flat. What is the force there?",
+              "answer": "Zero. A flat spot means no slope, so the marble can rest there."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Stretch the whole curve to twice its height at every point. What happens to the force at each spot?",
+              "answer": "It doubles. Twice the height change over the same distance is twice the slope."
+            }
+          ]
+        },
+        {
+          "id": "m03-l3-d1",
+          "type": "drill",
+          "prompt": "A spring stores energy $U = \\tfrac{1}{2}kx^2$ with $k = 50$ N/m. How large is the force it exerts when stretched 0.2 m, in newtons?",
+          "answer": 10,
+          "unit": "N",
+          "shortcut": "$kx = 50 \\times 0.2 = 10$ N, pulling back toward the natural length.",
+          "plan": {
+            "find": "The spring force at 0.2 m of stretch.",
+            "known": [
+              "$U = \\tfrac{1}{2}kx^2$",
+              "$k = 50$ N/m",
+              "Stretch 0.2 m"
+            ],
+            "pick": [
+              {
+                "eq": "eq-force-gradient",
+                "use": true,
+                "why": "The force is minus the slope of the energy curve."
+              },
+              {
+                "eq": "eq-pe-spring",
+                "use": true,
+                "why": "The curve to take the slope of."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "Nothing is moving; the question asks for a force, not a speed."
+              }
+            ],
+            "strategy": [
+              "$F = -\\dfrac{d}{dx}\\left(\\tfrac{1}{2}kx^2\\right) = -kx$.",
+              "Size: $50 \\times 0.2$."
+            ],
+            "derive": {
+              "prompt": "Take $F = -dU/dx$ with $U = \\tfrac{1}{2}kx^2$. What force does the spring exert?",
+              "choices": [
+                "$F = -kx$",
+                "$F = -\\tfrac{1}{2}kx$",
+                "$F = -kx^2$",
+                "$F = kx$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\frac{dU}{dx} = \\frac{d}{dx}\\left(\\tfrac{1}{2}kx^2\\right) = kx",
+                "F = -kx"
+              ],
+              "result": "F = -kx",
+              "explanation": "The derivative of $x^2$ is $2x$, which cancels the one half. The minus sign makes it a restoring force: stretch to the right and it pulls left. The choice $F = kx$ would push the mass farther out, a spring that flings things away."
+            }
+          }
+        },
+        {
+          "id": "m03-l3-d2",
+          "type": "drill",
+          "prompt": "An energy curve is $U(x) = 3x^2 - 12x$ (joules, with $x$ in meters). What is the force at $x = 1$ m, in newtons? (Positive means toward larger $x$.)",
+          "answer": 6,
+          "unit": "N",
+          "shortcut": "$dU/dx = 6x - 12 = -6$ at $x = 1$, so $F = +6$ N, toward the valley bottom at $x = 2$ m.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "Where on this curve is the force zero?",
+            "answer": "Where $6x - 12 = 0$: at $x = 2$ m, the bottom of the valley."
+          },
+          "plan": {
+            "find": "The force at x = 1 m.",
+            "known": [
+              "$U(x) = 3x^2 - 12x$"
+            ],
+            "pick": [
+              {
+                "eq": "eq-force-gradient",
+                "use": true,
+                "why": "Take the slope and flip its sign."
+              },
+              {
+                "eq": "eq-hooke",
+                "use": "alt",
+                "why": "Complete the square: $U = 3(x - 2)^2 - 12$, a spring with $k = 6$ N/m centered at $x = 2$, so $F = -6(1 - 2) = 6$ N."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "No motion is described; only the force is asked."
+              }
+            ],
+            "strategy": [
+              "$\\dfrac{dU}{dx} = 6x - 12$.",
+              "At $x = 1$: slope $-6$, so $F = +6$ N."
+            ]
+          }
+        },
+        {
+          "id": "m03-l3-d3",
+          "type": "drill",
+          "prompt": "On an energy curve, $U$ rises in a straight line from 2 J at $x = 1$ m to 8 J at $x = 3$ m. What force acts on a particle there, in newtons? (Positive means toward larger $x$.)",
+          "answer": -3,
+          "unit": "N",
+          "shortcut": "Slope $(8 - 2)/(3 - 1) = 3$ J/m, so $F = -3$ N: a steady push toward smaller $x$, downhill.",
+          "plan": {
+            "find": "The force on that stretch of the curve.",
+            "known": [
+              "U goes from 2 J to 8 J",
+              "x goes from 1 m to 3 m",
+              "Straight line, so a constant slope"
+            ],
+            "pick": [
+              {
+                "eq": "eq-force-gradient",
+                "use": true,
+                "why": "The force is minus the slope."
+              },
+              {
+                "eq": "eq-work-area",
+                "use": "alt",
+                "why": "Run it backward: the force does work equal to minus the energy rise, $F \\times 2 = -6$."
+              },
+              {
+                "eq": "eq-pe-gravity",
+                "use": false,
+                "why": "Nothing says the energy comes from height; the slope is all you need."
+              }
+            ],
+            "strategy": [
+              "Slope: $\\dfrac{8 - 2}{3 - 1} = 3$ J/m.",
+              "$F = -3$ N."
+            ]
+          }
+        },
+        {
+          "id": "m03-l3-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\frac{dU}{dx} \\to 0",
+          "prompt": "A marble sits on a perfectly flat stretch of an energy curve, a long plateau. Anywhere on that plateau, the force on it is...",
+          "choices": [
+            "Zero everywhere on the plateau",
+            "Largest at the middle",
+            "Toward the nearest edge",
+            "Its energy divided by the plateau length"
+          ],
+          "answer": 0,
+          "explanation": "Force is minus the slope, and a flat plateau has no slope anywhere. The marble keeps whatever velocity it has: the first law, in energy language.",
+          "equations": [
+            "eq-force-gradient"
+          ]
+        },
+        {
+          "id": "m03-l3-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A valley in an energy curve is made twice as deep (every height doubled, same width). A marble placed on its wall now feels a force...",
+          "choices": [
+            "Twice as large",
+            "Four times as large",
+            "The same",
+            "Half as large"
+          ],
+          "answer": 0,
+          "explanation": "$F = -dU/dx$. Doubling every height doubles every slope, so the force doubles.",
+          "equations": [
+            "eq-force-gradient"
+          ]
+        },
+        {
+          "id": "m03-l3-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Place the marble where it feels a force of 4 N pointing to the left (the F readout shows −4). The marble stays where you drop it. Then Check.",
+          "hint": "Uphill to the right means a push to the left. Look for a steep climb.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "double",
+              "start": 5,
+              "showTangent": true,
+              "showEquilibria": false,
+              "hold": true
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "force",
+            "target": -4,
+            "tol": 0.2,
+            "answerText": "on the steep right-hand wall, at x = 9 m"
+          },
+          "explanation": "The force is largest where the curve is steepest and points left where the curve climbs to the right. The steep right-hand wall at x = 9 m has a slope of 4 J/m, so F = −4 N there.",
+          "equations": [
+            "eq-force-gradient"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Slopes in more dimensions: the gradient",
+            "body": [
+              "On a real hillside the height depends on two coordinates, $U(x, y)$. The gradient $\\nabla U = (\\partial U/\\partial x,\\ \\partial U/\\partial y)$ is an arrow pointing in the steepest uphill direction, as long as the slope is steep. The force $\\vec F = -\\nabla U$ points straight downhill, at right angles to the contour lines of equal energy.",
+              "Each partial derivative is an ordinary slope taken while holding the other coordinate fixed: walk due east and measure the climb, then walk due north and measure again. The two numbers are the components of the arrow."
+            ]
+          },
+          {
+            "title": "Running it backward",
+            "body": [
+              "Going from force to energy means adding up: $U(x) = -\\int F\\,dx$. Going from energy to force means taking a slope. The two are inverse operations, the same pair as position and velocity in Module 01.",
+              "Not every force has an energy hill. A force that swirls around in a loop, like water circling a drain, would keep doing work on a particle sent around the loop, so no single height can be assigned to each point. Such fields have curl, and Module 08 measures it."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 8.2: Conservative and Non-Conservative Forces",
+            "why": "Path independence, and force as the derivative of potential energy.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/8-2-conservative-and-non-conservative-forces"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 14: Work and Potential Energy (conclusion)",
+            "why": "Feynman derives forces from potentials with gradients and contour maps.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_14.html"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 5: Conservation of Energy and Momentum, sections 5.1 to 5.3",
+            "why": "One-dimensional motion from energy, with harder exercises."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m03-l4",
+      "title": "Turning points and potential wells",
+      "summary": "Where a particle can go, where it turns back, and which balance points survive a nudge",
+      "minutes": 5,
+      "hook": {
+        "image": "A ball in a frictionless bowl rolls back and forth forever, never higher than where it started and never escaping. Atoms in a crystal, a moon around a planet and an electron in a molecule are trapped the same way, in wells of energy they lack the energy to climb out of. Reading where the walls are tells you where a particle can and cannot go.",
+        "wonder": "You can know a particle's whole range of motion, both ends of its swing and every point between, without solving a single equation of motion.",
+        "relational": "Being trapped is a relation between two numbers: the particle's energy and the height of the walls. The same well that holds a slow particle is wide open to a fast one."
+      },
+      "steps": [
+        {
+          "id": "m03-l4-i1",
+          "type": "intuition",
+          "title": "Wells, walls and balance points",
+          "doing": "Release the marble from low on one wall, then from high up. Rest it on top of the middle hump and tap Nudge. Then turn on friction and see where it ends up.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "double",
+              "start": 2.5,
+              "damping": 0
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "damping",
+                "label": "Friction",
+                "min": 0,
+                "max": 1,
+                "step": 0.5,
+                "unit": "/s"
+              },
+              {
+                "type": "button",
+                "action": "nudge",
+                "label": "Nudge"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Released low, the marble rocks inside one valley, turning back wherever the dashed energy line meets the curve. Released above the middle hump, it roams across both valleys. On the hump top it balances, but one nudge sends it away for good. With friction the energy line sinks, and the marble settles at a valley bottom, never on a hilltop."
+          },
+          "what": "Kinetic energy is $K = E - U(x)$ and cannot be negative, so the marble lives only where $U(x) \\le E$. Turning points are where $U = E$. Flat spots, where $dU/dx = 0$, are equilibria: stable at a valley bottom, where the curvature $U'' > 0$, and unstable at a hilltop, where $U'' < 0$.",
+          "measures": "The curvature, the second derivative, measures how sharply the curve bends: positive in a valley, negative on a hilltop.",
+          "why": "Stability decides what exists. Atoms sit at the bottoms of energy valleys, bridges are designed around them, and any system with friction ends up at one.",
+          "everyday": "A pencil can rest on its side or, in principle, balanced on its tip. Both are equilibria, but only one survives a breath of air.",
+          "equation": "K = E - U(x) \\ge 0, \\qquad \\frac{dU}{dx} = 0, \\quad U'' > 0 \\text{ stable}",
+          "names": [
+            {
+              "term": "turning point",
+              "plain": "where the energy line meets the curve and the speed drops to zero"
+            },
+            {
+              "term": "potential well",
+              "plain": "a valley in U that traps a particle with too little energy to climb out"
+            },
+            {
+              "term": "stable and unstable equilibrium",
+              "plain": "flat spots where a small push brings the particle back, or sends it away"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Lower the marble's energy toward the very bottom of a valley. What happens to the distance between its turning points?",
+              "answer": "It shrinks to zero. With no spare energy, the marble sits still at the bottom."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Make the middle hump twice as tall. How much energy does a marble need now to cross between the valleys?",
+              "answer": "Enough to reach the new top, twice the old hump height."
+            }
+          ]
+        },
+        {
+          "id": "m03-l4-d1",
+          "type": "drill",
+          "prompt": "A 2 kg ball rolls in a frictionless bowl with $U = x^2$ (joules, with $x$ in meters). It passes the bottom at 3 m/s. How far from the center does it get, in meters?",
+          "answer": 3,
+          "unit": "m",
+          "shortcut": "$E = \\tfrac{1}{2}(2)(3^2) = 9$ J. It turns around where $x^2 = 9$, at $x = 3$ m.",
+          "plan": {
+            "find": "The distance to the turning point.",
+            "known": [
+              "$U = x^2$, zero at the bottom",
+              "Mass 2 kg",
+              "Speed 3 m/s at the bottom"
+            ],
+            "pick": [
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "At the bottom $U = 0$, so all the energy is kinetic."
+              },
+              {
+                "eq": "eq-turning",
+                "use": true,
+                "why": "At the turning point $K = 0$, so $U = E$."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": "alt",
+                "why": "The same idea in words: the total energy is the same at the bottom and at the turning point."
+              },
+              {
+                "eq": "eq-force-gradient",
+                "use": false,
+                "why": "You need where it stops, not the force there."
+              }
+            ],
+            "strategy": [
+              "$E = \\tfrac{1}{2}(2)(3^2) = 9$ J.",
+              "Turning point: $x^2 = 9$, so $x = 3$ m."
+            ]
+          }
+        },
+        {
+          "id": "m03-l4-d2",
+          "type": "drill",
+          "prompt": "A particle moves in the well $U = 5x^2 + x^4$ (joules, meters). Near $x = 0$ it behaves like a mass on a spring. What is the effective spring constant, in N/m?",
+          "answer": 10,
+          "unit": "N/m",
+          "shortcut": "$U'' = 10 + 12x^2$, which is 10 at $x = 0$. Close to the bottom the $x^4$ term is negligible and the well is a spring with $\\tfrac{1}{2}k = 5$.",
+          "plan": {
+            "find": "The stiffness of the well near its bottom.",
+            "known": [
+              "$U = 5x^2 + x^4$",
+              "Small displacements from $x = 0$"
+            ],
+            "pick": [
+              {
+                "eq": "eq-force-gradient",
+                "use": true,
+                "why": "The force is $-dU/dx$; near the bottom it must be proportional to the displacement."
+              },
+              {
+                "eq": "eq-pe-spring",
+                "use": true,
+                "why": "Compare the shape near the bottom with $\\tfrac{1}{2}kx^2$."
+              },
+              {
+                "eq": "eq-turning",
+                "use": false,
+                "why": "No energy or amplitude is given; stiffness is a property of the curve alone."
+              }
+            ],
+            "strategy": [
+              "Curvature: $U'' = 10 + 12x^2$.",
+              "At $x = 0$: $k = 10$ N/m."
+            ],
+            "derive": {
+              "prompt": "Near the valley bottom $x_0$, the curve is close to $U \\approx U(x_0) + \\tfrac{1}{2}U''(x_0)(x - x_0)^2$. Using $F = -dU/dx$, what is the force?",
+              "choices": [
+                "$F = -U''(x_0)\\,(x - x_0)$",
+                "$F = -\\tfrac{1}{2}U''(x_0)\\,(x - x_0)$",
+                "$F = -U''(x_0)\\,(x - x_0)^2$",
+                "$F = U''(x_0)\\,(x - x_0)$"
+              ],
+              "answer": 0,
+              "steps": [
+                "U \\approx U_0 + \\tfrac{1}{2}U''(x_0)\\,(x - x_0)^2",
+                "F = -\\frac{dU}{dx} \\approx -U''(x_0)\\,(x - x_0)",
+                "k_{\\text{eff}} = U''(x_0)"
+              ],
+              "result": "k_{\\text{eff}} = U''(x_0)",
+              "explanation": "Every smooth valley looks like a spring up close, as stiff as its curvature. The plus-sign choice would describe a hilltop, where the force pushes outward. This is why oscillations are everywhere: they are what any system does near a stable equilibrium."
+            }
+          }
+        },
+        {
+          "id": "m03-l4-d3",
+          "type": "drill",
+          "prompt": "A 0.1 kg bead slides in the same well, $U = 5x^2 + x^4$. What is the angular frequency of its small oscillations about $x = 0$, in rad/s?",
+          "answer": 10,
+          "unit": "rad/s",
+          "shortcut": "$\\omega = \\sqrt{k/m} = \\sqrt{10/0.1} = \\sqrt{100} = 10$ rad/s.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Make the bead four times heavier. What happens to the oscillation frequency?",
+            "answer": "It halves, since the frequency goes as one over the square root of the mass."
+          },
+          "plan": {
+            "find": "The angular frequency of small oscillations.",
+            "known": [
+              "$k_{\\text{eff}} = 10$ N/m from the curvature",
+              "Mass 0.1 kg"
+            ],
+            "pick": [
+              {
+                "eq": "eq-small-osc",
+                "use": true,
+                "why": "Small oscillations run at $\\omega = \\sqrt{k_{\\text{eff}}/m}$."
+              },
+              {
+                "eq": "eq-pe-spring",
+                "use": "alt",
+                "why": "Near the bottom the $x^4$ term is negligible, so this is a spring with $\\tfrac{1}{2}k = 5$."
+              },
+              {
+                "eq": "eq-turning",
+                "use": false,
+                "why": "No amplitude is asked; small oscillations have the same frequency whatever their size."
+              }
+            ],
+            "strategy": [
+              "$k = 10$ N/m.",
+              "$\\omega = \\sqrt{10/0.1}$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l4-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\text{nudge} \\to 0",
+          "prompt": "A marble rests exactly on top of a smooth hill in an energy curve. As the nudge you give it shrinks toward zero, what happens?",
+          "choices": [
+            "It still rolls away, just later",
+            "It oscillates near the top",
+            "It returns to the top",
+            "It stays put forever"
+          ],
+          "answer": 0,
+          "explanation": "At a hilltop $U'' < 0$, so the effective spring constant is negative: the force pushes the marble farther out, and any displacement, however small, grows. A smaller nudge only means a longer wait before it rolls away.",
+          "equations": [
+            "eq-stability",
+            "eq-small-osc"
+          ]
+        },
+        {
+          "id": "m03-l4-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A bead oscillates in a valley. The valley is made four times as sharply curved, so its curvature is four times larger. The period of the oscillation...",
+          "choices": [
+            "Halves",
+            "Doubles",
+            "Drops to a quarter",
+            "Stays the same"
+          ],
+          "answer": 0,
+          "explanation": "$\\omega = \\sqrt{U''/m}$ doubles, so the period $2\\pi/\\omega$ halves.",
+          "equations": [
+            "eq-small-osc",
+            "eq-period"
+          ]
+        },
+        {
+          "id": "m03-l4-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Find the balance point where the marble stays put, but where the smallest nudge would send it rolling away. Drag the marble there, let go, then Check.",
+          "hint": "Look for a flat spot that is a hilltop, not a valley.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "double",
+              "start": 2,
+              "showEquilibria": false
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "nudge",
+                "label": "Nudge"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "x",
+            "target": 5,
+            "tol": 0.01,
+            "answerText": "the top of the middle hump, x = 5 m"
+          },
+          "explanation": "A hilltop is an unstable equilibrium: flat, so no force, but curved downward, so any displacement grows. On this curve that is the top of the middle hump, at x = 5 m.",
+          "equations": [
+            "eq-stability"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Reading a potential curve like a map",
+            "body": [
+              "Draw the horizontal energy line. Wherever it lies above the curve, the particle can be there, moving with kinetic energy equal to the gap. Where the curve rises above the line, the particle can never go: those are forbidden regions, and their edges are turning points.",
+              "A bound particle has an energy line that cuts the curve on both sides, so it shuttles between two turning points. An unbound one has a line that clears the curve on one side and runs off to infinity. Lesson 5 applies this to a planet, and Module 14 revisits it in quantum mechanics, where the forbidden region is not perfectly forbidden: particles can tunnel through."
+            ]
+          },
+          {
+            "title": "Why every valley is a spring",
+            "body": [
+              "Zoom in on the bottom of any smooth valley and the curve looks like a parabola, $U \\approx U_0 + \\tfrac{1}{2}U''(x_0)(x - x_0)^2$. That is the energy of a spring with stiffness $k = U''(x_0)$. So near any stable equilibrium the restoring force is proportional to the displacement, and the motion is a simple oscillation.",
+              "The frequency follows from units alone: $k/m$ has units of $1/\\text{s}^2$, so $\\omega$ must be $\\sqrt{k/m}$ times a pure number. Module 06 shows the number is exactly 1. That is why molecules vibrate, buildings sway and clocks tick at rates set by a stiffness and a mass."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 8.4: Potential Energy Diagrams and Stability",
+            "why": "Turning points, allowed regions, and stable and unstable equilibria from the curve.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/8-4-potential-energy-diagrams-and-stability"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 6: Topics in Dynamics",
+            "why": "Small oscillations about equilibrium and stability, with molecular examples."
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 5: Conservation of Energy and Momentum, section 5.2",
+            "why": "Small oscillations from the second derivative of the potential."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m03-l5",
+      "title": "Gravity's well and escape speed",
+      "summary": "The inverse-square pull, the energy well around a planet, and the speed that never comes back",
+      "minutes": 5,
+      "hook": {
+        "image": "Every planet sits at the bottom of a funnel of energy, steep near the surface and flattening out far away. Throw a ball up and it climbs a little way up the funnel's wall before sliding back; throw it fast enough and it climbs out entirely and never returns. Voyager 1, launched in 1977, has climbed out of the Sun's funnel and is still coasting outward.",
+        "wonder": "The speed needed to escape the Earth forever is only about 41 percent more than the speed needed to circle it just above the ground.",
+        "relational": "Gravitational energy belongs to the pair of planet and rocket, with its zero where they are infinitely far apart. Everything bound to the planet has negative energy: it owes energy to the pair before it can go free."
+      },
+      "steps": [
+        {
+          "id": "m03-l5-i1",
+          "type": "intuition",
+          "title": "Climbing out of the well",
+          "doing": "Pick a launch speed and tap Launch. Watch where the dashed energy line meets the curve. Find the slowest launch that never comes back.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "gravity",
+              "v0": 6
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "v0",
+                "label": "Launch speed",
+                "min": 0,
+                "max": 14,
+                "step": 1,
+                "unit": "m/s"
+              },
+              {
+                "type": "button",
+                "action": "launch",
+                "label": "Launch",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The well is steep near the planet and flattens farther out, approaching zero but never reaching it. A slow launch has its energy line below zero, so the line crosses the curve and the rock turns back there. Faster launches turn back farther out. Once the energy line reaches zero it never crosses the curve again, and the rock escapes."
+          },
+          "what": "The planet pulls with $F = GMm/r^2$, which weakens with distance. Its energy well is $U = -GMm/r$: zero infinitely far away and negative everywhere closer. A launch escapes when $E = \\tfrac{1}{2}mv^2 - GMm/R \\ge 0$.",
+          "measures": "$G$ is the gravitational constant, a property of the universe. The product $GM$ sets how deep a planet's well is. In this simulation $GM = 50$ in units where the planet's radius is 1 and the rock's mass is 1 kg.",
+          "why": "This one curve explains orbits, escape speeds, why the Moon keeps its distance and how black holes form. Module 05 builds Kepler's orbits on it.",
+          "everyday": "Rockets launch eastward from sites like Cape Canaveral to borrow the Earth's spin: the ground there already moves east at about 400 m/s, a free head start on the speed needed to reach orbit.",
+          "equation": "F = \\frac{GMm}{r^2}, \\qquad U = -\\frac{GMm}{r}",
+          "names": [
+            {
+              "term": "gravitational constant G",
+              "plain": "sets the strength of gravity everywhere; tiny in everyday units"
+            },
+            {
+              "term": "bound",
+              "plain": "with negative total energy, so it must turn back"
+            },
+            {
+              "term": "escape speed",
+              "plain": "the slowest launch speed that never returns"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "What happens to the force and the energy as $r \\to \\infty$?",
+              "answer": "Both go to zero. Infinitely far apart, the pair no longer interacts, which is why the zero of energy is put there."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Move twice as far from the planet's center. How do the force and the size of the energy change?",
+              "answer": "The force drops to a quarter; the energy drops to a half."
+            }
+          ]
+        },
+        {
+          "id": "m03-l5-d1",
+          "type": "drill",
+          "prompt": "A satellite would weigh 1000 N at the Earth's surface, 6400 km from the center. What does gravity pull on it with in an orbit 12,800 km from the center, in newtons?",
+          "answer": 250,
+          "unit": "N",
+          "shortcut": "Twice the distance, a quarter of the force: 250 N.",
+          "plan": {
+            "find": "The pull of gravity at twice the distance.",
+            "known": [
+              "1000 N at 6400 km from the center",
+              "Orbit at 12,800 km, twice as far"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton-gravity",
+                "use": true,
+                "why": "The force falls as one over the distance squared."
+              },
+              {
+                "eq": "eq-weight",
+                "use": false,
+                "why": "$mg$ uses the surface value of $g$, which does not hold up there."
+              },
+              {
+                "eq": "eq-grav-pe",
+                "use": false,
+                "why": "That gives energy, not force."
+              }
+            ],
+            "strategy": [
+              "Distance ratio: 2.",
+              "Force ratio: $1/2^2 = 1/4$, so $1000/4$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l5-d2",
+          "type": "drill",
+          "prompt": "A small moon has radius 1000 km and surface gravity 2 m/s². What is its escape speed, in m/s?",
+          "answer": 2000,
+          "unit": "m/s",
+          "shortcut": "$\\sqrt{2gR} = \\sqrt{2 \\times 2 \\times 10^6} = \\sqrt{4 \\times 10^6} = 2000$ m/s, about a fifth of the Earth's 11 km/s.",
+          "plan": {
+            "find": "The escape speed.",
+            "known": [
+              "$R = 10^6$ m",
+              "$g = 2$ m/s² at the surface"
+            ],
+            "pick": [
+              {
+                "eq": "eq-grav-pe",
+                "use": true,
+                "why": "The energy at the surface is $-GMm/R$; escape needs the total to reach zero."
+              },
+              {
+                "eq": "eq-ke",
+                "use": true,
+                "why": "The launch kinetic energy that must pay for the climb."
+              },
+              {
+                "eq": "eq-newton-gravity",
+                "use": true,
+                "why": "Gives $GM = gR^2$ from the surface gravity."
+              },
+              {
+                "eq": "eq-pe-gravity",
+                "use": false,
+                "why": "$mgh$ assumes gravity stays constant, fine for a few meters but wrong for a trip to infinity."
+              }
+            ],
+            "strategy": [
+              "$v = \\sqrt{2GM/R} = \\sqrt{2gR}$.",
+              "$\\sqrt{2 \\times 2 \\times 10^6} = \\sqrt{4 \\times 10^6}$."
+            ],
+            "derive": {
+              "prompt": "Set the total energy at launch to zero, $\\tfrac{1}{2}mv^2 - GMm/R = 0$. What is the escape speed?",
+              "choices": [
+                "$\\sqrt{2GM/R}$",
+                "$\\sqrt{GM/R}$",
+                "$2GM/R$",
+                "$\\sqrt{2GM/R^2}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\tfrac{1}{2}mv^2 = \\frac{GMm}{R}",
+                "v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}",
+                "GM = gR^2 \\;\\Rightarrow\\; v_{\\text{esc}} = \\sqrt{2gR}"
+              ],
+              "result": "v_{\\text{esc}} = \\sqrt{2GM/R} = \\sqrt{2gR}",
+              "explanation": "The rocket's mass cancels, so a pebble and a spacecraft need the same speed. The second form trades the unknown $GM$ for the surface gravity. The choice $\\sqrt{GM/R}$ is the speed of a low circular orbit, which is still bound."
+            }
+          }
+        },
+        {
+          "id": "m03-l5-d3",
+          "type": "drill",
+          "prompt": "A rock is launched straight up from a planet with $v^2 = GM/R$, half the energy needed to escape. How far from the planet's center does it get, in planet radii?",
+          "answer": 2,
+          "unit": "radii",
+          "shortcut": "Half the escape energy lifts it one radius above the surface, twice as far from the center as where it started.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "What if the launch energy approaches the full escape amount?",
+            "answer": "The turning point runs off to infinity: the rock barely escapes."
+          },
+          "plan": {
+            "find": "The distance from the center at the turning point.",
+            "known": [
+              "$v^2 = GM/R$ at the surface, $r = R$"
+            ],
+            "pick": [
+              {
+                "eq": "eq-grav-pe",
+                "use": true,
+                "why": "The full curve $-GMm/r$; gravity weakens on the way up."
+              },
+              {
+                "eq": "eq-turning",
+                "use": true,
+                "why": "At the top, $K = 0$ and $U = E$."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": true,
+                "why": "The total is the same at launch and at the top."
+              },
+              {
+                "eq": "eq-pe-gravity",
+                "use": false,
+                "why": "With $mgh$ the rock would stop at $1.5R$; constant gravity underestimates the climb."
+              }
+            ],
+            "strategy": [
+              "Per kilogram: $E = \\tfrac{1}{2}\\dfrac{GM}{R} - \\dfrac{GM}{R} = -\\tfrac{1}{2}\\dfrac{GM}{R}$.",
+              "Turning point: $-\\dfrac{GM}{r} = -\\tfrac{1}{2}\\dfrac{GM}{R}$, so $r = 2R$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l5-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "R \\to 0",
+          "prompt": "Squeeze a planet smaller and smaller while keeping its mass fixed. As its radius shrinks toward zero, its escape speed...",
+          "choices": [
+            "Grows without limit",
+            "Shrinks to zero",
+            "Stays the same",
+            "Approaches the orbit speed"
+          ],
+          "answer": 0,
+          "explanation": "$v_{\\text{esc}} = \\sqrt{2GM/R}$ grows without limit as $R$ shrinks. Squeeze any mass small enough and the escape speed passes the speed of light: a black hole. For the Sun that radius is about 3 km.",
+          "equations": [
+            "eq-escape"
+          ]
+        },
+        {
+          "id": "m03-l5-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Planet B is made of the same rock as planet A but has twice the radius. Its escape speed is...",
+          "choices": [
+            "Twice as large",
+            "$\\sqrt 2$ times as large",
+            "The same",
+            "Four times as large"
+          ],
+          "answer": 0,
+          "explanation": "Same density means $M \\propto R^3$, so $GM/R \\propto R^2$ and $v_{\\text{esc}} \\propto R$. Twice the radius, twice the escape speed.",
+          "equations": [
+            "eq-escape"
+          ]
+        },
+        {
+          "id": "m03-l5-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Find the slowest launch speed that escapes and never falls back. Set the speed, tap Launch, wait for the result, then Check.",
+          "hint": "Here $GM = 50$, the surface is at $r = 1$ and the rock has 1 kg. Escape needs $\\tfrac{1}{2}v^2 - 50 \\ge 0$.",
+          "sim": {
+            "type": "potential",
+            "params": {
+              "preset": "gravity",
+              "v0": 6
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "v0",
+                "label": "Launch speed",
+                "min": 0,
+                "max": 14,
+                "step": 1,
+                "unit": "m/s"
+              },
+              {
+                "type": "button",
+                "action": "launch",
+                "label": "Launch",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "escV",
+            "target": 10,
+            "tol": 0.01,
+            "notReady": "Launch first, and wait for the rock to fall back or escape.",
+            "answerText": "10 m/s, where the total energy is exactly zero"
+          },
+          "explanation": "Escape needs $E \\ge 0$: $\\tfrac{1}{2}v^2 \\ge GM/R = 50$, so $v \\ge 10$ m/s. At exactly 10 m/s the energy is zero and the rock coasts out forever, slowing toward zero speed.",
+          "equations": [
+            "eq-escape",
+            "eq-grav-pe"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Where mgh comes from",
+            "body": [
+              "Near the surface, $r = R + h$ with $h$ much smaller than $R$. Then $-\\dfrac{GMm}{R + h} \\approx -\\dfrac{GMm}{R} + \\dfrac{GMm}{R^2}\\,h = \\text{constant} + mgh$. So $mgh$ is the tangent line to the true curve, accurate while $h$ is small next to the planet. For a trip of thousands of kilometers, use the full $-GMm/r$.",
+              "The same move, replacing a curve with its tangent line near a point, is how Lesson 4 turned every valley into a spring."
+            ]
+          },
+          {
+            "title": "Bound orbits have negative energy",
+            "body": [
+              "With the zero at infinity, a satellite on a circular orbit has kinetic energy $\\tfrac{1}{2}GMm/r$ and potential energy $-GMm/r$, a total of $-\\tfrac{1}{2}GMm/r$. Negative total energy means bound: the energy line crosses the curve and the satellite cannot leave.",
+              "A circular orbit just above the surface needs $v = \\sqrt{GM/R}$, and escape needs $\\sqrt{2GM/R}$, only $\\sqrt 2$ times more. For the Earth those are about 8 and 11 km/s. Module 05 derives the orbit speed and Kepler's laws."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 13.1: Newton's Law of Universal Gravitation",
+            "why": "The inverse-square law and the measurement of G.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 13.3: Gravitational Potential Energy and Total Energy",
+            "why": "Escape speed and the energy of bound orbits, with worked examples.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/13-3-gravitational-potential-energy-and-total-energy"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 7: The Theory of Gravitation",
+            "why": "Feynman's history of the inverse-square law from Kepler to Newton and Cavendish.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_07.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m03-l6",
+      "title": "Fluids: pressure, buoyancy and Bernoulli",
+      "summary": "Pressure grows with depth, buoyancy from a pressure difference, and energy in a flowing fluid",
+      "minutes": 5,
+      "hook": {
+        "image": "A steel ship of fifty thousand tonnes floats while a steel bolt sinks, and the difference is only shape. Water presses on every surface it touches, harder the deeper it goes, and a hull spreads wide and deep enough to collect an upward push equal to its whole weight. Archimedes is said to have worked this out in his bath, twenty-two centuries ago.",
+        "wonder": "At any given depth the water in a tank pushes sideways, upward and downward equally hard, though nothing tells it which way to push.",
+        "relational": "Pressure is a relation between neighboring parcels of fluid, each one pushing on the next. Buoyancy exists only because the water around an object is itself held up by the water beneath it."
+      },
+      "steps": [
+        {
+          "id": "m03-l6-i1",
+          "type": "intuition",
+          "title": "Deeper water pushes harder",
+          "doing": "Drag the green gauge to different depths and read the pressure. Then change the block's density, and drag the block under the surface and let go.",
+          "sim": {
+            "type": "fluid",
+            "params": {
+              "mode": "float",
+              "rho": 600
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "rho",
+                "label": "Block density",
+                "min": 200,
+                "max": 1400,
+                "step": 100,
+                "unit": "kg/m³"
+              },
+              {
+                "type": "button",
+                "action": "dunk",
+                "label": "Dunk"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The gauge reading grows in equal steps with depth, 10 kPa for every meter. The arrows on the block's bottom face are longer than those on its top, because the bottom is deeper, while the side arrows cancel. The leftover upward push is the buoyant force, and the block settles where it equals the weight, riding lower the denser it is."
+          },
+          "toy": "Push a beach ball underwater. The deeper half of the ball feels more pressure than the top half, and the difference shoves it back up hard.",
+          "what": "Pressure grows with depth: $P = P_0 + \\rho g h$. The pressure difference between the bottom and top of an object gives an upward buoyant force equal to the weight of the displaced liquid, $F_B = \\rho_{\\text{fluid}}\\,g\\,V_{\\text{sub}}$. A floating object sinks until $F_B$ equals its weight.",
+          "measures": "Pressure is force per area, in pascals (newtons per square meter). Density is mass per volume, in kilograms per cubic meter; water is 1000.",
+          "why": "Ships, balloons, submarines, blood pressure and the weather all run on pressure differences. A floating object's fraction below the surface equals its density divided by the liquid's.",
+          "everyday": "Only about a tenth of an iceberg shows, because ice is about nine tenths as dense as seawater. Your ears hurt at the bottom of a 3 m pool because the water there pushes 30 kPa harder than at the surface, about a third of the air's own pressure.",
+          "equation": "P = P_0 + \\rho g h, \\qquad F_B = \\rho_{\\text{fluid}}\\, g\\, V_{\\text{sub}}",
+          "names": [
+            {
+              "term": "pressure",
+              "plain": "force per area, in pascals"
+            },
+            {
+              "term": "density ρ",
+              "plain": "mass per cubic meter"
+            },
+            {
+              "term": "buoyant force",
+              "plain": "the net upward push of a fluid, equal to the weight of fluid displaced"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "What fraction of a block sits underwater as its density approaches the liquid's?",
+              "answer": "All of it. It hovers fully submerged at any depth, neither rising nor sinking, like a fish with a tuned swim bladder."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Go from 2 m to 6 m deep. How does the water's pressure (above the air's) change?",
+              "answer": "It triples, from 20 to 60 kPa."
+            }
+          ]
+        },
+        {
+          "id": "m03-l6-i2",
+          "type": "intuition",
+          "title": "Faster flow, lower pressure",
+          "doing": "Narrow the pipe with the area slider and speed up the inflow. Watch the tracer dots and the two gauge columns.",
+          "sim": {
+            "type": "fluid",
+            "params": {
+              "mode": "pipe",
+              "v1": 2,
+              "ratio": 2
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "ratio",
+                "label": "Area ratio",
+                "min": 1,
+                "max": 4,
+                "step": 1
+              },
+              {
+                "type": "slider",
+                "param": "v1",
+                "label": "Inflow speed",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "m/s"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Where the pipe narrows the dots speed up, because the same volume must pass through a smaller opening every second. The gauge over the narrow part drops. The water speeds up only because the pressure behind it is higher than the pressure ahead, so fast flow and low pressure go together. Push it far enough and the pressure would fall below zero."
+          },
+          "what": "Continuity: $A_1 v_1 = A_2 v_2$, the same volume per second everywhere. Bernoulli: along the flow, $P + \\tfrac{1}{2}\\rho v^2 + \\rho g y$ stays constant, so where the speed rises the pressure falls.",
+          "measures": "$\\tfrac{1}{2}\\rho v^2$ is the kinetic energy of one cubic meter of fluid, measured in pascals like pressure.",
+          "why": "Bernoulli's equation is the work-energy theorem for a flowing fluid. It explains spray bottles, water towers and the airspeed probes on airplanes.",
+          "everyday": "Put your thumb over the end of a garden hose and the water shoots out faster: you shrank the area, so the speed went up.",
+          "equation": "A_1 v_1 = A_2 v_2, \\qquad P + \\tfrac{1}{2}\\rho v^2 + \\rho g y = \\text{constant}",
+          "names": [
+            {
+              "term": "continuity",
+              "plain": "what flows in must flow out, for a liquid that cannot be squeezed"
+            },
+            {
+              "term": "streamline",
+              "plain": "the path followed by a small parcel of fluid"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Stop the flow entirely. What does Bernoulli's equation say then?",
+              "answer": "With $v = 0$ it becomes $P + \\rho g y$ = constant, the pressure-with-depth rule for still water."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Halve the area of the narrow section. How does the speed there change?",
+              "answer": "It doubles."
+            }
+          ]
+        },
+        {
+          "id": "m03-l6-d1",
+          "type": "drill",
+          "prompt": "A diver is 15 m down in fresh water. How much higher is the pressure there than at the surface, in kPa?",
+          "answer": 150,
+          "unit": "kPa",
+          "shortcut": "$\\rho g h = 1000 \\times 10 \\times 15 = 150{,}000$ Pa $= 150$ kPa, about one and a half atmospheres on top of the air.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "How deep must the diver go for the water to add one full atmosphere, about 100 kPa?",
+            "answer": "About 10 m. Every 10 m of water adds roughly one atmosphere."
+          },
+          "plan": {
+            "find": "The extra pressure at 15 m.",
+            "known": [
+              "Fresh water, 1000 kg/m³",
+              "Depth 15 m"
+            ],
+            "pick": [
+              {
+                "eq": "eq-pressure-depth",
+                "use": true,
+                "why": "The extra pressure is $\\rho g h$."
+              },
+              {
+                "eq": "eq-weight",
+                "use": "alt",
+                "why": "The weight of a 15 m column of water standing on each square meter: 15 cubic meters, 15,000 kg, 150,000 N."
+              },
+              {
+                "eq": "eq-buoyancy",
+                "use": false,
+                "why": "Nothing is asked about the force on the diver as a whole."
+              }
+            ],
+            "strategy": [
+              "$\\rho g h = 1000 \\times 10 \\times 15$.",
+              "$150{,}000$ Pa is 150 kPa."
+            ]
+          }
+        },
+        {
+          "id": "m03-l6-d2",
+          "type": "drill",
+          "prompt": "An empty 2 L plastic bottle (0.002 m³) is held fully underwater. Ignoring its own small weight, how hard must you push down to hold it there, in newtons?",
+          "answer": 20,
+          "unit": "N",
+          "shortcut": "$F_B = 1000 \\times 10 \\times 0.002 = 20$ N, the weight of 2 kg of water.",
+          "plan": {
+            "find": "The force needed to hold the bottle under.",
+            "known": [
+              "Volume 0.002 m³, fully submerged",
+              "Fresh water",
+              "Bottle weight ignored"
+            ],
+            "pick": [
+              {
+                "eq": "eq-buoyancy",
+                "use": true,
+                "why": "The upward push equals the weight of 2 L of water."
+              },
+              {
+                "eq": "eq-pressure-depth",
+                "use": "alt",
+                "why": "For a box shape, the pressure difference between bottom and top times the area gives the same 20 N."
+              },
+              {
+                "eq": "eq-weight",
+                "use": false,
+                "why": "The bottle's own weight is ignored; only the displaced water matters."
+              }
+            ],
+            "strategy": [
+              "$F_B = \\rho g V = 1000 \\times 10 \\times 0.002$.",
+              "Your push balances it."
+            ]
+          }
+        },
+        {
+          "id": "m03-l6-d3",
+          "type": "drill",
+          "prompt": "A block of wood with density 800 kg/m³ floats in fresh water. What percentage of its volume is below the surface?",
+          "answer": 80,
+          "unit": "%",
+          "shortcut": "Floating means buoyancy equals weight: $1000\\,V_{\\text{sub}} = 800\\,V$, so 80% is under.",
+          "plan": {
+            "find": "The fraction under water.",
+            "known": [
+              "Wood 800 kg/m³",
+              "Water 1000 kg/m³",
+              "Floating at rest"
+            ],
+            "pick": [
+              {
+                "eq": "eq-buoyancy",
+                "use": true,
+                "why": "The buoyant force depends on the volume under water."
+              },
+              {
+                "eq": "eq-weight",
+                "use": true,
+                "why": "The weight is $\\rho_{\\text{wood}}\\,g\\,V$."
+              },
+              {
+                "eq": "eq-pressure-depth",
+                "use": false,
+                "why": "The balance of whole-body forces is enough; the pressure at each depth is not needed."
+              }
+            ],
+            "strategy": [
+              "$\\rho_{\\text{water}}\\,g\\,V_{\\text{sub}} = \\rho_{\\text{wood}}\\,g\\,V$.",
+              "$V_{\\text{sub}}/V = 800/1000$."
+            ]
+          }
+        },
+        {
+          "id": "m03-l6-d4",
+          "type": "drill",
+          "prompt": "Water flows at 2 m/s through a level pipe at 30 kPa (above the air) and enters a section with half the area. What is the pressure there, in kPa?",
+          "answer": 24,
+          "unit": "kPa",
+          "shortcut": "Speed doubles to 4 m/s. Drop: $\\tfrac{1}{2}(1000)(16 - 4) = 6000$ Pa $= 6$ kPa, leaving 24 kPa.",
+          "plan": {
+            "find": "The pressure in the narrow section.",
+            "known": [
+              "Water, 1000 kg/m³",
+              "Speed 2 m/s at 30 kPa",
+              "Half the area downstream",
+              "Level pipe"
+            ],
+            "pick": [
+              {
+                "eq": "eq-continuity",
+                "use": true,
+                "why": "Half the area means twice the speed, 4 m/s."
+              },
+              {
+                "eq": "eq-work-energy",
+                "use": true,
+                "why": "Pressure work on a parcel of water equals its gain in kinetic energy."
+              },
+              {
+                "eq": "eq-buoyancy",
+                "use": false,
+                "why": "Nothing is floating; this is about flow."
+              },
+              {
+                "eq": "eq-pressure-depth",
+                "use": false,
+                "why": "The pipe is level, so depth does not change."
+              }
+            ],
+            "strategy": [
+              "$v_2 = 2 \\times 2 = 4$ m/s.",
+              "Drop: $\\tfrac{1}{2}(1000)(4^2 - 2^2) = 500 \\times 12 = 6000$ Pa.",
+              "$P_2 = 30 - 6$ kPa."
+            ],
+            "derive": {
+              "prompt": "Follow a parcel of volume $V$ along a level pipe. The pressure difference does work $(P_1 - P_2)V$ on it, which equals its gain in kinetic energy, $\\tfrac{1}{2}\\rho V(v_2^2 - v_1^2)$. What stays the same along the flow?",
+              "choices": [
+                "$P + \\tfrac{1}{2}\\rho v^2$",
+                "$P - \\tfrac{1}{2}\\rho v^2$",
+                "$Pv$",
+                "$P + \\rho v$"
+              ],
+              "answer": 0,
+              "steps": [
+                "(P_1 - P_2)\\,V = \\tfrac{1}{2}\\rho V\\,(v_2^2 - v_1^2)",
+                "P_1 + \\tfrac{1}{2}\\rho v_1^2 = P_2 + \\tfrac{1}{2}\\rho v_2^2",
+                "\\text{with height: } P + \\tfrac{1}{2}\\rho v^2 + \\rho g y = \\text{constant}"
+              ],
+              "result": "P + \\tfrac{1}{2}\\rho v^2 + \\rho g y = \\text{constant}",
+              "explanation": "This is the work-energy theorem for one cubic meter of water. The minus-sign choice would make the pressure rise where the water speeds up, but water only speeds up when the pressure behind it is higher than the pressure ahead."
+            }
+          }
+        },
+        {
+          "id": "m03-l6-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "h \\to \\infty",
+          "prompt": "A rock and a sealed balloon of the same volume are both held fully underwater. As you take them deeper and deeper, the buoyant force on each...",
+          "choices": [
+            "Stays the same",
+            "Grows with depth",
+            "Shrinks with depth",
+            "Is larger on the rock"
+          ],
+          "answer": 0,
+          "explanation": "Both faces of each object get deeper by the same amount, so the pressure difference between bottom and top, $\\rho g$ times the object's height, does not change. Buoyancy depends only on the displaced volume, not on the depth or on what the object is made of. (A real balloon would get squeezed smaller, which is why divers adjust their gear.)",
+          "equations": [
+            "eq-buoyancy",
+            "eq-pressure-depth"
+          ]
+        },
+        {
+          "id": "m03-l6-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Water leaves a hose at 2 m/s. You fit a nozzle with a quarter of the area. The water now leaves at...",
+          "choices": [
+            "8 m/s",
+            "4 m/s",
+            "16 m/s",
+            "0.5 m/s"
+          ],
+          "answer": 0,
+          "explanation": "$A_1 v_1 = A_2 v_2$: a quarter of the area means four times the speed, 8 m/s.",
+          "equations": [
+            "eq-continuity"
+          ]
+        },
+        {
+          "id": "m03-l6-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the block's density so exactly four fifths of it sits below the waterline. Then Check.",
+          "hint": "The fraction under water equals the block's density divided by the water's.",
+          "sim": {
+            "type": "fluid",
+            "params": {
+              "mode": "float",
+              "rho": 400
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "rho",
+                "label": "Block density",
+                "min": 200,
+                "max": 1400,
+                "step": 100,
+                "unit": "kg/m³"
+              },
+              {
+                "type": "button",
+                "action": "dunk",
+                "label": "Dunk"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "fraction",
+            "target": 0.8,
+            "tol": 0.01,
+            "answerText": "800 kg/m³"
+          },
+          "explanation": "A floating block sinks until it displaces its own weight of water, so the fraction under is $\\rho/\\rho_{\\text{water}}$. Four fifths needs 800 kg/m³.",
+          "equations": [
+            "eq-buoyancy"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Archimedes from pressure",
+            "body": [
+              "Take a box of height $H$ and face area $A$ under water. Its bottom face is $H$ deeper than its top, so the pressure there is larger by $\\rho g H$, and the net upward push is $\\rho g H A = \\rho g V$. The side forces cancel in pairs. Any shape can be built from thin boxes, so the rule holds for every shape: the buoyant force is the weight of the fluid that would fill the space the object takes up.",
+              "A quick check: imagine replacing the object with water. That water would float in place, held up by exactly its own weight, and the water around it cannot tell the difference."
+            ]
+          },
+          {
+            "title": "Bernoulli as energy bookkeeping",
+            "body": [
+              "Every term in $P + \\tfrac{1}{2}\\rho v^2 + \\rho g y$ is an energy per cubic meter: the pressure is the work done pushing a cubic meter forward, $\\tfrac{1}{2}\\rho v^2$ is its kinetic energy and $\\rho g y$ its height energy. Along a streamline of smooth flow without friction, the total stays fixed, exactly like $K + U = E$ for the marble.",
+              "Real fluids have viscosity, an internal friction that drains this total, which is why long pipelines need pumps along the way. The equation still gives quick, reliable estimates like the 6 kPa drop you computed."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 14.1 and 14.2: Fluids, Density, and Pressure",
+            "why": "Pressure with depth and how it is measured.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 14.4: Archimedes' Principle and Buoyancy",
+            "why": "Floating, sinking and density measurements.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 14.6: Bernoulli's Equation",
+            "why": "Derivation from the work-energy theorem and applications.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. II",
+            "where": "Chapter 40: The Flow of Dry Water",
+            "why": "Feynman on hydrostatics and Bernoulli for ideal fluids.",
+            "url": "https://www.feynmanlectures.caltech.edu/II_40.html"
+          }
+        ]
+      }
+    }
+  ],
+  "exam": {
+    "passMark": 0.8,
+    "minutes": 16,
+    "questions": [
+      {
+        "id": "m03-x1",
+        "type": "drill",
+        "prompt": "A 1000 kg car moving at 20 m/s brakes to a stop with an average braking force of 5000 N. How far does it travel while braking, in meters?",
+        "answer": 40,
+        "unit": "m",
+        "shortcut": "$K = \\tfrac{1}{2}(1000)(400) = 200$ kJ. The brakes remove it over $d = 200{,}000/5000 = 40$ m.",
+        "plan": {
+          "find": "The stopping distance.",
+          "known": [
+            "Mass 1000 kg",
+            "From 20 m/s to rest",
+            "Braking force 5000 N"
+          ],
+          "pick": [
+            {
+              "eq": "eq-ke",
+              "use": true,
+              "why": "The kinetic energy the brakes must remove."
+            },
+            {
+              "eq": "eq-work-energy",
+              "use": true,
+              "why": "The braking work equals the change in kinetic energy."
+            },
+            {
+              "eq": "eq-power",
+              "use": false,
+              "why": "No time is asked."
+            }
+          ],
+          "strategy": [
+            "$K = 200{,}000$ J.",
+            "$5000\\,d = 200{,}000$."
+          ]
+        }
+      },
+      {
+        "id": "m03-x2",
+        "type": "drill",
+        "prompt": "A skier starts from rest and glides down a frictionless slope, dropping 45 m in height. How fast is the skier moving at the bottom?",
+        "answer": 30,
+        "unit": "m/s",
+        "shortcut": "$\\sqrt{2 \\times 10 \\times 45} = \\sqrt{900} = 30$ m/s.",
+        "plan": {
+          "find": "The speed at the bottom.",
+          "known": [
+            "From rest",
+            "Height drop 45 m",
+            "No friction"
+          ],
+          "pick": [
+            {
+              "eq": "eq-pe-gravity",
+              "use": true,
+              "why": "The height energy lost."
+            },
+            {
+              "eq": "eq-ke",
+              "use": true,
+              "why": "The kinetic energy gained."
+            },
+            {
+              "eq": "eq-energy-cons",
+              "use": true,
+              "why": "The two changes are equal."
+            },
+            {
+              "eq": "eq-slope-parts",
+              "use": false,
+              "why": "The slope angle does not matter, only the height."
+            }
+          ],
+          "strategy": [
+            "$v^2 = 2gh = 900$.",
+            "$v = 30$ m/s."
+          ],
+          "derive": {
+            "prompt": "With $mgh = \\tfrac{1}{2}mv^2$, what is $v$?",
+            "choices": [
+              "$\\sqrt{2gh}$",
+              "$\\sqrt{gh}$",
+              "$2gh$",
+              "$gh/2$"
+            ],
+            "answer": 0,
+            "steps": [
+              "mgh = \\tfrac{1}{2}mv^2",
+              "v = \\sqrt{2gh}"
+            ],
+            "result": "v = \\sqrt{2gh}",
+            "explanation": "The mass cancels, and the shape of the slope never enters."
+          }
+        }
+      },
+      {
+        "id": "m03-x3",
+        "type": "drill",
+        "prompt": "A 2 kg block slides at 3 m/s on a frictionless floor into a spring with $k = 200$ N/m. How far does it squeeze the spring, in centimeters?",
+        "answer": 30,
+        "unit": "cm",
+        "shortcut": "$\\tfrac{1}{2}(2)(9) = 9$ J $= \\tfrac{1}{2}(200)x^2$, so $x^2 = 0.09$ and $x = 0.3$ m.",
+        "plan": {
+          "find": "The largest squeeze.",
+          "known": [
+            "Mass 2 kg at 3 m/s",
+            "$k = 200$ N/m",
+            "No friction"
+          ],
+          "pick": [
+            {
+              "eq": "eq-ke",
+              "use": true,
+              "why": "The energy the block brings in."
+            },
+            {
+              "eq": "eq-pe-spring",
+              "use": true,
+              "why": "At the largest squeeze it is all stored in the spring."
+            },
+            {
+              "eq": "eq-hooke",
+              "use": false,
+              "why": "The force is not asked, and it changes during the squeeze."
+            }
+          ],
+          "strategy": [
+            "$K = 9$ J.",
+            "$100x^2 = 9$, so $x = 0.3$ m."
+          ]
+        }
+      },
+      {
+        "id": "m03-x4",
+        "type": "drill",
+        "prompt": "A planet has surface gravity 8 m/s² and radius 4000 km. What is its escape speed, in m/s?",
+        "answer": 8000,
+        "unit": "m/s",
+        "shortcut": "$\\sqrt{2 \\times 8 \\times 4 \\times 10^6} = \\sqrt{64 \\times 10^6} = 8000$ m/s.",
+        "plan": {
+          "find": "The escape speed.",
+          "known": [
+            "$g = 8$ m/s²",
+            "$R = 4 \\times 10^6$ m"
+          ],
+          "pick": [
+            {
+              "eq": "eq-grav-pe",
+              "use": true,
+              "why": "The well the rocket must climb out of."
+            },
+            {
+              "eq": "eq-ke",
+              "use": true,
+              "why": "The launch energy."
+            },
+            {
+              "eq": "eq-newton-gravity",
+              "use": true,
+              "why": "Gives $GM = gR^2$."
+            },
+            {
+              "eq": "eq-pe-gravity",
+              "use": false,
+              "why": "Gravity is not constant over the climb."
+            }
+          ],
+          "strategy": [
+            "$v = \\sqrt{2gR}$.",
+            "$\\sqrt{64 \\times 10^6}$."
+          ],
+          "derive": {
+            "prompt": "From $\\tfrac{1}{2}mv^2 - GMm/R = 0$ and $GM = gR^2$, what is the escape speed?",
+            "choices": [
+              "$\\sqrt{2gR}$",
+              "$\\sqrt{gR}$",
+              "$2gR$",
+              "$\\sqrt{2g/R}$"
+            ],
+            "answer": 0,
+            "steps": [
+              "v^2 = \\frac{2GM}{R} = \\frac{2gR^2}{R}",
+              "v = \\sqrt{2gR}"
+            ],
+            "result": "v_{\\text{esc}} = \\sqrt{2gR}",
+            "explanation": "Check the units: $gR$ is m²/s², so its square root is a speed. $\\sqrt{gR}$ is the low-orbit speed, which stays bound."
+          }
+        }
+      },
+      {
+        "id": "m03-x5",
+        "type": "puzzle",
+        "kind": "limiting-case",
+        "limit": "E \\to U_{\\min}",
+        "prompt": "A particle in a potential valley has its energy lowered until it equals the minimum value of U. Its motion becomes...",
+        "choices": [
+          "At rest at the bottom",
+          "Fast oscillation",
+          "Escape over the walls",
+          "Slow drift along the valley"
+        ],
+        "answer": 0,
+        "explanation": "Kinetic energy $E - U$ must stay positive, so the particle can only be where $U = E$: the single point at the bottom. Both turning points merge there and it sits still.",
+        "equations": [
+          "eq-turning"
+        ]
+      },
+      {
+        "id": "m03-x6",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "A block floats in water with 60% of its volume submerged. It is moved to a liquid 1.2 times as dense as water. What fraction is submerged now?",
+        "choices": [
+          "50%",
+          "60%",
+          "72%",
+          "40%"
+        ],
+        "answer": 0,
+        "explanation": "The fraction under is $\\rho_{\\text{block}}/\\rho_{\\text{liquid}}$: $0.6/1.2 = 0.5$.",
+        "equations": [
+          "eq-buoyancy"
+        ]
+      },
+      {
+        "id": "m03-x7",
+        "type": "drill",
+        "prompt": "A particle has $U(x) = 4x^2$ (joules, meters). What is the force on it at $x = 0.5$ m, in newtons? (Positive means toward larger $x$.)",
+        "answer": -4,
+        "unit": "N",
+        "shortcut": "$dU/dx = 8x = 4$ at $x = 0.5$, so $F = -4$ N, back toward the center.",
+        "plan": {
+          "find": "The force at 0.5 m.",
+          "known": [
+            "$U = 4x^2$"
+          ],
+          "pick": [
+            {
+              "eq": "eq-force-gradient",
+              "use": true,
+              "why": "Minus the slope."
+            },
+            {
+              "eq": "eq-hooke",
+              "use": "alt",
+              "why": "This is a spring with $\\tfrac{1}{2}k = 4$, so $k = 8$ and $F = -8 \\times 0.5$."
+            },
+            {
+              "eq": "eq-energy-cons",
+              "use": false,
+              "why": "No motion is described."
+            }
+          ],
+          "strategy": [
+            "$dU/dx = 8x$.",
+            "At 0.5 m: $F = -4$ N."
+          ]
+        }
+      },
+      {
+        "id": "m03-x8",
+        "type": "drill",
+        "prompt": "A 1000 kg elevator rises at a steady 2 m/s. What power does its motor deliver, in kilowatts?",
+        "answer": 20,
+        "unit": "kW",
+        "shortcut": "Steady speed means the cable pulls with the weight, 10,000 N. $P = Fv = 10{,}000 \\times 2 = 20$ kW.",
+        "plan": {
+          "find": "The motor power.",
+          "known": [
+            "Mass 1000 kg",
+            "Steady 2 m/s upward"
+          ],
+          "pick": [
+            {
+              "eq": "eq-weight",
+              "use": true,
+              "why": "At steady speed the pull equals the weight."
+            },
+            {
+              "eq": "eq-power",
+              "use": true,
+              "why": "$P = Fv$."
+            },
+            {
+              "eq": "eq-ke",
+              "use": false,
+              "why": "The speed is steady, so the kinetic energy does not change."
+            }
+          ],
+          "strategy": [
+            "Pull: 10,000 N.",
+            "$P = 10{,}000 \\times 2$ W."
+          ]
+        }
+      },
+      {
+        "id": "m03-x9",
+        "type": "puzzle",
+        "kind": "concept",
+        "prompt": "Wind blows fast across a flat roof while the air inside the house is still. The net force of the air on the roof is...",
+        "choices": [
+          "Upward",
+          "Downward",
+          "Zero",
+          "Sideways, along the wind"
+        ],
+        "answer": 0,
+        "explanation": "By Bernoulli, the fast-moving air above has lower pressure than the still air inside. The higher pressure underneath pushes up, which is how storms can lift roofs off.",
+        "equations": [
+          "eq-bernoulli"
+        ]
+      },
+      {
+        "id": "m03-x10",
+        "type": "drill",
+        "prompt": "A 0.5 kg mass moves near the bottom of the well $U = 4x^2 + x^3$ (joules, meters). What is the angular frequency of its small oscillations about $x = 0$, in rad/s?",
+        "answer": 4,
+        "unit": "rad/s",
+        "shortcut": "$U'' = 8 + 6x$, so $k_{\\text{eff}} = 8$ N/m at $x = 0$. $\\omega = \\sqrt{8/0.5} = \\sqrt{16} = 4$ rad/s.",
+        "plan": {
+          "find": "The small-oscillation frequency.",
+          "known": [
+            "$U = 4x^2 + x^3$",
+            "Mass 0.5 kg"
+          ],
+          "pick": [
+            {
+              "eq": "eq-small-osc",
+              "use": true,
+              "why": "Curvature gives the stiffness, then the frequency."
+            },
+            {
+              "eq": "eq-pe-spring",
+              "use": "alt",
+              "why": "Near the bottom, $4x^2$ is a spring with $k = 8$."
+            },
+            {
+              "eq": "eq-escape",
+              "use": false,
+              "why": "Nothing is escaping."
+            }
+          ],
+          "strategy": [
+            "$k = U''(0) = 8$ N/m.",
+            "$\\omega = \\sqrt{8/0.5}$."
+          ]
+        }
+      }
+    ]
+  }
+}
