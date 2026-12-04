@@ -69,8 +69,9 @@ export const modules = slots
   }))
   .sort((a, b) => a.number - b.number)
 
+/** The module just before this one on the path (lettered modules such as 08B sit between whole numbers). */
 function defaultPrereq(m) {
-  const prev = roadmap.modules.find((s) => s.number === m.number - 1)
+  const prev = roadmap.modules.filter((s) => s.number < m.number).sort((a, b) => b.number - a.number)[0]
   return prev ? [prev.id] : []
 }
 
@@ -95,7 +96,9 @@ for (const m of modules) {
 }
 
 export const pad2 = (n) => String(n).padStart(2, '0')
-export const moduleLabel = (m) => `Module ${pad2(m.number)}`
+/** "01", "13", or a lettered label such as "08B". */
+export const moduleTag = (m) => m?.label ?? pad2(m?.number ?? 0)
+export const moduleLabel = (m) => `Module ${moduleTag(m)}`
 
 export function getModule(id) {
   return modulesById[id] ?? null
@@ -265,7 +268,7 @@ export function examLock(save, exam) {
     return left > 0 ? `Finish ${left} more ${left === 1 ? 'lesson' : 'lessons'} to open this exam` : null
   }
   const ph = phasesById[exam.phase]
-  const range = `Modules ${pad2(ph.modules[0].number)} to ${pad2(ph.modules.at(-1).number)}`
+  const range = `Modules ${moduleTag(ph.modules[0])} to ${moduleTag(ph.modules.at(-1))}`
   const ready = ph.modules.every((m) => isModuleComplete(save, m) && (!moduleExam(m.id) || isExamPassed(save, `${m.id}-exam`)))
   return ready ? null : `Opens when ${range} are complete and their exams are passed`
 }
