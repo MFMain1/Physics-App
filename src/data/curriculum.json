@@ -1,5 +1,5 @@
 {
-  "title": "Master 18-Module Syllabus: From Classical Intuition to Quantum Frontiers",
+  "title": "Physics Mastery Syllabus: 24 Modules from Classical Intuition to Quantum Frontiers",
   "phases": [
     {
       "id": "phase1",
@@ -41,7 +41,14 @@
       "concepts": "1D/2D motion, vector decomposition, scaling laws",
       "mathRefresher": "Derivatives as slopes, integrals as accumulated area, dimensional analysis",
       "simulation": "Drag velocity and acceleration vectors and watch trajectory curves update in real time",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Slopes and areas: velocity from position",
+        "Vectors: arrows with components",
+        "Projectiles and dimensional scaling",
+        "Circular motion: turning is acceleration",
+        "Relative motion: velocity depends on who is watching"
+      ]
     },
     {
       "id": "module02",
@@ -51,17 +58,32 @@
       "concepts": "Forces, inertia, non-inertial frames, fictitious forces",
       "mathRefresher": "Second-order ODEs (F = ma) as predicting the future state from the initial state",
       "simulation": "Tilt an incline plane and adjust friction sliders to balance force vectors",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Force changes motion: the first and second laws",
+        "Inclines, normal force and friction",
+        "Action, reaction and connected bodies",
+        "Predicting the future one step at a time",
+        "Accelerating frames and fictitious forces"
+      ]
     },
     {
       "id": "module03",
       "number": 3,
       "phase": "phase1",
       "title": "Work, Energy & Potential Landscapes",
-      "concepts": "Conservative forces, potential wells, equilibrium stability",
+      "concepts": "Work, conservative forces, potential wells, equilibrium stability, escape speed, fluids",
       "mathRefresher": "Gradients (-∇U) as downhill steepness on an energy surface",
       "simulation": "Drag a marble along a custom potential energy curve U(x) to test stable and unstable traps",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Work and kinetic energy",
+        "Potential energy and conservation",
+        "Force is the downhill slope of U(x)",
+        "Turning points and potential wells",
+        "Gravity’s well and escape speed",
+        "Fluids: pressure, buoyancy and Bernoulli"
+      ]
     },
     {
       "id": "module04",
@@ -71,17 +93,31 @@
       "concepts": "Impulse, elastic and inelastic scattering, conservation from symmetry",
       "mathRefresher": "System summation and frame transformations to zero-momentum coordinates",
       "simulation": "2D particle collider sandbox with adjustable mass ratios and elasticity",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Impulse: the area under a force spike",
+        "Conservation of momentum",
+        "Elastic and inelastic collisions",
+        "Center of mass and the zero-momentum frame",
+        "Collisions in 2D and the symmetry behind momentum"
+      ]
     },
     {
       "id": "module05",
       "number": 5,
       "phase": "phase1",
-      "title": "Rotational Dynamics & Angular Momentum",
-      "concepts": "Torque, moment of inertia, precession, gyroscopes",
+      "title": "Rotational Dynamics, Angular Momentum & Orbits",
+      "concepts": "Torque, moment of inertia, angular momentum, gravitation and Kepler orbits, precession, gyroscopes",
       "mathRefresher": "Cross products (r × p) as perpendicular lever-arm rotation",
       "simulation": "Spin a flywheel and apply torque impulses to see angular momentum vectors precess",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Torque: the cross product as a lever",
+        "Moment of inertia and rolling races",
+        "Angular momentum conservation",
+        "Gravitation and orbits: Kepler from Newton",
+        "Precession and gyroscopes"
+      ]
     },
     {
       "id": "module06",
@@ -91,27 +127,69 @@
       "concepts": "Simple harmonic motion, damping, driven resonance, normal modes",
       "mathRefresher": "Complex exponentials (e^{iωt}) as rotating circles in the complex plane",
       "simulation": "Coupled pendulums and a wave synthesizer combining sine waves into square waves",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Simple harmonic motion: the shadow of a circle",
+        "Complex exponentials: oscillation as rotation",
+        "Damping, driving and resonance",
+        "Coupled oscillators and normal modes",
+        "Fourier synthesis: any wave from sines"
+      ]
     },
     {
       "id": "module07",
       "number": 7,
       "phase": "phase2",
       "title": "Waves, Interference & Optics",
-      "concepts": "Superposition, standing waves, diffraction, double-slit geometry",
+      "concepts": "Superposition, standing waves, diffraction, double-slit geometry, refraction, lenses, polarization",
       "mathRefresher": "Phase difference (Δφ) and phasor addition",
       "simulation": "Two-source ripple tank with adjustable wavelength and slit spacing",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Traveling waves and wave speed",
+        "Standing waves and harmonics",
+        "Two-source interference and the double slit",
+        "Diffraction, gratings and resolution",
+        "Rays from waves: Fermat, refraction and lenses",
+        "Polarization and the Doppler effect"
+      ]
     },
     {
       "id": "module08",
       "number": 8,
       "phase": "phase2",
-      "title": "Electromagnetism & Maxwell's Equations",
-      "concepts": "Electric and magnetic fields, flux, Gauss, Faraday and Ampère laws, EM waves",
-      "mathRefresher": "Divergence (sources and sinks) and curl (local swirl and circulation)",
-      "simulation": "Place positive and negative charges and drag a test loop to measure flux and curl",
-      "plannedLessons": 3
+      "title": "Electrostatics & Circuits",
+      "concepts": "Coulomb’s law, electric fields, Gauss’s law, potential, capacitors, DC and RC circuits",
+      "mathRefresher": "Divergence (sources and sinks) and flux through closed surfaces",
+      "simulation": "Place positive and negative charges and drag a closed surface to measure flux",
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Charge and Coulomb’s law",
+        "Electric fields, flux and Gauss’s law",
+        "Electric potential and capacitors",
+        "Current, resistance and DC circuits",
+        "RC circuits and time constants",
+        "Conductors and dielectrics"
+      ]
+    },
+    {
+      "id": "module08b",
+      "number": 8.5,
+      "label": "08B",
+      "phase": "phase2",
+      "title": "Magnetism, Induction & Maxwell’s Equations",
+      "concepts": "Lorentz force, Ampère and Faraday laws, inductance, displacement current, EM waves and radiation",
+      "mathRefresher": "Curl (local swirl) and line integrals around loops",
+      "simulation": "Drag a loop through a magnetic field and watch the induced current",
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Magnetic force and the Lorentz force",
+        "Ampère’s law and curl",
+        "Faraday’s law and Lenz’s rule",
+        "Inductors and RLC circuits",
+        "Displacement current and EM waves",
+        "Energy flow and radiation"
+      ]
     },
     {
       "id": "module09",
@@ -121,17 +199,50 @@
       "concepts": "Lorentz transforms, time dilation, length contraction, 4-vectors, E² = (pc)² + (mc²)²",
       "mathRefresher": "Hyperbolic rotations and invariant spacetime intervals (Δs²)",
       "simulation": "Interactive Minkowski spacetime diagram with tilting light cones as velocity approaches c",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Light clocks and time dilation",
+        "Length contraction and simultaneity",
+        "Lorentz transformations and Minkowski diagrams",
+        "The spacetime interval and 4-vectors",
+        "E = mc², momentum and particle decays"
+      ]
     },
     {
       "id": "module10",
       "number": 10,
       "phase": "phase2",
-      "title": "Thermodynamics & Statistical Mechanics",
-      "concepts": "Entropy (S = k_B ln Ω), Boltzmann distribution, ensembles, partition functions",
-      "mathRefresher": "Combinatorics and logarithms for counting microstates",
-      "simulation": "Particle box simulator showing macrostate entropy and Boltzmann energy histograms",
-      "plannedLessons": 3
+      "title": "Thermodynamics",
+      "concepts": "Temperature, kinetic theory, the first and second laws, heat engines, entropy, free energy, phase transitions",
+      "mathRefresher": "Partial derivatives and areas on pressure-volume diagrams",
+      "simulation": "Run a piston through a heat-engine cycle and read the work as an enclosed area",
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Temperature and the kinetic theory of gases",
+        "The first law: heat, work and internal energy",
+        "Heat engines and the Carnot limit",
+        "Entropy and the second law",
+        "Free energy and phase transitions"
+      ]
+    },
+    {
+      "id": "module10b",
+      "number": 10.5,
+      "label": "10B",
+      "phase": "phase2",
+      "title": "Statistical Mechanics",
+      "concepts": "Microstates, Boltzmann distribution, partition functions, equipartition, quantum statistics, random walks",
+      "mathRefresher": "Combinatorics, logarithms and Stirling’s approximation",
+      "simulation": "Particle box with an energy histogram that relaxes to the Boltzmann curve",
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Counting microstates: S = k ln Ω",
+        "The Boltzmann distribution",
+        "The partition function",
+        "Equipartition and where it fails",
+        "Quantum statistics and blackbody light",
+        "Random walks, diffusion and error bars"
+      ]
     },
     {
       "id": "module11",
@@ -141,17 +252,51 @@
       "concepts": "Generalized coordinates, Euler-Lagrange equation, L = T - V",
       "mathRefresher": "Calculus of variations (δS = 0) as finding optimal paths",
       "simulation": "Drag control points on a particle's trajectory to minimize total action S",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Fermat to Hamilton: stationary paths",
+        "Calculus of variations and Euler-Lagrange",
+        "Generalized coordinates and constraints",
+        "Central forces and the effective potential",
+        "Small oscillations the matrix way"
+      ]
     },
     {
       "id": "module12",
       "number": 12,
       "phase": "phase3",
       "title": "Hamiltonian Mechanics, Phase Space & Noether's Theorem",
-      "concepts": "Phase space (q, p), Poisson brackets, continuous symmetries and conservation laws",
+      "concepts": "Phase space (q, p), Poisson brackets, continuous symmetries and conservation laws, chaos",
       "mathRefresher": "Partial derivatives and Legendre transforms shifting from velocity to momentum",
       "simulation": "Phase-space portrait plotter showing Liouville area conservation",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Legendre transform and the Hamiltonian",
+        "Hamilton’s equations and phase portraits",
+        "Liouville’s theorem",
+        "Poisson brackets, a preview of commutators",
+        "Noether’s theorem: symmetry to conservation",
+        "Nonlinear dynamics and chaos"
+      ]
+    },
+    {
+      "id": "module12b",
+      "number": 12.5,
+      "label": "12B",
+      "phase": "phase3",
+      "title": "Gravity as Geometry: General Relativity & Cosmology",
+      "concepts": "Equivalence principle, curvature, geodesics, black holes, gravitational waves, the expanding universe",
+      "mathRefresher": "Metrics and tensors as rulers that change from place to place",
+      "simulation": "Roll light and particles across a curved spacetime sheet",
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "The equivalence principle",
+        "Tidal forces and curvature",
+        "Geodesics: free fall maximizes proper time",
+        "Black holes and the Schwarzschild radius",
+        "Gravitational waves and GPS clocks",
+        "The expanding universe, dark matter and dark energy"
+      ]
     },
     {
       "id": "module13",
@@ -161,7 +306,14 @@
       "concepts": "De Broglie wavelength, Born rule (|ψ|²), probability current, normalization",
       "mathRefresher": "Complex conjugates (ψ*ψ) and area integrals equal to 1",
       "simulation": "Build wave packets from momentum waves and watch dispersion over time",
-      "plannedLessons": 3
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Amplitudes add, probabilities don’t",
+        "The Born rule and normalization",
+        "Photons, the photoelectric effect and Planck’s constant",
+        "de Broglie waves and one-particle double slits",
+        "Wave packets, dispersion and probability current"
+      ]
     },
     {
       "id": "module14",
@@ -171,7 +323,15 @@
       "concepts": "Time-dependent and time-independent Schrödinger equation, infinite and finite wells, barrier tunneling",
       "mathRefresher": "Eigenvalue equations (Ĥψ = Eψ) as standing wave resonances",
       "simulation": "Adjust barrier height, width and particle energy to watch transmission probability",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "From waves to the Schrödinger equation",
+        "The infinite well: standing-wave energy levels",
+        "The finite well and bound states",
+        "The quantum harmonic oscillator",
+        "Steps, barriers and tunneling",
+        "Tunneling at work: alpha decay and the STM"
+      ]
     },
     {
       "id": "module15",
@@ -181,7 +341,15 @@
       "concepts": "Bras and kets, Hermitian observables, commutators ([x̂, p̂] = iħ), Heisenberg limit",
       "mathRefresher": "Linear algebra in Hilbert space: inner products, projections, non-commuting matrices",
       "simulation": "Interactive Stern-Gerlach filter chain showing sequential state collapse",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Kets, bras and inner products",
+        "Operators, eigenvalues and observables",
+        "Commutators and the uncertainty principle",
+        "Stern-Gerlach filter chains",
+        "Time evolution and conserved quantities",
+        "Ladder operators for the oscillator"
+      ]
     },
     {
       "id": "module16",
@@ -191,7 +359,33 @@
       "concepts": "Qubits, Pauli matrices, orbital angular momentum (l, m), atomic orbitals",
       "mathRefresher": "Spherical harmonics and SU(2) rotations on the unit sphere",
       "simulation": "Touch-rotatable 3D Bloch sphere and cross-sectional hydrogen orbital probability clouds",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Spin and the Pauli matrices",
+        "The Bloch sphere, rotations and MRI",
+        "Orbital angular momentum and spherical harmonics",
+        "Hydrogen: energy levels and spectra",
+        "Adding angular momenta and fine structure",
+        "Identical particles, Pauli exclusion and the periodic table"
+      ]
+    },
+    {
+      "id": "module16b",
+      "number": 16.5,
+      "label": "16B",
+      "phase": "phase4",
+      "title": "Approximation Methods",
+      "concepts": "Perturbation theory, variational method, WKB, Fermi’s golden rule, scattering",
+      "mathRefresher": "Power series and small-parameter expansions",
+      "simulation": "Nudge a potential well and watch energy levels shift",
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Time-independent perturbation theory",
+        "The variational method",
+        "WKB and tunneling rates",
+        "Fermi’s golden rule and lasers",
+        "Scattering and cross sections"
+      ]
     },
     {
       "id": "module17",
@@ -201,7 +395,51 @@
       "concepts": "Tensor products, EPR paradox, Bell inequality violations, measurement and environment-induced decoherence",
       "mathRefresher": "Tensor products (|ψ⟩_A ⊗ |φ⟩_B) and correlation expectation values",
       "simulation": "Interactive Bell test: rotate polarizer angles and watch classical bounds break",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Tensor products and two-qubit states",
+        "EPR and entanglement",
+        "Bell’s inequality and the CHSH test",
+        "Density matrices and mixed states",
+        "Decoherence, measurement and the relational view",
+        "Quantum information: gates, teleportation, algorithms"
+      ]
+    },
+    {
+      "id": "module17b",
+      "number": 17.3,
+      "label": "17B",
+      "phase": "phase5",
+      "title": "Condensed Matter: Crystals, Bands & Superconductors",
+      "concepts": "Crystal lattices, phonons, Fermi energy, band structure, semiconductors, superconductivity",
+      "mathRefresher": "Periodic functions and Bloch waves",
+      "simulation": "Tune a lattice spacing and watch energy bands and gaps open",
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Crystals and X-ray diffraction",
+        "Phonons and heat capacity",
+        "Free electrons and the Fermi energy",
+        "Bands, insulators and semiconductors",
+        "Superconductivity and topological matter"
+      ]
+    },
+    {
+      "id": "module17c",
+      "number": 17.6,
+      "label": "17C",
+      "phase": "phase5",
+      "title": "Nuclear & Particle Physics",
+      "concepts": "Binding energy, fission and fusion, decay, quarks and leptons, conservation laws, detectors",
+      "mathRefresher": "Exponential decay and half-lives",
+      "simulation": "Build nuclei and read their binding energy per nucleon",
+      "plannedLessons": 5,
+      "plannedTitles": [
+        "Nuclear binding, fission and fusion",
+        "Radioactive decay and half-lives",
+        "Quarks, leptons and the particle zoo",
+        "Conservation laws and the four forces",
+        "Accelerators and detectors: how we know"
+      ]
     },
     {
       "id": "module18",
@@ -211,7 +449,15 @@
       "concepts": "Particles as field excitations, Feynman diagrams, gauge symmetries and the Standard Model, quantum information, open frontiers (quantum gravity, loop vs. string and AdS/CFT, black hole information paradox, dark energy)",
       "mathRefresher": "Perturbation series intuition and local phase invariance (U(1), SU(2), SU(3))",
       "simulation": "Interactive Feynman vertex builder and coupled harmonic lattice showing field excitations",
-      "plannedLessons": 3
+      "plannedLessons": 6,
+      "plannedTitles": [
+        "Relativistic quantum mechanics and antimatter",
+        "Fields as coupled oscillators",
+        "Feynman diagrams and the perturbation series",
+        "Gauge symmetry: U(1) and the photon",
+        "The Standard Model and the Higgs",
+        "Open frontiers: quantum gravity, AdS/CFT, black hole information, dark energy"
+      ]
     }
   ]
 }

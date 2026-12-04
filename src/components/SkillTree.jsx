@@ -11,7 +11,8 @@ import {
   moduleMastery,
   lessonsDone,
   nextLesson,
-  pad2,
+  moduleTag,
+  getModule,
   moduleExam,
   phaseExam,
   examLock,
@@ -80,7 +81,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
           {complete ? (
             <Check size={22} className="text-emerald-300" />
           ) : unlocked ? (
-            <span className="text-sm font-bold text-white">{pad2(m.number)}</span>
+            <span className="text-sm font-bold text-white">{moduleTag(m)}</span>
           ) : (
             <Lock size={18} className="text-slate-500" />
           )}
@@ -97,7 +98,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
       >
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Module {pad2(m.number)}</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Module {moduleTag(m)}</div>
             <div className={`text-[15px] font-semibold leading-snug ${unlocked ? 'text-white' : 'text-slate-300'}`}>{m.title}</div>
           </div>
           <ChevronDown size={18} className={`mt-1 shrink-0 text-slate-500 transition ${expanded ? 'rotate-180' : ''}`} />
@@ -127,7 +128,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
               {m.simulation}
             </p>
             {!m.available && <p className="mt-2 text-slate-500">Lessons for this module are not written yet.</p>}
-            {m.available && !unlocked && <p className="mt-2 text-slate-500">Complete Module {pad2(m.number - 1)} to open it.</p>}
+            {m.available && !unlocked && <p className="mt-2 text-slate-500">Complete Module {moduleTag(getModule(m.prerequisites[0]))} to open it.</p>}
             {m.preview && <p className="mt-2 text-violet-300">Preview module: open early so you can try quantum mechanics now.</p>}
           </div>
           {m.available &&
@@ -161,6 +162,19 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
                 </button>
               )
             })}
+          {(m.plannedTitles?.length ?? 0) > m.lessons.length && (
+            <div className="rounded-2xl border border-dashed border-white/10 p-3">
+              <div className="text-xs font-semibold text-slate-400">{m.available ? 'Lessons still to come' : 'Planned lessons'}</div>
+              <ol className="mt-1 space-y-1 text-sm text-slate-300" start={m.lessons.length + 1}>
+                {m.plannedTitles.slice(m.lessons.length).map((t, i) => (
+                  <li key={t} className="flex gap-2">
+                    <span className="w-5 shrink-0 text-right text-slate-500">{m.lessons.length + i + 1}.</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
           {m.available && moduleExam(m.id) && <ExamRow exam={moduleExam(m.id)} save={save} onStartExam={onStartExam} />}
         </div>
       )}

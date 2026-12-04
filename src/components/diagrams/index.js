@@ -3,6 +3,7 @@
  * scripts/check-content.mjs reads the keys between the braces below, so keep one per line.
  */
 import * as D from './shapes.jsx'
+import * as P from './phase1.jsx'
 
 export const DIAGRAMS = {
   slope: D.Slope,
@@ -27,4 +28,9 @@ export const DIAGRAMS = {
   histogram: D.Histogram,
   bell: D.Bell,
   'sqrt-n': D.SqrtN,
+  radian: P.Radian,
+  centripetal: P.Centripetal,
+  period: P.Period,
+  river: P.River,
+  reverse: P.Reverse,
 }

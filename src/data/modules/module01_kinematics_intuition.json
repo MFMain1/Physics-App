@@ -3,7 +3,7 @@
   "number": 1,
   "phase": "phase1",
   "title": "Kinematics, Vectors & Dimensional Scaling",
-  "subtitle": "Slopes, areas and arrows: the language every later module is written in",
+  "subtitle": "Slopes, areas, arrows and turns: the language every later module is written in",
   "prerequisites": [],
   "equations": [
     {
@@ -87,6 +87,55 @@
       "meaning": "Average upward speed $v_y/2$ for the rise time $v_y/g$.",
       "diagram": "apex",
       "derivedIn": "m01-l3-d3"
+    },
+    {
+      "id": "eq-radian",
+      "lesson": "m01-l4",
+      "name": "Angle measured by arc length",
+      "tex": "\\theta = \\frac{s}{r}, \\qquad v = \\omega r",
+      "meaning": "An angle in radians is arc length over radius. Turning at $\\omega$ rad/s, a point at radius $r$ moves at $v = \\omega r$.",
+      "diagram": "radian"
+    },
+    {
+      "id": "eq-centripetal",
+      "lesson": "m01-l4",
+      "name": "Centripetal acceleration",
+      "tex": "a = \\frac{v^2}{r}",
+      "meaning": "Steady speed on a circle still accelerates: $v^2/r$, pointing at the center. Faster or tighter turns need more.",
+      "diagram": "centripetal"
+    },
+    {
+      "id": "eq-centripetal-omega",
+      "lesson": "m01-l4",
+      "name": "Centripetal acceleration from spin rate",
+      "tex": "a = \\omega^2 r",
+      "meaning": "The same inward acceleration written with the spin rate: farther from the axis means more.",
+      "diagram": "centripetal",
+      "derivedIn": "m01-l4-d2"
+    },
+    {
+      "id": "eq-period",
+      "lesson": "m01-l4",
+      "name": "Time for one lap",
+      "tex": "T = \\frac{2\\pi r}{v} = \\frac{2\\pi}{\\omega}",
+      "meaning": "One lap is the circumference $2\\pi r$ at speed $v$. Use $\\pi \\approx 3$ for mental math.",
+      "diagram": "period"
+    },
+    {
+      "id": "eq-relative",
+      "lesson": "m01-l5",
+      "name": "Relative velocities add",
+      "tex": "\\vec v_{AC} = \\vec v_{AB} + \\vec v_{BC}",
+      "meaning": "A relative to C equals A relative to B plus B relative to C, added tip to tail.",
+      "diagram": "river"
+    },
+    {
+      "id": "eq-reverse",
+      "lesson": "m01-l5",
+      "name": "Swapping the observer flips the sign",
+      "tex": "\\vec v_{BA} = -\\vec v_{AB}",
+      "meaning": "If A sees B coming at 5 m/s, B sees A coming at 5 m/s the opposite way.",
+      "diagram": "reverse"
     }
   ],
   "lessons": [
@@ -108,8 +157,17 @@
           "doing": "Drag the cart along the track. The graph traces its position as time runs. Move fast and the trace climbs steeply; hold still and it goes flat. Flick the cart and let go: it coasts, and the trace becomes a straight line.",
           "sim": {
             "type": "motion-graph",
-            "params": { "graph": "x", "accel": 0 },
-            "controls": [{ "type": "button", "action": "reset", "label": "Reset" }]
+            "params": {
+              "graph": "x",
+              "accel": 0
+            },
+            "controls": [
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
           },
           "geometry": {
             "see": "At every point, the velocity is the steepness of the dashed line that just touches the trace there. A steep line means a fast cart, a flat line means a cart at rest, and a line tilted down means the cart is heading back toward the start."
@@ -122,8 +180,14 @@
           "equation": "v = \\frac{dx}{dt} = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t}",
           "equationNote": "Read it as rise over run on the $x(t)$ graph, with the run shrunk until the line just touches the curve at one point.",
           "names": [
-            { "term": "derivative", "plain": "the slope of a curve at one instant" },
-            { "term": "tangent line", "plain": "the straight line that just touches a curve at one point" }
+            {
+              "term": "derivative",
+              "plain": "the slope of a curve at one instant"
+            },
+            {
+              "term": "tangent line",
+              "plain": "the straight line that just touches a curve at one point"
+            }
           ],
           "sanity": [
             {
@@ -147,7 +211,11 @@
           "shortcut": "Rise over run: $\\Delta x / \\Delta t = 12 / 3 = 4$ m/s. Steady speed means a straight $x(t)$ line, so any two points give the same slope.",
           "plan": {
             "find": "The cart's velocity.",
-            "known": ["Starts at $x = 2$ m", "Ends at $x = 14$ m", "Takes 3 s at steady speed"],
+            "known": [
+              "Starts at $x = 2$ m",
+              "Ends at $x = 14$ m",
+              "Takes 3 s at steady speed"
+            ],
             "pick": [
               {
                 "eq": "eq-velocity",
@@ -181,7 +249,11 @@
           "shortcut": "Slope $= (0 - 10)/5 = -2$ m/s. A falling line means the cart moves toward smaller $x$. In 1D the sign carries the direction.",
           "plan": {
             "find": "The velocity, sign included.",
-            "known": ["$x = 10$ m at $t = 0$", "$x = 0$ at $t = 5$ s", "A straight line, so steady velocity"],
+            "known": [
+              "$x = 10$ m at $t = 0$",
+              "$x = 0$ at $t = 5$ s",
+              "A straight line, so steady velocity"
+            ],
             "pick": [
               {
                 "eq": "eq-velocity",
@@ -213,35 +285,94 @@
           "prompt": "This position graph belongs to a cart that speeds up steadily from rest. Which graph is its velocity $v(t)$?",
           "given": {
             "label": "Position x(t)",
-            "fn": { "type": "quadratic", "a": 0.25, "b": 0, "c": 0 },
+            "fn": {
+              "type": "quadratic",
+              "a": 0.25,
+              "b": 0,
+              "c": 0
+            },
             "yLabel": "x",
-            "tRange": [0, 4],
-            "yRange": [-0.3, 4.3]
+            "tRange": [
+              0,
+              4
+            ],
+            "yRange": [
+              -0.3,
+              4.3
+            ]
           },
           "options": [
-            { "fn": { "type": "constant", "c": 2 }, "yLabel": "v", "tRange": [0, 4], "yRange": [-0.3, 4.3] },
             {
-              "fn": { "type": "linear", "m": 0.5, "b": 0 },
+              "fn": {
+                "type": "constant",
+                "c": 2
+              },
               "yLabel": "v",
-              "tRange": [0, 4],
-              "yRange": [-0.3, 4.3]
+              "tRange": [
+                0,
+                4
+              ],
+              "yRange": [
+                -0.3,
+                4.3
+              ]
             },
             {
-              "fn": { "type": "quadratic", "a": 0.25, "b": 0, "c": 0 },
+              "fn": {
+                "type": "linear",
+                "m": 0.5,
+                "b": 0
+              },
               "yLabel": "v",
-              "tRange": [0, 4],
-              "yRange": [-0.3, 4.3]
+              "tRange": [
+                0,
+                4
+              ],
+              "yRange": [
+                -0.3,
+                4.3
+              ]
             },
             {
-              "fn": { "type": "linear", "m": -0.5, "b": 2 },
+              "fn": {
+                "type": "quadratic",
+                "a": 0.25,
+                "b": 0,
+                "c": 0
+              },
               "yLabel": "v",
-              "tRange": [0, 4],
-              "yRange": [-0.3, 4.3]
+              "tRange": [
+                0,
+                4
+              ],
+              "yRange": [
+                -0.3,
+                4.3
+              ]
+            },
+            {
+              "fn": {
+                "type": "linear",
+                "m": -0.5,
+                "b": 2
+              },
+              "yLabel": "v",
+              "tRange": [
+                0,
+                4
+              ],
+              "yRange": [
+                -0.3,
+                4.3
+              ]
             }
           ],
           "answer": 1,
           "explanation": "The slope of a parabola grows steadily, so $v(t)$ is a straight ramp starting at zero. Differentiating lowers the power by one: $t^2 \\to t$, and a line becomes a constant.",
-          "equations": ["eq-velocity", "eq-accel"]
+          "equations": [
+            "eq-velocity",
+            "eq-accel"
+          ]
         },
         {
           "id": "m01-l1-i2",
@@ -250,7 +381,10 @@
           "doing": "Set an acceleration with the slider, tap Reset to release the cart from rest, and watch the velocity trace climb. Then try a negative acceleration.",
           "sim": {
             "type": "motion-graph",
-            "params": { "graph": "v", "accel": 1 },
+            "params": {
+              "graph": "v",
+              "accel": 1
+            },
             "controls": [
               {
                 "type": "slider",
@@ -261,7 +395,11 @@
                 "step": 0.5,
                 "unit": "m/s²"
               },
-              { "type": "button", "action": "reset", "label": "Reset" }
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
             ]
           },
           "geometry": {
@@ -275,8 +413,14 @@
           "equation": "\\Delta x = \\int_0^t v\\,dt', \\qquad v = a t \\;\\Rightarrow\\; \\Delta x = \\tfrac{1}{2} a t^2",
           "equationNote": "Starting from rest with constant $a$, the area under $v(t)$ is a triangle: half of base $t$ times height $at$. That is where the $\\tfrac{1}{2}$ comes from.",
           "names": [
-            { "term": "integral", "plain": "the area under a curve, built up from thin slices" },
-            { "term": "acceleration", "plain": "the slope of the velocity graph" }
+            {
+              "term": "integral",
+              "plain": "the area under a curve, built up from thin slices"
+            },
+            {
+              "term": "acceleration",
+              "plain": "the slope of the velocity graph"
+            }
           ],
           "sanity": [
             {
@@ -300,21 +444,32 @@
           "shortcut": "$v = at = 4 \\times 5 = 20$ m/s. Constant acceleration means $v(t)$ is a straight ramp of slope 4.",
           "plan": {
             "find": "The speed after 5 s.",
-            "known": ["Starts from rest: $v_0 = 0$", "$a = 4$ m/s²", "$t = 5$ s"],
+            "known": [
+              "Starts from rest: $v_0 = 0$",
+              "$a = 4$ m/s²",
+              "$t = 5$ s"
+            ],
             "pick": [
               {
                 "eq": "eq-accel",
                 "use": true,
                 "why": "Links speed to acceleration and time, which is exactly what you have."
               },
-              { "eq": "eq-const-accel", "use": false, "why": "That gives the distance covered, not the speed." },
+              {
+                "eq": "eq-const-accel",
+                "use": false,
+                "why": "That gives the distance covered, not the speed."
+              },
               {
                 "eq": "eq-velocity",
                 "use": false,
                 "why": "Needs a change in position, and the question gives none."
               }
             ],
-            "strategy": ["Starting from rest, $v_0 = 0$.", "Each second adds 4 m/s, so $v = 0 + 4 \\times 5$."]
+            "strategy": [
+              "Starting from rest, $v_0 = 0$.",
+              "Each second adds 4 m/s, so $v = 0 + 4 \\times 5$."
+            ]
           }
         },
         {
@@ -331,7 +486,11 @@
           },
           "plan": {
             "find": "The distance covered in 5 s.",
-            "known": ["Starts from rest: $v_0 = 0$", "$a = 4$ m/s²", "$t = 5$ s"],
+            "known": [
+              "Starts from rest: $v_0 = 0$",
+              "$a = 4$ m/s²",
+              "$t = 5$ s"
+            ],
             "pick": [
               {
                 "eq": "eq-const-accel",
@@ -361,10 +520,17 @@
           "type": "puzzle",
           "kind": "scaling",
           "prompt": "Starting from rest with constant acceleration, you let a cart run 3 times longer. The distance covered becomes...",
-          "choices": ["3 times larger", "6 times larger", "9 times larger", "27 times larger"],
+          "choices": [
+            "3 times larger",
+            "6 times larger",
+            "9 times larger",
+            "27 times larger"
+          ],
           "answer": 2,
           "explanation": "Distance grows as $t^2$, so 3 times the time gives $3^2 = 9$ times the distance. Scaling arguments like this are faster than plugging into the formula, and they catch errors.",
-          "equations": ["eq-const-accel"]
+          "equations": [
+            "eq-const-accel"
+          ]
         }
       ],
       "deepDive": {
@@ -429,7 +595,22 @@
           "type": "intuition",
           "title": "A vector is an arrow you can split",
           "doing": "Drag the tip of the arrow around the grid. The colored lines along the axes are its shadows. Watch the length readout as you go.",
-          "sim": { "type": "vector-add", "params": { "a": [3, 4], "showB": false, "bounds": [-2, 8, -2, 6] } },
+          "sim": {
+            "type": "vector-add",
+            "params": {
+              "a": [
+                3,
+                4
+              ],
+              "showB": false,
+              "bounds": [
+                -2,
+                8,
+                -2,
+                6
+              ]
+            }
+          },
           "geometry": {
             "see": "Every arrow is the long side of a right triangle whose short sides are its shadows on the two axes. So the length always comes from Pythagoras, whichever way the arrow points."
           },
@@ -441,8 +622,14 @@
           "equation": "|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}, \\qquad A_x = |\\vec{A}|\\cos\\theta, \\quad A_y = |\\vec{A}|\\sin\\theta",
           "equationNote": "The angle $\\theta$ is measured from the $x$ axis. Cosine gives the shadow along $x$, sine the shadow along $y$.",
           "names": [
-            { "term": "vector", "plain": "an amount with a direction, drawn as an arrow" },
-            { "term": "components", "plain": "the arrow's shadows on the axes" }
+            {
+              "term": "vector",
+              "plain": "an amount with a direction, drawn as an arrow"
+            },
+            {
+              "term": "components",
+              "plain": "the arrow's shadows on the axes"
+            }
           ],
           "sanity": [
             {
@@ -471,7 +658,10 @@
           },
           "plan": {
             "find": "The length of the displacement.",
-            "known": ["$x$ component: 6 m", "$y$ component: 8 m"],
+            "known": [
+              "$x$ component: 6 m",
+              "$y$ component: 8 m"
+            ],
             "pick": [
               {
                 "eq": "eq-magnitude",
@@ -489,7 +679,10 @@
                 "why": "That goes from a length and an angle to components. You already have the components."
               }
             ],
-            "strategy": ["Square and add: $36 + 64 = 100$.", "Take the square root, or spot the 3-4-5 triangle doubled."]
+            "strategy": [
+              "Square and add: $36 + 64 = 100$.",
+              "Take the square root, or spot the 3-4-5 triangle doubled."
+            ]
           }
         },
         {
@@ -499,7 +692,24 @@
           "doing": "Drag either arrow's tip. The pink arrow runs from the start of the first arrow to the end of the second.",
           "sim": {
             "type": "vector-add",
-            "params": { "a": [4, 1], "b": [-1, 3], "showB": true, "arrangement": "tip-to-tail", "bounds": [-2, 7, -1, 6] }
+            "params": {
+              "a": [
+                4,
+                1
+              ],
+              "b": [
+                -1,
+                3
+              ],
+              "showB": true,
+              "arrangement": "tip-to-tail",
+              "bounds": [
+                -2,
+                7,
+                -1,
+                6
+              ]
+            }
           },
           "geometry": {
             "see": "Placed tip to tail, two arrows and their sum close a triangle. The sum can never be longer than the two lengths added together, and it reaches that only when both arrows point the same way."
@@ -515,7 +725,10 @@
               "term": "resultant",
               "plain": "the single arrow that does the same job as several arrows together"
             },
-            { "term": "net force", "plain": "the resultant of every push and pull on an object" }
+            {
+              "term": "net force",
+              "plain": "the resultant of every push and pull on an object"
+            }
           ],
           "sanity": [
             {
@@ -539,30 +752,58 @@
           "sim": {
             "type": "vector-add",
             "params": {
-              "a": [1, 0],
-              "b": [0, 1],
+              "a": [
+                1,
+                0
+              ],
+              "b": [
+                0,
+                1
+              ],
               "showB": true,
               "arrangement": "tip-to-tail",
-              "target": [3, 4],
-              "bounds": [-2, 7, -1, 6]
+              "target": [
+                3,
+                4
+              ],
+              "bounds": [
+                -2,
+                7,
+                -1,
+                6
+              ]
             }
           },
           "goal": {
             "key": "sum",
-            "target": [3, 4],
+            "target": [
+              3,
+              4
+            ],
             "answerText": "a sum of $(3, 4)$, for example $\\vec{A} = (3, 0)$ and $\\vec{B} = (0, 4)$"
           },
           "explanation": "Components add independently, so infinitely many pairs reach $(3, 4)$. The sum always has length 5: the 3-4-5 triangle again.",
-          "equations": ["eq-vector-add", "eq-magnitude"]
+          "equations": [
+            "eq-vector-add",
+            "eq-magnitude"
+          ]
         },
         {
           "id": "m01-l2-d2",
           "type": "drill",
           "prompt": "You walk 3 km east, then 4 km north. How far are you from where you started?",
-          "choices": ["7 km", "5 km", "1 km", "25 km"],
+          "choices": [
+            "7 km",
+            "5 km",
+            "1 km",
+            "25 km"
+          ],
           "answer": 1,
           "shortcut": "Distances in different directions do not add like plain numbers. Straight-line distance is $\\sqrt{9 + 16} = 5$ km. The 7 km is how far you walked, not how far you got.",
-          "equations": ["eq-vector-add", "eq-magnitude"]
+          "equations": [
+            "eq-vector-add",
+            "eq-magnitude"
+          ]
         },
         {
           "id": "m01-l2-p2",
@@ -572,18 +813,42 @@
           "sim": {
             "type": "vector-add",
             "params": {
-              "a": [4, -2],
-              "b": [0, 3],
+              "a": [
+                4,
+                -2
+              ],
+              "b": [
+                0,
+                3
+              ],
               "showB": true,
               "lockA": true,
               "arrangement": "tip-to-tail",
-              "bounds": [-2, 6, -4, 4],
-              "labels": { "a": "F₁", "b": "F₂", "sum": "F₁ + F₂" }
+              "bounds": [
+                -2,
+                6,
+                -4,
+                4
+              ],
+              "labels": {
+                "a": "F₁",
+                "b": "F₂",
+                "sum": "F₁ + F₂"
+              }
             }
           },
-          "goal": { "key": "sum", "target": [0, 0], "answerText": "$\\vec{F}_2 = (-4, 2)$ N" },
+          "goal": {
+            "key": "sum",
+            "target": [
+              0,
+              0
+            ],
+            "answerText": "$\\vec{F}_2 = (-4, 2)$ N"
+          },
           "explanation": "Equilibrium means the vector sum is zero, so $\\vec{F}_2 = -\\vec{F}_1 = (-4, 2)$ N. Drawn tip to tail, balanced forces close into a loop back to the start.",
-          "equations": ["eq-vector-add"]
+          "equations": [
+            "eq-vector-add"
+          ]
         },
         {
           "id": "m01-l2-d3",
@@ -599,7 +864,10 @@
           },
           "plan": {
             "find": "The vertical component $v_y$.",
-            "known": ["Speed: 10 m/s", "Angle: 30° above horizontal"],
+            "known": [
+              "Speed: 10 m/s",
+              "Angle: 30° above horizontal"
+            ],
             "pick": [
               {
                 "eq": "eq-components",
@@ -681,10 +949,23 @@
           "doing": "Drag anywhere to aim the launch arrow and watch the predicted path. Tap Launch. The white dots mark the ball every half second.",
           "sim": {
             "type": "projectile",
-            "params": { "vx": 10, "vy": 20, "showPrediction": true },
+            "params": {
+              "vx": 10,
+              "vy": 20,
+              "showPrediction": true
+            },
             "controls": [
-              { "type": "button", "action": "launch", "label": "Launch", "primary": true },
-              { "type": "button", "action": "reset", "label": "Reset" }
+              {
+                "type": "button",
+                "action": "launch",
+                "label": "Launch",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
             ]
           },
           "geometry": {
@@ -698,8 +979,14 @@
           "equation": "x(t) = v_x\\,t, \\qquad y(t) = v_y\\,t - \\tfrac{1}{2} g t^2",
           "equationNote": "The $y$ equation is Lesson 1's area result with an initial velocity added: the area under a $v_y(t)$ line that starts at $v_y$ and falls with slope $-g$.",
           "names": [
-            { "term": "projectile", "plain": "anything thrown and then left to gravity" },
-            { "term": "trajectory", "plain": "the path it traces" }
+            {
+              "term": "projectile",
+              "plain": "anything thrown and then left to gravity"
+            },
+            {
+              "term": "trajectory",
+              "plain": "the path it traces"
+            }
           ],
           "sanity": [
             {
@@ -766,7 +1053,12 @@
           },
           "plan": {
             "find": "The range: horizontal distance when the ball lands.",
-            "known": ["$v_y = 20$ m/s", "$v_x = 10$ m/s", "$g = 10$ m/s²", "Lands at launch height"],
+            "known": [
+              "$v_y = 20$ m/s",
+              "$v_x = 10$ m/s",
+              "$g = 10$ m/s²",
+              "Lands at launch height"
+            ],
             "pick": [
               {
                 "eq": "eq-projectile",
@@ -817,7 +1109,11 @@
           "shortcut": "Average vertical speed on the way up is 10 m/s (halfway between 20 and 0) for 2 s: 20 m. Same as $v_y^2 / 2g = 400/20$.",
           "plan": {
             "find": "The peak height $H$.",
-            "known": ["$v_y = 20$ m/s", "$g = 10$ m/s²", "At the top the vertical velocity is zero"],
+            "known": [
+              "$v_y = 20$ m/s",
+              "$g = 10$ m/s²",
+              "At the top the vertical velocity is zero"
+            ],
             "pick": [
               {
                 "eq": "eq-accel",
@@ -867,10 +1163,24 @@
           "hint": "Range $= 2 v_x v_y / g$. Which whole numbers multiply to give the product you need?",
           "sim": {
             "type": "projectile",
-            "params": { "vx": 6, "vy": 6, "showPrediction": false, "target": 40 },
+            "params": {
+              "vx": 6,
+              "vy": 6,
+              "showPrediction": false,
+              "target": 40
+            },
             "controls": [
-              { "type": "button", "action": "launch", "label": "Launch", "primary": true },
-              { "type": "button", "action": "reset", "label": "Reset" }
+              {
+                "type": "button",
+                "action": "launch",
+                "label": "Launch",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
             ]
           },
           "goal": {
@@ -881,7 +1191,10 @@
             "answerText": "$v_x v_y = 200$, for example $(10, 20)$ or $(20, 10)$ m/s"
           },
           "explanation": "With $g = 10$, a 40 m range needs $v_x v_y = 200$. Both $(10, 20)$ and $(20, 10)$ work: a steep shot and a shallow shot can share the same range.",
-          "equations": ["eq-range", "eq-projectile"]
+          "equations": [
+            "eq-range",
+            "eq-projectile"
+          ]
         },
         {
           "id": "m01-l3-p2",
@@ -897,27 +1210,45 @@
           ],
           "answer": 1,
           "explanation": "At 90° all the velocity is vertical, $v_x = 0$, and the ball lands where it started. At 0° it never leaves the ground. Range is zero at both ends, so the best angle sits in between (45° without air). Checking the extremes catches most formula errors.",
-          "equations": ["eq-components", "eq-range"]
+          "equations": [
+            "eq-components",
+            "eq-range"
+          ]
         },
         {
           "id": "m01-l3-p3",
           "type": "puzzle",
           "kind": "scaling",
           "prompt": "Dimensional analysis: using only a speed $v$ (m/s) and $g$ (m/s²), which combination has units of time?",
-          "choices": ["$v \\cdot g$", "$v / g$", "$v^2 / g$", "$g / v$"],
+          "choices": [
+            "$v \\cdot g$",
+            "$v / g$",
+            "$v^2 / g$",
+            "$g / v$"
+          ],
           "answer": 1,
           "explanation": "$\\frac{\\text{m/s}}{\\text{m/s}^2} = \\text{s}$. So every flight time must look like (number) $\\times\\, v/g$, and every length like (number) $\\times\\, v^2/g$. Units alone fix the shape of the answer.",
-          "equations": ["eq-projectile"]
+          "equations": [
+            "eq-projectile"
+          ]
         },
         {
           "id": "m01-l3-p4",
           "type": "puzzle",
           "kind": "scaling",
           "prompt": "Double the launch speed at the same angle. The range becomes...",
-          "choices": ["2 times larger", "4 times larger", "8 times larger", "Unchanged"],
+          "choices": [
+            "2 times larger",
+            "4 times larger",
+            "8 times larger",
+            "Unchanged"
+          ],
           "answer": 1,
           "explanation": "Range must scale like $v^2/g$ (previous question), so doubling $v$ gives $2^2 = 4$ times the range. Check: $2 v_x v_y / g$ has two velocity factors, each doubled.",
-          "equations": ["eq-range", "eq-components"]
+          "equations": [
+            "eq-range",
+            "eq-components"
+          ]
         }
       ],
       "deepDive": {
@@ -964,6 +1295,711 @@
           }
         ]
       }
+    },
+    {
+      "id": "m01-l4",
+      "title": "Circular motion: turning is acceleration",
+      "summary": "Radians, spin rate, and why a steady turn still needs an inward pull",
+      "minutes": 5,
+      "hook": {
+        "image": "The Moon has circled the Earth for billions of years at nearly the same speed, and yet it is accelerating every second. Newton saw that circling is falling: each moment the Moon drops toward the Earth from the straight line it would otherwise follow, and keeps missing. A car on a highway curve and the basket of a salad spinner run on the same arithmetic.",
+        "wonder": "How can something at a steady speed be accelerating? The speedometer never moves, a force is needed the whole time, and the moment that force stops, the object sails off in a straight line.",
+        "relational": "Acceleration is a change of velocity, and velocity is an arrow measured relative to the ground. On a turn the arrow keeps its length while its direction swings, and that swing is the acceleration. Ride on the turning platform instead and you feel flung outward: the same motion described from a turning point of view, which Module 02 takes up."
+      },
+      "steps": [
+        {
+          "id": "m01-l4-i1",
+          "type": "intuition",
+          "title": "Steady speed, turning arrow",
+          "doing": "Watch the two arrows ride with the ball. Tap Let go to cut the string, then Reset. Drag the ball in or out to change the radius, and move the speed slider.",
+          "sim": {
+            "type": "circular",
+            "params": {
+              "mode": "circle",
+              "r": 4,
+              "v": 4
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "v",
+                "label": "Speed",
+                "min": 2,
+                "max": 8,
+                "step": 1,
+                "unit": "m/s"
+              },
+              {
+                "type": "button",
+                "action": "release",
+                "label": "Let go",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The blue velocity arrow always grazes the circle, at a right angle to the radius. The pink arrow always points at the center. In the small circle, the velocity arrows are drawn from one point: their tip runs around a circle too, always moving toward the center of the big one. When you let go, the ball leaves along the tangent, not outward."
+          },
+          "toy": "Swing a bucket of water on a rope over your head. The rope only ever pulls inward, toward your hand. Let go and the bucket flies off along a straight line that grazes the circle where it was.",
+          "what": "Measure angles by arc length: $\\theta = s/r$ in radians. At steady speed $v$ the ball turns at $\\omega = v/r$ radians per second, and its velocity arrow turns at the same rate.",
+          "measures": "How fast the direction of motion turns (radians per second), and how hard the object must be pulled toward the center (meters per second, per second).",
+          "why": "Every turn needs an inward pull: friction on a car tire, tension in a string, gravity on the Moon. The rule $a = v^2/r$ tells you how big that pull must be before you know what supplies it. Module 02 supplies the forces.",
+          "everyday": "Highway ramps post lower speed limits on tight curves. Halve the radius at the same speed and the tires must grip twice as hard; double the speed on the same curve and they must grip four times as hard. That square is why taking a curve too fast feels fine until suddenly it is not.",
+          "equation": "a = \\frac{v^2}{r}, \\qquad v = \\omega r",
+          "equationNote": "The velocity arrow has length $v$ and turns at $\\omega$ radians per second, so its tip moves at $v\\omega$. The speed of that tip is the acceleration: $a = v\\omega = v \\cdot v/r = v^2/r$. That is the small circle in the simulation.",
+          "names": [
+            {
+              "term": "radian",
+              "plain": "the angle whose arc equals the radius, about 57 degrees; a full turn is 2π radians"
+            },
+            {
+              "term": "angular velocity ω",
+              "plain": "radians turned per second"
+            },
+            {
+              "term": "centripetal acceleration",
+              "plain": "acceleration pointing to the center; the word means center-seeking"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Keep the speed fixed and let the radius grow without limit, $r \\to \\infty$. What happens to $a$?",
+              "answer": "It goes to zero. A huge circle is almost a straight line, and steady motion along a straight line needs no acceleration."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double the speed on the same circle. How does the acceleration change?",
+              "answer": "It grows four times. The velocity arrow is twice as long and turns twice as fast, so its tip moves four times as fast."
+            }
+          ]
+        },
+        {
+          "id": "m01-l4-d1",
+          "type": "drill",
+          "prompt": "A car takes a curve of radius 50 m at a steady 10 m/s. What is its acceleration?",
+          "answer": 2,
+          "unit": "m/s²",
+          "shortcut": "$10^2 / 50 = 100/50 = 2$ m/s², a fifth of $g$: a gentle curve.",
+          "plan": {
+            "find": "The car's acceleration on the curve.",
+            "known": [
+              "Radius $r = 50$ m",
+              "Steady speed $v = 10$ m/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-centripetal",
+                "use": true,
+                "why": "Steady speed on a circle: all of the acceleration is inward, $v^2/r$."
+              },
+              {
+                "eq": "eq-accel",
+                "use": false,
+                "why": "$v = v_0 + at$ tracks changes in speed along a line. Here the speed never changes; only the direction does."
+              },
+              {
+                "eq": "eq-radian",
+                "use": "alt",
+                "why": "Another route: $\\omega = v/r = 0.2$ rad/s, then multiply $v \\omega$."
+              }
+            ],
+            "strategy": [
+              "The speed is steady, so the whole acceleration points to the center.",
+              "$a = v^2/r = 100/50$."
+            ]
+          }
+        },
+        {
+          "id": "m01-l4-d2",
+          "type": "drill",
+          "prompt": "A salad spinner basket of radius 0.1 m spins at $\\omega = 20$ rad/s. What is the acceleration at its rim?",
+          "answer": 40,
+          "unit": "m/s²",
+          "shortcut": "$\\omega^2 r = 400 \\times 0.1 = 40$ m/s², four times $g$. The water is flung through the holes because the basket wall pushes the lettuce inward and nothing pushes the water.",
+          "plan": {
+            "find": "The acceleration at the rim.",
+            "known": [
+              "Radius $r = 0.1$ m",
+              "Spin rate $\\omega = 20$ rad/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-centripetal",
+                "use": true,
+                "why": "The inward acceleration is $v^2/r$, once you know the rim speed."
+              },
+              {
+                "eq": "eq-radian",
+                "use": true,
+                "why": "Gives the rim speed from the spin rate: $v = \\omega r = 2$ m/s."
+              },
+              {
+                "eq": "eq-period",
+                "use": false,
+                "why": "The time per lap is not asked, and the spin rate already tells you how fast it turns."
+              }
+            ],
+            "strategy": [
+              "Rim speed: $v = \\omega r = 20 \\times 0.1 = 2$ m/s.",
+              "Then $a = v^2/r = 4/0.1 = 40$ m/s², or in one step $\\omega^2 r$."
+            ],
+            "derive": {
+              "prompt": "Put $v = \\omega r$ into $a = v^2/r$. What do you get?",
+              "choices": [
+                "$a = \\omega^2 r$",
+                "$a = \\omega r^2$",
+                "$a = \\omega^2 / r$",
+                "$a = \\omega / r$"
+              ],
+              "answer": 0,
+              "steps": [
+                "a = \\frac{v^2}{r} = \\frac{(\\omega r)^2}{r}",
+                "a = \\frac{\\omega^2 r^2}{r}",
+                "a = \\omega^2 r"
+              ],
+              "result": "a = \\omega^2 r",
+              "explanation": "One factor of $r$ cancels. Check the units: (1/s)² times m is m/s². At a fixed spin rate, farther from the axis means more acceleration, which is why the outer edge of a merry-go-round is the wild seat."
+            }
+          }
+        },
+        {
+          "id": "m01-l4-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "r \\to \\infty",
+          "prompt": "A car holds a steady speed while a curve slowly straightens out. As the radius grows without limit, the sideways grip the tires must supply...",
+          "choices": [
+            "Grows without limit",
+            "Falls to zero",
+            "Stays the same",
+            "Doubles"
+          ],
+          "answer": 1,
+          "explanation": "With $a = v^2/r$ and $r \\to \\infty$, the inward acceleration goes to zero. A straight road at steady speed needs no sideways force at all, which is Newton\\'s first law waiting for you in Module 02.",
+          "equations": [
+            "eq-centripetal"
+          ]
+        },
+        {
+          "id": "m01-l4-d3",
+          "type": "drill",
+          "prompt": "A runner circles a track of radius 20 m at a steady 6 m/s. Using $\\pi \\approx 3$, how many seconds does one lap take?",
+          "answer": 20,
+          "unit": "s",
+          "tolerance": 1.5,
+          "shortcut": "$2\\pi r \\approx 6 \\times 20 = 120$ m per lap, at 6 m/s: 20 s. (With the true $\\pi$ it is about 21 s.)",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Double the radius of the track and keep the same speed. How long is a lap now?",
+            "answer": "Twice as long, 40 s: the lap is twice as far at the same speed."
+          },
+          "plan": {
+            "find": "The time for one lap.",
+            "known": [
+              "Radius 20 m",
+              "Speed 6 m/s",
+              "$\\pi \\approx 3$"
+            ],
+            "pick": [
+              {
+                "eq": "eq-period",
+                "use": true,
+                "why": "One lap is the circumference, covered at the steady speed."
+              },
+              {
+                "eq": "eq-centripetal",
+                "use": false,
+                "why": "Acceleration is not asked; the lap time depends only on distance and speed."
+              },
+              {
+                "eq": "eq-radian",
+                "use": "alt",
+                "why": "Find $\\omega = v/r = 0.3$ rad/s, then $T = 2\\pi/\\omega$."
+              }
+            ],
+            "strategy": [
+              "Circumference $2\\pi r \\approx 120$ m.",
+              "Divide by the speed: $120/6$."
+            ]
+          }
+        },
+        {
+          "id": "m01-l4-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Same speed, but the curve has half the radius. The inward acceleration becomes...",
+          "choices": [
+            "Half as large",
+            "The same",
+            "Twice as large",
+            "Four times as large"
+          ],
+          "answer": 2,
+          "explanation": "$a = v^2/r$, so halving $r$ doubles $a$. Compare doubling the speed, which quadruples it. Tight curves hurt, fast curves hurt more.",
+          "equations": [
+            "eq-centripetal"
+          ]
+        },
+        {
+          "id": "m01-l4-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the speed slider and drag the ball in or out until the inward acceleration reads exactly 4 m/s².",
+          "hint": "$a = v^2/r$. Which radius makes $v^2/r = 4$ for the speed you picked?",
+          "sim": {
+            "type": "circular",
+            "params": {
+              "mode": "circle",
+              "r": 2,
+              "v": 6,
+              "showHodograph": false
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "v",
+                "label": "Speed",
+                "min": 2,
+                "max": 8,
+                "step": 1,
+                "unit": "m/s"
+              }
+            ]
+          },
+          "goal": {
+            "key": "accel",
+            "target": 4,
+            "tol": 0.01,
+            "answerText": "$v^2 = 4r$, for example 4 m/s at a radius of 4 m"
+          },
+          "explanation": "Any pair with $v^2 = 4r$ works: 2 m/s at 1 m, 4 m/s at 4 m. Steady speed, yet a definite acceleration, set by speed and radius together.",
+          "equations": [
+            "eq-centripetal"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why turning is accelerating",
+            "body": [
+              "Velocity is an arrow. On a circle at steady speed its length stays fixed but its direction rotates once per lap. Draw all the velocity arrows from one point and their tips trace a circle of radius $v$, turning at the same rate $\\omega$ as the ball. The tip of that arrow moves at $v\\omega$, and the speed at which the velocity arrow\\'s tip moves is exactly the acceleration. So $a = v\\omega = v^2/r$, pointing at the center.",
+              "This is the argument Newton made with geometry in the Principia. Hooke had suggested to him that an orbit is a straight-line motion continually bent by a pull toward the center, and Newton turned it into a theorem."
+            ]
+          },
+          {
+            "title": "Radians make the formulas clean",
+            "body": [
+              "Degrees are a convention from Babylon. Radians come from the circle itself: the angle is the arc length divided by the radius, $\\theta = s/r$. A full turn is $2\\pi$ radians. With radians, arc length is just $r\\theta$ and speed is just $r\\omega$, with no conversion factors.",
+              "For mental math, $\\pi \\approx 3$ and one radian is about 57 degrees. A wheel of radius 0.3 m spinning at 100 rad/s carries its rim at 30 m/s, about highway speed."
+            ]
+          },
+          {
+            "title": "Who supplies the pull?",
+            "body": [
+              "Kinematics says how much inward acceleration a turn needs. Dynamics, in Module 02, says what provides it: tire friction for a car, the tension in a sling, the normal force of a loop-the-loop track, gravity for a planet. In Module 05 you will set gravity equal to $v^2/r$ and get Kepler\\'s laws of the planets in a few lines."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 4.4: Uniform Circular Motion",
+            "why": "Centripetal acceleration with worked examples and the vector picture of the turning velocity.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-circular-motion"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 7: The Theory of Gravitation",
+            "why": "Feynman explains how Newton saw the Moon as a falling stone that keeps missing the Earth.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_07.html"
+          },
+          {
+            "source": "Kleppner and Kolenkow, An Introduction to Mechanics (2nd edition)",
+            "where": "Chapter 1: Vectors and Kinematics (motion in plane polar coordinates)",
+            "why": "The full derivation of circular motion with unit vectors that turn with the particle, for when you want the calculus version."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m01-l5",
+      "title": "Relative motion: velocity depends on who is watching",
+      "summary": "Galilean velocity addition, river crossings and rain on a windshield",
+      "minutes": 5,
+      "hook": {
+        "image": "On a smooth flight a cup of coffee pours straight down into the cup, even though the plane covers about 250 meters of ground every second. To you in your seat the pour is ordinary; to someone on the ground the coffee streaks along a long, fast curve. Galileo made the same point with a stone dropped from the mast of a moving ship, which lands at the foot of the mast either way.",
+        "wonder": "No experiment inside a smoothly moving cabin can tell you that you are moving. Speed turns out to be something an object does not have on its own.",
+        "relational": "Every velocity is the velocity of one thing relative to another: the coffee relative to the cup, the plane relative to the ground, the ground relative to the Sun. Chain the relations and the arrows add. This is the plainest case of the idea that physical quantities are relations between systems, and it is the seed of Einstein's relativity in Module 09."
+      },
+      "steps": [
+        {
+          "id": "m01-l5-i1",
+          "type": "intuition",
+          "title": "Arrows of relative velocity",
+          "doing": "The blue arrow is the boat's velocity through the water and the amber arrow is the river current. Drag either tip and watch the pink arrow, the boat's velocity over the ground.",
+          "sim": {
+            "type": "vector-add",
+            "params": {
+              "a": [
+                0,
+                4
+              ],
+              "b": [
+                3,
+                0
+              ],
+              "showB": true,
+              "arrangement": "tip-to-tail",
+              "bounds": [
+                -4,
+                6,
+                -1,
+                6
+              ],
+              "labels": {
+                "a": "boat/water",
+                "b": "water/ground",
+                "sum": "boat/ground"
+              }
+            }
+          },
+          "geometry": {
+            "see": "The ground velocity closes the triangle. Pointing the boat straight across still carries it downstream, because the current arrow adds on. To land directly opposite, the blue arrow must lean upstream until the pink arrow points straight across, and then the pink arrow is shorter than the blue one."
+          },
+          "toy": "Walk forward at 1 m/s on an airport walkway that moves at 2 m/s. Relative to the floor you move at 3 m/s. Turn around and walk back, and you still drift forward at 1 m/s.",
+          "what": "Relative velocities add tip to tail: $\\vec v_{AC} = \\vec v_{AB} + \\vec v_{BC}$. Read it as: A relative to C equals A relative to B plus B relative to C. The middle letters chain like dominoes.",
+          "measures": "How fast, and in what direction, one object moves as seen by a particular observer.",
+          "why": "Every measured velocity is measured from somewhere. Choosing the right observer often turns a hard problem into an easy one, and the laws of motion take the same form for every observer moving at steady velocity.",
+          "everyday": "A plane's ground speed is its airspeed plus the wind, as arrows. Eastbound flights across the Atlantic ride the jet stream and often land early; the same route westbound flies into that wind and takes noticeably longer.",
+          "equation": "\\vec v_{AC} = \\vec v_{AB} + \\vec v_{BC}",
+          "names": [
+            {
+              "term": "frame of reference",
+              "plain": "an observer together with the ruler and clock they measure with"
+            },
+            {
+              "term": "Galilean relativity",
+              "plain": "steady motion cannot be detected from inside; the laws look the same to every steadily moving observer"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Let the current drop to zero. What does the rule give for the boat over the ground?",
+              "answer": "The same as its velocity through the water. With still water, the person on the bank and the person in the boat agree."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double both the boat's speed and the current. What happens to the ground velocity?",
+              "answer": "It doubles and keeps its direction. The whole triangle scales like an enlarged photo, so the drift angle does not change."
+            }
+          ]
+        },
+        {
+          "id": "m01-l5-d1",
+          "type": "drill",
+          "prompt": "A train moves at 20 m/s. A passenger walks toward the front of the train at 2 m/s. How fast is the passenger moving relative to the ground?",
+          "answer": 22,
+          "unit": "m/s",
+          "shortcut": "Same direction, so the speeds simply add: 20 + 2 = 22 m/s. Walking toward the back would give 18 m/s.",
+          "plan": {
+            "find": "The passenger's velocity relative to the ground.",
+            "known": [
+              "Passenger relative to train: 2 m/s forward",
+              "Train relative to ground: 20 m/s forward"
+            ],
+            "pick": [
+              {
+                "eq": "eq-relative",
+                "use": true,
+                "why": "Chain the observers: passenger relative to train, plus train relative to ground."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": false,
+                "why": "Both velocities point along the same line, so there is no right triangle; the numbers just add."
+              },
+              {
+                "eq": "eq-centripetal",
+                "use": false,
+                "why": "Nothing is turning."
+              }
+            ],
+            "strategy": [
+              "$\\vec v_{PG} = \\vec v_{PT} + \\vec v_{TG}$.",
+              "Both forward: 2 + 20."
+            ]
+          }
+        },
+        {
+          "id": "m01-l5-d2",
+          "type": "drill",
+          "prompt": "A boat points straight across a river at 4 m/s through the water. The current flows at 3 m/s. How fast does the boat move over the ground?",
+          "answer": 5,
+          "unit": "m/s",
+          "shortcut": "The two arrows are at right angles: the 3-4-5 triangle. $\\sqrt{9 + 16} = 5$ m/s, angled downstream.",
+          "plan": {
+            "find": "The boat's speed relative to the ground.",
+            "known": [
+              "Boat relative to water: 4 m/s across",
+              "Water relative to ground: 3 m/s downstream",
+              "The two are at right angles"
+            ],
+            "pick": [
+              {
+                "eq": "eq-relative",
+                "use": true,
+                "why": "Boat over ground = boat through water + water over ground, tip to tail."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": true,
+                "why": "The sum is $(3, 4)$ m/s; its length is the speed."
+              },
+              {
+                "eq": "eq-components",
+                "use": false,
+                "why": "Both arrows already lie along the axes, so there is nothing to resolve."
+              }
+            ],
+            "strategy": [
+              "Add the arrows: $(3, 4)$ m/s.",
+              "Length: $\\sqrt{3^2 + 4^2}$."
+            ]
+          }
+        },
+        {
+          "id": "m01-l5-d3",
+          "type": "drill",
+          "prompt": "Rain falls straight down at 8 m/s. You drive through it at 6 m/s. How fast does the rain hit your windshield, relative to the car?",
+          "answer": 10,
+          "unit": "m/s",
+          "shortcut": "Relative to you, the rain comes down at 8 m/s and toward you at 6 m/s: the 6-8-10 triangle, 10 m/s. That is why rain streaks slant on a side window.",
+          "plan": {
+            "find": "The rain's speed relative to the car.",
+            "known": [
+              "Rain relative to ground: 8 m/s down",
+              "Car relative to ground: 6 m/s forward"
+            ],
+            "pick": [
+              {
+                "eq": "eq-relative",
+                "use": true,
+                "why": "Chain rain relative to ground with ground relative to car."
+              },
+              {
+                "eq": "eq-reverse",
+                "use": true,
+                "why": "Ground relative to car is the car's velocity reversed: 6 m/s backward."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": true,
+                "why": "The result is a perpendicular pair; its length is the speed."
+              },
+              {
+                "eq": "eq-centripetal",
+                "use": false,
+                "why": "Nothing turns."
+              }
+            ],
+            "strategy": [
+              "Rain relative to car = rain relative to ground minus car relative to ground.",
+              "$(-6, -8)$ m/s.",
+              "Length $\\sqrt{36 + 64} = 10$."
+            ],
+            "derive": {
+              "prompt": "Use $\\vec v_{AC} = \\vec v_{AB} + \\vec v_{BC}$ and $\\vec v_{BA} = -\\vec v_{AB}$. With R = rain, C = car, G = ground, what is $\\vec v_{RC}$?",
+              "choices": [
+                "$\\vec v_{RG} - \\vec v_{CG}$",
+                "$\\vec v_{RG} + \\vec v_{CG}$",
+                "$\\vec v_{CG} - \\vec v_{RG}$",
+                "$\\vec v_{RG}\\,\\vec v_{CG}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\vec v_{RC} = \\vec v_{RG} + \\vec v_{GC}",
+                "\\vec v_{GC} = -\\vec v_{CG}",
+                "\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}"
+              ],
+              "result": "\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}",
+              "explanation": "Chain through the ground, then flip the car-ground arrow. Seen from the car, the world moves backward at the car\\'s speed, so the rain picks up a backward part. The choice $\\vec v_{CG} - \\vec v_{RG}$ is the car relative to the rain, the same length but pointing the other way."
+            }
+          }
+        },
+        {
+          "id": "m01-l5-d4",
+          "type": "drill",
+          "prompt": "Two cars 400 m apart drive straight toward each other, each at 20 m/s. How many seconds until they meet?",
+          "answer": 10,
+          "unit": "s",
+          "shortcut": "Ride with one car: the other approaches at 40 m/s and has 400 m to cover. 400/40 = 10 s.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Both cars drive twice as fast. How long until they meet?",
+            "answer": "Half the time, 5 s. The closing speed doubles and the gap does not change."
+          },
+          "plan": {
+            "find": "The time until they meet.",
+            "known": [
+              "Gap: 400 m",
+              "Each car: 20 m/s, toward the other"
+            ],
+            "pick": [
+              {
+                "eq": "eq-relative",
+                "use": true,
+                "why": "From one car, the other closes at 20 + 20 = 40 m/s."
+              },
+              {
+                "eq": "eq-velocity",
+                "use": true,
+                "why": "Time is distance over the closing speed."
+              },
+              {
+                "eq": "eq-const-accel",
+                "use": false,
+                "why": "Nothing accelerates, so the constant-acceleration distance formula is not needed."
+              }
+            ],
+            "strategy": [
+              "Closing speed: 40 m/s.",
+              "Time: 400 / 40."
+            ]
+          }
+        },
+        {
+          "id": "m01-l5-p1",
+          "type": "puzzle",
+          "kind": "vector-builder",
+          "prompt": "The current (amber) flows at 3 m/s and your boat moves at 5 m/s through the water. Drag the blue arrow so the boat crosses straight to the far bank, along the dashed target.",
+          "hint": "The boat\\'s arrow must be 5 long and cancel the 3 m/s current: which whole-number arrow of length 5 has an $x$ part of $-3$?",
+          "sim": {
+            "type": "vector-add",
+            "params": {
+              "a": [
+                0,
+                5
+              ],
+              "b": [
+                3,
+                0
+              ],
+              "showB": true,
+              "lockB": true,
+              "arrangement": "tip-to-tail",
+              "target": [
+                0,
+                4
+              ],
+              "bounds": [
+                -5,
+                5,
+                -1,
+                6
+              ],
+              "labels": {
+                "a": "boat/water",
+                "b": "current",
+                "sum": "boat/ground"
+              }
+            }
+          },
+          "goal": {
+            "key": "sum",
+            "target": [
+              0,
+              4
+            ],
+            "answerText": "aim at $(-3, 4)$, so the ground velocity is $(0, 4)$ m/s"
+          },
+          "explanation": "The boat must aim upstream at $(-3, 4)$: its upstream part cancels the current, leaving 4 m/s straight across. Aiming upstream always costs crossing speed; here 5 m/s through the water becomes 4 m/s across.",
+          "equations": [
+            "eq-relative",
+            "eq-magnitude"
+          ]
+        },
+        {
+          "id": "m01-l5-p2",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "v_{\\text{boat}} \\to v_{\\text{current}}",
+          "prompt": "The boat's speed through the water drops toward the speed of the current. To still cross straight to the opposite bank, the boat must...",
+          "choices": [
+            "Aim straight across",
+            "Aim almost directly upstream, and take longer and longer",
+            "Aim downstream",
+            "Nothing changes"
+          ],
+          "answer": 1,
+          "explanation": "To cancel the current, the boat\\'s upstream part must equal the current. As the boat\\'s speed falls toward the current\\'s speed, almost all of it goes upstream and the crossing part shrinks toward zero, so the crossing takes forever. Slower than the current, it cannot cross straight at all.",
+          "equations": [
+            "eq-relative",
+            "eq-magnitude"
+          ]
+        },
+        {
+          "id": "m01-l5-p3",
+          "type": "puzzle",
+          "kind": "concept",
+          "prompt": "On a smooth flight at cruising speed, you drop your phone from your hand. Where does it land?",
+          "choices": [
+            "At your feet",
+            "Toward the back of the plane",
+            "Toward the front of the plane",
+            "It depends on the plane's speed"
+          ],
+          "answer": 0,
+          "explanation": "Straight down at your feet. Before you let go, the phone already shares the plane's forward velocity, and nothing in the cabin takes it away. Relative to the cabin it simply falls. Only a change in the plane's velocity (turbulence, braking) would show up.",
+          "equations": [
+            "eq-relative"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Velocity is a relation",
+            "body": [
+              "Saying \"the train moves at 20 m/s\" leaves out \"relative to the ground\". Relative to a passenger in their seat it does not move at all; relative to the Sun it moves at about 30 km/s with the Earth. None of these is the true speed. The rule $\\vec v_{AC} = \\vec v_{AB} + \\vec v_{BC}$ converts between observers, and reversing a pair flips the sign.",
+              "Galileo argued in his Dialogue of 1632 that inside a ship's cabin moving smoothly, butterflies, fish in a bowl and dripping water all behave exactly as they do in harbor. No measurement inside reveals steady motion. That principle, kept and sharpened, became Einstein's first postulate."
+            ]
+          },
+          {
+            "title": "Choosing the observer",
+            "body": [
+              "Many problems collapse when you ride along with something. Two approaching cars become one car approaching a parked one at the combined speed. A collision between two moving balls becomes simpler from the frame where their total momentum is zero (Module 04). A river crossing is easiest from the water's point of view, where the boat just goes straight.",
+              "Galilean addition fails at speeds near light. Adding 0.9c and 0.9c does not give 1.8c, and Module 09 shows the correct rule. For anything slower than about a thousandth of light speed, the error is below one part in a million."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 4.5: Relative Motion in One and Two Dimensions",
+            "why": "Worked river, wind and rain problems with the subscript chaining rule.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 10: Conservation of Momentum",
+            "why": "Feynman uses changes of observer to get results for free, the trick this lesson sets up.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_10.html"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 10: Accelerating frames of reference",
+            "why": "Read the opening for the steady-frame case before Module 02 adds acceleration."
+          }
+        ]
+      }
     }
   ],
   "exam": {
@@ -979,7 +2015,11 @@
         "shortcut": "Up for 3 s and down for 3 s. Gravity removes 10 m/s every second, so 30 m/s is gone after 3 s, and the fall mirrors the rise.",
         "plan": {
           "find": "The total time in the air.",
-          "known": ["Launch speed 30 m/s upward", "$g = 10$ m/s²", "Returns to launch height"],
+          "known": [
+            "Launch speed 30 m/s upward",
+            "$g = 10$ m/s²",
+            "Returns to launch height"
+          ],
           "pick": [
             {
               "eq": "eq-accel",
@@ -1004,7 +2044,12 @@
           ],
           "derive": {
             "prompt": "Derive the total flight time for a ball thrown straight up at speed $u$ that returns to launch height.",
-            "choices": ["$t = \\dfrac{2u}{g}$", "$t = \\dfrac{u}{g}$", "$t = \\dfrac{u}{2g}$", "$t = \\dfrac{2u^2}{g}$"],
+            "choices": [
+              "$t = \\dfrac{2u}{g}$",
+              "$t = \\dfrac{u}{g}$",
+              "$t = \\dfrac{u}{2g}$",
+              "$t = \\dfrac{2u^2}{g}$"
+            ],
             "answer": 0,
             "steps": [
               "\\Delta y = u t - \\tfrac{1}{2} g t^2 = 0",
@@ -1030,10 +2075,23 @@
         },
         "plan": {
           "find": "The distance covered while speeding up.",
-          "known": ["$v_0 = 10$ m/s", "$v = 30$ m/s", "$t = 4$ s", "Steady acceleration"],
+          "known": [
+            "$v_0 = 10$ m/s",
+            "$v = 30$ m/s",
+            "$t = 4$ s",
+            "Steady acceleration"
+          ],
           "pick": [
-            { "eq": "eq-accel", "use": true, "why": "Gives the acceleration: $a = (30 - 10)/4 = 5$ m/s²." },
-            { "eq": "eq-const-accel", "use": true, "why": "Turns $v_0$, $a$ and $t$ into a distance." },
+            {
+              "eq": "eq-accel",
+              "use": true,
+              "why": "Gives the acceleration: $a = (30 - 10)/4 = 5$ m/s²."
+            },
+            {
+              "eq": "eq-const-accel",
+              "use": true,
+              "why": "Turns $v_0$, $a$ and $t$ into a distance."
+            },
             {
               "eq": "eq-area",
               "use": "alt",
@@ -1061,7 +2119,10 @@
         "shortcut": "The 5-12-13 triangle: $\\sqrt{144 + 25} = \\sqrt{169} = 13$ km. The walk is 17 km; the displacement is only 13 km.",
         "plan": {
           "find": "The straight-line distance from the start.",
-          "known": ["12 km east", "5 km north"],
+          "known": [
+            "12 km east",
+            "5 km north"
+          ],
           "pick": [
             {
               "eq": "eq-vector-add",
@@ -1100,7 +2161,11 @@
         },
         "plan": {
           "find": "The horizontal landing distance.",
-          "known": ["Launched level: $v_x = 15$ m/s, $v_y = 0$", "Drop height 20 m", "$g = 10$ m/s²"],
+          "known": [
+            "Launched level: $v_x = 15$ m/s, $v_y = 0$",
+            "Drop height 20 m",
+            "$g = 10$ m/s²"
+          ],
           "pick": [
             {
               "eq": "eq-projectile",
@@ -1118,7 +2183,10 @@
               "why": "There is no rise, so there is no peak height to find."
             }
           ],
-          "strategy": ["Fall time from $20 = \\tfrac{1}{2}(10)t^2$: $t = 2$ s.", "Sideways distance: $x = 15 \\times 2$."],
+          "strategy": [
+            "Fall time from $20 = \\tfrac{1}{2}(10)t^2$: $t = 2$ s.",
+            "Sideways distance: $x = 15 \\times 2$."
+          ],
           "derive": {
             "prompt": "Derive the landing distance for a ball launched level at speed $u$ from height $h$.",
             "choices": [
@@ -1142,10 +2210,18 @@
         "type": "puzzle",
         "kind": "scaling",
         "prompt": "On a planet with twice Earth's gravity, you launch a ball at the same speed and angle. The peak height becomes...",
-        "choices": ["Twice as high", "Half as high", "A quarter as high", "Unchanged"],
+        "choices": [
+          "Twice as high",
+          "Half as high",
+          "A quarter as high",
+          "Unchanged"
+        ],
         "answer": 1,
         "explanation": "$H = v_y^2/2g$, so doubling $g$ halves the peak. The rise time halves too, at the same average upward speed.",
-        "equations": ["eq-projectile", "eq-accel"]
+        "equations": [
+          "eq-projectile",
+          "eq-accel"
+        ]
       },
       {
         "id": "m01-x6",
@@ -1161,7 +2237,10 @@
         ],
         "answer": 0,
         "explanation": "With no upward speed the flight time $2v_y/g$ is zero, so the ball covers no distance through the air. A range formula that did not vanish here would be wrong.",
-        "equations": ["eq-range", "eq-projectile"]
+        "equations": [
+          "eq-range",
+          "eq-projectile"
+        ]
       },
       {
         "id": "m01-x7",
@@ -1172,7 +2251,11 @@
         "shortcut": "$a = 2d/t^2 = 64/16 = 4$ m/s². Check: an average speed of 8 m/s means it ends at 16 m/s, gaining 4 m/s each second.",
         "plan": {
           "find": "The acceleration.",
-          "known": ["Starts from rest: $v_0 = 0$", "$d = 32$ m", "$t = 4$ s"],
+          "known": [
+            "Starts from rest: $v_0 = 0$",
+            "$d = 32$ m",
+            "$t = 4$ s"
+          ],
           "pick": [
             {
               "eq": "eq-const-accel",
@@ -1184,14 +2267,22 @@
               "use": "alt",
               "why": "Another route: the average speed $32/4 = 8$ m/s means a final speed of 16 m/s from rest."
             },
-            { "eq": "eq-accel", "use": "alt", "why": "Finishes that route: $a = 16/4$." },
+            {
+              "eq": "eq-accel",
+              "use": "alt",
+              "why": "Finishes that route: $a = 16/4$."
+            },
             {
               "eq": "eq-components",
               "use": false,
               "why": "One straight line of motion, so there is no angle to resolve."
             }
           ],
-          "strategy": ["From rest, $d = \\tfrac{1}{2}at^2$.", "Solve: $a = 2d/t^2$.", "Plug in: $2 \\times 32 / 16$."],
+          "strategy": [
+            "From rest, $d = \\tfrac{1}{2}at^2$.",
+            "Solve: $a = 2d/t^2$.",
+            "Plug in: $2 \\times 32 / 16$."
+          ],
           "derive": {
             "prompt": "Derive the acceleration of an object that starts from rest and covers distance $d$ in time $t$.",
             "choices": [
@@ -1201,7 +2292,10 @@
               "$a = \\dfrac{2d}{t}$"
             ],
             "answer": 0,
-            "steps": ["d = \\tfrac{1}{2} a t^2", "a = \\frac{2d}{t^2}"],
+            "steps": [
+              "d = \\tfrac{1}{2} a t^2",
+              "a = \\frac{2d}{t^2}"
+            ],
             "result": "a = \\frac{2d}{t^2}",
             "explanation": "Starting from rest leaves only the $\\tfrac{1}{2}at^2$ term; solve it for $a$. The $2d/t$ choice fails units: m/s is a speed, not an acceleration."
           }
@@ -1212,10 +2306,106 @@
         "type": "puzzle",
         "kind": "concept",
         "prompt": "A ball launched level and a ball dropped leave the same height at the same moment. Which lands first (no air)?",
-        "choices": ["The dropped ball", "The launched ball", "They land together", "It depends on the launch speed"],
+        "choices": [
+          "The dropped ball",
+          "The launched ball",
+          "They land together",
+          "It depends on the launch speed"
+        ],
         "answer": 2,
         "explanation": "Both start with zero vertical velocity and fall with the same acceleration, so their vertical motions are identical. The sideways speed changes where the launched ball lands, never when.",
-        "equations": ["eq-projectile"]
+        "equations": [
+          "eq-projectile"
+        ]
+      },
+      {
+        "id": "m01-x9",
+        "type": "drill",
+        "prompt": "A child sits 2 m from the center of a merry-go-round turning at 3 rad/s. What is the child's acceleration?",
+        "answer": 18,
+        "unit": "m/s²",
+        "shortcut": "$\\omega^2 r = 9 \\times 2 = 18$ m/s², almost twice $g$. Hold on tight.",
+        "plan": {
+          "find": "The child's acceleration.",
+          "known": [
+            "Radius 2 m",
+            "$\\omega = 3$ rad/s"
+          ],
+          "pick": [
+            {
+              "eq": "eq-centripetal-omega",
+              "use": true,
+              "why": "Inward acceleration straight from the spin rate and radius."
+            },
+            {
+              "eq": "eq-radian",
+              "use": "alt",
+              "why": "Find the speed $v = \\omega r = 6$ m/s, then use $v^2/r$."
+            },
+            {
+              "eq": "eq-period",
+              "use": false,
+              "why": "The lap time is not needed; the spin rate is given."
+            }
+          ],
+          "strategy": [
+            "$a = \\omega^2 r$.",
+            "$9 \\times 2$."
+          ]
+        }
+      },
+      {
+        "id": "m01-x10",
+        "type": "drill",
+        "prompt": "A plane flies north at 80 m/s through the air while a wind blows east at 60 m/s. What is its speed over the ground?",
+        "answer": 100,
+        "unit": "m/s",
+        "shortcut": "The 6-8-10 triangle, scaled by ten: 100 m/s, angled east of north.",
+        "plan": {
+          "find": "The ground speed.",
+          "known": [
+            "Plane relative to air: 80 m/s north",
+            "Air relative to ground: 60 m/s east"
+          ],
+          "pick": [
+            {
+              "eq": "eq-relative",
+              "use": true,
+              "why": "Plane over ground = plane through air + air over ground."
+            },
+            {
+              "eq": "eq-magnitude",
+              "use": true,
+              "why": "The two parts are perpendicular, so the speed is the length of their sum."
+            },
+            {
+              "eq": "eq-reverse",
+              "use": false,
+              "why": "No observer needs swapping; the chain already runs plane, air, ground."
+            }
+          ],
+          "strategy": [
+            "Sum: (60, 80) m/s.",
+            "Length: $\\sqrt{3600 + 6400}$."
+          ]
+        }
+      },
+      {
+        "id": "m01-x11",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "A satellite's orbit radius stays the same but it is made to go around three times as fast. The inward acceleration it needs becomes...",
+        "choices": [
+          "3 times larger",
+          "6 times larger",
+          "9 times larger",
+          "Unchanged"
+        ],
+        "answer": 2,
+        "explanation": "$a = v^2/r$: three times the speed means nine times the acceleration.",
+        "equations": [
+          "eq-centripetal"
+        ]
       }
     ]
   }

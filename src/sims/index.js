@@ -20,6 +20,7 @@ import projectile from './projectile.js'
 import waveInterference from './waveInterference.js'
 import phasorAdd from './phasorAdd.js'
 import qubit from './qubit.js'
+import circular from './circular.js'
 
 export const SIMS = {
   'motion-graph': motionGraph,
@@ -28,4 +29,5 @@ export const SIMS = {
   'wave-interference': waveInterference,
   'phasor-add': phasorAdd,
   qubit,
+  circular,
 }
