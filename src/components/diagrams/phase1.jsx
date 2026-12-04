@@ -529,3 +529,159 @@ export function Bernoulli() {
     </Frame>
   )
 }
+
+/* ---------------- Module 04 ---------------- */
+
+export function Momentum() {
+  return (
+    <Frame label="Momentum is mass times velocity, an arrow along the motion">
+      <circle cx={34} cy={38} r={12} fill={C.amber} />
+      <Label x={34} y={41} anchor="middle" size={7} color="#0b1020">m</Label>
+      <Arrow x1={48} y1={38} x2={100} y2={38} color={C.cyan} width={2.4} />
+      <Label x={74} y={30} anchor="middle" color={C.cyan}>p = mv</Label>
+      <Label x={6} y={66} color={C.text} size={7}>kg·m/s, with a direction</Label>
+    </Frame>
+  )
+}
+
+export function Impulse() {
+  const f = (t) => 62 - 46 * Math.sin(((t - 30) / 50) * Math.PI)
+  return (
+    <Frame label="Impulse is the area under the force against time graph and equals the change in momentum">
+      <Axes x="t" y="F" />
+      <path d={`${curve(f, 30, 80)} L80 62 L30 62 Z`} fill={C.amber} fillOpacity={0.3} />
+      <path d={curve(f, 30, 80)} fill="none" stroke={C.amber} strokeWidth={2} />
+      <Label x={86} y={30} color={C.text} size={7}>area = Δp</Label>
+    </Frame>
+  )
+}
+
+export function MomentumCons() {
+  return (
+    <Frame label="Two carts trade momentum in a collision but the total stays the same">
+      <rect x={10} y={14} width={18} height={12} rx={2} fill="#0e7490" />
+      <Arrow x1={30} y1={20} x2={48} y2={20} color={C.cyan} width={2} />
+      <rect x={60} y={14} width={14} height={12} rx={2} fill="#9d174d" />
+      <rect x={10} y={46} width={18} height={12} rx={2} fill="#0e7490" />
+      <Arrow x1={30} y1={52} x2={36} y2={52} color={C.cyan} width={2} />
+      <rect x={60} y={46} width={14} height={12} rx={2} fill="#9d174d" />
+      <Arrow x1={76} y1={52} x2={100} y2={52} color={C.pink} width={2} />
+      <Label x={86} y={22} color={C.text} size={7}>before</Label>
+      <Label x={86} y={42} color={C.text} size={7}>after</Label>
+      <Label x={4} y={70} color={C.amber} size={7}>total p unchanged</Label>
+    </Frame>
+  )
+}
+
+export function Elastic() {
+  return (
+    <Frame label="Equal masses in an elastic collision: the moving one stops and the other leaves at its speed">
+      <circle cx={24} cy={22} r={8} fill={C.cyan} />
+      <Arrow x1={34} y1={22} x2={52} y2={22} color={C.text} width={1.6} />
+      <circle cx={70} cy={22} r={8} fill={C.pink} />
+      <circle cx={52} cy={52} r={8} fill={C.cyan} />
+      <circle cx={70} cy={52} r={8} fill={C.pink} />
+      <Arrow x1={80} y1={52} x2={104} y2={52} color={C.text} width={1.6} />
+      <Label x={4} y={70} color={C.text} size={7}>equal masses: speeds swap</Label>
+    </Frame>
+  )
+}
+
+export function Inelastic() {
+  return (
+    <Frame label="In a perfectly inelastic collision the bodies stick and move together">
+      <rect x={8} y={14} width={22} height={14} rx={2} fill="#0e7490" />
+      <Arrow x1={32} y1={21} x2={52} y2={21} color={C.cyan} width={2} />
+      <rect x={66} y={16} width={14} height={12} rx={2} fill="#9d174d" />
+      <rect x={30} y={44} width={22} height={14} rx={2} fill="#0e7490" />
+      <rect x={52} y={46} width={14} height={12} rx={2} fill="#9d174d" />
+      <Arrow x1={68} y1={51} x2={84} y2={51} color={C.amber} width={2} />
+      <Label x={88} y={54} color={C.amber} size={7}>v′</Label>
+      <Label x={4} y={70} color={C.text} size={7}>stuck together</Label>
+    </Frame>
+  )
+}
+
+export function Restitution() {
+  return (
+    <Frame label="Bounciness is the separation speed divided by the approach speed">
+      <circle cx={20} cy={22} r={7} fill={C.cyan} />
+      <Arrow x1={30} y1={22} x2={50} y2={22} color={C.text} width={1.4} />
+      <circle cx={88} cy={22} r={7} fill={C.pink} />
+      <Arrow x1={78} y1={22} x2={66} y2={22} color={C.text} width={1.4} />
+      <circle cx={40} cy={50} r={7} fill={C.cyan} />
+      <Arrow x1={30} y1={50} x2={20} y2={50} color={C.text} width={1.4} />
+      <circle cx={70} cy={50} r={7} fill={C.pink} />
+      <Arrow x1={80} y1={50} x2={98} y2={50} color={C.text} width={1.4} />
+      <Label x={4} y={70} color={C.amber} size={7}>e = separation / approach</Label>
+    </Frame>
+  )
+}
+
+export function Cm() {
+  return (
+    <Frame label="The center of mass is the balance point, nearer the heavier mass">
+      <line x1={14} y1={30} x2={104} y2={30} stroke={C.text} strokeWidth={2} />
+      <circle cx={22} cy={30} r={12} fill="#0e7490" />
+      <circle cx={100} cy={30} r={6} fill="#9d174d" />
+      <polygon points="41.5,34 35.5,46 47.5,46" fill={C.amber} />
+      <Label x={22} y={33} anchor="middle" size={7} color="#e2e8f0">3m</Label>
+      <Label x={100} y={52} anchor="middle" size={7} color={C.text}>m</Label>
+      <Label x={41.5} y={58} anchor="middle" color={C.amber} size={7}>CM</Label>
+      <Label x={60} y={68} color={C.text} size={7}>x = Σmx / M</Label>
+    </Frame>
+  )
+}
+
+export function Vcm() {
+  return (
+    <Frame label="The center of mass moves in a straight line at steady speed through a collision">
+      <line x1={8} y1={36} x2={112} y2={36} stroke={C.amber} strokeDasharray="4 3" />
+      {[16, 40, 64, 88].map((x) => <polygon key={x} points={`${x},38 ${x - 4},46 ${x + 4},46`} fill={C.amber} />)}
+      <circle cx={52} cy={24} r={5} fill={C.cyan} />
+      <circle cx={63} cy={24} r={4} fill={C.pink} />
+      <Label x={60} y={64} anchor="middle" color={C.amber} size={7}>v(CM) = P / M, steady</Label>
+    </Frame>
+  )
+}
+
+export function KeSplit() {
+  return (
+    <Frame label="Kinetic energy splits into the motion of the center of mass plus motion relative to it">
+      <rect x={16} y={14} width={20} height={48} fill={C.lime} fillOpacity={0.8} />
+      <rect x={62} y={30} width={20} height={32} fill={C.amber} fillOpacity={0.8} />
+      <rect x={90} y={46} width={20} height={16} fill={C.pink} fillOpacity={0.8} />
+      <Label x={46} y={42} color={C.text} size={10}>=</Label>
+      <Label x={84} y={58} color={C.text} size={8}>+</Label>
+      <Label x={26} y={70} anchor="middle" color={C.lime} size={7}>K</Label>
+      <Label x={72} y={70} anchor="middle" color={C.amber} size={7}>½Mv²</Label>
+      <Label x={100} y={70} anchor="middle" color={C.pink} size={7}>K(cm)</Label>
+    </Frame>
+  )
+}
+
+export function Momentum2d() {
+  return (
+    <Frame label="The outgoing momenta add tip to tail to the incoming momentum">
+      <Arrow x1={12} y1={58} x2={108} y2={58} color={C.amber} width={1.8} dash="4 3" />
+      <Arrow x1={12} y1={58} x2={48} y2={22} color={C.cyan} width={2.2} />
+      <Arrow x1={48} y1={22} x2={108} y2={58} color={C.pink} width={2.2} />
+      <Label x={20} y={30} color={C.cyan} size={7}>p₁′</Label>
+      <Label x={84} y={34} color={C.pink} size={7}>p₂′</Label>
+      <Label x={60} y={70} anchor="middle" color={C.amber} size={7}>p before</Label>
+    </Frame>
+  )
+}
+
+export function RightAngle() {
+  return (
+    <Frame label="Equal masses, elastic, one at rest: the two leave at a right angle">
+      <line x1={6} y1={40} x2={48} y2={40} stroke={C.cyan} strokeDasharray="3 2" />
+      <circle cx={48} cy={40} r={4} fill={C.text} />
+      <Arrow x1={48} y1={40} x2={84} y2={14} color={C.cyan} width={2} />
+      <Arrow x1={48} y1={40} x2={72} y2={70} color={C.pink} width={2} />
+      <path d="M57 33.5 L63.5 42 L55 49" fill="none" stroke={C.amber} />
+      <Label x={86} y={44} color={C.amber}>90°</Label>
+    </Frame>
+  )
+}

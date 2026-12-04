@@ -2,7 +2,7 @@
   "id": "phase1-exam",
   "phase": "phase1",
   "passMark": 0.8,
-  "minutes": 20,
+  "minutes": 26,
   "questions": [
     {
       "id": "p1-x1",
@@ -420,6 +420,128 @@
       "answer": 0,
       "explanation": "All three arrive at the same speed. Each starts with the same kinetic energy and loses the same height, so each ends with the same kinetic energy. Only the direction and the time of flight differ.",
       "equations": [
+        "eq-energy-cons"
+      ]
+    },
+    {
+      "id": "p1-x11",
+      "type": "drill",
+      "prompt": "A 0.01 kg bullet hits a 0.99 kg wooden block hanging on strings and stays in it. The block swings up until it is 0.2 m higher than where it started. How fast was the bullet going, in m/s?",
+      "module": "module04",
+      "answer": 200,
+      "unit": "m/s",
+      "shortcut": "The swing gives the block speed after impact: $V = \\sqrt{2 \\times 10 \\times 0.2} = 2$ m/s. Momentum across the impact: $0.01\\,v = 1 \\times 2$, so $v = 200$ m/s.",
+      "plan": {
+        "find": "The bullet speed before impact.",
+        "known": [
+          "Bullet 0.01 kg, block 0.99 kg",
+          "They stick",
+          "Rise of 0.2 m"
+        ],
+        "pick": [
+          {
+            "eq": "eq-inelastic",
+            "use": true,
+            "why": "The impact is short and they stick, so momentum is shared by the combined 1 kg."
+          },
+          {
+            "eq": "eq-drop-speed",
+            "use": true,
+            "why": "The swing turns $\\tfrac{1}{2}V^2$ into height, so $V = \\sqrt{2gh}$."
+          },
+          {
+            "eq": "eq-energy-cons",
+            "use": "alt",
+            "why": "Holds during the swing only; you can write it out in place of the drop-speed shortcut."
+          },
+          {
+            "eq": "eq-elastic",
+            "use": false,
+            "why": "The bullet stays in the block; most of its kinetic energy turns into heat and splinters."
+          }
+        ],
+        "strategy": [
+          "Swing first: $V = \\sqrt{2gh} = 2$ m/s.",
+          "Impact next: $m v = (m + M) V$.",
+          "$v = (1)(2)/0.01 = 200$ m/s."
+        ],
+        "derive": {
+          "prompt": "Combine $m v = (m+M)V$ with $V = \\sqrt{2gh}$. What is the bullet speed?",
+          "choices": [
+            "$\\dfrac{m+M}{m}\\sqrt{2gh}$",
+            "$\\dfrac{m}{m+M}\\sqrt{2gh}$",
+            "$\\sqrt{2gh}$",
+            "$\\dfrac{m+M}{m}\\,2gh$"
+          ],
+          "answer": 0,
+          "steps": [
+            "V = \\sqrt{2gh}",
+            "v = \\frac{m+M}{m}\\,V"
+          ],
+          "result": "v = \\frac{m+M}{m}\\sqrt{2gh}",
+          "explanation": "A light bullet in a heavy block gives a big multiplier: here 100 times the swing speed."
+        }
+      }
+    },
+    {
+      "id": "p1-x12",
+      "type": "drill",
+      "prompt": "A 0.5 kg ball is dropped from 5 m onto a hard floor and bounces straight back up to 5 m. What impulse does the floor give it, in N·s?",
+      "module": "module04",
+      "answer": 10,
+      "unit": "N·s",
+      "shortcut": "It hits at $\\sqrt{2 \\times 10 \\times 5} = 10$ m/s down and leaves at 10 m/s up. The change is $0.5 \\times 20 = 10$ N·s, pointing up.",
+      "plan": {
+        "find": "The impulse from the floor.",
+        "known": [
+          "Mass 0.5 kg",
+          "Drop 5 m",
+          "Bounces to the same height"
+        ],
+        "pick": [
+          {
+            "eq": "eq-drop-speed",
+            "use": true,
+            "why": "Speed on arrival, and on leaving, since it returns to 5 m."
+          },
+          {
+            "eq": "eq-impulse",
+            "use": true,
+            "why": "Impulse equals the change in momentum."
+          },
+          {
+            "eq": "eq-momentum",
+            "use": true,
+            "why": "Momentum before and after, with signs."
+          },
+          {
+            "eq": "eq-restitution",
+            "use": false,
+            "why": "Not needed: returning to the same height already tells you the bounce speed."
+          }
+        ],
+        "strategy": [
+          "Arrives at $-10$ m/s, leaves at $+10$ m/s.",
+          "$J = 0.5\\,(10 - (-10)) = 10$ N·s."
+        ]
+      }
+    },
+    {
+      "id": "p1-x13",
+      "type": "puzzle",
+      "kind": "concept",
+      "module": "module04",
+      "prompt": "In the bullet and block pendulum, which quantity do you conserve during the impact, and which during the swing that follows?",
+      "choices": [
+        "Momentum in the impact, energy in the swing",
+        "Energy in both",
+        "Momentum in both",
+        "Energy in the impact, momentum in the swing"
+      ],
+      "answer": 0,
+      "explanation": "Momentum during the impact: the strings are vertical and the impact is too short for gravity to matter, so no outside push acts along the motion. Kinetic energy is lost to heat in the wood. During the swing the string tension changes the momentum, but it does no work, so energy is conserved.",
+      "equations": [
+        "eq-inelastic",
         "eq-energy-cons"
       ]
     }
