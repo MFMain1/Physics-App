@@ -2,7 +2,7 @@
   "id": "phase1-exam",
   "phase": "phase1",
   "passMark": 0.8,
-  "minutes": 12,
+  "minutes": 14,
   "questions": [
     {
       "id": "p1-x1",
@@ -19,11 +19,27 @@
       },
       "plan": {
         "find": "The range.",
-        "known": ["$v = 20$ m/s", "$\\theta = 45^\\circ$", "$g = 10$ m/s²"],
+        "known": [
+          "$v = 20$ m/s",
+          "$\\theta = 45^\\circ$",
+          "$g = 10$ m/s²"
+        ],
         "pick": [
-          { "eq": "eq-range", "use": true, "why": "Range from the two launch components." },
-          { "eq": "eq-components", "use": true, "why": "Splits the launch speed into $v_x$ and $v_y$." },
-          { "eq": "eq-max-height", "use": false, "why": "Height is not asked, and the range does not need it." }
+          {
+            "eq": "eq-range",
+            "use": true,
+            "why": "Range from the two launch components."
+          },
+          {
+            "eq": "eq-components",
+            "use": true,
+            "why": "Splits the launch speed into $v_x$ and $v_y$."
+          },
+          {
+            "eq": "eq-max-height",
+            "use": false,
+            "why": "Height is not asked, and the range does not need it."
+          }
         ],
         "strategy": [
           "Split the launch: $v_x = v\\cos\\theta$, $v_y = v\\sin\\theta$.",
@@ -64,15 +80,27 @@
       },
       "plan": {
         "find": "The stopping distance.",
-        "known": ["$v_0 = 20$ m/s", "Final speed: 0", "Braking: $a = -5$ m/s²"],
+        "known": [
+          "$v_0 = 20$ m/s",
+          "Final speed: 0",
+          "Braking: $a = -5$ m/s²"
+        ],
         "pick": [
           {
             "eq": "eq-accel",
             "use": true,
             "why": "Gives the stopping time, or lets you eliminate time altogether."
           },
-          { "eq": "eq-const-accel", "use": true, "why": "Turns that time into a distance." },
-          { "eq": "eq-area", "use": "alt", "why": "Another route: the area of the triangle under $v(t)$." },
+          {
+            "eq": "eq-const-accel",
+            "use": true,
+            "why": "Turns that time into a distance."
+          },
+          {
+            "eq": "eq-area",
+            "use": "alt",
+            "why": "Another route: the area of the triangle under $v(t)$."
+          },
           {
             "eq": "eq-components",
             "use": false,
@@ -113,7 +141,11 @@
       "shortcut": "The current is perpendicular to the crossing, so it cannot speed it up or slow it down: 80/4 = 20 s, landing 60 m downstream.",
       "plan": {
         "find": "The crossing time.",
-        "known": ["Velocity across: 4 m/s", "Current downstream: 3 m/s", "Width: 80 m"],
+        "known": [
+          "Velocity across: 4 m/s",
+          "Current downstream: 3 m/s",
+          "Width: 80 m"
+        ],
         "pick": [
           {
             "eq": "eq-vector-add",
@@ -153,7 +185,124 @@
       ],
       "answer": 0,
       "explanation": "For small $t$, $t^2$ shrinks much faster than $t$, so over a short enough window any smooth motion looks like steady velocity. That is why the slope of $x(t)$ is the velocity at an instant.",
-      "equations": ["eq-const-accel", "eq-velocity"]
+      "equations": [
+        "eq-const-accel",
+        "eq-velocity"
+      ]
+    },
+    {
+      "id": "p1-x5",
+      "type": "drill",
+      "prompt": "A ramp has $\\sin\\theta = 0.6$ and $\\cos\\theta = 0.8$. A crate slides down it with $\\mu = 0.25$. What is its acceleration?",
+      "module": "module02",
+      "answer": 4,
+      "unit": "m/s²",
+      "shortcut": "$10(0.6 - 0.25 \\times 0.8) = 10(0.6 - 0.2) = 4$ m/s².",
+      "plan": {
+        "find": "The crate's acceleration.",
+        "known": [
+          "$\\sin\\theta = 0.6$, $\\cos\\theta = 0.8$",
+          "$\\mu = 0.25$"
+        ],
+        "pick": [
+          {
+            "eq": "eq-slope-parts",
+            "use": true,
+            "why": "Splits the weight along and across the slope."
+          },
+          {
+            "eq": "eq-friction",
+            "use": true,
+            "why": "Sliding friction $\\mu N$ opposes the motion."
+          },
+          {
+            "eq": "eq-newton2",
+            "use": true,
+            "why": "Net force along the slope over mass."
+          },
+          {
+            "eq": "eq-apparent",
+            "use": false,
+            "why": "Nothing here is an accelerating frame."
+          }
+        ],
+        "strategy": [
+          "$ma = mg\\sin\\theta - \\mu mg\\cos\\theta$.",
+          "$a = 10(0.6 - 0.2)$."
+        ],
+        "derive": {
+          "prompt": "From $ma = mg\\sin\\theta - \\mu N$ and $N = mg\\cos\\theta$, what is $a$?",
+          "choices": [
+            "$g(\\sin\\theta - \\mu\\cos\\theta)$",
+            "$g(\\cos\\theta - \\mu\\sin\\theta)$",
+            "$g\\sin\\theta$",
+            "$\\mu g\\cos\\theta$"
+          ],
+          "answer": 0,
+          "steps": [
+            "ma = mg\\sin\\theta - \\mu mg\\cos\\theta",
+            "a = g(\\sin\\theta - \\mu\\cos\\theta)"
+          ],
+          "result": "a = g(\\sin\\theta - \\mu\\cos\\theta)",
+          "explanation": "Friction subtracts from the pull down the slope, and the mass cancels."
+        }
+      }
+    },
+    {
+      "id": "p1-x6",
+      "type": "drill",
+      "prompt": "A 70 kg passenger stands on a scale in an elevator that is slowing down while moving upward, at 2 m/s². What does the scale read, in newtons?",
+      "module": "module02",
+      "answer": 560,
+      "unit": "N",
+      "shortcut": "Slowing while going up means the acceleration points down: $a = -2$. $70 \\times 8 = 560$ N.",
+      "plan": {
+        "find": "The scale reading.",
+        "known": [
+          "Mass 70 kg",
+          "Moving up but slowing at 2 m/s², so $a = -2$ m/s²"
+        ],
+        "pick": [
+          {
+            "eq": "eq-apparent",
+            "use": true,
+            "why": "The reading is $m(g + a)$, with the sign of $a$ set by the direction of the acceleration, not the motion."
+          },
+          {
+            "eq": "eq-fictitious",
+            "use": "alt",
+            "why": "In the cabin frame the fictitious force points up, 140 N, reducing the load."
+          },
+          {
+            "eq": "eq-friction",
+            "use": false,
+            "why": "Nothing slides."
+          }
+        ],
+        "strategy": [
+          "The acceleration points down: $a = -2$.",
+          "$N = 70 \\times 8$."
+        ]
+      }
+    },
+    {
+      "id": "p1-x7",
+      "type": "puzzle",
+      "kind": "concept",
+      "module": "module02",
+      "prompt": "You push a 4 kg box with 12 N, and it pushes a 2 kg box ahead of it across frictionless ice. Which statement is true?",
+      "choices": [
+        "The boxes push each other with 12 N",
+        "The boxes push each other with 4 N, in opposite directions",
+        "The big box pushes harder on the small one than the small one pushes back",
+        "There is no force between them"
+      ],
+      "answer": 1,
+      "explanation": "Together they accelerate at $12/6 = 2$ m/s². The 2 kg box needs 4 N, so the boxes push each other with 4 N in opposite directions, and the 4 kg box feels $12 - 4 = 8$ N net.",
+      "equations": [
+        "eq-third",
+        "eq-newton2"
+      ]
     }
   ]
 }

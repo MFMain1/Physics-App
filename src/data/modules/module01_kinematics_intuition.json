@@ -1481,7 +1481,7 @@
             "Doubles"
           ],
           "answer": 1,
-          "explanation": "With $a = v^2/r$ and $r \\to \\infty$, the inward acceleration goes to zero. A straight road at steady speed needs no sideways force at all, which is Newton\\'s first law waiting for you in Module 02.",
+          "explanation": "With $a = v^2/r$ and $r \\to \\infty$, the inward acceleration goes to zero. A straight road at steady speed needs no sideways force at all, which is Newton's first law waiting for you in Module 02.",
           "equations": [
             "eq-centripetal"
           ]
@@ -1589,7 +1589,7 @@
           {
             "title": "Why turning is accelerating",
             "body": [
-              "Velocity is an arrow. On a circle at steady speed its length stays fixed but its direction rotates once per lap. Draw all the velocity arrows from one point and their tips trace a circle of radius $v$, turning at the same rate $\\omega$ as the ball. The tip of that arrow moves at $v\\omega$, and the speed at which the velocity arrow\\'s tip moves is exactly the acceleration. So $a = v\\omega = v^2/r$, pointing at the center.",
+              "Velocity is an arrow. On a circle at steady speed its length stays fixed but its direction rotates once per lap. Draw all the velocity arrows from one point and their tips trace a circle of radius $v$, turning at the same rate $\\omega$ as the ball. The tip of that arrow moves at $v\\omega$, and the speed at which the velocity arrow's tip moves is exactly the acceleration. So $a = v\\omega = v^2/r$, pointing at the center.",
               "This is the argument Newton made with geometry in the Principia. Hooke had suggested to him that an orbit is a straight-line motion continually bent by a pull toward the center, and Newton turned it into a theorem."
             ]
           },
@@ -1603,7 +1603,7 @@
           {
             "title": "Who supplies the pull?",
             "body": [
-              "Kinematics says how much inward acceleration a turn needs. Dynamics, in Module 02, says what provides it: tire friction for a car, the tension in a sling, the normal force of a loop-the-loop track, gravity for a planet. In Module 05 you will set gravity equal to $v^2/r$ and get Kepler\\'s laws of the planets in a few lines."
+              "Kinematics says how much inward acceleration a turn needs. Dynamics, in Module 02, says what provides it: tire friction for a car, the tension in a sling, the normal force of a loop-the-loop track, gravity for a planet. In Module 05 you will set gravity equal to $v^2/r$ and get Kepler's laws of the planets in a few lines."
             ]
           }
         ],
@@ -1830,7 +1830,7 @@
                 "\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}"
               ],
               "result": "\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}",
-              "explanation": "Chain through the ground, then flip the car-ground arrow. Seen from the car, the world moves backward at the car\\'s speed, so the rain picks up a backward part. The choice $\\vec v_{CG} - \\vec v_{RG}$ is the car relative to the rain, the same length but pointing the other way."
+              "explanation": "Chain through the ground, then flip the car-ground arrow. Seen from the car, the world moves backward at the car's speed, so the rain picks up a backward part. The choice $\\vec v_{CG} - \\vec v_{RG}$ is the car relative to the rain, the same length but pointing the other way."
             }
           }
         },
@@ -1880,7 +1880,7 @@
           "type": "puzzle",
           "kind": "vector-builder",
           "prompt": "The current (amber) flows at 3 m/s and your boat moves at 5 m/s through the water. Drag the blue arrow so the boat crosses straight to the far bank, along the dashed target.",
-          "hint": "The boat\\'s arrow must be 5 long and cancel the 3 m/s current: which whole-number arrow of length 5 has an $x$ part of $-3$?",
+          "hint": "The boat's arrow must be 5 long and cancel the 3 m/s current: which whole-number arrow of length 5 has an $x$ part of $-3$?",
           "sim": {
             "type": "vector-add",
             "params": {
@@ -1939,7 +1939,7 @@
             "Nothing changes"
           ],
           "answer": 1,
-          "explanation": "To cancel the current, the boat\\'s upstream part must equal the current. As the boat\\'s speed falls toward the current\\'s speed, almost all of it goes upstream and the crossing part shrinks toward zero, so the crossing takes forever. Slower than the current, it cannot cross straight at all.",
+          "explanation": "To cancel the current, the boat's upstream part must equal the current. As the boat's speed falls toward the current's speed, almost all of it goes upstream and the crossing part shrinks toward zero, so the crossing takes forever. Slower than the current, it cannot cross straight at all.",
           "equations": [
             "eq-relative",
             "eq-magnitude"
