@@ -932,3 +932,214 @@ export function Swing() {
     </Frame>
   )
 }
+
+/* ---------------- Module 06 ---------------- */
+
+export function Shm() {
+  return (
+    <Frame label="A point going around a circle; its shadow on the axis moves back and forth as a cosine">
+      <circle cx={24} cy={36} r={18} fill="none" stroke={C.axis} strokeDasharray="3 3" />
+      <line x1={24} y1={36} x2={36.7} y2={23.3} stroke={C.violet} strokeWidth={1.5} />
+      <circle cx={36.7} cy={23.3} r={3} fill={C.violet} />
+      <line x1={36.7} y1={23.3} x2={36.7} y2={36} stroke={C.violet} strokeDasharray="2 2" />
+      <line x1={4} y1={36} x2={44} y2={36} stroke={C.axis} />
+      <circle cx={36.7} cy={36} r={2.5} fill={C.amber} />
+      <path d={curve((x) => 36 - 18 * Math.cos(((x - 52) / 60) * 2 * Math.PI), 52, 116)} fill="none" stroke={C.amber} strokeWidth={2} />
+      <Label x={60} y={68} color={C.text} size={7}>x = A cos(ωt + φ)</Label>
+    </Frame>
+  )
+}
+
+export function OmegaSpring() {
+  return (
+    <Frame label="A block on a spring: stiffer spring, faster; heavier block, slower">
+      <rect x={4} y={22} width={4} height={30} fill="#64748b" />
+      <path d="M8 40 l5 -6 l6 12 l6 -12 l6 12 l6 -12 l6 12 l5 -6" fill="none" stroke={C.text} strokeWidth={1.4} />
+      <rect x={48} y={30} width={20} height={20} rx={2} fill="#334155" stroke={C.amber} />
+      <line x1={4} y1={52} x2={116} y2={52} stroke={C.axis} />
+      <Label x={20} y={28} size={7} italic>k</Label>
+      <Label x={58} y={43} anchor="middle" size={7} italic>m</Label>
+      <Label x={74} y={30} color={C.violet}>ω = √(k/m)</Label>
+      <Label x={74} y={44} size={7}>T = 2π√(m/k)</Label>
+    </Frame>
+  )
+}
+
+export function ShmEnergy() {
+  return (
+    <Frame label="The spring energy bowl with a level total energy line: the gap above the bowl is kinetic energy">
+      <Axes x="x" y="E" ox={60} oy={64} />
+      <path d={curve((x) => 64 - ((x - 60) * (x - 60)) / 30, 34, 86)} fill="none" stroke={C.cyan} strokeWidth={2} />
+      <line x1={34} y1={41.5} x2={86} y2={41.5} stroke={C.amber} strokeWidth={1.5} />
+      <line x1={74} y1={41.5} x2={74} y2={57.5} stroke={C.pink} strokeWidth={3} />
+      <Label x={88} y={40} color={C.amber} size={7}>½kA²</Label>
+      <Label x={77} y={53} color={C.pink} size={7}>KE</Label>
+      <Label x={4} y={12} color={C.text} size={7}>v_max = ωA</Label>
+    </Frame>
+  )
+}
+
+export function Pendulum() {
+  return (
+    <Frame label="A pendulum of length L swinging through a small angle">
+      <line x1={30} y1={8} x2={70} y2={8} stroke="#64748b" strokeWidth={2} />
+      <line x1={50} y1={8} x2={64} y2={56} stroke={C.text} strokeWidth={1.2} />
+      <line x1={50} y1={8} x2={50} y2={62} stroke={C.axis} strokeDasharray="2 2" />
+      <circle cx={64} cy={56} r={5} fill={C.amber} />
+      <path d="M50 24 A16 16 0 0 0 54.5 23.4" fill="none" stroke={C.violet} />
+      <Label x={60} y={30} size={7} italic>L</Label>
+      <Label x={76} y={30} color={C.violet}>ω = √(g/L)</Label>
+    </Frame>
+  )
+}
+
+export function EulerFormula() {
+  return (
+    <Frame label="The unit circle: e to the i theta has real part cos theta and imaginary part sin theta">
+      <line x1={4} y1={46} x2={74} y2={46} stroke={C.axis} />
+      <line x1={36} y1={70} x2={36} y2={6} stroke={C.axis} />
+      <circle cx={36} cy={46} r={26} fill="none" stroke={C.axis} strokeDasharray="3 3" />
+      <Arrow x1={36} y1={46} x2={54.4} y2={27.6} color={C.cyan} width={2} />
+      <line x1={36} y1={46} x2={54.4} y2={46} stroke={C.amber} strokeWidth={2.2} />
+      <line x1={54.4} y1={46} x2={54.4} y2={27.6} stroke={C.violet} strokeWidth={2.2} />
+      <Label x={40} y={56} color={C.amber} size={7}>cos θ</Label>
+      <Label x={57} y={40} color={C.violet} size={7}>sin θ</Label>
+      <Label x={72} y={14} color={C.text} size={6}>e^(iθ) =</Label>
+      <Label x={72} y={23} color={C.text} size={6}>cos θ + i sin θ</Label>
+    </Frame>
+  )
+}
+
+export function PhasorShadow() {
+  return (
+    <Frame label="An arrow of length A at angle omega t plus phi; its real part is the oscillation">
+      <line x1={4} y1={40} x2={76} y2={40} stroke={C.axis} />
+      <line x1={40} y1={70} x2={40} y2={6} stroke={C.axis} />
+      <circle cx={40} cy={40} r={26} fill="none" stroke={C.axis} strokeDasharray="3 3" />
+      <Arrow x1={40} y1={40} x2={58.4} y2={21.6} color={C.cyan} width={2} />
+      <line x1={58.4} y1={21.6} x2={58.4} y2={40} stroke={C.amber} strokeDasharray="2 2" />
+      <circle cx={58.4} cy={40} r={2.5} fill={C.amber} />
+      <path d="M48 40 A8 8 0 0 0 45.7 34.3" fill="none" stroke={C.violet} />
+      <Label x={62} y={18} color={C.cyan} size={7}>A</Label>
+      <Label x={56} y={52} color={C.amber} size={7}>x = Re</Label>
+      <Label x={74} y={12} color={C.text} size={6}>Ae^(i(ωt+φ))</Label>
+    </Frame>
+  )
+}
+
+export function TimesI() {
+  return (
+    <Frame label="Multiplying by i turns an arrow a quarter turn, so the velocity of a turning arrow is at right angles to it">
+      <circle cx={40} cy={42} r={24} fill="none" stroke={C.axis} strokeDasharray="3 3" />
+      <Arrow x1={40} y1={42} x2={64} y2={42} color={C.cyan} width={2} />
+      <Arrow x1={40} y1={42} x2={40} y2={18} color={C.violet} width={2} />
+      <Arrow x1={64} y1={42} x2={64} y2={22} color={C.pink} width={2} />
+      <Label x={52} y={52} color={C.cyan} size={7}>z</Label>
+      <Label x={30} y={18} color={C.violet} size={7}>iz</Label>
+      <Label x={67} y={26} color={C.pink} size={7}>dz/dt = iωz</Label>
+    </Frame>
+  )
+}
+
+export function Damped() {
+  return (
+    <Frame label="A cosine whose swings shrink inside a decaying exponential envelope">
+      <line x1={6} y1={36} x2={116} y2={36} stroke={C.axis} />
+      <path d={curve((x) => 36 - 28 * Math.exp(-(x - 6) / 40), 6, 116)} fill="none" stroke="#f87171" strokeDasharray="3 2" />
+      <path d={curve((x) => 36 + 28 * Math.exp(-(x - 6) / 40), 6, 116)} fill="none" stroke="#f87171" strokeDasharray="3 2" />
+      <path d={curve((x) => 36 - 28 * Math.exp(-(x - 6) / 40) * Math.cos(((x - 6) / 18) * 2 * Math.PI), 6, 116, 120)} fill="none" stroke={C.amber} strokeWidth={1.8} />
+      <Label x={50} y={10} color={C.text} size={6}>x = Ae^(−γt) cos ωt</Label>
+    </Frame>
+  )
+}
+
+export function QFactor() {
+  return (
+    <Frame label="A tall narrow resonance peak for high Q and a low broad one for low Q">
+      <Axes x="ω" y="A" />
+      <path d={curve((x) => 62 - 46 / (1 + ((x - 64) / 5) ** 2), 16, 112)} fill="none" stroke={C.pink} strokeWidth={2} />
+      <path d={curve((x) => 62 - 18 / (1 + ((x - 64) / 18) ** 2), 16, 112)} fill="none" stroke={C.cyan} strokeWidth={1.5} />
+      <Label x={72} y={20} color={C.pink} size={7}>high Q</Label>
+      <Label x={88} y={46} color={C.cyan} size={7}>low Q</Label>
+      <Label x={20} y={12} color={C.text} size={7}>Q = ω₀/2γ</Label>
+    </Frame>
+  )
+}
+
+export function Resonance() {
+  return (
+    <Frame label="The steady swing of a driven oscillator against drive rate, peaking at the natural rate">
+      <Axes x="ω" y="A" />
+      <path d={curve((x) => 62 - 48 / (1 + ((x - 64) / 8) ** 2), 16, 112)} fill="none" stroke={C.pink} strokeWidth={2} />
+      <line x1={64} y1={62} x2={64} y2={10} stroke={C.axis} strokeDasharray="2 2" />
+      <Label x={64} y={70} anchor="middle" size={7}>ω₀</Label>
+      <Label x={76} y={22} color={C.text} size={6}>peak near ω₀</Label>
+    </Frame>
+  )
+}
+
+export function NormalModes() {
+  return (
+    <Frame label="Two blocks moving together in the slow mode and in opposite directions in the fast mode">
+      <rect x={24} y={10} width={14} height={12} fill="#334155" stroke={C.cyan} />
+      <rect x={70} y={10} width={14} height={12} fill="#334155" stroke={C.pink} />
+      <Arrow x1={31} y1={28} x2={45} y2={28} color={C.text} width={1.5} />
+      <Arrow x1={77} y1={28} x2={91} y2={28} color={C.text} width={1.5} />
+      <rect x={24} y={42} width={14} height={12} fill="#334155" stroke={C.cyan} />
+      <rect x={70} y={42} width={14} height={12} fill="#334155" stroke={C.pink} />
+      <Arrow x1={31} y1={60} x2={17} y2={60} color={C.text} width={1.5} />
+      <Arrow x1={77} y1={60} x2={91} y2={60} color={C.text} width={1.5} />
+      <Label x={96} y={20} color={C.cyan} size={7}>√(k/m)</Label>
+      <Label x={96} y={52} color={C.pink} size={6}>√((k+2κ)/m)</Label>
+    </Frame>
+  )
+}
+
+export function Beats() {
+  return (
+    <Frame label="Two close frequencies added: a fast wave inside a slowly swelling and fading envelope">
+      <line x1={4} y1={36} x2={116} y2={36} stroke={C.axis} />
+      <path d={curve((x) => 36 - 26 * Math.cos(((x - 4) / 112) * 2 * Math.PI) * Math.sin(((x - 4) / 6) * 2 * Math.PI), 4, 116, 200)} fill="none" stroke={C.amber} strokeWidth={1.3} />
+      <path d={curve((x) => 36 - 26 * Math.abs(Math.cos(((x - 4) / 112) * 2 * Math.PI)), 4, 116)} fill="none" stroke={C.violet} strokeDasharray="3 2" />
+      <Label x={40} y={70} color={C.text} size={7}>beat rate = ω₂ − ω₁</Label>
+    </Frame>
+  )
+}
+
+export function Fourier() {
+  return (
+    <Frame label="Three sine waves adding up to something close to a square wave">
+      <line x1={4} y1={36} x2={116} y2={36} stroke={C.axis} />
+      <path d={curve((x) => 36 - 18 * Math.sin(((x - 4) / 56) * 2 * Math.PI), 4, 116)} fill="none" stroke={C.cyan} strokeWidth={1} opacity={0.6} />
+      <path d={curve((x) => 36 - 6 * Math.sin(((x - 4) / 56) * 6 * Math.PI), 4, 116)} fill="none" stroke={C.violet} strokeWidth={1} opacity={0.6} />
+      <path d={curve((x) => { const t = ((x - 4) / 56) * 2 * Math.PI; return 36 - 18 * (Math.sin(t) + Math.sin(3 * t) / 3 + Math.sin(5 * t) / 5) }, 4, 116, 160)} fill="none" stroke={C.amber} strokeWidth={2} />
+      <Label x={6} y={12} color={C.text} size={7}>f = Σ bₙ sin nωt</Label>
+    </Frame>
+  )
+}
+
+export function FourierCoef() {
+  return (
+    <Frame label="Multiply the wave by one sine and average: only the matching harmonic survives">
+      <line x1={4} y1={40} x2={116} y2={40} stroke={C.axis} />
+      <path d={curve((x) => 40 - 20 * Math.sin(((x - 4) / 112) * 4 * Math.PI) ** 2, 4, 116, 120) + ' L116 40 L4 40 Z'} fill="rgba(251,191,36,0.3)" stroke={C.amber} strokeWidth={1.2} />
+      <Label x={6} y={12} color={C.text} size={7}>bₙ = (2/T)∫ f sin nωt dt</Label>
+      <Label x={60} y={64} anchor="middle" size={6}>only the matching harmonic leaves area</Label>
+    </Frame>
+  )
+}
+
+export function SquareSeries() {
+  return (
+    <Frame label="The spectrum of a square wave: odd harmonics with heights 1, one third, one fifth, one seventh">
+      <line x1={8} y1={62} x2={116} y2={62} stroke={C.axis} />
+      {[1, 3, 5, 7, 9].map((n, i) => (
+        <rect key={n} x={12 + i * 21} y={62 - 44 / n} width={9} height={44 / n} fill={C.amber} />
+      ))}
+      {[1, 3, 5, 7, 9].map((n, i) => (
+        <Label key={n} x={16.5 + i * 21} y={70} anchor="middle" size={6}>{n}</Label>
+      ))}
+      <Label x={40} y={14} color={C.text} size={7}>1, 1/3, 1/5, 1/7, …</Label>
+    </Frame>
+  )
+}

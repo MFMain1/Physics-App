@@ -34,6 +34,10 @@ import rolling from './rolling.js'
 import spinner from './spinner.js'
 import orbit from './orbit.js'
 import gyro from './gyro.js'
+import oscillator from './oscillator.js'
+import rotor from './rotor.js'
+import coupled from './coupled.js'
+import fourier from './fourier.js'
 
 export const SIMS = {
   'motion-graph': motionGraph,
@@ -56,4 +60,8 @@ export const SIMS = {
   spinner,
   orbit,
   gyro,
+  oscillator,
+  rotor,
+  coupled,
+  fourier,
 }

@@ -1,0 +1,2234 @@
+{
+  "id": "module06",
+  "number": 6,
+  "phase": "phase1",
+  "title": "Oscillations, Resonance & Fourier Intuition",
+  "subtitle": "Simple harmonic motion, complex exponentials, damping and resonance, normal modes and beats, and Fourier synthesis",
+  "prerequisites": [
+    "module05"
+  ],
+  "equations": [
+    {
+      "id": "eq-shm",
+      "lesson": "m06-l1",
+      "name": "Simple harmonic motion",
+      "tex": "x(t) = A\\cos(\\omega t + \\varphi)",
+      "meaning": "The shadow of a point turning steadily on a circle of radius $A$. The start sets $A$ and $\\varphi$; the system sets $\\omega$.",
+      "diagram": "shm"
+    },
+    {
+      "id": "eq-omega-spring",
+      "lesson": "m06-l1",
+      "name": "Rate of a mass on a spring",
+      "tex": "\\omega = \\sqrt{\\frac{k}{m}}, \\qquad T = 2\\pi\\sqrt{\\frac{m}{k}}",
+      "meaning": "Stiffer is faster, heavier is slower, and the amplitude does not matter at all.",
+      "diagram": "omega-spring",
+      "derivedIn": "m06-l1-d1"
+    },
+    {
+      "id": "eq-shm-energy",
+      "lesson": "m06-l1",
+      "name": "Energy of an oscillator",
+      "tex": "E = \\tfrac{1}{2}kA^2 = \\tfrac{1}{2}mv_{\\max}^2, \\qquad v_{\\max} = \\omega A",
+      "meaning": "All spring energy at the ends, all motion through the middle, the same total throughout.",
+      "diagram": "shm-energy"
+    },
+    {
+      "id": "eq-pendulum",
+      "lesson": "m06-l1",
+      "name": "Pendulum",
+      "tex": "\\omega = \\sqrt{\\frac{g}{L}}, \\qquad T = 2\\pi\\sqrt{\\frac{L}{g}}",
+      "meaning": "For small swings a pendulum is a spring with $k = mg/L$. The mass cancels; only length and gravity count.",
+      "diagram": "pendulum",
+      "derivedIn": "m06-l1-d3"
+    },
+    {
+      "id": "eq-euler-formula",
+      "lesson": "m06-l2",
+      "name": "Euler's formula",
+      "tex": "e^{i\\theta} = \\cos\\theta + i\\sin\\theta",
+      "meaning": "The point at angle $\\theta$ on the unit circle. Its shadows on the two axes are the cosine and the sine.",
+      "diagram": "euler-formula"
+    },
+    {
+      "id": "eq-phasor",
+      "lesson": "m06-l2",
+      "name": "Oscillation as a turning arrow",
+      "tex": "x(t) = \\text{Re}\\big(Ae^{i(\\omega t + \\varphi)}\\big)",
+      "meaning": "An arrow of length $A$ turning at rate $\\omega$, starting at angle $\\varphi$. The oscillation is its shadow.",
+      "diagram": "phasor-shadow"
+    },
+    {
+      "id": "eq-times-i",
+      "lesson": "m06-l2",
+      "name": "Differentiating a turning arrow",
+      "tex": "\\frac{d}{dt}e^{i\\omega t} = i\\omega\\,e^{i\\omega t}",
+      "meaning": "The velocity is the arrow turned a quarter turn and stretched by $\\omega$. Derivatives become multiplication.",
+      "diagram": "times-i",
+      "derivedIn": "m06-l2-d1"
+    },
+    {
+      "id": "eq-damped",
+      "lesson": "m06-l3",
+      "name": "Damped oscillation",
+      "tex": "x = Ae^{-\\gamma t}\\cos\\omega t, \\qquad \\gamma = \\frac{b}{2m}",
+      "meaning": "Drag proportional to speed shrinks each swing by the same factor: an exponential envelope.",
+      "diagram": "damped"
+    },
+    {
+      "id": "eq-q-factor",
+      "lesson": "m06-l3",
+      "name": "Quality factor",
+      "tex": "Q = \\frac{\\omega_0}{2\\gamma}",
+      "meaning": "How sharp the resonance is, and how long a struck oscillator rings: most energy is gone after about $Q/2$ swings.",
+      "diagram": "q-factor"
+    },
+    {
+      "id": "eq-resonance",
+      "lesson": "m06-l3",
+      "name": "Driven oscillator",
+      "tex": "A(\\omega) = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + (2\\gamma\\omega)^2}}",
+      "meaning": "The steady swing under a push $F_0\\cos\\omega t$. It peaks near $\\omega_0$, higher and narrower for less damping.",
+      "diagram": "resonance",
+      "derivedIn": "m06-l3-d1"
+    },
+    {
+      "id": "eq-normal-modes",
+      "lesson": "m06-l4",
+      "name": "Normal modes of two coupled blocks",
+      "tex": "\\omega_1 = \\sqrt{\\frac{k}{m}}, \\qquad \\omega_2 = \\sqrt{\\frac{k + 2\\kappa}{m}}",
+      "meaning": "Moving together the middle spring idles; moving opposite it pulls twice as hard. Any motion is a sum of the two.",
+      "diagram": "normal-modes",
+      "derivedIn": "m06-l4-d1"
+    },
+    {
+      "id": "eq-beats",
+      "lesson": "m06-l4",
+      "name": "Beats",
+      "tex": "\\omega_{\\text{beat}} = |\\omega_2 - \\omega_1|",
+      "meaning": "Two close rates drift in and out of step, so the combined swing swells and fades at their difference.",
+      "diagram": "beats",
+      "derivedIn": "m06-l4-d2"
+    },
+    {
+      "id": "eq-fourier",
+      "lesson": "m06-l5",
+      "name": "Fourier series",
+      "tex": "f(t) = \\sum_{n=1}^{\\infty} b_n \\sin n\\omega t",
+      "meaning": "A repeating shape as a sum of harmonics at whole-number multiples of the basic rate. Cosines join in when needed.",
+      "diagram": "fourier"
+    },
+    {
+      "id": "eq-fourier-coef",
+      "lesson": "m06-l5",
+      "name": "Fourier coefficient",
+      "tex": "b_n = \\frac{2}{T}\\int_0^T f(t)\\sin n\\omega t\\,dt",
+      "meaning": "Multiply by one harmonic and average: only that harmonic survives. A dot product, like finding a vector component.",
+      "diagram": "fourier-coef",
+      "derivedIn": "m06-l5-d1"
+    },
+    {
+      "id": "eq-square-series",
+      "lesson": "m06-l5",
+      "name": "Square wave recipe",
+      "tex": "\\tfrac{\\pi}{4}\\,\\text{sq}(t) = \\sin t + \\tfrac{1}{3}\\sin 3t + \\tfrac{1}{5}\\sin 5t + \\cdots",
+      "meaning": "Odd harmonics only, with amplitudes $1/n$. The slow $1/n$ fall-off is the price of the jumps.",
+      "diagram": "square-series"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "m06-l1",
+      "title": "Simple harmonic motion: the shadow of a circle",
+      "summary": "Why springs, pendulums and clocks all move like the shadow of a turning wheel",
+      "minutes": 5,
+      "hook": {
+        "image": "Watch a point on a turning bicycle wheel from the side, level with the axle, and you see it slide up and down, slowing at the top and bottom and fastest in the middle. A weight bouncing on a spring traces exactly the same rhythm, and so do a swinging pendulum, a vibrating guitar string and every atom in a crystal.",
+        "wonder": "The period of a spring does not depend on how far you pull it. Pull twice as far and it moves twice as fast, arriving back at the same instant. Galileo noticed this in a swinging cathedral lamp, timing it with his pulse.",
+        "relational": "An oscillation is a relation between a position and a speed, traded back and forth through a restoring pull. The phase circle draws that relation as one turning point."
+      },
+      "steps": [
+        {
+          "id": "m06-l1-i1",
+          "type": "intuition",
+          "title": "A circle seen edge-on",
+          "doing": "Tap Pull to stretch the spring and let go. Watch the dot on the phase circle and the block below it. Change the mass and the stiffness and pull again.",
+          "sim": {
+            "type": "oscillator",
+            "params": {
+              "showEnergy": true
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m",
+                "label": "Mass",
+                "min": 0.5,
+                "max": 4,
+                "step": 0.5,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "k",
+                "label": "Spring stiffness",
+                "min": 1,
+                "max": 16,
+                "step": 1,
+                "unit": "N/m"
+              },
+              {
+                "type": "button",
+                "action": "pull",
+                "label": "Pull",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The dot on the phase circle goes around at a steady rate while the block below it, its shadow, slides back and forth, slowest at the ends and fastest through the middle. The trace below is a cosine wave. A stiffer spring turns the circle faster, a heavier block turns it slower, and the period never depends on how far you pulled. The energy bars trade back and forth."
+          },
+          "what": "Simple harmonic motion comes from a restoring force proportional to the displacement, $F = -kx$. Its solution is $x = A\\cos(\\omega t + \\varphi)$: the shadow of a point turning steadily on a circle of radius $A$ at the rate $\\omega = \\sqrt{k/m}$. The amplitude $A$ and starting angle $\\varphi$ come from how you start it; $\\omega$ comes from the spring and the mass alone.",
+          "measures": "Angular frequency ω in radians per second; period T = 2π/ω in seconds; amplitude A in meters.",
+          "why": "Near any stable resting point every system acts like a spring (Module 03). So this one motion describes molecules, bridges, circuits, sound and light, and in Phase 4 the quantum harmonic oscillator.",
+          "everyday": "A quartz watch counts the swings of a tiny crystal tuning fork, 32,768 every second. Its rate depends only on stiffness and mass, not on how hard it rings, so the watch keeps time to a few seconds a month.",
+          "equation": "x(t) = A\\cos(\\omega t + \\varphi), \\qquad \\omega = \\sqrt{k/m}",
+          "names": [
+            {
+              "term": "amplitude",
+              "plain": "the largest displacement: the radius of the phase circle"
+            },
+            {
+              "term": "angular frequency",
+              "plain": "how fast the phase circle turns, in radians per second"
+            },
+            {
+              "term": "phase",
+              "plain": "$\\omega t + \\varphi$, the angle around the circle right now"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Make the spring infinitely stiff. What happens to the period?",
+              "answer": "It shrinks to zero: $T = 2\\pi\\sqrt{m/k} \\to 0$. An infinitely stiff spring snaps the block back at once."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Make the block four times heavier. How does the period change?",
+              "answer": "It doubles: $T \\propto \\sqrt{m}$."
+            }
+          ]
+        },
+        {
+          "id": "m06-l1-d1",
+          "type": "drill",
+          "prompt": "A 2 kg block on a spring of stiffness 8 N/m is pulled aside and let go. What is its angular frequency, in rad/s?",
+          "answer": 2,
+          "unit": "rad/s",
+          "shortcut": "$\\omega = \\sqrt{8/2} = 2$ rad/s, so the period is $2\\pi/2 = \\pi \\approx 3$ s.",
+          "plan": {
+            "find": "The angular frequency.",
+            "known": [
+              "m = 2 kg",
+              "k = 8 N/m"
+            ],
+            "pick": [
+              {
+                "eq": "eq-hooke",
+                "use": true,
+                "why": "The restoring force, $F = -kx$."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "Turns the force into $m\\ddot x = -kx$."
+              },
+              {
+                "eq": "eq-small-osc",
+                "use": "alt",
+                "why": "Module 03's rule for any valley bottom gives the same rate."
+              },
+              {
+                "eq": "eq-drag",
+                "use": false,
+                "why": "There is no friction here."
+              }
+            ],
+            "strategy": [
+              "$m\\ddot x = -kx$, so $\\ddot x = -\\tfrac{k}{m}x$.",
+              "Try $x = A\\cos\\omega t$: $\\omega^2 = k/m = 4$."
+            ],
+            "derive": {
+              "prompt": "Put $x = A\\cos\\omega t$ into $m\\ddot x = -kx$. Two derivatives of the cosine give $\\ddot x = -\\omega^2 A\\cos\\omega t$. What must $\\omega$ be?",
+              "choices": [
+                "$\\sqrt{k/m}$",
+                "$k/m$",
+                "$\\sqrt{m/k}$",
+                "$2\\pi\\sqrt{k/m}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\ddot x = -\\omega^2 A\\cos\\omega t = -\\omega^2 x",
+                "m(-\\omega^2 x) = -kx",
+                "\\omega = \\sqrt{\\frac{k}{m}}"
+              ],
+              "result": "\\omega = \\sqrt{\\frac{k}{m}}",
+              "explanation": "This is the pure number promised in Module 03: units said ω is √(k/m) times some constant, and the cosine fixes that constant at exactly 1. The amplitude dropped out, which is why the period does not depend on how far you pull."
+            }
+          }
+        },
+        {
+          "id": "m06-l1-d2",
+          "type": "drill",
+          "prompt": "A block on a spring swings with amplitude 0.5 m at ω = 4 rad/s. How fast does it move through the middle, in m/s?",
+          "answer": 2,
+          "unit": "m/s",
+          "shortcut": "$v_{\\max} = \\omega A = 4 \\times 0.5 = 2$ m/s: the speed of the point going around the phase circle.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "Pull it twice as far. How fast does it go through the middle?",
+            "answer": "Twice as fast, 4 m/s. The period is unchanged, so the longer trip needs a higher speed."
+          },
+          "plan": {
+            "find": "The top speed.",
+            "known": [
+              "A = 0.5 m",
+              "ω = 4 rad/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-shm",
+                "use": true,
+                "why": "The phase point turns at rate $\\omega$ on a circle of radius $A$."
+              },
+              {
+                "eq": "eq-shm-energy",
+                "use": true,
+                "why": "$v_{\\max} = \\omega A$."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": "alt",
+                "why": "$\\tfrac{1}{2}kA^2 = \\tfrac{1}{2}mv_{\\max}^2$ gives $v_{\\max} = A\\sqrt{k/m} = \\omega A$."
+              },
+              {
+                "eq": "eq-centripetal",
+                "use": false,
+                "why": "That is the acceleration of the point on the circle, not its speed."
+              }
+            ],
+            "strategy": [
+              "Through the middle the phase point is at the top or bottom of its circle, moving straight across.",
+              "$v_{\\max} = \\omega A = 2$ m/s."
+            ]
+          }
+        },
+        {
+          "id": "m06-l1-d3",
+          "type": "drill",
+          "prompt": "A pendulum 2.5 m long swings through small angles. How long does one full swing, there and back, take, in seconds? Use π ≈ 3.",
+          "answer": 3,
+          "unit": "s",
+          "tolerance": 0.15,
+          "shortcut": "$\\omega = \\sqrt{g/L} = \\sqrt{4} = 2$ rad/s, so $T = 2\\pi/2 = \\pi \\approx 3$ s.",
+          "plan": {
+            "find": "The period.",
+            "known": [
+              "L = 2.5 m",
+              "Small swings",
+              "g = 10 m/s²"
+            ],
+            "pick": [
+              {
+                "eq": "eq-weight",
+                "use": true,
+                "why": "Gravity supplies the pull back toward the middle."
+              },
+              {
+                "eq": "eq-omega-spring",
+                "use": true,
+                "why": "A pendulum acts like a spring with $k = mg/L$."
+              },
+              {
+                "eq": "eq-period",
+                "use": true,
+                "why": "$T = 2\\pi/\\omega$."
+              },
+              {
+                "eq": "eq-centripetal",
+                "use": false,
+                "why": "The string tension handles the circular path; it does not pull the bob back toward the middle."
+              }
+            ],
+            "strategy": [
+              "$k_{\\text{eff}} = mg/L$, so $\\omega = \\sqrt{g/L} = 2$ rad/s.",
+              "$T = 2\\pi/2 \\approx 3$ s."
+            ],
+            "derive": {
+              "prompt": "Moved sideways by a small $x$, the bob feels a pull back toward the middle of $mg\\,x/L$, the part of its weight along the arc. Treat that as a spring. What is $\\omega$?",
+              "choices": [
+                "$\\sqrt{g/L}$",
+                "$\\sqrt{L/g}$",
+                "$\\sqrt{mg/L}$",
+                "$g/L$"
+              ],
+              "answer": 0,
+              "steps": [
+                "F = -\\frac{mg}{L}\\,x \\;\\Rightarrow\\; k_{\\text{eff}} = \\frac{mg}{L}",
+                "\\omega = \\sqrt{\\frac{k_{\\text{eff}}}{m}} = \\sqrt{\\frac{g}{L}}"
+              ],
+              "result": "\\omega = \\sqrt{\\frac{g}{L}}",
+              "explanation": "The mass cancels: a heavy bob and a light one on the same string keep time together, as Galileo found. Only the length and gravity matter."
+            }
+          }
+        },
+        {
+          "id": "m06-l1-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "g \\to 0",
+          "prompt": "A pendulum is carried somewhere gravity is weaker and weaker, g → 0. Its period...",
+          "choices": [
+            "Grows without limit",
+            "Shrinks to zero",
+            "Stays the same",
+            "Depends on the mass"
+          ],
+          "answer": 0,
+          "explanation": "Grows without limit: $T = 2\\pi\\sqrt{L/g} \\to \\infty$. With no gravity there is nothing pulling it back, and a nudged pendulum just drifts.",
+          "equations": [
+            "eq-pendulum"
+          ]
+        },
+        {
+          "id": "m06-l1-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A grandfather clock pendulum is made four times longer. Each tick...",
+          "choices": [
+            "Takes twice as long",
+            "Takes four times as long",
+            "Takes half as long",
+            "Takes the same time"
+          ],
+          "answer": 0,
+          "explanation": "Takes twice as long: $T \\propto \\sqrt{L}$.",
+          "equations": [
+            "eq-pendulum"
+          ]
+        },
+        {
+          "id": "m06-l1-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Make the block oscillate with a period of exactly π seconds, about 3.14 s. Choose the mass and the stiffness, Pull, then Check.",
+          "hint": "Work out the $\\omega$ you need, then the ratio $k/m$.",
+          "sim": {
+            "type": "oscillator",
+            "params": {
+              "m": 2,
+              "k": 2
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "m",
+                "label": "Mass",
+                "min": 0.5,
+                "max": 4,
+                "step": 0.5,
+                "unit": "kg"
+              },
+              {
+                "type": "slider",
+                "param": "k",
+                "label": "Spring stiffness",
+                "min": 1,
+                "max": 16,
+                "step": 1,
+                "unit": "N/m"
+              },
+              {
+                "type": "button",
+                "action": "pull",
+                "label": "Pull",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "period",
+            "target": 3.141592653589793,
+            "tol": 0.01,
+            "answerText": "any pair with k = 4m, for example 1 kg and 4 N/m"
+          },
+          "explanation": "$T = \\pi$ means $\\omega = 2\\pi/T = 2$ rad/s, so $k/m = 4$: 1 kg with 4 N/m, 2 kg with 8 N/m, or 4 kg with 16 N/m.",
+          "equations": [
+            "eq-omega-spring",
+            "eq-period"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why the circle",
+            "body": [
+              "The phase circle is more than a drawing trick. Plot position $x$ across and $v/\\omega$ down, and the energy $\\tfrac{1}{2}kx^2 + \\tfrac{1}{2}mv^2$ becomes $\\tfrac{1}{2}k\\left(x^2 + (v/\\omega)^2\\right)$: fixed energy means a fixed distance from the center. The state of the oscillator lives on a circle in this phase space, and Hamilton's mechanics in Module 12 starts from exactly this picture.",
+              "Every point of the circle is a possible starting condition, and the motion is a steady turn. Two numbers, the amplitude and the starting angle, pick out any solution, which is what a second-order equation needs."
+            ]
+          },
+          {
+            "title": "Steady timing and its limits",
+            "body": [
+              "A spring's period is the same at every amplitude, so springs and small pendulums make good clocks. Galileo saw it first; Christiaan Huygens built the first accurate pendulum clock in 1656.",
+              "A real pendulum keeps this property only for small swings, where $\\sin\\theta \\approx \\theta$. At a 60° swing the period is about 7% longer, so precision clocks keep their swings small."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 15.1 and 15.2: Simple Harmonic Motion; Energy in Simple Harmonic Motion",
+            "why": "The spring, the period formula and the energy exchange.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 15.3 and 15.4: Comparing Simple Harmonic Motion and Circular Motion; Pendulums",
+            "why": "The shadow of a circle and the pendulum period.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/15-3-comparing-simple-harmonic-motion-and-circular-motion"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 21: The Harmonic Oscillator",
+            "why": "Feynman solves the spring and shows why it turns up everywhere.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_21.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m06-l2",
+      "title": "Complex exponentials: oscillation as rotation",
+      "summary": "Euler's formula, phasors, and why multiplying by i turns an arrow a quarter turn",
+      "minutes": 5,
+      "hook": {
+        "image": "Engineers who design power grids and radios avoid writing sines and cosines whenever they can. They draw every oscillation as an arrow spinning in a plane, and add, shift and stretch the arrows instead.",
+        "wonder": "Feynman called e to the iθ equals cos θ plus i sin θ \"our jewel\" and the most remarkable formula in mathematics. It joins growth, rotation and the strange number i into one idea.",
+        "relational": "A complex number is a relation between two numbers, a length and an angle. Multiplying two of them multiplies the lengths and adds the angles, so multiplication becomes rotation."
+      },
+      "steps": [
+        {
+          "id": "m06-l2-i1",
+          "type": "intuition",
+          "title": "An arrow that turns",
+          "doing": "Watch the arrow turn and its shadow on the real axis unroll downward. Drag the arrow to change where it starts. Turn on i·z, then add some damping.",
+          "sim": {
+            "type": "rotor",
+            "params": {},
+            "controls": [
+              {
+                "type": "slider",
+                "param": "omega",
+                "label": "Turning rate",
+                "min": 0.5,
+                "max": 2,
+                "step": 0.5,
+                "unit": "rad/s"
+              },
+              {
+                "type": "slider",
+                "param": "gamma",
+                "label": "Damping",
+                "min": 0,
+                "max": 0.3,
+                "step": 0.1
+              },
+              {
+                "type": "toggle",
+                "param": "showI",
+                "label": "Show i·z"
+              },
+              {
+                "type": "toggle",
+                "param": "showVelocity",
+                "label": "Show dz/dt"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "The arrow z turns at a steady rate and its real part, the amber dot, slides back and forth, tracing a cosine below. Starting it at a different angle shifts the whole wave in time. The pink arrow, how fast z changes, always points a quarter turn ahead of z, the same way as i·z. With damping the arrow shrinks as it turns, its tip spirals in, and the wave dies away."
+          },
+          "what": "Euler's formula, $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$, says $e^{i\\theta}$ is the point at angle $\\theta$ on the unit circle. So $z = Ae^{i(\\omega t + \\varphi)}$ is an arrow of length $A$ turning at rate $\\omega$, and its real part is $A\\cos(\\omega t + \\varphi)$, the oscillation of Lesson 1. Multiplying by $i$ turns an arrow by 90°, and differentiating $e^{i\\omega t}$ multiplies it by $i\\omega$.",
+          "measures": "The arrow's length is the amplitude; its angle is the phase, in radians.",
+          "why": "Turning derivatives into multiplication turns differential equations into algebra. Damped, driven and coupled oscillators, AC circuits and quantum wavefunctions are all handled this way.",
+          "everyday": "Three-phase power is three arrows 120° apart, turning 60 times a second. They add to zero, which is why the three lines can share a thin return wire.",
+          "equation": "e^{i\\theta} = \\cos\\theta + i\\sin\\theta, \\qquad x(t) = \\text{Re}\\big(Ae^{i(\\omega t + \\varphi)}\\big)",
+          "names": [
+            {
+              "term": "complex number",
+              "plain": "a point in a plane, written $a + ib$, with $i^2 = -1$"
+            },
+            {
+              "term": "phasor",
+              "plain": "an arrow standing for an oscillation: its length is the amplitude, its angle the phase"
+            },
+            {
+              "term": "real part",
+              "plain": "the shadow of the arrow on the horizontal axis"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Slow the turning rate toward zero. What does the shadow do?",
+              "answer": "It stops changing: an arrow that does not turn casts a fixed shadow, and the oscillation becomes a steady value."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Double ω. What happens to the length of dz/dt compared with z?",
+              "answer": "It doubles: $|dz/dt| = \\omega|z|$. Turning twice as fast moves the tip twice as fast."
+            }
+          ]
+        },
+        {
+          "id": "m06-l2-d1",
+          "type": "drill",
+          "prompt": "An arrow $z = 3e^{2it}$ turns in the complex plane. How long is the arrow $dz/dt$?",
+          "answer": 6,
+          "shortcut": "$dz/dt = 2i \\times 3e^{2it}$: an arrow $2 \\times 3 = 6$ long, a quarter turn ahead of $z$.",
+          "plan": {
+            "find": "The length of dz/dt.",
+            "known": [
+              "$z = 3e^{2it}$: length 3, turning at 2 rad/s"
+            ],
+            "pick": [
+              {
+                "eq": "eq-euler-formula",
+                "use": true,
+                "why": "$e^{2it}$ is a point on the unit circle at angle $2t$."
+              },
+              {
+                "eq": "eq-radian",
+                "use": true,
+                "why": "The tip of an arrow 3 long turning at 2 rad/s moves at $v = \\omega r = 6$."
+              },
+              {
+                "eq": "eq-vector-add",
+                "use": false,
+                "why": "Nothing is being added."
+              }
+            ],
+            "strategy": [
+              "Differentiate: $\\dfrac{d}{dt}e^{2it} = 2i\\,e^{2it}$.",
+              "Length: $|2i| \\times 3 = 6$."
+            ],
+            "derive": {
+              "prompt": "Write $e^{i\\omega t} = \\cos\\omega t + i\\sin\\omega t$ and differentiate each part. Which arrow do you get?",
+              "choices": [
+                "$i\\omega\\,e^{i\\omega t}$",
+                "$\\omega\\,e^{i\\omega t}$",
+                "$-\\omega\\,e^{i\\omega t}$",
+                "$i\\,e^{i\\omega t}/\\omega$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\frac{d}{dt}(\\cos\\omega t + i\\sin\\omega t) = -\\omega\\sin\\omega t + i\\omega\\cos\\omega t",
+                "= i\\omega(\\cos\\omega t + i\\sin\\omega t)",
+                "\\frac{d}{dt}e^{i\\omega t} = i\\omega\\,e^{i\\omega t}"
+              ],
+              "result": "\\frac{d}{dt}e^{i\\omega t} = i\\omega\\,e^{i\\omega t}",
+              "explanation": "The velocity of a turning arrow is the arrow itself, turned a quarter turn by $i$ and stretched by $\\omega$. Differentiate again and you get $(i\\omega)^2 = -\\omega^2$: the spring equation $\\ddot x = -\\omega^2 x$ in one line."
+            }
+          }
+        },
+        {
+          "id": "m06-l2-d2",
+          "type": "drill",
+          "prompt": "Multiply the complex number $1 + i$ by $i$. What is the real part of the result?",
+          "answer": -1,
+          "shortcut": "$i(1 + i) = i + i^2 = -1 + i$. The point (1, 1) turns a quarter turn to (−1, 1).",
+          "plan": {
+            "find": "The real part of $i(1 + i)$.",
+            "known": [
+              "$z = 1 + i$",
+              "$i^2 = -1$"
+            ],
+            "pick": [
+              {
+                "eq": "eq-euler-formula",
+                "use": true,
+                "why": "$i = e^{i\\pi/2}$: multiplying by it adds 90° to the angle."
+              },
+              {
+                "eq": "eq-components",
+                "use": "alt",
+                "why": "Work in components: the real and imaginary parts are the x and y of the point."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": false,
+                "why": "The length does not change, and it is not asked for."
+              }
+            ],
+            "strategy": [
+              "Expand: $i + i^2$.",
+              "$i^2 = -1$, so the real part is $-1$."
+            ]
+          }
+        },
+        {
+          "id": "m06-l2-d3",
+          "type": "drill",
+          "prompt": "Two oscillations with the same rate, $x_1 = \\cos\\omega t$ and $x_2 = \\cos(\\omega t + 90°)$, are added. What is the amplitude of the sum? Use $\\sqrt{2} \\approx 1.41$.",
+          "answer": 1.41,
+          "tolerance": 0.01,
+          "shortcut": "Two unit arrows at right angles add to an arrow $\\sqrt{1^2 + 1^2} = \\sqrt{2} \\approx 1.41$ long.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "What if the second oscillation is shifted by 180° instead?",
+            "answer": "The arrows point opposite ways and cancel: the sum is zero. Two equal waves exactly out of step silence each other, the idea behind noise-canceling headphones."
+          },
+          "plan": {
+            "find": "The amplitude of the sum.",
+            "known": [
+              "Both have amplitude 1",
+              "Same rate ω",
+              "Phases 0° and 90°"
+            ],
+            "pick": [
+              {
+                "eq": "eq-phasor",
+                "use": true,
+                "why": "Each oscillation is the shadow of an arrow; with the same ω the arrows turn together."
+              },
+              {
+                "eq": "eq-vector-add",
+                "use": true,
+                "why": "Shadows add, so the arrows add tip to tail."
+              },
+              {
+                "eq": "eq-magnitude",
+                "use": true,
+                "why": "The length of the summed arrow."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "No energy is involved."
+              }
+            ],
+            "strategy": [
+              "Arrows $1$ and $i$: the sum is $1 + i$.",
+              "Length $\\sqrt{2}$, at a phase of 45°."
+            ]
+          }
+        },
+        {
+          "id": "m06-l2-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\gamma \\gg \\omega",
+          "prompt": "The damping γ grows large compared with the turning rate ω. The arrow...",
+          "choices": [
+            "Shrinks away before completing a turn",
+            "Turns faster",
+            "Grows",
+            "Keeps its length"
+          ],
+          "answer": 0,
+          "explanation": "Shrinks to almost nothing before it completes a turn: no oscillation, only decay. The factor $e^{-\\gamma t}$ wins before $e^{i\\omega t}$ can turn the arrow around.",
+          "equations": [
+            "eq-phasor",
+            "eq-times-i"
+          ]
+        },
+        {
+          "id": "m06-l2-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "An oscillation $x = \\text{Re}(Ae^{i\\omega t})$ has its rate tripled at the same amplitude. Its largest acceleration becomes...",
+          "choices": [
+            "9 times larger",
+            "3 times larger",
+            "The same",
+            "27 times larger"
+          ],
+          "answer": 0,
+          "explanation": "Nine times larger: two derivatives bring down $(i\\omega)^2 = -\\omega^2$, and $3^2 = 9$.",
+          "equations": [
+            "eq-times-i"
+          ]
+        },
+        {
+          "id": "m06-l2-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Drag the arrow so that its shadow starts at zero and is moving to the right, toward positive values. Then Check.",
+          "hint": "The pink velocity arrow is a quarter turn ahead of z. Where must z point for the pink arrow to point right?",
+          "sim": {
+            "type": "rotor",
+            "params": {
+              "phase": 0,
+              "showVelocity": true
+            },
+            "controls": [
+              {
+                "type": "toggle",
+                "param": "showI",
+                "label": "Show i·z"
+              }
+            ]
+          },
+          "goal": {
+            "key": "phase",
+            "target": -90,
+            "tol": 0.5,
+            "answerText": "pointing straight down, φ = −90°"
+          },
+          "explanation": "The shadow is $\\cos\\varphi$, which is zero at $\\varphi = \\pm 90°$. The velocity arrow is a quarter turn ahead of $z$; for it to point right, $z$ must point down: $\\varphi = -90°$, which makes the shadow $\\cos(\\omega t - 90°) = \\sin\\omega t$.",
+          "equations": [
+            "eq-phasor",
+            "eq-times-i"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Why e and i belong together",
+            "body": [
+              "Ask for a function whose rate of change is $i$ times itself. Growth by $i$ means moving at right angles to where you are, which is exactly how a point on a circle moves. So $e^{i\\theta}$ goes around the unit circle, and its two shadows are $\\cos\\theta$ and $\\sin\\theta$. Set $\\theta = \\pi$ and you get $e^{i\\pi} = -1$.",
+              "Multiplying complex numbers multiplies lengths and adds angles: $Ae^{i\\alpha} \\cdot Be^{i\\beta} = ABe^{i(\\alpha + \\beta)}$. That is why phase shifts and rotations become simple products."
+            ]
+          },
+          {
+            "title": "The workhorse of physics",
+            "body": [
+              "To solve $m\\ddot x + b\\dot x + kx = F$, write $x = \\text{Re}(Ze^{st})$, replace every $d/dt$ by $s$, and solve an algebra problem. With $s = i\\omega$ this is the impedance method for AC circuits; Lesson 3 uses it to find the resonance curve in two lines.",
+              "In quantum mechanics the arrow stops being a bookkeeping trick: the wavefunction is genuinely complex, and the angles of the arrows decide whether possibilities add or cancel. Phase 4 adds amplitudes exactly as this lesson adds oscillations."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 22: Algebra",
+            "why": "Feynman builds up to Euler's formula from counting, calling it our jewel.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_22.html"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 23: Resonance, section 23-1",
+            "why": "Complex numbers put to work on oscillators.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_23.html"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 4: Oscillations, sections 4.1 and 4.2",
+            "why": "Solving linear equations with complex exponentials."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m06-l3",
+      "title": "Damping, driving and resonance",
+      "summary": "Why swings die away, and why pushing at the right rhythm builds them up",
+      "minutes": 5,
+      "hook": {
+        "image": "A child on a swing goes higher only if pushed at the right moment, once per swing. Push at a random rhythm and the pushes fight each other; push in step and even small shoves build an enormous swing.",
+        "wonder": "Singers can shatter a wine glass with one sustained note, and in 1940 a steady wind fed energy into the twisting of the Tacoma Narrows Bridge, in step with each twist, until it tore apart. Small, steady pushes, well timed, add up.",
+        "relational": "Resonance is a relation between two rhythms, the system's own and the push's. Neither alone decides the response; only how well they match."
+      },
+      "steps": [
+        {
+          "id": "m06-l3-i1",
+          "type": "intuition",
+          "title": "Pushing in rhythm",
+          "doing": "Tap Drive and watch the swing grow, then settle. Change the drive rate and drive again. Find where the swing is largest, then add damping.",
+          "sim": {
+            "type": "oscillator",
+            "params": {
+              "mode": "driven",
+              "k": 4,
+              "b": 0.2,
+              "wd": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "wd",
+                "label": "Drive rate",
+                "min": 0.5,
+                "max": 4,
+                "step": 0.25,
+                "unit": "rad/s"
+              },
+              {
+                "type": "slider",
+                "param": "b",
+                "label": "Damping",
+                "min": 0.2,
+                "max": 2,
+                "step": 0.2
+              },
+              {
+                "type": "button",
+                "action": "drive",
+                "label": "Drive",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Driven slowly, the block just follows the push. Driven fast, it barely moves. Near the natural rate, 2 rad/s, the swing grows far larger than the push alone could make, and the curve in the inset peaks there. More damping lowers and widens the peak. Watch the start too: the motion wobbles before it settles into the drive's rhythm, as the free swing dies away."
+          },
+          "what": "Friction proportional to speed, $-b\\dot x$, makes free swings die away as $e^{-\\gamma t}$, with $\\gamma = b/2m$. A push $F_0\\cos\\omega t$ eventually forces motion at the push's own rate, with a steady amplitude $A(\\omega)$ that peaks near the natural rate $\\omega_0 = \\sqrt{k/m}$. The sharpness of the peak is the quality factor $Q = \\omega_0/2\\gamma$.",
+          "measures": "Damping rate γ in 1/s. The quality factor Q is a pure number: a struck oscillator loses all but a few percent of its energy in about Q/2 swings.",
+          "why": "Every structure has natural rates. Resonance explains how radios pick one station, how MRI scanners read atomic nuclei and how atomic clocks keep time, and why engineers guard against it in bridges and engines.",
+          "everyday": "A radio tuner is a driven oscillator with an adjustable natural rate. Turning the dial moves its resonance peak onto one station's frequency, and a narrow peak, high Q, rejects the stations next to it.",
+          "equation": "x = Ae^{-\\gamma t}\\cos\\omega t, \\qquad A(\\omega) = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + (2\\gamma\\omega)^2}}",
+          "names": [
+            {
+              "term": "damping",
+              "plain": "a drag on the motion that drains energy"
+            },
+            {
+              "term": "resonance",
+              "plain": "the large response when the drive rate matches the natural rate"
+            },
+            {
+              "term": "quality factor",
+              "plain": "$Q = \\omega_0/2\\gamma$: how sharp the resonance is"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Drive very slowly, ω → 0. How big is the steady swing?",
+              "answer": "$A \\to F_0/(m\\omega_0^2) = F_0/k$: the spring just stretches as if the force were steady."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Halve the damping. How does the height of the peak change?",
+              "answer": "It doubles. At exact resonance $A = F_0/(2m\\gamma\\omega_0)$, so the peak goes as $1/\\gamma$."
+            }
+          ]
+        },
+        {
+          "id": "m06-l3-d1",
+          "type": "drill",
+          "prompt": "A 1 kg block on a spring with k = 9 N/m and light damping is pushed by a force of amplitude 1 N at 2 rad/s. Ignoring the damping, what is the steady amplitude, in meters?",
+          "answer": 0.2,
+          "unit": "m",
+          "shortcut": "$A \\approx \\dfrac{1}{9 - 4} = 0.2$ m. Damping matters only near $\\omega = 3$.",
+          "plan": {
+            "find": "The steady amplitude.",
+            "known": [
+              "m = 1 kg, k = 9 N/m, so ω₀ = 3",
+              "F₀ = 1 N at ω = 2 rad/s",
+              "Damping small"
+            ],
+            "pick": [
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "$m\\ddot x = -kx - b\\dot x + F_0\\cos\\omega t$."
+              },
+              {
+                "eq": "eq-times-i",
+                "use": true,
+                "why": "With $x = \\text{Re}(Ze^{i\\omega t})$, each $d/dt$ becomes a factor $i\\omega$."
+              },
+              {
+                "eq": "eq-omega-spring",
+                "use": true,
+                "why": "$\\omega_0^2 = k/m = 9$."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "The drive feeds energy in and damping drains it; energy alone does not give the amplitude."
+              }
+            ],
+            "strategy": [
+              "$(\\omega_0^2 - \\omega^2)Z = F_0/m$ when the damping is negligible.",
+              "$Z = 1/(9 - 4) = 0.2$ m."
+            ],
+            "derive": {
+              "prompt": "Put $x = \\text{Re}(Ze^{i\\omega t})$ into $\\ddot x + 2\\gamma\\dot x + \\omega_0^2 x = (F_0/m)\\cos\\omega t$, replacing $d/dt$ by $i\\omega$. What is $Z$?",
+              "choices": [
+                "$\\dfrac{F_0/m}{\\omega_0^2 - \\omega^2 + 2i\\gamma\\omega}$",
+                "$\\dfrac{F_0/m}{\\omega_0^2 + \\omega^2}$",
+                "$\\dfrac{F_0}{m\\omega^2}$",
+                "$\\dfrac{F_0/m}{\\omega_0 - \\omega}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "(i\\omega)^2 Z + 2\\gamma(i\\omega)Z + \\omega_0^2 Z = F_0/m",
+                "Z = \\frac{F_0/m}{\\omega_0^2 - \\omega^2 + 2i\\gamma\\omega}",
+                "A = |Z| = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + (2\\gamma\\omega)^2}}"
+              ],
+              "result": "A(\\omega) = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + (2\\gamma\\omega)^2}}",
+              "explanation": "A differential equation became one line of algebra. The angle of $Z$ is the lag: in step below resonance, a quarter turn behind at resonance, half a turn behind far above."
+            }
+          }
+        },
+        {
+          "id": "m06-l3-d2",
+          "type": "drill",
+          "prompt": "A swing's amplitude dies away as $e^{-\\gamma t}$ with γ = 0.1 per second. Roughly how long until the amplitude halves, in seconds? Use ln 2 ≈ 0.7.",
+          "answer": 7,
+          "unit": "s",
+          "shortcut": "$e^{-0.1t} = \\tfrac{1}{2}$ when $0.1t = \\ln 2 \\approx 0.7$, so about 7 s.",
+          "sanity": {
+            "kind": "scaling",
+            "ask": "How long until the amplitude is a quarter?",
+            "answer": "Twice as long, 14 s: each 7 s halves it again."
+          },
+          "plan": {
+            "find": "The halving time of the amplitude.",
+            "known": [
+              "γ = 0.1 per second",
+              "ln 2 ≈ 0.7"
+            ],
+            "pick": [
+              {
+                "eq": "eq-damped",
+                "use": true,
+                "why": "The envelope $Ae^{-\\gamma t}$."
+              },
+              {
+                "eq": "eq-drag",
+                "use": "alt",
+                "why": "Drag $-bv$ is what produces $\\gamma = b/2m$."
+              },
+              {
+                "eq": "eq-period",
+                "use": false,
+                "why": "The period of the swing does not set the decay time."
+              }
+            ],
+            "strategy": [
+              "Set $e^{-\\gamma t} = \\tfrac{1}{2}$.",
+              "$t = \\ln 2/\\gamma = 7$ s."
+            ]
+          }
+        },
+        {
+          "id": "m06-l3-d3",
+          "type": "drill",
+          "prompt": "An oscillator has a natural rate ω₀ = 100 rad/s and a damping rate γ = 2 per second. What is its quality factor Q?",
+          "answer": 25,
+          "shortcut": "$Q = \\omega_0/2\\gamma = 100/4 = 25$.",
+          "plan": {
+            "find": "The quality factor.",
+            "known": [
+              "ω₀ = 100 rad/s",
+              "γ = 2 per second"
+            ],
+            "pick": [
+              {
+                "eq": "eq-q-factor",
+                "use": true,
+                "why": "$Q = \\omega_0/2\\gamma$."
+              },
+              {
+                "eq": "eq-damped",
+                "use": true,
+                "why": "Defines $\\gamma$ as the decay rate of the amplitude."
+              },
+              {
+                "eq": "eq-resonance",
+                "use": false,
+                "why": "The full curve is not needed for its sharpness number."
+              }
+            ],
+            "strategy": [
+              "Divide the natural rate by twice the decay rate.",
+              "100/4 = 25."
+            ]
+          }
+        },
+        {
+          "id": "m06-l3-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\gamma \\to 0",
+          "prompt": "The damping is made smaller and smaller, γ → 0, while the drive stays exactly at ω₀. The steady amplitude...",
+          "choices": [
+            "Grows without limit",
+            "Shrinks to zero",
+            "Stays the same",
+            "Approaches F₀/k"
+          ],
+          "answer": 0,
+          "explanation": "Grows without limit: at $\\omega = \\omega_0$ the amplitude is $F_0/(2m\\gamma\\omega_0)$. Real systems always have some damping, or they break.",
+          "equations": [
+            "eq-resonance"
+          ]
+        },
+        {
+          "id": "m06-l3-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Two tuning forks are struck the same way: one has Q = 1000, the other Q = 10. The first rings...",
+          "choices": [
+            "About 100 times longer",
+            "About 10 times longer",
+            "The same time",
+            "1000 times louder"
+          ],
+          "answer": 0,
+          "explanation": "About 100 times longer. The decay rate is $\\gamma = \\omega_0/2Q$, so at the same pitch the ringing time scales with $Q$.",
+          "equations": [
+            "eq-q-factor",
+            "eq-damped"
+          ]
+        },
+        {
+          "id": "m06-l3-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "This block has m = 1 kg and k = 9 N/m. Find the drive rate that gives the largest steady swing, Drive, then Check.",
+          "hint": "The biggest response is near $\\sqrt{k/m}$.",
+          "sim": {
+            "type": "oscillator",
+            "params": {
+              "mode": "driven",
+              "k": 9,
+              "b": 0.2,
+              "wd": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "wd",
+                "label": "Drive rate",
+                "min": 0.5,
+                "max": 4,
+                "step": 0.25,
+                "unit": "rad/s"
+              },
+              {
+                "type": "button",
+                "action": "drive",
+                "label": "Drive",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "wd",
+            "target": 3,
+            "tol": 0.01,
+            "notReady": "Tap Drive first.",
+            "answerText": "3 rad/s"
+          },
+          "explanation": "The peak sits at the natural rate, $\\omega_0 = \\sqrt{9/1} = 3$ rad/s, shifted only slightly by light damping.",
+          "equations": [
+            "eq-resonance",
+            "eq-omega-spring"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Phase tells the story",
+            "body": [
+              "Below resonance the block moves in step with the push. Far above, it moves against it, half a turn behind, because the push reverses before the block can respond. At resonance it lags by a quarter turn: the push is then in step with the velocity, so every push does positive work, which is why the swing grows.",
+              "The power absorbed is largest at $\\omega_0$ and falls to half within about $\\pm\\gamma$ of it, so the width of the peak is about $2\\gamma$ and $Q = \\omega_0/2\\gamma$ is the peak's sharpness: its position over its width."
+            ]
+          },
+          {
+            "title": "Resonance everywhere",
+            "body": [
+              "MRI scanners tip the spins of hydrogen nuclei with radio waves at exactly their precession rate, Module 05's gyroscope one nucleus at a time. Atomic clocks lock a radio oscillator to an atomic resonance with a Q in the billions.",
+              "Engineers design against unwanted resonance. Tall buildings carry tuned mass dampers, huge pendulums or sliding blocks that swing out of step with the building and drain its sway."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Sections 15.5 and 15.6: Damped Oscillations; Forced Oscillations",
+            "why": "Damping, the resonance curve and the quality factor.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 23: Resonance",
+            "why": "Feynman solves the driven oscillator with complex numbers and surveys resonance in nature.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_23.html"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 24: Transients",
+            "why": "How a driven oscillator settles in.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_24.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m06-l4",
+      "title": "Coupled oscillators and normal modes",
+      "summary": "Two connected oscillators, the patterns that repeat forever, and beats",
+      "minutes": 5,
+      "hook": {
+        "image": "Hang two pendulums from the same slightly flexible rod and set only one swinging. Within a minute it has nearly stopped and the other is swinging hard; then they trade back, over and over, as if passing a ball.",
+        "wonder": "Christiaan Huygens noticed in 1665 that two of his pendulum clocks hanging on the same beam always ended up swinging in exact opposition. Coupled oscillators find patterns of their own, and those patterns are simpler than the motion of either part.",
+        "relational": "Once two oscillators are coupled, neither has a frequency of its own. The frequencies belong to the whole system, to patterns of motion shared between the parts."
+      },
+      "steps": [
+        {
+          "id": "m06-l4-i1",
+          "type": "intuition",
+          "title": "Patterns that keep their shape",
+          "doing": "Tap Together, then Opposite, and watch the traces. Then tap Pluck one and watch the energy bars. Change the middle spring and try again.",
+          "sim": {
+            "type": "coupled",
+            "params": {},
+            "controls": [
+              {
+                "type": "slider",
+                "param": "kappa",
+                "label": "Middle spring",
+                "min": 0.5,
+                "max": 4,
+                "step": 0.5,
+                "unit": "N/m"
+              },
+              {
+                "type": "button",
+                "action": "together",
+                "label": "Together",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "opposite",
+                "label": "Opposite"
+              },
+              {
+                "type": "button",
+                "action": "pluck",
+                "label": "Pluck one"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "Started together, the blocks move as one forever and the middle spring never stretches, so they swing at the slow rate of a single block. Started opposite, they mirror each other forever at a faster rate, because the middle spring adds its pull. Pluck just one and neither pattern holds: the motion sloshes from the left block to the right and back, as the energy bars show, and more slowly the weaker the middle spring."
+          },
+          "what": "A normal mode is a pattern in which every part moves at the same rate, keeping its shape. Two equal blocks have two: together, at $\\omega_1 = \\sqrt{k/m}$, and opposite, at $\\omega_2 = \\sqrt{(k + 2\\kappa)/m}$. Any motion at all is a sum of the two. When both are present, their slow drift in and out of step makes the energy slosh back and forth at the beat rate $\\omega_2 - \\omega_1$.",
+          "measures": "Mode frequencies in rad/s; the slosh, or beat, repeats every 2π/(ω₂ − ω₁) seconds.",
+          "why": "Normal modes break a tangled system into independent simple oscillators. Molecules vibrate in modes, buildings sway in modes, guitar strings ring in modes, and in Module 18 a quantum field is a collection of modes, each one a harmonic oscillator.",
+          "everyday": "Musicians tune by beats: two strings almost in tune give a slow wah-wah, and the wobble slows to nothing as the pitches match.",
+          "equation": "\\omega_1 = \\sqrt{\\frac{k}{m}}, \\qquad \\omega_2 = \\sqrt{\\frac{k + 2\\kappa}{m}}",
+          "names": [
+            {
+              "term": "normal mode",
+              "plain": "a pattern of motion in which every part oscillates at one shared rate"
+            },
+            {
+              "term": "coupling",
+              "plain": "the link that lets energy pass between oscillators"
+            },
+            {
+              "term": "beats",
+              "plain": "the slow swelling and fading when two close rates add"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Make the middle spring vanish, κ → 0. What happens to the two mode rates and to the sloshing?",
+              "answer": "Both rates become $\\sqrt{k/m}$ and the beat period grows without limit: two independent blocks that never share energy."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Make both blocks four times heavier, keeping every spring. How do the mode rates change?",
+              "answer": "Both halve, since every $\\omega$ goes as $1/\\sqrt{m}$. Their ratio stays the same."
+            }
+          ]
+        },
+        {
+          "id": "m06-l4-d1",
+          "type": "drill",
+          "prompt": "Two 1 kg blocks are each held to a wall by a spring k = 1 N/m and joined by a middle spring κ = 4 N/m. What is the rate of the opposite mode, in rad/s?",
+          "answer": 3,
+          "unit": "rad/s",
+          "shortcut": "$\\omega_2 = \\sqrt{(1 + 2 \\times 4)/1} = 3$ rad/s.",
+          "plan": {
+            "find": "The opposite-mode rate.",
+            "known": [
+              "m = 1 kg each",
+              "k = 1 N/m to the walls",
+              "κ = 4 N/m between"
+            ],
+            "pick": [
+              {
+                "eq": "eq-hooke",
+                "use": true,
+                "why": "Each spring pulls back in proportion to its stretch."
+              },
+              {
+                "eq": "eq-newton2",
+                "use": true,
+                "why": "One equation for each block."
+              },
+              {
+                "eq": "eq-omega-spring",
+                "use": true,
+                "why": "Each mode acts as a single spring of some effective stiffness, with $\\omega = \\sqrt{k_{\\text{eff}}/m}$."
+              },
+              {
+                "eq": "eq-energy-cons",
+                "use": false,
+                "why": "Energy is conserved, but it does not split the motion into modes."
+              }
+            ],
+            "strategy": [
+              "Opposite mode: each block moves $x$ and the middle spring stretches $2x$.",
+              "Force on each block: $-kx - 2\\kappa x$, so $k_{\\text{eff}} = k + 2\\kappa = 9$."
+            ],
+            "derive": {
+              "prompt": "In the opposite mode the blocks move $+x$ and $-x$, so the middle spring is stretched by $2x$. What is the restoring force on the left block, and so $\\omega_2$?",
+              "choices": [
+                "$-(k + 2\\kappa)x$, so $\\omega_2 = \\sqrt{(k + 2\\kappa)/m}$",
+                "$-(k + \\kappa)x$, so $\\omega_2 = \\sqrt{(k + \\kappa)/m}$",
+                "$-kx$, so $\\omega_2 = \\sqrt{k/m}$",
+                "$-2\\kappa x$, so $\\omega_2 = \\sqrt{2\\kappa/m}$"
+              ],
+              "answer": 0,
+              "steps": [
+                "F_1 = -kx - \\kappa\\,\\big(x - (-x)\\big) = -(k + 2\\kappa)\\,x",
+                "\\omega_2 = \\sqrt{\\frac{k + 2\\kappa}{m}}",
+                "\\text{Together: } x_1 = x_2, \\text{ the middle spring idles, } \\omega_1 = \\sqrt{k/m}"
+              ],
+              "result": "\\omega_1 = \\sqrt{\\frac{k}{m}}, \\quad \\omega_2 = \\sqrt{\\frac{k + 2\\kappa}{m}}",
+              "explanation": "Each mode turns the pair into one simple spring. Guessing patterns that keep their shape is the shortcut; Module 12 shows the systematic way, with matrices and their eigenvectors."
+            }
+          }
+        },
+        {
+          "id": "m06-l4-d2",
+          "type": "drill",
+          "prompt": "Two guitar strings sound at 440 and 444 vibrations per second. How many beats per second do you hear?",
+          "answer": 4,
+          "unit": "per second",
+          "shortcut": "The difference: $444 - 440 = 4$ beats per second.",
+          "plan": {
+            "find": "The beat rate.",
+            "known": [
+              "440 and 444 vibrations per second"
+            ],
+            "pick": [
+              {
+                "eq": "eq-phasor",
+                "use": true,
+                "why": "Each sound is the shadow of a turning arrow."
+              },
+              {
+                "eq": "eq-vector-add",
+                "use": true,
+                "why": "The two arrows add; turning at slightly different rates, they line up and then oppose each other."
+              },
+              {
+                "eq": "eq-resonance",
+                "use": false,
+                "why": "Nothing is being driven."
+              }
+            ],
+            "strategy": [
+              "Subtract the two rates.",
+              "444 − 440 = 4."
+            ],
+            "derive": {
+              "prompt": "Add $\\cos\\omega_1 t + \\cos\\omega_2 t$ using $\\cos a + \\cos b = 2\\cos\\tfrac{a - b}{2}\\cos\\tfrac{a + b}{2}$. How often does the loudness peak?",
+              "choices": [
+                "At the rate $\\omega_2 - \\omega_1$",
+                "At the rate $(\\omega_2 - \\omega_1)/2$",
+                "At the rate $\\omega_1 + \\omega_2$",
+                "At the rate $(\\omega_1 + \\omega_2)/2$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\cos\\omega_1 t + \\cos\\omega_2 t = 2\\cos\\Big(\\tfrac{\\omega_2 - \\omega_1}{2}t\\Big)\\cos\\Big(\\tfrac{\\omega_1 + \\omega_2}{2}t\\Big)",
+                "\\text{a fast wave at the average rate inside a slow envelope}",
+                "\\text{the envelope peaks twice per cycle, so loudness peaks at } \\omega_2 - \\omega_1"
+              ],
+              "result": "\\omega_{\\text{beat}} = |\\omega_2 - \\omega_1|",
+              "explanation": "The slow envelope turns at half the difference, but loudness ignores its sign, so you hear a peak twice per envelope cycle: at the full difference."
+            }
+          }
+        },
+        {
+          "id": "m06-l4-d3",
+          "type": "drill",
+          "prompt": "In the simulation, k = 1 N/m, κ = 1.5 N/m and m = 1 kg. After you pluck one block, how long until the motion has passed to the other block and come back, in seconds? Use π ≈ 3.",
+          "answer": 6,
+          "unit": "s",
+          "tolerance": 0.3,
+          "shortcut": "$\\omega_2 = \\sqrt{1 + 3} = 2$ and $\\omega_1 = 1$, so one full slosh takes $2\\pi/(2 - 1) = 2\\pi \\approx 6$ s.",
+          "plan": {
+            "find": "The time for one full slosh.",
+            "known": [
+              "k = 1, κ = 1.5, m = 1"
+            ],
+            "pick": [
+              {
+                "eq": "eq-normal-modes",
+                "use": true,
+                "why": "$\\omega_1 = 1$, $\\omega_2 = 2$."
+              },
+              {
+                "eq": "eq-beats",
+                "use": true,
+                "why": "The energy sloshes at the beat rate."
+              },
+              {
+                "eq": "eq-period",
+                "use": true,
+                "why": "A rate $\\omega$ repeats every $2\\pi/\\omega$."
+              },
+              {
+                "eq": "eq-q-factor",
+                "use": false,
+                "why": "There is no damping."
+              }
+            ],
+            "strategy": [
+              "$\\omega_2 - \\omega_1 = 1$ rad/s.",
+              "Period $2\\pi/1 \\approx 6$ s."
+            ]
+          }
+        },
+        {
+          "id": "m06-l4-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "\\kappa \\to \\infty",
+          "prompt": "Make the middle spring enormously stiff, κ → ∞. The opposite mode...",
+          "choices": [
+            "Becomes infinitely fast; the pair acts as one block",
+            "Stops",
+            "Matches the together mode",
+            "Becomes half as fast"
+          ],
+          "answer": 0,
+          "explanation": "Becomes infinitely fast: $\\omega_2 = \\sqrt{(k + 2\\kappa)/m} \\to \\infty$, since a rigid link cannot stretch. The pair then moves like one block of mass $2m$ on two springs, at $\\sqrt{2k/2m} = \\sqrt{k/m}$, the together mode.",
+          "equations": [
+            "eq-normal-modes"
+          ]
+        },
+        {
+          "id": "m06-l4-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "Two strings beat twice a second. You retune one so the difference between their pitches is half as large. The beats...",
+          "choices": [
+            "Slow to once a second",
+            "Speed up to 4 a second",
+            "Stay at twice a second",
+            "Stop"
+          ],
+          "answer": 0,
+          "explanation": "Slow to once a second: the beat rate is the difference.",
+          "equations": [
+            "eq-beats"
+          ]
+        },
+        {
+          "id": "m06-l4-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "Set the middle spring so the opposite mode runs exactly twice as fast as the together mode. Start either mode, then Check.",
+          "hint": "With $k = m = 1$, the ratio is $\\sqrt{1 + 2\\kappa}$.",
+          "sim": {
+            "type": "coupled",
+            "params": {
+              "kappa": 0.5
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "kappa",
+                "label": "Middle spring",
+                "min": 0.5,
+                "max": 4,
+                "step": 0.5,
+                "unit": "N/m"
+              },
+              {
+                "type": "button",
+                "action": "together",
+                "label": "Together",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "opposite",
+                "label": "Opposite"
+              },
+              {
+                "type": "button",
+                "action": "reset",
+                "label": "Reset"
+              }
+            ]
+          },
+          "goal": {
+            "key": "ratioStarted",
+            "target": 2,
+            "tol": 0.01,
+            "notReady": "Start the blocks moving first.",
+            "answerText": "κ = 1.5 N/m"
+          },
+          "explanation": "$\\omega_2/\\omega_1 = \\sqrt{1 + 2\\kappa} = 2$ needs $1 + 2\\kappa = 4$, so $\\kappa = 1.5$ N/m.",
+          "equations": [
+            "eq-normal-modes"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Modes untangle everything",
+            "body": [
+              "Write $q_1 = (x_1 + x_2)/2$ and $q_2 = (x_1 - x_2)/2$. In these new coordinates the two equations come apart: $\\ddot q_1 = -\\omega_1^2 q_1$ and $\\ddot q_2 = -\\omega_2^2 q_2$, two independent springs. Finding such coordinates is an eigenvalue problem, the same mathematics as the energy levels of an atom in Phase 4.",
+              "N coupled oscillators have N modes. A long chain of them carries waves: as the chain gets finer, its modes become the standing waves of a string, which is where Module 07 begins."
+            ]
+          },
+          {
+            "title": "Sympathy between clocks",
+            "body": [
+              "Huygens' two clocks talked through tiny motions of the beam they hung on, a weak coupling, and settled into the opposite mode, where the pushes of the two pendulums on the beam cancel. Metronomes on a board that can roll fall into step with each other in a few minutes, a striking demonstration.",
+              "Molecules vibrate in normal modes too. Carbon dioxide has modes that stretch and modes that bend, at different rates, and the bending mode is the one that infrared light from the warm ground excites most, which is how CO₂ traps heat."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 16.6: Standing Waves and Resonance",
+            "why": "From the modes of a few masses to the modes of a string.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance"
+          },
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 49: Modes",
+            "why": "Feynman on the normal modes of coupled systems and strings.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_49.html"
+          },
+          {
+            "source": "David Morin, Introduction to Classical Mechanics",
+            "where": "Chapter 4: Oscillations, section 4.5",
+            "why": "Coupled oscillators and normal modes worked out with care."
+          }
+        ]
+      }
+    },
+    {
+      "id": "m06-l5",
+      "title": "Fourier synthesis: any wave from sines",
+      "summary": "How any repeating shape is a sum of sine waves, and how to find the recipe",
+      "minutes": 5,
+      "hook": {
+        "image": "A violin and a flute can play the same note and you still tell them apart at once. Each sound is the same basic sine wave plus a private recipe of higher harmonics, and your ear reads the recipe as tone.",
+        "wonder": "In 1807 Joseph Fourier claimed that any repeating shape, even one with sharp corners, is a sum of smooth sine waves. The leading mathematicians of the day did not believe him, and it took most of a century to settle exactly when he was right.",
+        "relational": "A wave can be described by its shape in time or by its list of harmonics, two complete views of one thing. Quantum mechanics makes the same move between position and momentum."
+      },
+      "steps": [
+        {
+          "id": "m06-l5-i1",
+          "type": "intuition",
+          "title": "Corners from curves",
+          "doing": "Slide the number of terms up from 1 and watch the amber sum close in on the dashed square wave. Then switch to the triangle and the sawtooth.",
+          "sim": {
+            "type": "fourier",
+            "params": {
+              "N": 1
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "N",
+                "label": "Number of sine terms",
+                "min": 1,
+                "max": 15,
+                "step": 1
+              },
+              {
+                "type": "button",
+                "action": "square",
+                "label": "Square",
+                "primary": true
+              },
+              {
+                "type": "button",
+                "action": "triangle",
+                "label": "Triangle"
+              },
+              {
+                "type": "button",
+                "action": "saw",
+                "label": "Sawtooth"
+              },
+              {
+                "type": "toggle",
+                "param": "showParts",
+                "label": "Show each sine"
+              }
+            ]
+          },
+          "geometry": {
+            "see": "One sine is a rough guess. Adding the third harmonic squares off the tops, the fifth sharpens the corners, and each extra term fixes finer detail. The spectrum bars show the recipe: for the square wave only odd harmonics, with heights 1, 1/3, 1/5 and so on. The triangle, with no jumps, matches with very few terms. Next to the square wave's jumps, the sum always overshoots by about 18% of the height, however many terms you add; the wiggle only gets narrower."
+          },
+          "what": "Any repeating shape with period $T$ can be written as a sum of sines and cosines at the rates $\\omega$, $2\\omega$, $3\\omega$ and so on, the harmonics. The amplitude of each, its Fourier coefficient, measures how much of that harmonic the shape contains. For a square wave of height $\\pi/4$, $f = \\sin\\omega t + \\tfrac{1}{3}\\sin 3\\omega t + \\tfrac{1}{5}\\sin 5\\omega t + \\cdots$",
+          "measures": "Each harmonic's amplitude, in the same units as the wave itself. The list of amplitudes is the spectrum.",
+          "why": "A linear system, like the oscillators of this module, responds to each harmonic separately. Break a complicated push into sines, find the response to each, and add them back up. Sound, images, radio, earthquakes and quantum states are all analyzed this way.",
+          "everyday": "A streaming song stores its sound as harmonics over short slices of time and drops the ones your ear cannot hear, which is how it fits in about a tenth of the space.",
+          "equation": "f(t) = \\sum_{n=1}^{\\infty} b_n \\sin n\\omega t, \\qquad b_n = \\frac{2}{T}\\int_0^T f(t)\\sin n\\omega t\\,dt",
+          "names": [
+            {
+              "term": "harmonic",
+              "plain": "a sine at a whole-number multiple of the basic rate"
+            },
+            {
+              "term": "spectrum",
+              "plain": "the list of harmonic amplitudes"
+            },
+            {
+              "term": "Gibbs overshoot",
+              "plain": "the stubborn wiggle next to a jump, about 9% of the jump, that narrows but never shrinks"
+            }
+          ],
+          "sanity": [
+            {
+              "kind": "limit",
+              "ask": "Add infinitely many terms to the square wave. Does the overshoot next to the jump go away?",
+              "answer": "No. It narrows toward the jump but stays at about 9% of the jump, the Gibbs effect. The total mismatch still shrinks to zero, because the wiggle covers less and less area."
+            },
+            {
+              "kind": "scaling",
+              "ask": "Which needs fewer terms for a good match, the square or the triangle, and why?",
+              "answer": "The triangle: its harmonics fall as $1/n^2$, faster than the square wave's $1/n$, because it has corners but no jumps. Smoother shapes have smaller high harmonics."
+            }
+          ]
+        },
+        {
+          "id": "m06-l5-d1",
+          "type": "drill",
+          "prompt": "A wave is $f(t) = 3\\sin t + 2\\sin 2t$. Using the projection formula, what is $b_2$?",
+          "answer": 2,
+          "shortcut": "Multiplying by $\\sin 2t$ and averaging removes the $\\sin t$ term and keeps the $2\\sin^2 2t$ term: $b_2 = 2$.",
+          "plan": {
+            "find": "The coefficient $b_2$.",
+            "known": [
+              "$f = 3\\sin t + 2\\sin 2t$",
+              "Period $2\\pi$"
+            ],
+            "pick": [
+              {
+                "eq": "eq-fourier",
+                "use": true,
+                "why": "The wave is already a sum of harmonics."
+              },
+              {
+                "eq": "eq-vector-add",
+                "use": "alt",
+                "why": "Harmonics behave like perpendicular arrows, and each coefficient is a component."
+              },
+              {
+                "eq": "eq-resonance",
+                "use": false,
+                "why": "Nothing is driven."
+              }
+            ],
+            "strategy": [
+              "Multiply $f$ by $\\sin 2t$ and integrate over one period.",
+              "Only $2\\sin^2 2t$ survives, giving $2\\pi$; times $2/T = 1/\\pi$ that is 2."
+            ],
+            "derive": {
+              "prompt": "Over one period, $\\int_0^{2\\pi}\\sin nt\\,\\sin mt\\,dt$ is $\\pi$ when $n = m$ and 0 otherwise. Multiply $f = \\sum b_n\\sin nt$ by $\\sin mt$ and integrate. What is $b_m$?",
+              "choices": [
+                "$\\dfrac{1}{\\pi}\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt$",
+                "$\\displaystyle\\int_0^{2\\pi} f\\,dt$",
+                "$\\dfrac{1}{\\pi}\\displaystyle\\int_0^{2\\pi} f\\sin^2 mt\\,dt$",
+                "$f(\\pi/m)$"
+              ],
+              "answer": 0,
+              "steps": [
+                "\\int_0^{2\\pi} f \\sin mt\\,dt = \\sum_n b_n \\int_0^{2\\pi}\\sin nt\\,\\sin mt\\,dt",
+                "= b_m\\,\\pi",
+                "b_m = \\frac{1}{\\pi}\\int_0^{2\\pi} f\\sin mt\\,dt = \\frac{2}{T}\\int_0^T f\\sin m\\omega t\\,dt"
+              ],
+              "result": "b_n = \\frac{2}{T}\\int_0^T f(t)\\sin n\\omega t\\,dt",
+              "explanation": "Different harmonics are perpendicular in the same sense as the x and y axes: the average of their product is zero. So each coefficient is a dot product of the wave with one harmonic, exactly like finding a component of a vector."
+            }
+          }
+        },
+        {
+          "id": "m06-l5-d2",
+          "type": "drill",
+          "prompt": "A square wave of height $\\pi/4$ has the recipe $\\sin t + \\tfrac{1}{3}\\sin 3t + \\tfrac{1}{5}\\sin 5t + \\cdots$ What is the amplitude of its 4th harmonic, $\\sin 4t$?",
+          "answer": 0,
+          "shortcut": "Zero. A square wave has only odd harmonics: its second half is its first half flipped, and every even harmonic would break that symmetry.",
+          "plan": {
+            "find": "The amplitude of $\\sin 4t$.",
+            "known": [
+              "Square wave of height $\\pi/4$",
+              "Its recipe has only odd n"
+            ],
+            "pick": [
+              {
+                "eq": "eq-square-series",
+                "use": true,
+                "why": "The recipe: 1/n for odd n, nothing for even n."
+              },
+              {
+                "eq": "eq-fourier-coef",
+                "use": "alt",
+                "why": "Integrate $f\\sin 4t$: the contributions from the two halves cancel exactly."
+              },
+              {
+                "eq": "eq-beats",
+                "use": false,
+                "why": "Nothing is beating."
+              }
+            ],
+            "strategy": [
+              "Check whether 4 is odd.",
+              "It is even, so the amplitude is 0."
+            ]
+          }
+        },
+        {
+          "id": "m06-l5-d3",
+          "type": "drill",
+          "prompt": "A note has a basic rate of 220 vibrations per second. What is the rate of its 3rd harmonic?",
+          "answer": 660,
+          "unit": "per second",
+          "shortcut": "$3 \\times 220 = 660$ vibrations per second.",
+          "sanity": {
+            "kind": "limit",
+            "ask": "What is the 1st harmonic?",
+            "answer": "The basic rate itself, 220 per second. The harmonics are 220, 440, 660, 880 and so on, which is why they sound in tune with the note."
+          },
+          "plan": {
+            "find": "The rate of the 3rd harmonic.",
+            "known": [
+              "Basic rate 220 per second"
+            ],
+            "pick": [
+              {
+                "eq": "eq-fourier",
+                "use": true,
+                "why": "Harmonics run at whole-number multiples of the basic rate."
+              },
+              {
+                "eq": "eq-period",
+                "use": "alt",
+                "why": "The 3rd harmonic fits three cycles into one period of the note."
+              },
+              {
+                "eq": "eq-beats",
+                "use": false,
+                "why": "No two notes are being compared."
+              }
+            ],
+            "strategy": [
+              "Multiply the basic rate by 3.",
+              "3 × 220 = 660."
+            ]
+          }
+        },
+        {
+          "id": "m06-l5-p1",
+          "type": "puzzle",
+          "kind": "limiting-case",
+          "limit": "N \\to \\infty",
+          "prompt": "The square wave sum uses more and more terms, N → ∞. The overshoot next to each jump...",
+          "choices": [
+            "Stays near 9% of the jump but gets narrower",
+            "Shrinks to zero",
+            "Grows without limit",
+            "Moves to the middle of the flat top"
+          ],
+          "answer": 0,
+          "explanation": "Stays near 9% of the jump while it squeezes closer to the jump. The sum converges everywhere except right at the jump, but the peak height of the wiggle never drops.",
+          "equations": [
+            "eq-square-series"
+          ]
+        },
+        {
+          "id": "m06-l5-p2",
+          "type": "puzzle",
+          "kind": "scaling",
+          "prompt": "A square wave's 9th harmonic is 1/9 of its first. A triangle wave's harmonics fall as 1/n². Its 9th harmonic, compared with its first, is...",
+          "choices": [
+            "1/81",
+            "1/9",
+            "1/18",
+            "1/3"
+          ],
+          "answer": 0,
+          "explanation": "$1/81$: nine squared. That is why the triangle needs so few terms.",
+          "equations": [
+            "eq-fourier"
+          ]
+        },
+        {
+          "id": "m06-l5-p3",
+          "type": "puzzle",
+          "kind": "target",
+          "prompt": "The first harmonic is fixed at 1. Slide the third harmonic's amplitude until the sum matches the square wave as closely as possible, the smallest mismatch, then Check.",
+          "hint": "Watch the red mismatch readout and look for its smallest value.",
+          "sim": {
+            "type": "fourier",
+            "params": {
+              "mode": "fit",
+              "a3": 0
+            },
+            "controls": [
+              {
+                "type": "slider",
+                "param": "a3",
+                "label": "Third harmonic",
+                "min": 0,
+                "max": 0.5,
+                "step": 0.08333333333333333,
+                "format": "fraction"
+              },
+              {
+                "type": "toggle",
+                "param": "showParts",
+                "label": "Show each sine"
+              }
+            ]
+          },
+          "goal": {
+            "key": "a3",
+            "target": 0.3333333333333333,
+            "tol": 0.01,
+            "answerText": "a₃ = 1/3"
+          },
+          "explanation": "The mismatch is smallest at $a_3 = \\tfrac{1}{3}$, exactly the Fourier coefficient. That is what the projection formula guarantees: each $b_n$ is the amplitude that makes the average squared mismatch as small as possible.",
+          "equations": [
+            "eq-fourier-coef",
+            "eq-square-series"
+          ]
+        }
+      ],
+      "deepDive": {
+        "sections": [
+          {
+            "title": "Waves as vectors",
+            "body": [
+              "Think of a wave as an arrow with infinitely many components, one for each harmonic. The sines $\\sin n\\omega t$ are like perpendicular axes: the average of the product of two different ones is zero. The coefficient formula is then the dot product, the shadow of the wave on one axis, and the best partial sum is its shadow on the first few axes.",
+              "This is the Hilbert space of Module 15. A quantum state is an arrow in such a space, and measuring an energy finds its components along special axes, the energy states, with the squares of the components giving the probabilities."
+            ]
+          },
+          {
+            "title": "Why corners need many terms",
+            "body": [
+              "A smooth shape is mostly low harmonics. Each kind of roughness costs more: a corner, a jump in slope, makes the coefficients fall as $1/n^2$; a jump in the value itself makes them fall only as $1/n$. That is why the square wave converges slowly and the triangle quickly.",
+              "The Gibbs overshoot is the price of a jump. Engineers soften it by tapering the high harmonics instead of cutting them off sharply, a trick used in audio and image compression."
+            ]
+          }
+        ],
+        "reading": [
+          {
+            "source": "The Feynman Lectures on Physics, Vol. I",
+            "where": "Chapter 50: Harmonics",
+            "why": "Feynman on musical tones, Fourier series and the square wave.",
+            "url": "https://www.feynmanlectures.caltech.edu/I_50.html"
+          },
+          {
+            "source": "OpenStax University Physics Volume 1",
+            "where": "Section 17.5: Sources of Musical Sound",
+            "why": "Harmonics of strings and pipes, and why instruments sound different.",
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/17-5-sources-of-musical-sound"
+          }
+        ]
+      }
+    }
+  ],
+  "exam": {
+    "passMark": 0.8,
+    "minutes": 16,
+    "questions": [
+      {
+        "id": "m06-x1",
+        "type": "drill",
+        "prompt": "A 0.5 kg mass hangs on a spring of stiffness 50 N/m. What is its angular frequency, in rad/s?",
+        "answer": 10,
+        "unit": "rad/s",
+        "shortcut": "$\\sqrt{50/0.5} = \\sqrt{100} = 10$ rad/s.",
+        "plan": {
+          "find": "The angular frequency.",
+          "known": [
+            "m = 0.5 kg",
+            "k = 50 N/m"
+          ],
+          "pick": [
+            {
+              "eq": "eq-omega-spring",
+              "use": true,
+              "why": "$\\omega = \\sqrt{k/m}$."
+            },
+            {
+              "eq": "eq-hooke",
+              "use": "alt",
+              "why": "Start from F = −kx and solve the motion."
+            },
+            {
+              "eq": "eq-pendulum",
+              "use": false,
+              "why": "There is no string; the spring sets the rate."
+            }
+          ],
+          "strategy": [
+            "$k/m = 100$.",
+            "$\\omega = 10$ rad/s."
+          ]
+        }
+      },
+      {
+        "id": "m06-x2",
+        "type": "drill",
+        "prompt": "A pendulum has a period of 2 s on Earth. What is its period on the Moon, where gravity is about 1/6 as strong? Use √6 ≈ 2.45.",
+        "answer": 4.9,
+        "unit": "s",
+        "tolerance": 0.1,
+        "shortcut": "$T \\propto 1/\\sqrt{g}$, so $T_{\\text{Moon}} = 2\\sqrt{6} \\approx 4.9$ s.",
+        "plan": {
+          "find": "The period on the Moon.",
+          "known": [
+            "T = 2 s on Earth",
+            "g on the Moon ≈ g/6"
+          ],
+          "pick": [
+            {
+              "eq": "eq-pendulum",
+              "use": true,
+              "why": "$T = 2\\pi\\sqrt{L/g}$."
+            },
+            {
+              "eq": "eq-period",
+              "use": true,
+              "why": "$T = 2\\pi/\\omega$."
+            },
+            {
+              "eq": "eq-omega-spring",
+              "use": "alt",
+              "why": "A pendulum is a spring with $k = mg/L$."
+            },
+            {
+              "eq": "eq-q-factor",
+              "use": false,
+              "why": "No damping is involved."
+            }
+          ],
+          "strategy": [
+            "$T \\propto g^{-1/2}$.",
+            "$2 \\times \\sqrt{6} \\approx 4.9$ s."
+          ],
+          "derive": {
+            "prompt": "With $T = 2\\pi\\sqrt{L/g}$, how does $T$ change when $g$ is divided by 6?",
+            "choices": [
+              "Multiplied by $\\sqrt{6}$",
+              "Multiplied by 6",
+              "Divided by $\\sqrt{6}$",
+              "Unchanged"
+            ],
+            "answer": 0,
+            "steps": [
+              "T = 2\\pi\\sqrt{L/g}",
+              "g \\to g/6 \\;\\Rightarrow\\; T \\to 2\\pi\\sqrt{6L/g} = \\sqrt{6}\\,T"
+            ],
+            "result": "T_{\\text{Moon}} = \\sqrt{6}\\,T_{\\text{Earth}}",
+            "explanation": "Weaker gravity, weaker pull back, slower swing."
+          }
+        }
+      },
+      {
+        "id": "m06-x3",
+        "type": "drill",
+        "prompt": "An oscillator swings with amplitude 0.2 m at ω = 5 rad/s. What is its top speed, in m/s?",
+        "answer": 1,
+        "unit": "m/s",
+        "shortcut": "$v_{\\max} = \\omega A = 5 \\times 0.2 = 1$ m/s.",
+        "plan": {
+          "find": "The top speed.",
+          "known": [
+            "A = 0.2 m",
+            "ω = 5 rad/s"
+          ],
+          "pick": [
+            {
+              "eq": "eq-shm-energy",
+              "use": true,
+              "why": "$v_{\\max} = \\omega A$."
+            },
+            {
+              "eq": "eq-shm",
+              "use": "alt",
+              "why": "Differentiate the cosine: the largest speed is ωA."
+            },
+            {
+              "eq": "eq-centripetal",
+              "use": false,
+              "why": "That gives an acceleration."
+            }
+          ],
+          "strategy": [
+            "$v_{\\max} = \\omega A$.",
+            "5 × 0.2 = 1 m/s."
+          ]
+        }
+      },
+      {
+        "id": "m06-x4",
+        "type": "drill",
+        "prompt": "What is the real part of $e^{i\\pi}$?",
+        "answer": -1,
+        "shortcut": "$e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1$: half a turn around the unit circle.",
+        "plan": {
+          "find": "The real part of $e^{i\\pi}$.",
+          "known": [
+            "$\\theta = \\pi$, half a turn"
+          ],
+          "pick": [
+            {
+              "eq": "eq-euler-formula",
+              "use": true,
+              "why": "$e^{i\\theta} = \\cos\\theta + i\\sin\\theta$."
+            },
+            {
+              "eq": "eq-phasor",
+              "use": "alt",
+              "why": "A unit arrow turned half a turn points along the negative real axis."
+            },
+            {
+              "eq": "eq-beats",
+              "use": false,
+              "why": "Nothing is beating."
+            }
+          ],
+          "strategy": [
+            "$\\cos\\pi = -1$, $\\sin\\pi = 0$.",
+            "Real part $-1$."
+          ]
+        }
+      },
+      {
+        "id": "m06-x5",
+        "type": "puzzle",
+        "kind": "limiting-case",
+        "limit": "\\omega \\to \\infty",
+        "prompt": "A driven oscillator is pushed far faster than its natural rate, ω → ∞. Its steady amplitude...",
+        "choices": [
+          "Shrinks toward zero",
+          "Grows without limit",
+          "Approaches $F_0/k$",
+          "Stays at its resonance value"
+        ],
+        "answer": 0,
+        "explanation": "Shrinks toward zero: $A \\approx F_0/(m\\omega^2)$. The mass cannot keep up, and it moves half a turn out of step with the push.",
+        "equations": [
+          "eq-resonance"
+        ]
+      },
+      {
+        "id": "m06-x6",
+        "type": "puzzle",
+        "kind": "scaling",
+        "prompt": "An oscillator has Q = 50. You halve its damping. Its Q becomes...",
+        "choices": [
+          "100",
+          "25",
+          "50",
+          "200"
+        ],
+        "answer": 0,
+        "explanation": "100: $Q = \\omega_0/2\\gamma$ doubles when $\\gamma$ halves.",
+        "equations": [
+          "eq-q-factor"
+        ]
+      },
+      {
+        "id": "m06-x7",
+        "type": "drill",
+        "prompt": "Two 1 kg blocks have outer springs k = 2 N/m and a middle spring κ = 3 N/m. What is the ratio of the opposite-mode rate to the together-mode rate?",
+        "answer": 2,
+        "shortcut": "$\\sqrt{(2 + 6)/2} = \\sqrt{4} = 2$.",
+        "plan": {
+          "find": "The ratio of the mode rates.",
+          "known": [
+            "m = 1 kg",
+            "k = 2 N/m",
+            "κ = 3 N/m"
+          ],
+          "pick": [
+            {
+              "eq": "eq-normal-modes",
+              "use": true,
+              "why": "Both mode rates."
+            },
+            {
+              "eq": "eq-omega-spring",
+              "use": "alt",
+              "why": "Each mode is a spring of its own stiffness, k and k + 2κ."
+            },
+            {
+              "eq": "eq-beats",
+              "use": false,
+              "why": "The modes are not being combined here."
+            }
+          ],
+          "strategy": [
+            "$\\omega_1 = \\sqrt{2}$, $\\omega_2 = \\sqrt{8}$.",
+            "Ratio √4 = 2."
+          ],
+          "derive": {
+            "prompt": "Write the ratio $\\omega_2/\\omega_1$ from the two mode rates. What is it?",
+            "choices": [
+              "$\\sqrt{1 + 2\\kappa/k}$",
+              "$1 + 2\\kappa/k$",
+              "$\\sqrt{2\\kappa/k}$",
+              "$\\sqrt{k/\\kappa}$"
+            ],
+            "answer": 0,
+            "steps": [
+              "\\frac{\\omega_2}{\\omega_1} = \\sqrt{\\frac{k + 2\\kappa}{k}} = \\sqrt{1 + \\frac{2\\kappa}{k}}",
+              "= \\sqrt{1 + 3} = 2"
+            ],
+            "result": "\\frac{\\omega_2}{\\omega_1} = \\sqrt{1 + \\frac{2\\kappa}{k}}",
+            "explanation": "The mass cancels; only the ratio of the springs matters."
+          }
+        }
+      },
+      {
+        "id": "m06-x8",
+        "type": "drill",
+        "prompt": "A 330 vibrations per second tuning fork and a slightly flat (lower) string together give 3 beats per second. What is the string's rate?",
+        "answer": 327,
+        "unit": "per second",
+        "shortcut": "Beats are the difference: $330 - 3 = 327$, since the string is lower.",
+        "plan": {
+          "find": "The string's rate.",
+          "known": [
+            "Fork 330 per second",
+            "3 beats per second",
+            "String below the fork"
+          ],
+          "pick": [
+            {
+              "eq": "eq-beats",
+              "use": true,
+              "why": "The beat rate is the difference of the two rates."
+            },
+            {
+              "eq": "eq-normal-modes",
+              "use": false,
+              "why": "Nothing is coupled here."
+            },
+            {
+              "eq": "eq-fourier",
+              "use": false,
+              "why": "Harmonics are not needed."
+            }
+          ],
+          "strategy": [
+            "Difference 3.",
+            "Lower than 330: 327."
+          ]
+        }
+      },
+      {
+        "id": "m06-x9",
+        "type": "puzzle",
+        "kind": "concept",
+        "prompt": "Why does a square wave contain no even harmonics?",
+        "choices": [
+          "Its second half is the first half flipped, and even harmonics break that symmetry",
+          "Even harmonics are too fast to matter",
+          "Its corners cancel them",
+          "Square waves have no harmonics at all"
+        ],
+        "answer": 0,
+        "explanation": "Its second half is its first half flipped upside down. Every odd harmonic shares that symmetry, and every even harmonic breaks it, so the projection of the square wave onto an even harmonic cancels to zero.",
+        "equations": [
+          "eq-fourier-coef",
+          "eq-square-series"
+        ]
+      },
+      {
+        "id": "m06-x10",
+        "type": "drill",
+        "prompt": "In the square wave recipe $\\sin t + \\tfrac{1}{3}\\sin 3t + \\tfrac{1}{5}\\sin 5t + \\cdots$, what is the amplitude of the harmonic at 9 times the basic rate? Give a decimal to two places.",
+        "answer": 0.11,
+        "tolerance": 0.005,
+        "shortcut": "$1/9 \\approx 0.11$.",
+        "plan": {
+          "find": "The amplitude of the 9th harmonic.",
+          "known": [
+            "Recipe 1/n for odd n"
+          ],
+          "pick": [
+            {
+              "eq": "eq-square-series",
+              "use": true,
+              "why": "Amplitude 1/n for odd n."
+            },
+            {
+              "eq": "eq-fourier-coef",
+              "use": "alt",
+              "why": "The projection formula gives the same 1/n."
+            },
+            {
+              "eq": "eq-normal-modes",
+              "use": false,
+              "why": "Not a coupled system."
+            }
+          ],
+          "strategy": [
+            "9 is odd.",
+            "1/9 ≈ 0.11."
+          ]
+        }
+      }
+    ]
+  }
+}

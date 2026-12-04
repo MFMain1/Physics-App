@@ -2,7 +2,7 @@
   "id": "phase1-exam",
   "phase": "phase1",
   "passMark": 0.8,
-  "minutes": 32,
+  "minutes": 38,
   "questions": [
     {
       "id": "p1-x1",
@@ -652,6 +652,121 @@
       "equations": [
         "eq-roll-speed",
         "eq-inertia"
+      ]
+    },
+    {
+      "id": "p1-x17",
+      "type": "drill",
+      "prompt": "A 1 kg bead slides without friction in a valley shaped like $U = 2x^2$ (U in joules, x in meters). Nudged off the bottom, it rocks back and forth. What is its angular frequency ω, in rad/s?",
+      "module": "module06",
+      "answer": 2,
+      "unit": "rad/s",
+      "shortcut": "The force is $-dU/dx = -4x$, a spring with $k = 4$ N/m, so $\\omega = \\sqrt{4/1} = 2$ rad/s.",
+      "plan": {
+        "find": "The angular frequency of the rocking.",
+        "known": [
+          "m = 1 kg",
+          "$U = 2x^2$"
+        ],
+        "pick": [
+          {
+            "eq": "eq-force-gradient",
+            "use": true,
+            "why": "$F = -dU/dx$ turns the energy curve into a force."
+          },
+          {
+            "eq": "eq-omega-spring",
+            "use": true,
+            "why": "Once the force looks like $-kx$, the rate is $\\sqrt{k/m}$."
+          },
+          {
+            "eq": "eq-small-osc",
+            "use": "alt",
+            "why": "Same answer in one line: the curvature $U^{\\prime\\prime} = 4$ plays the role of $k$."
+          },
+          {
+            "eq": "eq-pendulum",
+            "use": false,
+            "why": "There is no string or swing length here, only a shaped valley."
+          }
+        ],
+        "strategy": [
+          "$F = -4x$, so $k = 4$ N/m.",
+          "$\\omega = \\sqrt{k/m} = \\sqrt{4} = 2$ rad/s."
+        ],
+        "derive": {
+          "prompt": "Write the force from $U = 2x^2$ and read off the spring constant.",
+          "choices": [
+            "$k = 4$ N/m",
+            "$k = 2$ N/m",
+            "$k = 1$ N/m",
+            "$k = 8$ N/m"
+          ],
+          "answer": 0,
+          "steps": [
+            "F = -\\frac{dU}{dx} = -4x",
+            "F = -kx \\;\\Rightarrow\\; k = 4"
+          ],
+          "result": "k = 4\\ \\text{N/m}",
+          "explanation": "Every smooth valley looks like a spring up close. Its curvature is the stiffness."
+        }
+      }
+    },
+    {
+      "id": "p1-x18",
+      "type": "drill",
+      "prompt": "A 2 kg block on a spring with k = 50 N/m is shaken gently back and forth by a motor whose rate you can dial. Damping is light. At what driving rate, in rad/s, does the block swing the widest?",
+      "module": "module06",
+      "answer": 5,
+      "unit": "rad/s",
+      "shortcut": "Light damping puts the peak at the natural rate: $\\sqrt{50/2} = \\sqrt{25} = 5$ rad/s.",
+      "plan": {
+        "find": "The driving rate that gives the largest swing.",
+        "known": [
+          "m = 2 kg",
+          "k = 50 N/m",
+          "Light damping"
+        ],
+        "pick": [
+          {
+            "eq": "eq-resonance",
+            "use": true,
+            "why": "The response is largest when $\\omega$ is close to $\\omega_0$, so the peak sits at the natural rate."
+          },
+          {
+            "eq": "eq-omega-spring",
+            "use": true,
+            "why": "$\\omega_0 = \\sqrt{k/m}$ gives that natural rate."
+          },
+          {
+            "eq": "eq-beats",
+            "use": false,
+            "why": "Beats need two rates close together; here we want the one rate the system prefers."
+          }
+        ],
+        "strategy": [
+          "Peak at $\\omega \\approx \\omega_0$.",
+          "$\\omega_0 = \\sqrt{50/2} = 5$ rad/s."
+        ]
+      }
+    },
+    {
+      "id": "p1-x19",
+      "type": "puzzle",
+      "kind": "concept",
+      "module": "module06",
+      "prompt": "A wine glass rings at one clear pitch when you tap it. A singer wants to shatter it by singing at it. Which plan works best?",
+      "choices": [
+        "Hold a steady note at the glass's own ringing pitch",
+        "Sing a note far above its pitch",
+        "Sing a note far below its pitch",
+        "Any note works if it is loud enough"
+      ],
+      "answer": 0,
+      "explanation": "Sing the glass its own pitch and hold it. Each push from the sound arrives in step with the swing, so energy adds up cycle after cycle. A glass has a high $Q$, so it loses little per cycle and the amplitude can grow large before losses catch up.",
+      "equations": [
+        "eq-resonance",
+        "eq-q-factor"
       ]
     }
   ]
