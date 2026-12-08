@@ -10,3 +10,12 @@ export function parseAnswer(str) {
   }
   return Number(s)
 }
+
+/** The question sentence near the end of a prompt ("What is its escape speed, in m/s?"), or null when it asks no question. */
+export function finalQuestion(prompt = '') {
+  const parts = prompt.split(/(?<=[.?!])\s+(?=[A-Z(])/)
+  let i = parts.length - 1
+  while (i >= 0 && !parts[i].trim().endsWith('?')) i--
+  // Keep any notes after the question, such as "Use π ≈ 3." or "(Positive means toward larger x.)"
+  return i >= 0 ? parts.slice(i).join(' ').trim() : null
+}

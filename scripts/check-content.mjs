@@ -21,6 +21,9 @@
  *   9. Deep dive: every lesson has offline sections and specific textbook chapters to read.
  *  10. Exams: every module has an end-of-module exam, and every phase with written modules has
  *      an end-of-phase exam in src/data/exams/ that covers each of them.
+ *  11. Guided steps: derivation moves ("plan.derive.moves") and number steps ("plan.numbers") each
+ *      have a first hint and a why, derivation moves name a math move from src/data/mathMoves.json,
+ *      and keypad answers fit the keypad. Exams carry no guided steps.
  * It also checks that every bit of TeX renders, ids are unique, simulations and diagrams exist,
  * and the wording rules hold (no em dashes, no banned filler words).
  *
@@ -40,6 +43,10 @@ const SIM_TYPES = new Set([...registry.matchAll(/^\s+'?([a-z][a-z0-9-]*)'?\s*[:,
 const diagramSrc = fs.readFileSync(path.join(root, 'src/components/diagrams/index.js'), 'utf8')
 const diagramBlock = diagramSrc.slice(diagramSrc.indexOf('export const DIAGRAMS = {'))
 const DIAGRAMS = new Set([...diagramBlock.slice(0, diagramBlock.indexOf('}')).matchAll(/^\s+'?([a-z][a-z0-9-]*)'?\s*:/gm)].map((m) => m[1]))
+
+const mathMovesData = JSON.parse(fs.readFileSync(path.join(root, 'src/data/mathMoves.json'), 'utf8'))
+const MATH_MOVES = new Set(mathMovesData.moves.map((m) => m.id))
+const KEYPAD_MAX = 10 // characters the in-app keypad accepts
 
 const PUZZLE_KINDS = new Set(['vector-builder', 'wave-slider', 'state-builder', 'target', 'graph-match', 'limiting-case', 'scaling', 'concept'])
 const SANITY_KINDS = new Set(['limit', 'scaling'])
@@ -67,7 +74,7 @@ const TEX_KEYS = new Set(['equation', 'limit', 'tex', 'result', 'steps'])
 const errors = []
 const warnings = []
 const seenIds = new Map()
-const stats = { tex: 0, steps: 0, lessons: 0, equations: 0, examQuestions: 0, derivations: 0 }
+const stats = { tex: 0, steps: 0, lessons: 0, equations: 0, examQuestions: 0, derivations: 0, guided: 0, moves: 0, numberSteps: 0 }
 
 const str = (v) => typeof v === 'string' && v.trim().length > 0
 const strList = (v, min = 1) => Array.isArray(v) && v.length >= min && v.every(str)
@@ -200,6 +207,24 @@ const phaseIndex = (phaseId) => roadmap.phases.findIndex((p) => p.id === phaseId
 const numberOf = (mod) => mod.number ?? slotOf(mod.id)?.number ?? 0
 const phaseOf = (mod) => mod.phase ?? slotOf(mod.id)?.phase
 
+/* ---------------- math moves library ---------------- */
+
+{
+  const groups = new Set((mathMovesData.groups ?? []).map((g) => g.id))
+  const seen = new Set()
+  checkStrings(mathMovesData, 'mathMoves.json')
+  mathMovesData.moves.forEach((m, i) => {
+    const where = `mathMoves.json > moves[${i}]${m?.id ? ` (${m.id})` : ''}`
+    for (const k of ['id', 'group', 'name', 'short', 'rule', 'plain', 'why']) if (!str(m?.[k])) errors.push(`${where}: needs "${k}"`)
+    if (seen.has(m.id)) errors.push(`${where}: id used twice`)
+    seen.add(m.id)
+    if (!groups.has(m.group)) errors.push(`${where}: group "${m.group}" is not in "groups"`)
+    if (str(m.rule)) checkTex(m.rule, `${where}.rule`, true)
+    if (!strList(m.example)) errors.push(`${where}: needs "example", a list of TeX lines`)
+    else m.example.forEach((t, j) => checkTex(t, `${where}.example[${j}]`, true))
+  })
+}
+
 /* ---------------- pass 1: equation master lists ---------------- */
 
 /** id -> { eq, mod, lessonIndex, file } */
@@ -280,6 +305,51 @@ function checkPlan(plan, where, ctx) {
     if (!strList(d.steps)) errors.push(`${where}.plan.derive: needs "steps", the worked derivation as TeX lines`)
     if (!str(d.result)) errors.push(`${where}.plan.derive: needs "result", the derived formula pinned for the numbers step`)
     if (!str(d.explanation)) errors.push(`${where}.plan.derive: needs "explanation"`)
+    for (const k of ['start', 'goal']) {
+      if (d[k] === undefined) continue
+      if (!str(d[k])) errors.push(`${where}.plan.derive.${k}: must be a TeX line`)
+      else checkTex(d[k], `${where}.plan.derive.${k}`, true)
+    }
+    if (d.moves !== undefined) {
+      if (ctx.exam) errors.push(`${where}.plan.derive.moves: exam questions are not walked through; remove "moves"`)
+      if (!Array.isArray(d.moves) || d.moves.length < 2) errors.push(`${where}.plan.derive.moves: a guided derivation needs at least two moves`)
+      else {
+        stats.guided++
+        d.moves.forEach((r, i) => checkRung(r, `${where}.plan.derive.moves[${i}]`, 'derive'))
+      }
+    }
+  }
+  if (plan.numbers !== undefined) {
+    if (ctx.exam) errors.push(`${where}.plan.numbers: exam questions are not walked through; remove "numbers"`)
+    if (!Array.isArray(plan.numbers) || !plan.numbers.length) errors.push(`${where}.plan.numbers: needs at least one number step`)
+    else plan.numbers.forEach((r, i) => checkRung(r, `${where}.plan.numbers[${i}]`, 'numbers'))
+  }
+}
+
+/**
+ * One guided step: a derivation move (kind "derive", always multiple choice, its "line" is TeX) or
+ * a number step (kind "numbers", keypad or choices, its "line" is text with $math$). Every step
+ * needs a first hint ("hint") and a "why" shown once it is right. "move" names a math move from
+ * src/data/mathMoves.json; a keypad step may add "setup" as its last hint.
+ */
+function checkRung(r, where, kind) {
+  if (kind === 'derive') stats.moves++
+  else stats.numberSteps++
+  if (!r || typeof r !== 'object') return errors.push(`${where}: must be an object`)
+  for (const k of ['ask', 'line', 'hint', 'why']) if (!str(r[k])) errors.push(`${where}: needs "${k}"`)
+  if (kind === 'derive' && str(r.line)) checkTex(r.line, `${where}.line`, true)
+  if (r.move !== undefined && !MATH_MOVES.has(r.move)) errors.push(`${where}: math move "${r.move}" is not in src/data/mathMoves.json`)
+  if (kind === 'derive' && r.move === undefined) errors.push(`${where}: a derivation move needs "move" (the math move refresher behind it)`)
+  if (Array.isArray(r.choices)) {
+    if (r.choices.length < 3 || !r.choices.every(str)) errors.push(`${where}: needs at least three "choices"`)
+    if (!Number.isInteger(r.answer) || r.answer < 0 || r.answer >= (r.choices?.length ?? 0)) errors.push(`${where}: "answer" must be the index of a choice`)
+    if (r.setup !== undefined) errors.push(`${where}: "setup" is the last hint of a keypad step; choice steps narrow the choices instead`)
+  } else if (kind === 'derive') {
+    errors.push(`${where}: a derivation move needs "choices" and an "answer" index`)
+  } else if (typeof r.answer !== 'number' || !Number.isFinite(r.answer)) {
+    errors.push(`${where}: a keypad step needs a number "answer" (or "choices")`)
+  } else if (String(r.answer).length > KEYPAD_MAX) {
+    errors.push(`${where}: the answer ${r.answer} is too long to type on the keypad (${KEYPAD_MAX} characters at most)`)
   }
 }
 
@@ -450,5 +520,6 @@ if (errors.length) {
 }
 console.log(
   `Content check passed: ${modules.length} modules, ${stats.lessons} lessons, ${stats.steps} steps and questions, ${stats.equations} sheet equations, ` +
-    `${phaseExams.length + modules.length} exams (${stats.examQuestions} questions), ${stats.derivations} derivations, ${stats.tex} math expressions.`,
+    `${phaseExams.length + modules.length} exams (${stats.examQuestions} questions), ${stats.derivations} derivations ` +
+    `(${stats.guided} guided, ${stats.moves} moves), ${stats.numberSteps} number steps, ${mathMovesData.moves.length} math moves, ${stats.tex} math expressions.`,
 )

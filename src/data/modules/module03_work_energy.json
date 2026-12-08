@@ -1811,8 +1811,99 @@
                 "GM = gR^2 \\;\\Rightarrow\\; v_{\\text{esc}} = \\sqrt{2gR}"
               ],
               "result": "v_{\\text{esc}} = \\sqrt{2GM/R} = \\sqrt{2gR}",
-              "explanation": "The rocket's mass cancels, so a pebble and a spacecraft need the same speed. The second form trades the unknown $GM$ for the surface gravity. The choice $\\sqrt{GM/R}$ is the speed of a low circular orbit, which is still bound."
-            }
+              "explanation": "The rocket's mass cancels, so a pebble and a spacecraft need the same speed. The second form trades the unknown $GM$ for the surface gravity. The choice $\\sqrt{GM/R}$ is the speed of a low circular orbit, which is still bound.",
+              "start": "\\tfrac{1}{2}mv^2 - \\frac{GMm}{R} = 0",
+              "goal": "v_{\\text{esc}} = \\;?",
+              "moves": [
+                {
+                  "ask": "Move the gravity term to the right side. Which line do you get?",
+                  "choices": [
+                    "$\\tfrac{1}{2}mv^2 = \\dfrac{GMm}{R}$",
+                    "$\\tfrac{1}{2}mv^2 = -\\dfrac{GMm}{R}$",
+                    "$mv^2 = \\dfrac{GMm}{R}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\tfrac{1}{2}mv^2 = \\frac{GMm}{R}",
+                  "move": "both-sides-add",
+                  "hint": "Add $GMm/R$ to both sides. The minus term vanishes on the left and shows up on the right.",
+                  "why": "Adding the same amount to both sides keeps the balance, so the term crosses over with its sign flipped."
+                },
+                {
+                  "ask": "The rocket's mass $m$ appears on both sides. Cancel it. What is left?",
+                  "choices": [
+                    "$\\tfrac{1}{2}v^2 = \\dfrac{GM}{R}$",
+                    "$\\tfrac{1}{2}v^2 = \\dfrac{GMm^2}{R}$",
+                    "$\\tfrac{1}{2}mv^2 = \\dfrac{G}{R}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\tfrac{1}{2}v^2 = \\frac{GM}{R}",
+                  "move": "cancel-factor",
+                  "hint": "$m$ multiplies every term, so divide both sides by $m$.",
+                  "why": "The mass cancels, so a pebble and a spacecraft need the same escape speed."
+                },
+                {
+                  "ask": "Clear the $\\tfrac{1}{2}$ by multiplying both sides by 2.",
+                  "choices": [
+                    "$v^2 = \\dfrac{2GM}{R}$",
+                    "$v^2 = \\dfrac{GM}{2R}$",
+                    "$2v^2 = \\dfrac{GM}{R}$"
+                  ],
+                  "answer": 0,
+                  "line": "v^2 = \\frac{2GM}{R}",
+                  "move": "both-sides-multiply",
+                  "hint": "Two times one half is 1 on the left. The right side doubles as well.",
+                  "why": "Doubling both sides keeps them equal and leaves $v^2$ on its own."
+                },
+                {
+                  "ask": "Undo the square. What is $v$?",
+                  "choices": [
+                    "$v = \\sqrt{\\dfrac{2GM}{R}}$",
+                    "$v = \\dfrac{2GM}{R}$",
+                    "$v = \\dfrac{\\sqrt{2GM}}{R}$",
+                    "$v = \\sqrt{\\dfrac{GM}{R}}$"
+                  ],
+                  "answer": 0,
+                  "line": "v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}",
+                  "move": "square-root",
+                  "hint": "Take the square root of both sides. The whole right side goes under one root.",
+                  "why": "A speed is positive, so keep the positive root."
+                },
+                {
+                  "ask": "You know the surface gravity, not $GM$. At the surface $g = GM/R^2$, so $GM = gR^2$. Substitute it in.",
+                  "choices": [
+                    "$v = \\sqrt{2gR}$",
+                    "$v = \\sqrt{2gR^2}$",
+                    "$v = \\sqrt{2g/R}$",
+                    "$v = 2gR$"
+                  ],
+                  "answer": 0,
+                  "line": "v_{\\text{esc}} = \\sqrt{2gR}",
+                  "move": "substitute",
+                  "hint": "Replace $GM$ with $gR^2$, then cancel one $R$ from the top and the bottom.",
+                  "why": "$\\dfrac{2gR^2}{R} = 2gR$. Now everything under the root is something the problem gives you."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Work out $2gR$ with $g = 2$ m/s² and $R = 10^6$ m. How many millions of m²/s² is it?",
+                "answer": 4,
+                "unit": "× 10⁶ m²/s²",
+                "line": "$2gR = 2 \\times 2 \\times 10^6 = 4 \\times 10^6$ m²/s²",
+                "hint": "Multiply the small numbers first and keep the $10^6$ to one side.",
+                "setup": "$2 \\times 2 = \\;?$",
+                "why": "Handle the plain numbers and the powers of ten separately; it keeps the zeros under control."
+              },
+              {
+                "ask": "The square root splits: $\\sqrt{4 \\times 10^6} = \\sqrt{4} \\times \\sqrt{10^6}$. What is $\\sqrt{10^6}$?",
+                "answer": 1000,
+                "line": "$\\sqrt{10^6} = 10^3 = 1000$",
+                "move": "powers-of-ten",
+                "hint": "A million is a thousand times a thousand.",
+                "setup": "$10^6 = 10^3 \\times 10^3$",
+                "why": "A square root halves the power of ten: six zeros become three."
+              }
+            ]
           }
         },
         {

@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { X, Zap, Trophy, Flame, ArrowRight, RotateCcw, Target, Sigma, BookOpenText } from 'lucide-react'
+import { X, Zap, Trophy, Flame, ArrowRight, RotateCcw, Target, Sigma, BookOpenText, Wand2 } from 'lucide-react'
 import HookCard from './steps/HookCard.jsx'
 import GeometryCard from './steps/GeometryCard.jsx'
 import MathCard from './steps/MathCard.jsx'
@@ -8,6 +8,8 @@ import ProgressRing from './ui/ProgressRing.jsx'
 import Sheet from './sheets/Sheet.jsx'
 import EquationSheet from './sheets/EquationSheet.jsx'
 import DeepDive from './sheets/DeepDive.jsx'
+import ReferenceTabs from './sheets/ReferenceTabs.jsx'
+import { MathMovesList } from './ui/MathMoveCard.jsx'
 import { PrimaryButton } from './steps/StepFrame.jsx'
 import { saveSessionPointer, recordSessionComplete } from '../utils/storage.js'
 import { stepIndex, getModule, getLesson, moduleLabel, lessonNumber, followingLesson } from '../utils/curriculum.js'
@@ -37,15 +39,22 @@ function useSheetClock(stepKey) {
   return { pause, resume, getPausedMs }
 }
 
+/** The Σ sheet: the equation sheet, with the math moves refreshers on a second tab. */
+function ReferenceSheet({ onClose, save, current }) {
+  const [tab, setTab] = useState('equations')
+  return (
+    <Sheet title={tab === 'moves' ? 'Math moves' : 'Equation sheet'} subtitle={tab === 'moves' ? 'Algebra and calculus refreshers' : 'Everything you have met so far'} icon={tab === 'moves' ? Wand2 : Sigma} color={tab === 'moves' ? 'text-fuchsia-300' : 'text-sky-300'} onClose={onClose}>
+      <div className="mb-3">
+        <ReferenceTabs tab={tab} onChange={setTab} />
+      </div>
+      {tab === 'moves' ? <MathMovesList /> : <EquationSheet save={save} current={current} />}
+    </Sheet>
+  )
+}
+
 /** Equation sheet and deep dive overlays, shared by lessons and exams. */
 export function LessonSheets({ sheet, onClose, save, current, deepDiveLesson }) {
-  if (sheet === 'equations') {
-    return (
-      <Sheet title="Equation sheet" subtitle="Everything you have met so far" icon={Sigma} color="text-sky-300" onClose={onClose}>
-        <EquationSheet save={save} current={current} />
-      </Sheet>
-    )
-  }
+  if (sheet === 'equations') return <ReferenceSheet onClose={onClose} save={save} current={current} />
   if (sheet === 'deepdive' && deepDiveLesson) {
     return (
       <Sheet title="Deep dive" subtitle={deepDiveLesson.title} icon={BookOpenText} color="text-violet-300" onClose={onClose}>
