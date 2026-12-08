@@ -90,7 +90,7 @@ export default function DeriveStage({ step, work, mode = 'lesson', stepLabel, ne
         </button>
       )}
       <div className="mt-4">
-        <ChoiceList choices={d.choices} selected={choice} onSelect={setChoice} locked={checked} answer={d.answer} />
+        <ChoiceList choices={d.choices} selected={choice} onSelect={setChoice} locked={checked} answer={d.answer} seed={`${step.id}-derive`} />
       </div>
     </StepFrame>
   )

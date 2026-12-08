@@ -2,17 +2,21 @@ import { useCallback, useEffect, useState } from 'react'
 import { Timer, Calculator } from 'lucide-react'
 import Keypad from '../ui/Keypad.jsx'
 import { parseAnswer, finalQuestion } from '../../utils/answers.js'
+import { seededOrder, daySeed } from '../../utils/shuffle.js'
 import { RichText } from '../ui/MathText.jsx'
 import StepFrame, { Feedback, PrimaryButton, StepChip } from './StepFrame.jsx'
 
 /**
  * Multiple choice list. locked: the answer is shown. crossed: choices already tried and ruled out
- * (struck through and disabled) while the learner keeps going.
+ * (struck through and disabled) while the learner keeps going. seed: shows the choices in a
+ * shuffled order fixed for that seed and day; indexes passed in and out stay the JSON indexes.
  */
-export function ChoiceList({ choices, selected, onSelect, locked, answer, crossed = null }) {
+export function ChoiceList({ choices, selected, onSelect, locked, answer, crossed = null, seed = null }) {
+  const [order] = useState(() => (seed ? seededOrder(`${seed}|${daySeed()}`, choices.length) : choices.map((_, i) => i)))
   return (
     <div className="space-y-2">
-      {choices.map((c, i) => {
+      {order.map((i, pos) => {
+        const c = choices[i]
         const isAnswer = locked && i === answer
         const isWrongPick = locked && i === selected && i !== answer
         const out = !locked && crossed?.has(i)
@@ -22,7 +26,7 @@ export function ChoiceList({ choices, selected, onSelect, locked, answer, crosse
             type="button"
             disabled={locked || out}
             onClick={() => onSelect(i)}
-            aria-label={out ? `Choice ${String.fromCharCode(65 + i)}, ruled out` : undefined}
+            aria-label={out ? `Choice ${String.fromCharCode(65 + pos)}, ruled out` : undefined}
             className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] transition active:scale-[0.99] ${
               isAnswer
                 ? 'border-emerald-400/60 bg-emerald-400/15 text-white'
@@ -36,7 +40,7 @@ export function ChoiceList({ choices, selected, onSelect, locked, answer, crosse
             }`}
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold">
-              {String.fromCharCode(65 + i)}
+              {String.fromCharCode(65 + pos)}
             </span>
             <RichText text={c} />
           </button>
@@ -135,7 +139,7 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = n
 
       <div className={work ? 'mt-3' : 'mt-5'}>
         {hasChoices ? (
-          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} />
+          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} seed={step.id} />
         ) : (
           <>
             <div

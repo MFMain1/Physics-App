@@ -102,7 +102,8 @@ function checkStrings(node, where, key = '') {
   } else if (node && typeof node === 'object') {
     for (const [k, v] of Object.entries(node)) {
       if (TEX_KEYS.has(k) && typeof v === 'string') checkTex(v, `${where}.${k}`, true)
-      else if (TEX_KEYS.has(k) && Array.isArray(v)) v.forEach((t, i) => (typeof t === 'string' ? checkTex(t, `${where}.${k}[${i}]`, true) : null))
+      // "steps" is TeX lines in a derivation but lesson step objects in a lesson: check each kind.
+      else if (TEX_KEYS.has(k) && Array.isArray(v)) v.forEach((t, i) => (typeof t === 'string' ? checkTex(t, `${where}.${k}[${i}]`, true) : checkStrings(t, `${where}.${k}[${i}]`, k)))
       else if (k !== 'sim' && k !== 'fn') checkStrings(v, `${where}.${k}`, k)
     }
   }

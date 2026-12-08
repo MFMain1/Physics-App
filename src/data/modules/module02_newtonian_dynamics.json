@@ -347,6 +347,17 @@
             "strategy": [
               "$a = \\Delta v / \\Delta t = 2$ m/s².",
               "$F = ma = 1000 \\times 2$."
+            ],
+            "numbers": [
+              {
+                "ask": "First the acceleration: $a = \\Delta v/\\Delta t$, from 0 to 20 m/s in 10 s.",
+                "answer": 2,
+                "unit": "m/s²",
+                "line": "$a = \\dfrac{20 - 0}{10} = 2$ m/s²",
+                "hint": "Speed gained divided by the time it took.",
+                "setup": "$\\dfrac{20}{10}$",
+                "why": "Each second the car gains 2 m/s."
+              }
             ]
           }
         },
@@ -418,6 +429,17 @@
             "strategy": [
               "$W = mg$.",
               "$50 \\times 1.6$: half of 50 is 25, so 1.6 times 50 is 80."
+            ],
+            "numbers": [
+              {
+                "ask": "Split $1.6$ into $1 + 0.6$. What is $50 \\times 0.6$?",
+                "answer": 30,
+                "line": "$50 \\times 1.6 = 50 + 50 \\times 0.6 = 50 + 30$",
+                "move": "expand",
+                "hint": "$0.6$ is six tenths, and a tenth of 50 is 5.",
+                "setup": "$6 \\times 5$",
+                "why": "Breaking a decimal into easy pieces keeps the arithmetic in your head."
+              }
             ]
           }
         },
@@ -646,6 +668,16 @@
             "strategy": [
               "Weight: 40 N.",
               "Along the slope: $40 \\sin 30^\\circ = 40 \\times \\tfrac{1}{2}$."
+            ],
+            "numbers": [
+              {
+                "ask": "The pull down the slope is $mg\\sin 30^\\circ$. What is $\\sin 30^\\circ$? (Fractions like 1/2 work.)",
+                "answer": 0.5,
+                "line": "$\\sin 30^\\circ = \\tfrac{1}{2}$",
+                "move": "components",
+                "hint": "The side across from a 30° angle is half the long side.",
+                "why": "On a 30° ramp, half the weight pulls along the slope."
+              }
             ]
           }
         },
@@ -685,6 +717,25 @@
               "Normal force: $N = mg = 100$ N.",
               "Friction: $\\mu N = 30$ N.",
               "Balance: push = friction."
+            ],
+            "numbers": [
+              {
+                "ask": "On a level floor the floor pushes up as hard as gravity pulls down. What is the normal force $N = mg$?",
+                "answer": 100,
+                "unit": "N",
+                "line": "$N = mg = 10 \\times 10 = 100$ N",
+                "hint": "Mass times 10.",
+                "why": "Friction is a fraction $\\mu$ of this push."
+              },
+              {
+                "ask": "Sliding friction $f = \\mu N$ with $\\mu = 0.3$.",
+                "answer": 30,
+                "unit": "N",
+                "line": "$f = 0.3 \\times 100 = 30$ N",
+                "hint": "Three tenths of 100.",
+                "setup": "$0.3 \\times 100$",
+                "why": "At steady speed your push must match this exactly."
+              }
             ]
           }
         },
@@ -745,8 +796,70 @@
                 "a = g(\\sin\\theta - \\mu\\cos\\theta)"
               ],
               "result": "a = g(\\sin\\theta - \\mu\\cos\\theta)",
-              "explanation": "Friction points up the slope and subtracts from the pull. The mass cancels, which is why the slipping angle does not depend on weight. The choice with an extra $m$ fails a units check: it comes out in newtons, not m/s²."
-            }
+              "explanation": "Friction points up the slope and subtracts from the pull. The mass cancels, which is why the slipping angle does not depend on weight. The choice with an extra $m$ fails a units check: it comes out in newtons, not m/s².",
+              "start": "ma = mg\\sin\\theta - f",
+              "goal": "a = \\;?",
+              "moves": [
+                {
+                  "ask": "Along the slope, gravity's part pulls the block down and friction $f$ holds it back. Sliding friction is $f = \\mu N$, and on a ramp $N = mg\\cos\\theta$. Substitute for $f$.",
+                  "choices": [
+                    "$ma = mg\\sin\\theta - \\mu mg\\cos\\theta$",
+                    "$ma = mg\\sin\\theta - \\mu mg\\sin\\theta$",
+                    "$ma = mg\\sin\\theta - \\mu mg$"
+                  ],
+                  "answer": 0,
+                  "line": "ma = mg\\sin\\theta - \\mu mg\\cos\\theta",
+                  "move": "substitute",
+                  "hint": "The normal force balances only the part of the weight that presses into the ramp, $mg\\cos\\theta$.",
+                  "why": "Friction depends on how hard the ramp pushes back, and that push shrinks as the ramp steepens."
+                },
+                {
+                  "ask": "Every term has a factor of $m$. Cancel it.",
+                  "choices": [
+                    "$a = g\\sin\\theta - \\mu g\\cos\\theta$",
+                    "$a = mg\\sin\\theta - \\mu g\\cos\\theta$",
+                    "$a = g\\sin\\theta - \\mu\\cos\\theta$"
+                  ],
+                  "answer": 0,
+                  "line": "a = g\\sin\\theta - \\mu g\\cos\\theta",
+                  "move": "cancel-factor",
+                  "hint": "Divide every term on both sides by $m$.",
+                  "why": "The mass cancels: heavy and light blocks of the same material slide down with the same acceleration."
+                },
+                {
+                  "ask": "Factor out the shared $g$.",
+                  "choices": [
+                    "$a = g(\\sin\\theta - \\mu\\cos\\theta)$",
+                    "$a = g(\\sin\\theta - \\mu g\\cos\\theta)$",
+                    "$a = g\\sin\\theta\\,(1 - \\mu)$"
+                  ],
+                  "answer": 0,
+                  "line": "a = g(\\sin\\theta - \\mu\\cos\\theta)",
+                  "move": "factor-out",
+                  "hint": "Both terms carry a $g$. Write it once in front of a bracket.",
+                  "why": "The bracket now holds all of the geometry and friction."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Friction's share: $\\mu\\cos\\theta$ with $\\mu = 0.5$ and $\\cos\\theta = 0.8$.",
+                "answer": 0.4,
+                "line": "$\\mu\\cos\\theta = 0.5 \\times 0.8 = 0.4$",
+                "hint": "Half of 0.8.",
+                "setup": "$\\tfrac{1}{2} \\times 0.8$",
+                "why": "Friction takes 0.4 away from the 0.6 that the slope gives."
+              },
+              {
+                "ask": "The bracket: $\\sin\\theta - \\mu\\cos\\theta$ with $\\sin\\theta = 0.6$.",
+                "answer": 0.2,
+                "line": "$\\sin\\theta - \\mu\\cos\\theta = 0.6 - 0.4 = 0.2$",
+                "move": "both-sides-add",
+                "hint": "Take friction's share away from 0.6.",
+                "setup": "$0.6 - 0.4$",
+                "why": "Only a fifth of $g$ is left to speed the block up."
+              }
+            ]
           }
         },
         {
@@ -792,6 +905,21 @@
             "strategy": [
               "Balance at the limit: $mg\\sin\\theta = \\mu mg\\cos\\theta$.",
               "$\\tan\\theta = \\mu = 1$."
+            ],
+            "numbers": [
+              {
+                "ask": "At the edge of slipping, $mg\\sin\\theta = \\mu mg\\cos\\theta$. Divide both sides by $mg\\cos\\theta$. What is left?",
+                "choices": [
+                  "$\\tan\\theta = \\mu$",
+                  "$\\sin\\theta = \\mu$",
+                  "$\\cos\\theta = \\mu$"
+                ],
+                "answer": 0,
+                "line": "$\\tan\\theta = \\mu = 1$",
+                "move": "tan-ratio",
+                "hint": "$\\dfrac{\\sin\\theta}{\\cos\\theta}$ has a name.",
+                "why": "The slipping angle depends only on the friction coefficient, not the mass."
+              }
             ]
           }
         },
@@ -1089,8 +1217,69 @@
                 "a = \\frac{m_2 g}{m_1 + m_2}"
               ],
               "result": "a = \\frac{m_2 g}{m_1 + m_2}",
-              "explanation": "Adding the two equations cancels the tension, an internal force. The driving force is the hanging weight; the mass being accelerated is everything. The $(m_2 - m_1)$ choice belongs to two masses hanging on either side of a pulley, where both weights fight."
-            }
+              "explanation": "Adding the two equations cancels the tension, an internal force. The driving force is the hanging weight; the mass being accelerated is everything. The $(m_2 - m_1)$ choice belongs to two masses hanging on either side of a pulley, where both weights fight.",
+              "start": "T = m_1 a, \\qquad m_2 g - T = m_2 a",
+              "goal": "a = \\;?",
+              "moves": [
+                {
+                  "ask": "Two equations, two unknowns ($T$ and $a$). Add them so $T$ cancels. What do you get?",
+                  "choices": [
+                    "$m_2 g = m_1 a + m_2 a$",
+                    "$m_2 g - 2T = m_1 a + m_2 a$",
+                    "$m_2 g = m_2 a - m_1 a$"
+                  ],
+                  "answer": 0,
+                  "line": "m_2 g = m_1 a + m_2 a",
+                  "move": "two-equations",
+                  "hint": "Left sides add to $T + (m_2 g - T)$. Right sides add to $m_1 a + m_2 a$.",
+                  "why": "The string pulls the block forward and the hanging mass back, so inside the pair the tension cancels."
+                },
+                {
+                  "ask": "Factor $a$ out of the right side.",
+                  "choices": [
+                    "$m_2 g = (m_1 + m_2)\\,a$",
+                    "$m_2 g = m_1 m_2\\,a$",
+                    "$m_2 g = (m_1 + m_2)\\,a^2$"
+                  ],
+                  "answer": 0,
+                  "line": "m_2 g = (m_1 + m_2)\\,a",
+                  "move": "factor-out",
+                  "hint": "Both terms on the right share $a$.",
+                  "why": "The whole train of mass $m_1 + m_2$ shares one acceleration."
+                },
+                {
+                  "ask": "Divide both sides by $m_1 + m_2$.",
+                  "choices": [
+                    "$a = \\dfrac{m_2 g}{m_1 + m_2}$",
+                    "$a = \\dfrac{m_2 g}{m_1}$",
+                    "$a = \\dfrac{m_1 + m_2}{m_2 g}$"
+                  ],
+                  "answer": 0,
+                  "line": "a = \\frac{m_2 g}{m_1 + m_2}",
+                  "move": "both-sides-multiply",
+                  "hint": "Divide the whole left side by the whole bracket.",
+                  "why": "Only the hanging weight drives, and it has to move all of the mass."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "The driving force $m_2 g$ with $m_2 = 1$ kg.",
+                "answer": 10,
+                "unit": "N",
+                "line": "$m_2 g = 1 \\times 10 = 10$ N",
+                "hint": "Weight is mass times 10.",
+                "why": "This is the only force speeding up the pair."
+              },
+              {
+                "ask": "The total mass $m_1 + m_2$.",
+                "answer": 4,
+                "unit": "kg",
+                "line": "$m_1 + m_2 = 3 + 1 = 4$ kg",
+                "hint": "Add the block on the table and the hanging mass.",
+                "why": "Every kilogram in the chain has to be accelerated."
+              }
+            ]
           }
         },
         {
@@ -1168,6 +1357,17 @@
             "strategy": [
               "Together: $a = 10/5 = 2$ m/s².",
               "Small box alone: $F = 1 \\times 2$."
+            ],
+            "numbers": [
+              {
+                "ask": "Both boxes move together. Their shared acceleration: $10$ N on $4 + 1 = 5$ kg.",
+                "answer": 2,
+                "unit": "m/s²",
+                "line": "$a = \\dfrac{10}{5} = 2$ m/s²",
+                "hint": "Total force over total mass.",
+                "setup": "$\\dfrac{10}{5}$",
+                "why": "The small box needs just enough push to keep up at 2 m/s²."
+              }
             ]
           }
         },
@@ -1377,6 +1577,17 @@
             "strategy": [
               "Step 1: $0 + 10 \\times 0.5 = 5$.",
               "Step 2: $5 + 10 \\times 0.5 = 10$."
+            ],
+            "numbers": [
+              {
+                "ask": "Step 1: $v_1 = v_0 + a\\,\\Delta t$ with $v_0 = 0$, $a = 10$, $\\Delta t = 0.5$.",
+                "answer": 5,
+                "unit": "m/s",
+                "line": "$v_1 = 0 + 10 \\times 0.5 = 5$ m/s",
+                "hint": "Each step adds $a\\,\\Delta t$.",
+                "setup": "$10 \\times 0.5$",
+                "why": "Write each step down before taking the next one."
+              }
             ]
           }
         },
@@ -1429,8 +1640,48 @@
                 "v_t = \\frac{mg}{b}"
               ],
               "result": "v_t = \\frac{mg}{b}",
-              "explanation": "Set the acceleration to zero and solve. Heavier objects fall faster through air because their weight needs a larger drag to balance. The square root belongs to drag that grows as $v^2$, typical of fast objects such as skydivers."
-            }
+              "explanation": "Set the acceleration to zero and solve. Heavier objects fall faster through air because their weight needs a larger drag to balance. The square root belongs to drag that grows as $v^2$, typical of fast objects such as skydivers.",
+              "start": "a = g - \\frac{b}{m}v = 0",
+              "goal": "v_t = \\;?",
+              "moves": [
+                {
+                  "ask": "At terminal speed the acceleration is zero. Move the drag term to the other side.",
+                  "choices": [
+                    "$\\dfrac{b}{m}v_t = g$",
+                    "$\\dfrac{b}{m}v_t = -g$",
+                    "$b\\,v_t = g$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{b}{m}v_t = g",
+                  "move": "both-sides-add",
+                  "hint": "Add $\\dfrac{b}{m}v$ to both sides.",
+                  "why": "Drag per kilogram now equals gravity per kilogram."
+                },
+                {
+                  "ask": "Solve for $v_t$: multiply both sides by $\\dfrac{m}{b}$.",
+                  "choices": [
+                    "$v_t = \\dfrac{mg}{b}$",
+                    "$v_t = \\dfrac{bg}{m}$",
+                    "$v_t = \\dfrac{g}{mb}$"
+                  ],
+                  "answer": 0,
+                  "line": "v_t = \\frac{mg}{b}",
+                  "move": "both-sides-multiply",
+                  "hint": "$\\dfrac{m}{b} \\times \\dfrac{b}{m} = 1$ on the left; the right becomes $g \\times \\dfrac{m}{b}$.",
+                  "why": "Heavier objects, or weaker drag, end up falling faster."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$v_t = \\dfrac{g}{b/m}$. Dividing by 0.5 is the same as multiplying by what?",
+                "answer": 2,
+                "line": "$\\dfrac{1}{0.5} = 2$",
+                "move": "fractions",
+                "hint": "How many halves fit into one?",
+                "why": "So $v_t = 10 \\times 2$."
+              }
+            ]
           }
         },
         {
@@ -1467,6 +1718,25 @@
             "strategy": [
               "Step 1: $a_0 = 10$, $v_1 = 0 + 10 \\times 1$.",
               "Step 2: $a_1 = 10 - 5 = 5$, $v_2 = 10 + 5 \\times 1$."
+            ],
+            "numbers": [
+              {
+                "ask": "Step 1 starts from rest, so $a_0 = 10 - 0.5 \\times 0 = 10$. What is $v_1 = 0 + a_0 \\times 1$?",
+                "answer": 10,
+                "unit": "m/s",
+                "line": "$v_1 = 0 + 10 \\times 1 = 10$ m/s",
+                "hint": "Speed after one second at 10 m/s².",
+                "why": "Euler uses the acceleration at the start of each step for the whole step."
+              },
+              {
+                "ask": "Step 2: the new acceleration is $a_1 = 10 - 0.5\\,v_1$.",
+                "answer": 5,
+                "unit": "m/s²",
+                "line": "$a_1 = 10 - 0.5 \\times 10 = 5$ m/s²",
+                "hint": "Half of 10 is 5; take it away from 10.",
+                "setup": "$10 - 5$",
+                "why": "Drag has grown with the speed, so the push is weaker now."
+              }
             ]
           }
         },
@@ -1782,6 +2052,16 @@
             "strategy": [
               "$N = m(g + a)$.",
               "$50 \\times 12$."
+            ],
+            "numbers": [
+              {
+                "ask": "The scale pushes with $N = m(g + a)$. First the bracket: $g + a$ with $a = 2$ m/s² upward.",
+                "answer": 12,
+                "unit": "m/s²",
+                "line": "$g + a = 10 + 2 = 12$ m/s²",
+                "hint": "Add the cabin's upward acceleration to $g$.",
+                "why": "Accelerating upward feels like stronger gravity."
+              }
             ]
           }
         },
@@ -1819,6 +2099,17 @@
             "strategy": [
               "$N = 50 \\times 8 = 400$ N.",
               "Scale shows $400/10$."
+            ],
+            "numbers": [
+              {
+                "ask": "$N = m(g + a)$ with $a = -2$ m/s². What does the scale push with, in newtons?",
+                "answer": 400,
+                "unit": "N",
+                "line": "$N = 50 \\times (10 - 2) = 400$ N",
+                "hint": "$g + a = 8$, then times 50.",
+                "setup": "$50 \\times 8$",
+                "why": "Accelerating downward feels like weaker gravity."
+              }
             ]
           }
         },

@@ -43,9 +43,9 @@ const answerText = (rung) => (Array.isArray(rung.choices) ? rung.choices[rung.an
  * rungs: [{ ask, choices + answer (index) | answer (number) + unit/accept/tolerance,
  *           line (TeX for derive, rich text for numbers), move?, hint?, setup?, why? }]
  * start: lines already on the board. goal/result: the derived formula (derive only).
- * onSwitch: offered before the first try, "do it in one go". onDone({ lines, allFirstTry, firstTryCount })
+ * seed: the question id, for the shuffled order of choices. onSwitch: offered before the first try, "do it in one go". onDone({ lines, allFirstTry, firstTryCount })
  */
-export default function LadderStage({ kind, rungs, start = [], goal = null, result = null, header = null, stepLabel, title, work, finalNote = null, nextLabel, onSwitch = null, switchLabel = null, onDone }) {
+export default function LadderStage({ seed, kind, rungs, start = [], goal = null, result = null, header = null, stepLabel, title, work, finalNote = null, nextLabel, onSwitch = null, switchLabel = null, onDone }) {
   const [index, setIndex] = useState(0)
   const [lines, setLines] = useState(start)
   const [firstTry, setFirstTry] = useState([]) // per completed rung
@@ -230,7 +230,7 @@ export default function LadderStage({ kind, rungs, start = [], goal = null, resu
 
       <div className="mt-4">
         {hasChoices ? (
-          <ChoiceList choices={rung.choices} selected={choice} onSelect={setChoice} locked={solved} answer={rung.answer} crossed={crossed} />
+          <ChoiceList key={index} choices={rung.choices} selected={choice} onSelect={setChoice} locked={solved} answer={rung.answer} crossed={crossed} seed={`${seed}-${kind}-${index}`} />
         ) : (
           <>
             <div

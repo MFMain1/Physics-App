@@ -125,6 +125,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
       return (
         <LadderStage
           key="derive"
+          seed={step.id}
           kind="derive"
           rungs={moves}
           start={d.start ? [{ tex: d.start }] : []}
@@ -185,6 +186,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
     return (
       <LadderStage
         key="numbers"
+        seed={step.id}
         kind="numbers"
         rungs={numberSteps}
         header={header}
