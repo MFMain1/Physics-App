@@ -8,7 +8,7 @@ import StepFrame, { Feedback, PrimaryButton, StepChip } from './StepFrame.jsx'
 
 /**
  * Multiple choice list. locked: the answer is shown. crossed: choices already tried and ruled out
- * (struck through and disabled) while the learner keeps going. seed: shows the choices in a
+ * (struck through and disabled), and they stay struck once the answer is found. seed: shows the choices in a
  * shuffled order fixed for that seed and day; indexes passed in and out stay the JSON indexes.
  */
 export function ChoiceList({ choices, selected, onSelect, locked, answer, crossed = null, seed = null }) {
@@ -19,7 +19,7 @@ export function ChoiceList({ choices, selected, onSelect, locked, answer, crosse
         const c = choices[i]
         const isAnswer = locked && i === answer
         const isWrongPick = locked && i === selected && i !== answer
-        const out = !locked && crossed?.has(i)
+        const out = !!crossed?.has(i)
         return (
           <button
             key={i}
