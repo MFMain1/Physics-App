@@ -31,9 +31,10 @@ src/
     ReferenceView.jsx          Equations tab: the sheet that grows as lessons are finished
     ProgressView.jsx           history, mastery bars, export and import
     steps/                     HookCard, GeometryCard, MathCard, DrillCard, PuzzleCard,
-                               QuestionFlow (pick equations, derive, numbers), PlanStage,
-                               DeriveStage, EquationPanel
-    sheets/                    Sheet overlay, EquationSheet, DeepDive
+                               QuestionFlow (pick equations, derive, numbers, answer), PlanStage,
+                               DeriveStage, LadderStage (guided moves and number steps),
+                               Board (the chalkboard), WorkPanel (pinned "Your work"), EquationPanel
+    sheets/                    Sheet overlay, EquationSheet, ReferenceTabs, DeepDive
     diagrams/                  small SVG diagrams, one per equation (registry in index.js)
     ui/                        KaTeX, equation card, sanity check, progress ring, slider, keypad, mini graph
   sims/                        simulation models (one file each) + registry
@@ -41,9 +42,12 @@ src/
     storage.js                 IndexedDB save, SM-2, streak, session pointer, exam records, backup
     curriculum.js              merges the roadmap with module JSON files, equation sheet, exams
     plan.js                    grading of equation picks
+    mathMoves.js               the math moves library (algebra and calculus refreshers)
+    shuffle.js                 seeded order for multiple choice options
     pwa.js                     service worker registration and offline status
   data/
     curriculum.json            phases and the 18 module slots
+    mathMoves.json             math moves: rule, plain words, why it is allowed, example
     modules/*.json             lesson content, equations and module exam, auto-loaded
     exams/phaseN.json          end-of-phase exams, auto-loaded
 scripts/
@@ -61,11 +65,18 @@ Every lesson plays the same four card types, and `npm run check` enforces them:
 
 One `intuition` step in the JSON plays as a Geometric Truth card followed by its What, How & Why card.
 
-Every graded question shows its equations on screen (never an XP cost). Keypad drills play in up to three stages:
+Every graded question shows its equations on screen (never an XP cost). Keypad drills play in up to four stages:
 
 1. Pick your equations: the learner taps the equations from the sheet that link what they know to what they want. The app then shows why each one is or is not needed, and the strategy. Coaching only in lessons (+3 XP when right); a graded part in exams.
-2. Derive it first (when the question has `plan.derive`): choose the correct derivation, then see the worked steps. In lessons a miss re-queues the question.
-3. The numbers: the chosen equations and the derived result are pinned under the prompt while the learner plugs in numbers.
+2. Derive it (when the question has `plan.derive`). With `plan.derive.moves`, a lesson walks the derivation on a chalkboard one move at a time: each correct move writes the next line under the last, the goal fills in at the end, and no move opens until the one before is right. A wrong pick is crossed out and the learner tries again. Hints open in order (a nudge, the math move refresher, then the choices narrowed to two) and never cost XP. The learner can choose "I can do this one in one go" instead; a miss there leads into the guided walk. Without moves (and always in exams) it is one multiple choice, followed by the worked steps.
+3. Work the numbers (when the question has `plan.numbers`, lessons only): the arithmetic in small keypad steps, each result written down. Same hint ladder, with the arithmetic set up as the last hint.
+4. The answer: the drill itself.
+
+From stage 2 on, a "Your work" panel stays pinned at the top of the screen: the problem, what you want and know, the equations, the derivation (folded to its result, one tap shows every line) and every number found. It starts folded to a one-line bar while the chalkboard holds the running work.
+
+A question counts as right on the first try only when the answer is right and every derivation move and number step was right on its first try; otherwise it comes back at the end of the lesson. Each move right on the first try earns +1 XP. Multiple choice options show in a shuffled order that is fixed per question and day, so the position of the right answer gives nothing away.
+
+The Equations tab also has a Math moves tab: every algebra and calculus refresher the guided steps use (what the move is, the rule, why it is allowed, a small example), from `src/data/mathMoves.json`.
 
 The Equations tab (and the Σ button inside any lesson or exam) opens the equation sheet: each entry is the equation, a one-line meaning and a diagram. An equation joins the sheet when its lesson is finished; the lesson being played shows its own equations early, except ones the learner is about to derive. Every lesson also has a deep dive: offline sections plus specific textbook chapters to read.
 
@@ -84,6 +95,9 @@ Exams: every module ends with a module exam (opens when all its lessons are done
    - `puzzle`: `kind` (`vector-builder`, `wave-slider`, `state-builder`, `target`, `graph-match`, `limiting-case`, `scaling`, `concept`). Simulation puzzles use `sim` plus `goal` `{ key, target, tol }`; choice puzzles use `choices` and `answer`; graph puzzles use `given`, `options`, `answer`. Always include an `explanation`. Optional `sanity`.
    - A sanity check is `{ "kind": "limit" | "scaling", "ask", "answer" }`. The answer stays hidden until the learner taps.
 7. Every keypad drill needs a `plan`: `find` (what you want), `known` (list), `pick` (at least three `{ "eq", "use", "why" }` with `use` true, false or `"alt"` for an optional route; at least one true and one false) and `strategy` (at least two steps). A derivation-first question adds `plan.derive`: `{ "prompt", "choices", "answer", "steps" (TeX lines), "result" (TeX), "explanation" }`. Other graded steps list their `equations` (sheet ids). Picks may only use equations from this lesson or earlier.
+   - Guided derivation (lessons): add `plan.derive.moves`, at least two `{ "ask", "choices", "answer", "line", "move", "hint", "why" }`. `line` is the TeX the move writes on the chalkboard, `move` is a math move id from `src/data/mathMoves.json`, `hint` is the first nudge and `why` shows once the move is right. Optional `plan.derive.start` (TeX already on the board) and `plan.derive.goal` (TeX for the dashed goal, such as `v = \\;?`). The last move's line should be the result.
+   - Number steps (lessons): add `plan.numbers`, a list of `{ "ask", "answer", "unit", "line", "hint", "why" }` with optional `setup` (the last hint: the arithmetic set up), `move`, `accept` and `tolerance`, or `choices` with `answer` as an index. `line` is text with `$math$` written into "Numbers so far". Stop one step short of the final answer: the drill itself is the last step.
+   - List the right choice anywhere; the app shuffles the display. Exam questions carry no moves or number steps.
 8. Difficulty ramps by phase. Minimum derivation-first questions:
 
    | Phase | Per lesson | Per module | Per exam |

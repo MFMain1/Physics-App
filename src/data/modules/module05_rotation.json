@@ -273,8 +273,48 @@
                 "m_1 g\\,d_1 = m_2 g\\,d_2 \\;\\Rightarrow\\; m_1 d_1 = m_2 d_2"
               ],
               "result": "m_1 d_1 = m_2 d_2",
-              "explanation": "Archimedes' law of the lever. The $g$ cancels, so the same seesaw balances on the Moon."
-            }
+              "explanation": "Archimedes' law of the lever. The $g$ cancels, so the same seesaw balances on the Moon.",
+              "start": "\\tau_1 = m_1 g\\,d_1, \\qquad \\tau_2 = m_2 g\\,d_2",
+              "goal": "\\text{balance} \\;\\Rightarrow\\; \\;?",
+              "moves": [
+                {
+                  "ask": "The two torques turn the plank opposite ways. For balance the net torque is zero, so they are equal. Write it.",
+                  "choices": [
+                    "$m_1 g\\,d_1 = m_2 g\\,d_2$",
+                    "$m_1 g\\,d_2 = m_2 g\\,d_1$",
+                    "$m_1 g + d_1 = m_2 g + d_2$"
+                  ],
+                  "answer": 0,
+                  "line": "m_1 g\\,d_1 = m_2 g\\,d_2",
+                  "move": "both-sides-add",
+                  "hint": "Net torque zero: $\\tau_1 - \\tau_2 = 0$. Add $\\tau_2$ to both sides.",
+                  "why": "Each side's weight times its own lever arm."
+                },
+                {
+                  "ask": "Cancel $g$.",
+                  "choices": [
+                    "$m_1 d_1 = m_2 d_2$",
+                    "$m_1 d_2 = m_2 d_1$",
+                    "$m_1 d_1^2 = m_2 d_2^2$"
+                  ],
+                  "answer": 0,
+                  "line": "m_1 d_1 = m_2 d_2",
+                  "move": "cancel-factor",
+                  "hint": "$g$ multiplies both sides.",
+                  "why": "The seesaw balances the same way on the Moon."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Left side: $m_1 d_1$ for the 30 kg child at 1 m.",
+                "answer": 30,
+                "unit": "kg·m",
+                "line": "$m_1 d_1 = 30 \\times 1 = 30$ kg·m",
+                "hint": "Mass times distance from the pivot.",
+                "why": "The 20 kg child needs $20\\,d = 30$."
+              }
+            ]
           }
         },
         {
@@ -316,6 +356,16 @@
             "strategy": [
               "$\\sin 30° = \\tfrac{1}{2}$.",
               "$\\tau = 0.8 \\times 20 \\times \\tfrac{1}{2}$."
+            ],
+            "numbers": [
+              {
+                "ask": "Only the part of the push across the door turns it: $F\\sin 30^\\circ$. What is $\\sin 30^\\circ$? (Fractions work.)",
+                "answer": 0.5,
+                "line": "$\\sin 30^\\circ = \\tfrac{1}{2}$, so the turning part is 10 N",
+                "move": "components",
+                "hint": "The side across from a 30° angle is half the long side.",
+                "why": "Torque is $r \\times 10$ N."
+              }
             ]
           }
         },
@@ -564,8 +614,61 @@
                 "K = \\tfrac{1}{2}\\Big(\\sum m_i r_i^2\\Big)\\omega^2 = \\tfrac{1}{2}I\\omega^2"
               ],
               "result": "K_{\\text{rot}} = \\tfrac{1}{2}I\\omega^2",
-              "explanation": "The same $\\omega$ for every bit pulls out of the sum, leaving the moment of inertia: mass weighted by distance squared."
-            }
+              "explanation": "The same $\\omega$ for every bit pulls out of the sum, leaving the moment of inertia: mass weighted by distance squared.",
+              "start": "K = \\sum \\tfrac{1}{2} m_i v_i^2",
+              "goal": "K = \\;?\\;\\omega^2",
+              "moves": [
+                {
+                  "ask": "Each bit moves at $v_i = \\omega r_i$. Substitute.",
+                  "choices": [
+                    "$K = \\sum \\tfrac{1}{2} m_i (\\omega r_i)^2$",
+                    "$K = \\sum \\tfrac{1}{2} m_i\\,\\omega r_i$",
+                    "$K = \\sum \\tfrac{1}{2} m_i\\,\\omega^2$"
+                  ],
+                  "answer": 0,
+                  "line": "K = \\sum \\tfrac{1}{2} m_i (\\omega r_i)^2",
+                  "move": "substitute",
+                  "hint": "Replace each $v_i$ with $(\\omega r_i)$, keeping the brackets.",
+                  "why": "Bits farther out move faster."
+                },
+                {
+                  "ask": "Square the bracket, then pull $\\tfrac{1}{2}\\omega^2$, which is the same for every bit, out of the sum.",
+                  "choices": [
+                    "$K = \\tfrac{1}{2}\\Big(\\sum m_i r_i^2\\Big)\\omega^2$",
+                    "$K = \\tfrac{1}{2}\\Big(\\sum m_i r_i\\Big)\\omega^2$",
+                    "$K = \\tfrac{1}{2}\\Big(\\sum m_i\\Big)\\omega^2$"
+                  ],
+                  "answer": 0,
+                  "line": "K = \\tfrac{1}{2}\\Big(\\sum m_i r_i^2\\Big)\\omega^2",
+                  "move": "factor-out",
+                  "hint": "$(\\omega r_i)^2 = \\omega^2 r_i^2$. Every bit spins at one $\\omega$, so it factors out of the sum.",
+                  "why": "What is left in the sum depends only on how the mass is spread out."
+                },
+                {
+                  "ask": "Name the sum: $I = \\sum m_i r_i^2$.",
+                  "choices": [
+                    "$K = \\tfrac{1}{2}I\\omega^2$",
+                    "$K = I\\omega^2$",
+                    "$K = \\tfrac{1}{2}I\\omega$"
+                  ],
+                  "answer": 0,
+                  "line": "K = \\tfrac{1}{2}I\\omega^2",
+                  "move": "substitute",
+                  "hint": "Swap the bracket for $I$.",
+                  "why": "The same shape as $\\tfrac{1}{2}mv^2$, with $I$ for mass and $\\omega$ for speed."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Every bit of a hoop is at the rim. Rim speed $\\omega R$ with $\\omega = 4$ rad/s and $R = 0.5$ m.",
+                "answer": 2,
+                "unit": "m/s",
+                "line": "$v = \\omega R = 4 \\times 0.5 = 2$ m/s",
+                "hint": "Half of 4.",
+                "why": "For a hoop, $I\\omega^2 = MR^2\\omega^2 = Mv^2$."
+              }
+            ]
           }
         },
         {
@@ -624,8 +727,84 @@
                 "v = \\sqrt{\\frac{2gh}{1 + c}}"
               ],
               "result": "v = \\sqrt{\\frac{2gh}{1 + c}}",
-              "explanation": "Mass and radius cancel; only the shape number c survives. That is why the race order never depends on size or material."
-            }
+              "explanation": "Mass and radius cancel; only the shape number c survives. That is why the race order never depends on size or material.",
+              "start": "mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2",
+              "goal": "v = \\;?",
+              "moves": [
+                {
+                  "ask": "Substitute $I = c\\,mR^2$ and $\\omega = v/R$ into the spin term.",
+                  "choices": [
+                    "$\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mR^2\\,\\dfrac{v^2}{R^2}$",
+                    "$\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mR^2\\,\\dfrac{v}{R}$",
+                    "$\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mR\\,v^2$"
+                  ],
+                  "answer": 0,
+                  "line": "\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mR^2\\,\\frac{v^2}{R^2}",
+                  "move": "substitute",
+                  "hint": "$\\omega^2 = \\left(\\dfrac{v}{R}\\right)^2 = \\dfrac{v^2}{R^2}$.",
+                  "why": "Rolling without slipping ties the spin to the speed."
+                },
+                {
+                  "ask": "Cancel $R^2$.",
+                  "choices": [
+                    "$\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mv^2$",
+                    "$\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,m$",
+                    "$\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mv^2R^2$"
+                  ],
+                  "answer": 0,
+                  "line": "\\tfrac{1}{2}I\\omega^2 = \\tfrac{1}{2}c\\,mv^2",
+                  "move": "cancel-factor",
+                  "hint": "$R^2$ on top and $R^2$ below.",
+                  "why": "The radius cancels, so big and small wheels of the same shape roll alike."
+                },
+                {
+                  "ask": "Put that back into the energy line and factor out $\\tfrac{1}{2}mv^2$.",
+                  "choices": [
+                    "$mgh = \\tfrac{1}{2}(1 + c)\\,mv^2$",
+                    "$mgh = \\tfrac{1}{2}c\\,mv^2$",
+                    "$mgh = (1 + c)\\,mv^2$"
+                  ],
+                  "answer": 0,
+                  "line": "mgh = \\tfrac{1}{2}(1 + c)\\,mv^2",
+                  "move": "factor-out",
+                  "hint": "$\\tfrac{1}{2}mv^2 + \\tfrac{1}{2}c\\,mv^2 = \\tfrac{1}{2}mv^2\\,(1 + c)$.",
+                  "why": "A fraction $c$ of the energy goes into spin instead of speed."
+                },
+                {
+                  "ask": "Cancel $m$, then solve for $v$.",
+                  "choices": [
+                    "$v = \\sqrt{\\dfrac{2gh}{1 + c}}$",
+                    "$v = \\sqrt{2gh(1 + c)}$",
+                    "$v = \\dfrac{2gh}{1 + c}$"
+                  ],
+                  "answer": 0,
+                  "line": "v = \\sqrt{\\frac{2gh}{1 + c}}",
+                  "move": "square-root",
+                  "hint": "After cancelling $m$, multiply both sides by $\\dfrac{2}{1 + c}$, then take the square root.",
+                  "why": "With $c = 0$ (a sliding block) it is the familiar $\\sqrt{2gh}$."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "For a solid disk, $I = \\tfrac{1}{2}mR^2$. What is $c$? (Fractions work.)",
+                "answer": 0.5,
+                "line": "$c = \\tfrac{1}{2}$",
+                "move": "substitute",
+                "hint": "Compare $I = \\tfrac{1}{2}mR^2$ with $I = c\\,mR^2$.",
+                "why": "So $1 + c = \\tfrac{3}{2}$."
+              },
+              {
+                "ask": "Work out $v^2 = \\dfrac{2gh}{1 + c} = \\dfrac{2 \\times 10 \\times 1.2}{1.5}$.",
+                "answer": 16,
+                "unit": "m²/s²",
+                "line": "$v^2 = \\dfrac{24}{1.5} = 16$ m²/s²",
+                "move": "fractions",
+                "hint": "$2 \\times 10 \\times 1.2 = 24$. Dividing by 1.5 is multiplying by $\\tfrac{2}{3}$.",
+                "setup": "$24 \\times \\tfrac{2}{3}$",
+                "why": "A perfect square again."
+              }
+            ]
           }
         },
         {
@@ -666,6 +845,18 @@
             "strategy": [
               "$I = 0.5$ kg·m².",
               "$K = \\tfrac{1}{2}I\\omega^2 = 100$ J."
+            ],
+            "numbers": [
+              {
+                "ask": "Moment of inertia of the disk: $I = \\tfrac{1}{2}mR^2$ with $m = 4$ kg and $R = 0.5$ m.",
+                "answer": 0.5,
+                "unit": "kg·m²",
+                "line": "$I = \\tfrac{1}{2} \\times 4 \\times 0.25 = 0.5$ kg·m²",
+                "move": "exponents",
+                "hint": "$R^2 = 0.25$, and half of 4 is 2.",
+                "setup": "$2 \\times 0.25$",
+                "why": "Then $K = \\tfrac{1}{2}I\\omega^2$."
+              }
             ]
           }
         },
@@ -914,8 +1105,47 @@
                 "I_1\\omega_1 = I_2\\omega_2"
               ],
               "result": "I_1\\omega_1 = I_2\\omega_2",
-              "explanation": "The spin rate scales inversely with the moment of inertia. Energy is not conserved: pulling in takes work."
-            }
+              "explanation": "The spin rate scales inversely with the moment of inertia. Energy is not conserved: pulling in takes work.",
+              "start": "\\tau = \\frac{dL}{dt} = 0",
+              "goal": "\\omega_1 \\text{ and } \\omega_2\\text{: } \\;?",
+              "moves": [
+                {
+                  "ask": "A zero rate of change means what for $L$?",
+                  "choices": [
+                    "$L$ stays the same: $L_1 = L_2$",
+                    "$L$ is zero",
+                    "$L$ grows steadily"
+                  ],
+                  "answer": 0,
+                  "line": "L_1 = L_2",
+                  "move": "integral-undo",
+                  "hint": "Add up $dL/dt = 0$ over the time: the total change in $L$ is zero.",
+                  "why": "With no outside twist, the spin is locked in."
+                },
+                {
+                  "ask": "Write each side with $L = I\\omega$.",
+                  "choices": [
+                    "$I_1\\omega_1 = I_2\\omega_2$",
+                    "$I_1\\omega_1^2 = I_2\\omega_2^2$",
+                    "$I_1\\omega_2 = I_2\\omega_1$"
+                  ],
+                  "answer": 0,
+                  "line": "I_1\\omega_1 = I_2\\omega_2",
+                  "move": "substitute",
+                  "hint": "Before: $I_1\\omega_1$. After: $I_2\\omega_2$.",
+                  "why": "Smaller moment of inertia, faster spin."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$L$ before, in units of kg·m² times rev/s: $6 \\times 1$.",
+                "answer": 6,
+                "line": "$L = I_1\\omega_1 = 6 \\times 1 = 6$",
+                "hint": "Moment of inertia times spin rate.",
+                "why": "After: $2\\,\\omega_2 = 6$."
+              }
+            ]
           }
         },
         {
@@ -970,7 +1200,37 @@
                 "K = \\frac{L^2}{2I}"
               ],
               "result": "K = \\frac{L^2}{2I}",
-              "explanation": "The rotational twin of $K = p^2/2m$. With L fixed, the energy grows as I shrinks; the skater's muscles supply it."
+              "explanation": "The rotational twin of $K = p^2/2m$. With L fixed, the energy grows as I shrinks; the skater's muscles supply it.",
+              "start": "K = \\tfrac{1}{2}I\\omega^2, \\qquad \\omega = \\frac{L}{I}",
+              "goal": "K = \\;?",
+              "moves": [
+                {
+                  "ask": "Substitute $\\omega = L/I$.",
+                  "choices": [
+                    "$K = \\tfrac{1}{2}I\\left(\\dfrac{L}{I}\\right)^2$",
+                    "$K = \\tfrac{1}{2}I\\,\\dfrac{L}{I}$",
+                    "$K = \\tfrac{1}{2}\\left(\\dfrac{L}{I}\\right)^2$"
+                  ],
+                  "answer": 0,
+                  "line": "K = \\tfrac{1}{2}I\\left(\\frac{L}{I}\\right)^2",
+                  "move": "substitute",
+                  "hint": "Replace $\\omega$ with $\\left(\\dfrac{L}{I}\\right)$, brackets and all.",
+                  "why": "Now $K$ is written with the quantity that stays fixed."
+                },
+                {
+                  "ask": "Square the fraction and cancel one $I$.",
+                  "choices": [
+                    "$K = \\dfrac{L^2}{2I}$",
+                    "$K = \\dfrac{L^2}{2I^2}$",
+                    "$K = \\tfrac{1}{2}IL^2$"
+                  ],
+                  "answer": 0,
+                  "line": "K = \\frac{L^2}{2I}",
+                  "move": "exponents",
+                  "hint": "$\\left(\\dfrac{L}{I}\\right)^2 = \\dfrac{L^2}{I^2}$, then $\\dfrac{I}{I^2} = \\dfrac{1}{I}$.",
+                  "why": "With $L$ fixed, the energy goes as $1/I$."
+                }
+              ]
             }
           }
         },
@@ -1008,6 +1268,16 @@
             "strategy": [
               "Zero torque about the hole, so $mvr$ is fixed.",
               "$v_2 = 3 \\times \\dfrac{0.5}{0.25} = 6$ m/s."
+            ],
+            "numbers": [
+              {
+                "ask": "With no torque about the hole, $mvr$ stays fixed. Work out $vr$ at the start: $3 \\times 0.5$.",
+                "answer": 1.5,
+                "unit": "m²/s",
+                "line": "$vr = 3 \\times 0.5 = 1.5$ m²/s",
+                "hint": "Half of 3.",
+                "why": "At the new radius, $v \\times 0.25 = 1.5$."
+              }
             ]
           }
         },
@@ -1264,8 +1534,61 @@
                 "v = \\sqrt{\\frac{GM}{r}}"
               ],
               "result": "v = \\sqrt{\\frac{GM}{r}}",
-              "explanation": "The satellite's own mass cancels: a feather and a space station circle at the same speed. Farther out is slower."
-            }
+              "explanation": "The satellite's own mass cancels: a feather and a space station circle at the same speed. Farther out is slower.",
+              "start": "\\frac{GMm}{r^2} = \\frac{mv^2}{r}",
+              "goal": "v = \\;?",
+              "moves": [
+                {
+                  "ask": "Cancel the orbiting mass $m$.",
+                  "choices": [
+                    "$\\dfrac{GM}{r^2} = \\dfrac{v^2}{r}$",
+                    "$\\dfrac{GM}{r^2} = \\dfrac{mv^2}{r}$",
+                    "$\\dfrac{G}{r^2} = \\dfrac{v^2}{r}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{GM}{r^2} = \\frac{v^2}{r}",
+                  "move": "cancel-factor",
+                  "hint": "$m$ is on both sides.",
+                  "why": "Every object at that radius orbits at the same speed, whatever its mass."
+                },
+                {
+                  "ask": "Multiply both sides by $r$.",
+                  "choices": [
+                    "$v^2 = \\dfrac{GM}{r}$",
+                    "$v^2 = \\dfrac{GM}{r^3}$",
+                    "$v^2 = GMr$"
+                  ],
+                  "answer": 0,
+                  "line": "v^2 = \\frac{GM}{r}",
+                  "move": "both-sides-multiply",
+                  "hint": "$r \\times \\dfrac{v^2}{r} = v^2$, and $r \\times \\dfrac{GM}{r^2} = \\dfrac{GM}{r}$.",
+                  "why": "Farther out, slower."
+                },
+                {
+                  "ask": "Take the square root.",
+                  "choices": [
+                    "$v = \\sqrt{\\dfrac{GM}{r}}$",
+                    "$v = \\dfrac{GM}{r}$",
+                    "$v = \\sqrt{\\dfrac{2GM}{r}}$"
+                  ],
+                  "answer": 0,
+                  "line": "v = \\sqrt{\\frac{GM}{r}}",
+                  "move": "square-root",
+                  "hint": "Square root of both sides.",
+                  "why": "Compare escape speed, $\\sqrt{2GM/r}$: only $\\sqrt{2}$ times more."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$\\dfrac{GM}{r}$ with $GM = 64$ and $r = 16$.",
+                "answer": 4,
+                "line": "$\\dfrac{GM}{r} = \\dfrac{64}{16} = 4$",
+                "hint": "How many 16s make 64?",
+                "setup": "$\\dfrac{64}{16}$",
+                "why": "A perfect square."
+              }
+            ]
           }
         },
         {
@@ -1323,8 +1646,61 @@
                 "L \\text{ fixed} \\;\\Rightarrow\\; \\text{equal areas in equal times}"
               ],
               "result": "\\frac{dA}{dt} = \\frac{L}{2m}",
-              "explanation": "Kepler's second law is angular momentum conservation drawn as geometry. It holds for any pull aimed at the center, not only gravity; Newton proved it in the Principia with triangles."
-            }
+              "explanation": "Kepler's second law is angular momentum conservation drawn as geometry. It holds for any pull aimed at the center, not only gravity; Newton proved it in the Principia with triangles.",
+              "start": "dA = \\tfrac{1}{2}\\,r_\\perp\\,(v\\,dt)",
+              "goal": "\\frac{dA}{dt} = \\;?",
+              "moves": [
+                {
+                  "ask": "Divide both sides by $dt$ to turn the small area into a rate.",
+                  "choices": [
+                    "$\\dfrac{dA}{dt} = \\tfrac{1}{2}vr_\\perp$",
+                    "$\\dfrac{dA}{dt} = vr_\\perp$",
+                    "$\\dfrac{dA}{dt} = \\tfrac{1}{2}vr_\\perp\\,dt$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{dA}{dt} = \\tfrac{1}{2}vr_\\perp",
+                  "move": "differentials",
+                  "hint": "The thin triangle has base $v\\,dt$ and height $r_\\perp$; dividing by $dt$ leaves $\\tfrac{1}{2}vr_\\perp$.",
+                  "why": "Area swept per second."
+                },
+                {
+                  "ask": "Angular momentum is $L = mvr_\\perp$, so $vr_\\perp = L/m$. Substitute.",
+                  "choices": [
+                    "$\\dfrac{dA}{dt} = \\dfrac{L}{2m}$",
+                    "$\\dfrac{dA}{dt} = \\dfrac{L}{m}$",
+                    "$\\dfrac{dA}{dt} = \\dfrac{2L}{m}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{dA}{dt} = \\frac{L}{2m}",
+                  "move": "substitute",
+                  "hint": "Replace $vr_\\perp$ with $\\dfrac{L}{m}$, and keep the one half.",
+                  "why": "The sweep rate is angular momentum in disguise."
+                },
+                {
+                  "ask": "Gravity pulls along the line to the Sun, so there is no torque and $L$ is fixed. What follows at the near and far points, where the velocity is at right angles to the radius?",
+                  "choices": [
+                    "Equal areas in equal times, and $v_1 r_1 = v_2 r_2$",
+                    "The speed is the same all the way around",
+                    "The distance is the same all the way around"
+                  ],
+                  "answer": 0,
+                  "line": "L \\text{ fixed} \\;\\Rightarrow\\; v_1 r_1 = v_2 r_2",
+                  "move": "ratio",
+                  "hint": "At those two points $r_\\perp$ is just $r$, so $L = mvr$ at each.",
+                  "why": "Close to the Sun the comet must move fast; far out, slowly."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$v_1 r_1$ at the near point: 60 km/s at 0.5 AU.",
+                "answer": 30,
+                "unit": "(km/s)·AU",
+                "line": "$v_1 r_1 = 60 \\times 0.5 = 30$ (km/s)·AU",
+                "hint": "Half of 60.",
+                "why": "At the far point, $v_2 \\times 15 = 30$."
+              }
+            ]
           }
         },
         {
@@ -1375,8 +1751,57 @@
                 "T^2 = \\frac{4\\pi^2}{GM}\\,r^3"
               ],
               "result": "T^2 = \\frac{4\\pi^2}{GM}\\,r^3",
-              "explanation": "Kepler's third law. For an ellipse, $r$ becomes the semi-major axis $a$, half the longest width. Time any moon and measure its distance, and you have weighed its planet."
-            }
+              "explanation": "Kepler's third law. For an ellipse, $r$ becomes the semi-major axis $a$, half the longest width. Time any moon and measure its distance, and you have weighed its planet.",
+              "start": "T = \\frac{2\\pi r}{v}, \\qquad v = \\sqrt{\\frac{GM}{r}}",
+              "goal": "T^2 = \\;?",
+              "moves": [
+                {
+                  "ask": "Substitute $v$. Dividing by $\\sqrt{GM/r}$ is multiplying by $\\sqrt{r/GM}$.",
+                  "choices": [
+                    "$T = 2\\pi r\\sqrt{\\dfrac{r}{GM}}$",
+                    "$T = 2\\pi r\\sqrt{\\dfrac{GM}{r}}$",
+                    "$T = \\dfrac{2\\pi r}{GM}$"
+                  ],
+                  "answer": 0,
+                  "line": "T = 2\\pi r\\sqrt{\\frac{r}{GM}}",
+                  "move": "fractions",
+                  "hint": "Dividing by a fraction is multiplying by it flipped, and that works under a square root too.",
+                  "why": "One lap divided by the orbital speed."
+                },
+                {
+                  "ask": "Square both sides.",
+                  "choices": [
+                    "$T^2 = \\dfrac{4\\pi^2}{GM}\\,r^3$",
+                    "$T^2 = \\dfrac{4\\pi^2}{GM}\\,r^2$",
+                    "$T^2 = \\dfrac{2\\pi}{GM}\\,r^3$"
+                  ],
+                  "answer": 0,
+                  "line": "T^2 = 4\\pi^2 r^2 \\cdot \\frac{r}{GM} = \\frac{4\\pi^2}{GM}\\,r^3",
+                  "move": "exponents",
+                  "hint": "Square each factor: $(2\\pi)^2 = 4\\pi^2$, $r^2$, and the square root disappears.",
+                  "why": "Kepler's third law: $T^2 \\propto r^3$."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "So $T \\propto r^{3/2}$. Four times the radius: first $\\sqrt{4}$.",
+                "answer": 2,
+                "line": "$\\sqrt{4} = 2$",
+                "move": "exponents",
+                "hint": "Which number times itself is 4?",
+                "why": "A power of three halves is a square root, then a cube."
+              },
+              {
+                "ask": "Now cube it: $2^3$.",
+                "answer": 8,
+                "line": "$4^{3/2} = 2^3 = 8$",
+                "move": "exponents",
+                "hint": "$2 \\times 2 \\times 2$.",
+                "setup": "$2 \\times 2 \\times 2$",
+                "why": "The outer satellite takes 8 times as long."
+              }
+            ]
           }
         },
         {
@@ -1640,8 +2065,48 @@
                 "\\Omega = \\frac{d\\varphi}{dt} = \\frac{\\tau}{L} = \\frac{mgd}{I\\omega}"
               ],
               "result": "\\Omega = \\frac{\\tau}{L}",
-              "explanation": "A small sideways change turns an arrow without lengthening it, just as a sideways force turns a velocity in circular motion. Here the arrow is the angular momentum."
-            }
+              "explanation": "A small sideways change turns an arrow without lengthening it, just as a sideways force turns a velocity in circular motion. Here the arrow is the angular momentum.",
+              "start": "|d\\vec L| = \\tau\\,dt",
+              "goal": "\\Omega = \\;?",
+              "moves": [
+                {
+                  "ask": "$d\\vec L$ is at right angles to $\\vec L$, so $\\vec L$ turns without growing. For a small turn, angle = arc / radius. What is $d\\varphi$?",
+                  "choices": [
+                    "$d\\varphi = \\dfrac{\\tau\\,dt}{L}$",
+                    "$d\\varphi = \\tau L\\,dt$",
+                    "$d\\varphi = \\dfrac{L\\,dt}{\\tau}$"
+                  ],
+                  "answer": 0,
+                  "line": "d\\varphi = \\frac{\\tau\\,dt}{L}",
+                  "move": "differentials",
+                  "hint": "The arc is $|d\\vec L| = \\tau\\,dt$, and the radius is the length $L$.",
+                  "why": "A long arrow turns less for the same nudge."
+                },
+                {
+                  "ask": "Divide by $dt$ for the turning rate.",
+                  "choices": [
+                    "$\\Omega = \\dfrac{d\\varphi}{dt} = \\dfrac{\\tau}{L}$",
+                    "$\\Omega = \\tau L$",
+                    "$\\Omega = \\dfrac{L}{\\tau}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\Omega = \\frac{d\\varphi}{dt} = \\frac{\\tau}{L}",
+                  "move": "differentials",
+                  "hint": "$\\dfrac{d\\varphi}{dt} = \\dfrac{\\tau\\,dt}{L\\,dt}$.",
+                  "why": "Spin it faster (bigger $L$) and it precesses more slowly."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Angular momentum $L = I\\omega = 0.2 \\times 20$.",
+                "answer": 4,
+                "unit": "kg·m²/s",
+                "line": "$L = 0.2 \\times 20 = 4$ kg·m²/s",
+                "hint": "Two tenths of 20.",
+                "why": "Then $\\Omega = \\tau / L$."
+              }
+            ]
           }
         },
         {
@@ -1683,6 +2148,26 @@
             "strategy": [
               "$\\tau = 6$ N·m, so $L = 6$ kg·m²/s.",
               "$\\omega = L/I = 30$ rad/s."
+            ],
+            "numbers": [
+              {
+                "ask": "Gravity's torque about the post: $\\tau = mgd$ with $m = 2$ kg and $d = 0.3$ m.",
+                "answer": 6,
+                "unit": "N·m",
+                "line": "$\\tau = 2 \\times 10 \\times 0.3 = 6$ N·m",
+                "hint": "$20 \\times 0.3$.",
+                "setup": "$20 \\times 0.3$",
+                "why": "Precession $\\Omega = \\tau/L$, so $L = \\tau/\\Omega$."
+              },
+              {
+                "ask": "Angular momentum needed: $L = \\tau/\\Omega$ with $\\Omega = 1$ rad/s.",
+                "answer": 6,
+                "unit": "kg·m²/s",
+                "line": "$L = \\dfrac{6}{1} = 6$ kg·m²/s",
+                "move": "both-sides-multiply",
+                "hint": "Divide the torque by 1.",
+                "why": "Then $\\omega = L/I$."
+              }
             ]
           }
         },

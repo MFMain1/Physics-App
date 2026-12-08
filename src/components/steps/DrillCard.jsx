@@ -1,34 +1,46 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Timer, Calculator } from 'lucide-react'
 import Keypad from '../ui/Keypad.jsx'
-import { parseAnswer } from '../../utils/answers.js'
+import { parseAnswer, finalQuestion } from '../../utils/answers.js'
+import { seededOrder, daySeed } from '../../utils/shuffle.js'
 import { RichText } from '../ui/MathText.jsx'
 import StepFrame, { Feedback, PrimaryButton, StepChip } from './StepFrame.jsx'
 
-export function ChoiceList({ choices, selected, onSelect, locked, answer }) {
+/**
+ * Multiple choice list. locked: the answer is shown. crossed: choices already tried and ruled out
+ * (struck through and disabled), and they stay struck once the answer is found. seed: shows the choices in a
+ * shuffled order fixed for that seed and day; indexes passed in and out stay the JSON indexes.
+ */
+export function ChoiceList({ choices, selected, onSelect, locked, answer, crossed = null, seed = null }) {
+  const [order] = useState(() => (seed ? seededOrder(`${seed}|${daySeed()}`, choices.length) : choices.map((_, i) => i)))
   return (
     <div className="space-y-2">
-      {choices.map((c, i) => {
+      {order.map((i, pos) => {
+        const c = choices[i]
         const isAnswer = locked && i === answer
         const isWrongPick = locked && i === selected && i !== answer
+        const out = !!crossed?.has(i)
         return (
           <button
             key={i}
             type="button"
-            disabled={locked}
+            disabled={locked || out}
             onClick={() => onSelect(i)}
+            aria-label={out ? `Choice ${String.fromCharCode(65 + pos)}, ruled out` : undefined}
             className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] transition active:scale-[0.99] ${
               isAnswer
                 ? 'border-emerald-400/60 bg-emerald-400/15 text-white'
                 : isWrongPick
                   ? 'border-amber-400/60 bg-amber-400/10 text-white'
-                  : selected === i
-                    ? 'border-cyan-400/70 bg-cyan-400/10 text-white'
-                    : 'border-white/10 bg-ink-800 text-slate-200'
+                  : out
+                    ? 'border-white/5 bg-ink-900 text-slate-500 line-through opacity-50'
+                    : selected === i
+                      ? 'border-cyan-400/70 bg-cyan-400/10 text-white'
+                      : 'border-white/10 bg-ink-800 text-slate-200'
             }`}
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold">
-              {String.fromCharCode(65 + i)}
+              {String.fromCharCode(65 + pos)}
             </span>
             <RichText text={c} />
           </button>
@@ -40,10 +52,11 @@ export function ChoiceList({ choices, selected, onSelect, locked, answer }) {
 
 /**
  * Mental math drill: a clean-number problem, an in-app keypad or choices, and the physical shortcut.
- * aside: the equations panel shown under the prompt. exam: no feedback, the answer is just locked in.
+ * aside: the equations panel shown under the prompt. work: the pinned "Your work" panel, which carries
+ * the problem, so only its question sentence repeats below it. exam: no feedback, the answer is just locked in.
  * getPausedMs: time spent with a sheet open, which never counts toward the speed bonus.
  */
-export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = null, exam = false, getPausedMs = () => 0, chipPrefix = null, note = null }) {
+export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = null, work = null, exam = false, getPausedMs = () => 0, chipPrefix = null, chipTitle = 'The numbers', note = null }) {
   const [input, setInput] = useState('')
   const [choice, setChoice] = useState(null)
   const [result, setResult] = useState(null)
@@ -103,19 +116,30 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = n
       }
     >
       <div className="flex items-center justify-between">
-        <StepChip icon={Calculator} label={chipPrefix ? `${chipPrefix} · The numbers` : 'Mental math'} color="text-amber-300" />
+        <StepChip icon={Calculator} label={chipPrefix ? `${chipPrefix} · ${chipTitle}` : 'Mental math'} color="text-amber-300" />
         <div className="mb-3 flex items-center gap-1 text-sm tabular-nums text-slate-400">
           <Timer size={14} /> {result ? Math.round(result.seconds) : elapsed}s
         </div>
       </div>
-      <p className="text-lg font-medium leading-relaxed text-white">
-        <RichText text={step.prompt} />
-      </p>
-      {aside}
+      {work ? (
+        <>
+          {work}
+          <p className="mt-3 text-lg font-medium leading-relaxed text-white">
+            <RichText text={finalQuestion(step.prompt) ?? 'Your answer'} />
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="text-lg font-medium leading-relaxed text-white">
+            <RichText text={step.prompt} />
+          </p>
+          {aside}
+        </>
+      )}
 
-      <div className="mt-5">
+      <div className={work ? 'mt-3' : 'mt-5'}>
         {hasChoices ? (
-          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} />
+          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} seed={step.id} />
         ) : (
           <>
             <div

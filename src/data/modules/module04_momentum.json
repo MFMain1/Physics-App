@@ -232,8 +232,70 @@
                 "J = \\Delta p"
               ],
               "result": "J = \\int F\\,dt = \\Delta p",
-              "explanation": "Adding up force over time gives the change in momentum; adding up force over distance gave the change in kinetic energy (Module 03). Two areas under the same force, two different accounts."
-            }
+              "explanation": "Adding up force over time gives the change in momentum; adding up force over distance gave the change in kinetic energy (Module 03). Two areas under the same force, two different accounts.",
+              "start": "F = ma = m\\,\\frac{dv}{dt}",
+              "goal": "\\int F\\,dt = \\;?",
+              "moves": [
+                {
+                  "ask": "The mass stays the same, so it can move inside the derivative. Which line is that?",
+                  "choices": [
+                    "$F = \\dfrac{d(mv)}{dt}$",
+                    "$F = \\dfrac{dm}{dt}\\,v$",
+                    "$F = m\\,\\dfrac{d^2v}{dt^2}$"
+                  ],
+                  "answer": 0,
+                  "line": "F = \\frac{d(mv)}{dt}",
+                  "move": "constant-factor",
+                  "hint": "A constant multiplier can sit inside or outside a derivative: $m\\,\\dfrac{dv}{dt} = \\dfrac{d(mv)}{dt}$.",
+                  "why": "Force is the rate of change of $mv$, the momentum."
+                },
+                {
+                  "ask": "Add up both sides over the contact time: integrate with respect to $t$.",
+                  "choices": [
+                    "$\\displaystyle\\int F\\,dt = mv_{\\text{after}} - mv_{\\text{before}}$",
+                    "$\\displaystyle\\int F\\,dt = m\\,(v_{\\text{after}} + v_{\\text{before}})$",
+                    "$\\displaystyle\\int F\\,dt = \\tfrac{1}{2}mv_{\\text{after}}^2 - \\tfrac{1}{2}mv_{\\text{before}}^2$"
+                  ],
+                  "answer": 0,
+                  "line": "\\int F\\,dt = mv_{\\text{after}} - mv_{\\text{before}}",
+                  "move": "integral-undo",
+                  "hint": "Integrating a rate of change gives the total change: the value at the end minus the value at the start.",
+                  "why": "However the force rises and falls during the hit, only the total matters."
+                },
+                {
+                  "ask": "Name the pieces: impulse $J = \\int F\\,dt$ and momentum $p = mv$.",
+                  "choices": [
+                    "$J = \\Delta p$",
+                    "$J = p$",
+                    "$J = \\dfrac{\\Delta p}{\\Delta t}$"
+                  ],
+                  "answer": 0,
+                  "line": "J = \\Delta p",
+                  "move": "substitute",
+                  "hint": "$mv_{\\text{after}} - mv_{\\text{before}}$ is the change in $mv$.",
+                  "why": "Impulse in, change of momentum out."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Momentum before, with toward the wall as positive: $0.5 \\times 4$.",
+                "answer": 2,
+                "unit": "kg·m/s",
+                "line": "$p_{\\text{before}} = 0.5 \\times 4 = +2$ kg·m/s",
+                "hint": "Mass times velocity.",
+                "why": "Keep track of the sign: toward the wall is positive."
+              },
+              {
+                "ask": "Momentum after, bouncing straight back at the same speed.",
+                "answer": -2,
+                "unit": "kg·m/s",
+                "line": "$p_{\\text{after}} = 0.5 \\times (-4) = -2$ kg·m/s",
+                "move": "minus-sign",
+                "hint": "Same size, opposite direction. Use the ± key.",
+                "why": "The change is $-2 - (+2) = -4$, so the wall delivers 4 N·s."
+              }
+            ]
           }
         },
         {
@@ -274,6 +336,17 @@
             "strategy": [
               "$\\Delta p = 6$ kg·m/s.",
               "$F_{\\text{avg}} = 6/0.05$."
+            ],
+            "numbers": [
+              {
+                "ask": "Change in momentum: the ball goes from $0.2 \\times 30$ to zero.",
+                "answer": 6,
+                "unit": "kg·m/s",
+                "line": "$\\Delta p = 0.2 \\times 30 = 6$ kg·m/s",
+                "hint": "$0.2 \\times 30$: two tenths of 30.",
+                "setup": "$2 \\times 3$",
+                "why": "Average force is this change spread over the stopping time."
+              }
             ]
           }
         },
@@ -310,6 +383,18 @@
             "strategy": [
               "Area: $\\tfrac{1}{2} \\times 400 \\times 0.02 = 4$ N·s.",
               "$v = 4/0.1$."
+            ],
+            "numbers": [
+              {
+                "ask": "Impulse is the area under the force graph: a triangle with base 0.02 s and height 400 N.",
+                "answer": 4,
+                "unit": "N·s",
+                "line": "$J = \\tfrac{1}{2} \\times 0.02 \\times 400 = 4$ N·s",
+                "move": "integral-area",
+                "hint": "Half of 0.02 is 0.01, and $0.01 \\times 400 = 4$.",
+                "setup": "$0.01 \\times 400$",
+                "why": "The ball leaves with this much momentum."
+              }
             ]
           }
         },
@@ -594,8 +679,48 @@
                 "\\Delta p_{\\text{ball}} + \\Delta p_{\\text{skater}} = 0"
               ],
               "result": "m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'",
-              "explanation": "Equal and opposite forces for equal times give equal and opposite impulses, so the total momentum cannot change, however large or complicated the forces were."
-            }
+              "explanation": "Equal and opposite forces for equal times give equal and opposite impulses, so the total momentum cannot change, however large or complicated the forces were.",
+              "start": "\\Delta p_{\\text{ball}} = F\\,\\Delta t",
+              "goal": "\\Delta p_{\\text{total}} = \\;?",
+              "moves": [
+                {
+                  "ask": "By the third law the ball pushes back on the skater with $-F$, for the same $\\Delta t$. What is the skater's change in momentum?",
+                  "choices": [
+                    "$\\Delta p_{\\text{skater}} = -F\\,\\Delta t$",
+                    "$\\Delta p_{\\text{skater}} = F\\,\\Delta t$",
+                    "$\\Delta p_{\\text{skater}} = 0$"
+                  ],
+                  "answer": 0,
+                  "line": "\\Delta p_{\\text{skater}} = -F\\,\\Delta t",
+                  "move": "minus-sign",
+                  "hint": "Impulse is force times time, and this force points the other way.",
+                  "why": "Equal pushes, opposite directions, same duration."
+                },
+                {
+                  "ask": "Add the two changes.",
+                  "choices": [
+                    "$\\Delta p_{\\text{ball}} + \\Delta p_{\\text{skater}} = 0$",
+                    "$\\Delta p_{\\text{ball}} + \\Delta p_{\\text{skater}} = 2F\\,\\Delta t$",
+                    "$\\Delta p_{\\text{ball}} + \\Delta p_{\\text{skater}} = F\\,\\Delta t$"
+                  ],
+                  "answer": 0,
+                  "line": "\\Delta p_{\\text{total}} = F\\,\\Delta t - F\\,\\Delta t = 0",
+                  "move": "two-equations",
+                  "hint": "$F\\,\\Delta t + (-F\\,\\Delta t)$.",
+                  "why": "Inside forces come in opposite pairs, so they can never change the total momentum."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "The ball's momentum after the throw: $3 \\times 10$.",
+                "answer": 30,
+                "unit": "kg·m/s",
+                "line": "$p_{\\text{ball}} = 3 \\times 10 = 30$ kg·m/s",
+                "hint": "Mass times velocity.",
+                "why": "The skater must carry 30 kg·m/s the other way, so the total stays zero."
+              }
+            ]
           }
         },
         {
@@ -636,6 +761,16 @@
             "strategy": [
               "Before: $6$ kg·m/s.",
               "After: $2 + v = 6$."
+            ],
+            "numbers": [
+              {
+                "ask": "Total momentum before the hit. Only the 2 kg cart is moving.",
+                "answer": 6,
+                "unit": "kg·m/s",
+                "line": "$p = 2 \\times 3 + 1 \\times 0 = 6$ kg·m/s",
+                "hint": "Add mass times velocity for each cart.",
+                "why": "The total afterward must also be 6."
+              }
             ]
           }
         },
@@ -672,6 +807,16 @@
             "strategy": [
               "Before: 0.",
               "$4 \\times 100 = 200\\,v$."
+            ],
+            "numbers": [
+              {
+                "ask": "The ball's momentum: $4 \\times 100$.",
+                "answer": 400,
+                "unit": "kg·m/s",
+                "line": "$p_{\\text{ball}} = 4 \\times 100 = 400$ kg·m/s",
+                "hint": "Mass times velocity.",
+                "why": "The cannon must carry the same amount backward."
+              }
             ]
           }
         },
@@ -956,8 +1101,58 @@
                 "v' = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}"
               ],
               "result": "v' = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}",
-              "explanation": "The shared velocity is the momentum-weighted average. The plain average of the speeds would only be right for equal masses."
-            }
+              "explanation": "The shared velocity is the momentum-weighted average. The plain average of the speeds would only be right for equal masses.",
+              "start": "m_1 v_1 + m_2 v_2 = m_1 v' + m_2 v'",
+              "goal": "v' = \\;?",
+              "moves": [
+                {
+                  "ask": "Both cars move off together at $v'$. Factor it out of the right side.",
+                  "choices": [
+                    "$m_1 v_1 + m_2 v_2 = (m_1 + m_2)\\,v'$",
+                    "$m_1 v_1 + m_2 v_2 = m_1 m_2\\,v'$",
+                    "$m_1 v_1 + m_2 v_2 = (m_1 + m_2)\\,v'^2$"
+                  ],
+                  "answer": 0,
+                  "line": "m_1 v_1 + m_2 v_2 = (m_1 + m_2)\\,v'",
+                  "move": "factor-out",
+                  "hint": "Both terms on the right share $v'$.",
+                  "why": "After the crash it is one body with the total mass."
+                },
+                {
+                  "ask": "Divide both sides by the total mass.",
+                  "choices": [
+                    "$v' = \\dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$",
+                    "$v' = \\dfrac{v_1 + v_2}{2}$",
+                    "$v' = \\dfrac{m_1 v_1 + m_2 v_2}{m_1 m_2}$"
+                  ],
+                  "answer": 0,
+                  "line": "v' = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}",
+                  "move": "both-sides-multiply",
+                  "hint": "Divide the whole left side by $m_1 + m_2$.",
+                  "why": "Total momentum shared out over the total mass."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Total momentum before: $1500 \\times 20$. The other car is at rest.",
+                "answer": 30000,
+                "unit": "kg·m/s",
+                "line": "$p = 1500 \\times 20 = 30{,}000$ kg·m/s",
+                "move": "powers-of-ten",
+                "hint": "$15 \\times 2 = 30$, then add three zeros.",
+                "setup": "$15 \\times 2 = 30$, then $\\times 1000$",
+                "why": "The wreck carries the same momentum."
+              },
+              {
+                "ask": "Total mass of the wreck.",
+                "answer": 2500,
+                "unit": "kg",
+                "line": "$m_1 + m_2 = 1500 + 1000 = 2500$ kg",
+                "hint": "Add the two cars.",
+                "why": "Now share the momentum over the total mass."
+              }
+            ]
           }
         },
         {
@@ -993,6 +1188,28 @@
             "strategy": [
               "$K_{\\text{before}} = 300$ kJ, $K_{\\text{after}} = 180$ kJ.",
               "Lost: $120/300$."
+            ],
+            "numbers": [
+              {
+                "ask": "Kinetic energy before: $\\tfrac{1}{2}(1500)(20^2)$, in kJ.",
+                "answer": 300,
+                "unit": "kJ",
+                "line": "$K_{\\text{before}} = 750 \\times 400 = 300{,}000$ J $= 300$ kJ",
+                "move": "units",
+                "hint": "Half of 1500 is 750, and $750 \\times 400 = 300{,}000$.",
+                "setup": "$750 \\times 4 = 3000$, then $\\times 100$",
+                "why": "Divide by 1000 for kilojoules."
+              },
+              {
+                "ask": "Kinetic energy after: $\\tfrac{1}{2}(2500)(12^2)$, in kJ.",
+                "answer": 180,
+                "unit": "kJ",
+                "line": "$K_{\\text{after}} = 1250 \\times 144 = 180{,}000$ J $= 180$ kJ",
+                "move": "expand",
+                "hint": "$12^2 = 144$. Then $1250 \\times 144 = 1000 \\times 144 + 250 \\times 144 = 144{,}000 + 36{,}000$.",
+                "setup": "$144{,}000 + 36{,}000$",
+                "why": "The difference went into crumpled metal, heat and sound."
+              }
             ]
           }
         },
@@ -1034,6 +1251,20 @@
             "strategy": [
               "$v_2' = \\dfrac{2m_1}{m_1 + m_2}v_1$.",
               "$\\dfrac{6}{4} \\times 4$."
+            ],
+            "numbers": [
+              {
+                "ask": "The factor $\\dfrac{2m_1}{m_1 + m_2}$ with $m_1 = 3$ kg and $m_2 = 1$ kg. (Fractions work.)",
+                "answer": 1.5,
+                "accept": [
+                  1.5
+                ],
+                "line": "$\\dfrac{2 \\times 3}{3 + 1} = \\dfrac{6}{4} = \\tfrac{3}{2}$",
+                "move": "fractions",
+                "hint": "Top $2 \\times 3$, bottom $3 + 1$.",
+                "setup": "$\\dfrac{6}{4}$",
+                "why": "Multiply this by the incoming speed."
+              }
             ]
           }
         },
@@ -1303,6 +1534,16 @@
             "strategy": [
               "$\\sum mx = 24$ kg·m, $M = 8$ kg.",
               "$24/8$."
+            ],
+            "numbers": [
+              {
+                "ask": "Add up mass times position: $2 \\times 0 + 6 \\times 4$.",
+                "answer": 24,
+                "unit": "kg·m",
+                "line": "$\\sum mx = 0 + 24 = 24$ kg·m",
+                "hint": "The cart at the origin adds nothing.",
+                "why": "Divide by the total mass, 8 kg."
+              }
             ]
           }
         },
@@ -1354,8 +1595,48 @@
                 "= \\frac{m_1v_1 + m_2v_2}{M} = \\frac{P}{M}"
               ],
               "result": "v_{\\text{cm}} = \\frac{P}{M}",
-              "explanation": "Since the total momentum is conserved, the center of mass moves at a constant velocity through any collision, which is what the triangle showed."
-            }
+              "explanation": "Since the total momentum is conserved, the center of mass moves at a constant velocity through any collision, which is what the triangle showed.",
+              "start": "x_{\\text{cm}} = \\frac{m_1x_1 + m_2x_2}{M}",
+              "goal": "v_{\\text{cm}} = \\;?",
+              "moves": [
+                {
+                  "ask": "Take the time derivative of both sides. The masses do not change.",
+                  "choices": [
+                    "$v_{\\text{cm}} = \\dfrac{m_1\\dot x_1 + m_2\\dot x_2}{M}$",
+                    "$v_{\\text{cm}} = \\dfrac{\\dot m_1 x_1 + \\dot m_2 x_2}{M}$",
+                    "$v_{\\text{cm}} = \\dfrac{\\dot x_1 + \\dot x_2}{M}$"
+                  ],
+                  "answer": 0,
+                  "line": "v_{\\text{cm}} = \\frac{m_1\\dot x_1 + m_2\\dot x_2}{M}",
+                  "move": "constant-factor",
+                  "hint": "Constant factors ride along, and the derivative of a sum is the sum of the derivatives.",
+                  "why": "A dot means a time derivative: $\\dot x$ is velocity."
+                },
+                {
+                  "ask": "Write the top in terms of velocities and name it.",
+                  "choices": [
+                    "$v_{\\text{cm}} = \\dfrac{m_1v_1 + m_2v_2}{M} = \\dfrac{P}{M}$",
+                    "$v_{\\text{cm}} = \\dfrac{v_1 + v_2}{M}$",
+                    "$v_{\\text{cm}} = PM$"
+                  ],
+                  "answer": 0,
+                  "line": "v_{\\text{cm}} = \\frac{m_1v_1 + m_2v_2}{M} = \\frac{P}{M}",
+                  "move": "substitute",
+                  "hint": "$m_1v_1 + m_2v_2$ is the total momentum $P$.",
+                  "why": "The center of mass moves at total momentum over total mass."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Total momentum $P$: only the 4 kg cart moves, at 5 m/s.",
+                "answer": 20,
+                "unit": "kg·m/s",
+                "line": "$P = 4 \\times 5 = 20$ kg·m/s",
+                "hint": "Mass times velocity for the moving cart.",
+                "why": "Divide by the total mass, 5 kg."
+              }
+            ]
           }
         },
         {
@@ -1431,6 +1712,25 @@
             "strategy": [
               "$\\tfrac{1}{2}(4)(1^2) = 2$ J.",
               "$\\tfrac{1}{2}(1)(4^2) = 8$ J."
+            ],
+            "numbers": [
+              {
+                "ask": "In the zero-momentum frame the 4 kg cart moves at 1 m/s. Its kinetic energy $\\tfrac{1}{2}(4)(1^2)$?",
+                "answer": 2,
+                "unit": "J",
+                "line": "$\\tfrac{1}{2} \\times 4 \\times 1 = 2$ J",
+                "hint": "Half of 4.",
+                "why": "Add the other cart next."
+              },
+              {
+                "ask": "The 1 kg cart moves at $-4$ m/s. Its kinetic energy $\\tfrac{1}{2}(1)(4^2)$?",
+                "answer": 8,
+                "unit": "J",
+                "line": "$\\tfrac{1}{2} \\times 1 \\times 16 = 8$ J",
+                "move": "exponents",
+                "hint": "Squaring removes the minus sign.",
+                "why": "Energy does not care about direction."
+              }
             ]
           }
         },
@@ -1721,6 +2021,16 @@
             "strategy": [
               "North before: 0.",
               "North after: $2 \\times 1 + 1 \\times v_y = 0$."
+            ],
+            "numbers": [
+              {
+                "ask": "North momentum of the 2 kg puck after the hit: 2 kg at 1 m/s north.",
+                "answer": 2,
+                "unit": "kg·m/s",
+                "line": "$p_{\\text{north}} = 2 \\times 1 = 2$ kg·m/s",
+                "hint": "Mass times its north velocity.",
+                "why": "The total north momentum was zero, so the other puck must cancel this."
+              }
             ]
           }
         },
@@ -1779,8 +2089,63 @@
                 "\\vec v_1' \\cdot \\vec v_2' = 0"
               ],
               "result": "\\vec v_1' \\cdot \\vec v_2' = 0",
-              "explanation": "The cross term must vanish, so the outgoing velocities are perpendicular, or one of them is zero (a head-on hit). It is Pythagoras' theorem in disguise: momentum makes the triangle, energy makes it a right triangle."
-            }
+              "explanation": "The cross term must vanish, so the outgoing velocities are perpendicular, or one of them is zero (a head-on hit). It is Pythagoras' theorem in disguise: momentum makes the triangle, energy makes it a right triangle.",
+              "start": "\\vec v = \\vec v_1' + \\vec v_2'",
+              "goal": "\\vec v_1' \\cdot \\vec v_2' = \\;?",
+              "moves": [
+                {
+                  "ask": "Square both sides by dotting each side with itself.",
+                  "choices": [
+                    "$v^2 = v_1'^2 + v_2'^2 + 2\\,\\vec v_1' \\cdot \\vec v_2'$",
+                    "$v^2 = v_1'^2 + v_2'^2$",
+                    "$v^2 = (v_1' + v_2')^2$"
+                  ],
+                  "answer": 0,
+                  "line": "v^2 = v_1'^2 + v_2'^2 + 2\\,\\vec v_1' \\cdot \\vec v_2'",
+                  "move": "dot-product",
+                  "hint": "Expand $(\\vec a + \\vec b)\\cdot(\\vec a + \\vec b)$ like $(a + b)^2$. There is a cross term.",
+                  "why": "An arrow dotted with itself is its length squared."
+                },
+                {
+                  "ask": "Energy, with equal masses (the $\\tfrac{1}{2}m$ cancels), says $v^2 = v_1'^2 + v_2'^2$. Subtract that from the line above.",
+                  "choices": [
+                    "$2\\,\\vec v_1' \\cdot \\vec v_2' = 0$",
+                    "$2\\,\\vec v_1' \\cdot \\vec v_2' = v^2$",
+                    "$v_1'^2 = v_2'^2$"
+                  ],
+                  "answer": 0,
+                  "line": "2\\,\\vec v_1' \\cdot \\vec v_2' = 0",
+                  "move": "both-sides-add",
+                  "hint": "Everything but the cross term matches on both lines.",
+                  "why": "Momentum and energy agree only if the cross term vanishes."
+                },
+                {
+                  "ask": "What does a zero dot product say about the two paths?",
+                  "choices": [
+                    "$\\vec v_1' \\cdot \\vec v_2' = 0$: the pucks leave at right angles",
+                    "They leave in the same direction",
+                    "One puck must stop"
+                  ],
+                  "answer": 0,
+                  "line": "\\vec v_1' \\cdot \\vec v_2' = 0 \\;\\Rightarrow\\; 90^\\circ \\text{ apart}",
+                  "move": "dot-product",
+                  "hint": "$\\vec a \\cdot \\vec b = |\\vec a|\\,|\\vec b|\\cos\\theta$, and both speeds are bigger than zero.",
+                  "why": "This is why billiard balls split at a right angle."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "The speeds form a right triangle. $v_2'^2 = 5^2 - 3^2$.",
+                "answer": 16,
+                "unit": "m²/s²",
+                "line": "$v_2'^2 = 25 - 9 = 16$ m²/s²",
+                "move": "pythagoras",
+                "hint": "$25 - 9$.",
+                "setup": "$25 - 9$",
+                "why": "A 3-4-5 triangle again."
+              }
+            ]
           }
         },
         {
@@ -1822,6 +2187,24 @@
             "strategy": [
               "Components: $(30{,}000,\\ 40{,}000)/2000 = (15, 20)$ m/s.",
               "$\\sqrt{15^2 + 20^2}$."
+            ],
+            "numbers": [
+              {
+                "ask": "East part of the wreck's velocity: $30{,}000$ kg·m/s east shared by 2000 kg.",
+                "answer": 15,
+                "unit": "m/s",
+                "line": "$v_{\\text{east}} = \\dfrac{1000 \\times 30}{2000} = 15$ m/s",
+                "hint": "Half of 30, since the mass doubled.",
+                "why": "Each direction of momentum is conserved on its own."
+              },
+              {
+                "ask": "North part: $40{,}000$ kg·m/s north shared by 2000 kg.",
+                "answer": 20,
+                "unit": "m/s",
+                "line": "$v_{\\text{north}} = \\dfrac{1000 \\times 40}{2000} = 20$ m/s",
+                "hint": "Half of 40.",
+                "why": "Now the length of the arrow $(15, 20)$."
+              }
             ]
           }
         },

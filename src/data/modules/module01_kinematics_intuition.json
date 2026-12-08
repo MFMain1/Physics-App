@@ -237,6 +237,18 @@
               "Meters gained: $\\Delta x = 14 - 2 = 12$ m.",
               "Divide by the time: $v = \\Delta x / \\Delta t$.",
               "Check the sign: the cart moved toward larger $x$, so $v$ is positive."
+            ],
+            "numbers": [
+              {
+                "ask": "How many meters does the cart gain? It goes from $x = 2$ m to $x = 14$ m.",
+                "answer": 12,
+                "unit": "m",
+                "line": "$\\Delta x = 14 - 2 = 12$ m",
+                "move": "both-sides-add",
+                "hint": "Subtract where it starts from where it ends.",
+                "setup": "$14 - 2$",
+                "why": "Velocity only cares about the change in position, not where the track starts."
+              }
             ]
           }
         },
@@ -275,6 +287,18 @@
               "Rise: $\\Delta x = 0 - 10 = -10$ m.",
               "Run: $\\Delta t = 5$ s.",
               "Slope $= -10/5$. Keep the minus sign: it says the cart heads back toward $x = 0$."
+            ],
+            "numbers": [
+              {
+                "ask": "The rise: $\\Delta x = x_{\\text{end}} - x_{\\text{start}}$, from 10 m down to 0. Keep the sign.",
+                "answer": -10,
+                "unit": "m",
+                "line": "$\\Delta x = 0 - 10 = -10$ m",
+                "move": "minus-sign",
+                "hint": "End minus start. Use the ± key for a minus sign.",
+                "setup": "$0 - 10$",
+                "why": "A negative change means the cart moved toward smaller $x$."
+              }
             ]
           }
         },
@@ -512,6 +536,26 @@
               "Drop the $v_0 t$ term, since the car starts from rest.",
               "Compute $\\tfrac{1}{2} \\times 4 \\times 5^2$.",
               "Check with average speed: from 0 to 20 m/s it averages 10 m/s, for 5 s."
+            ],
+            "numbers": [
+              {
+                "ask": "The formula is $d = \\tfrac{1}{2}at^2$. First square the time: $t^2$ for $t = 5$ s.",
+                "answer": 25,
+                "unit": "s²",
+                "line": "$t^2 = 5^2 = 25$ s²",
+                "move": "exponents",
+                "hint": "Five times five.",
+                "setup": "$5 \\times 5$",
+                "why": "Square the time before anything else; it is the only part that gets squared."
+              },
+              {
+                "ask": "Now $\\tfrac{1}{2}a$ with $a = 4$ m/s².",
+                "answer": 2,
+                "unit": "m/s²",
+                "line": "$\\tfrac{1}{2}a = \\tfrac{1}{2} \\times 4 = 2$ m/s²",
+                "hint": "Half of 4.",
+                "why": "Pairing the $\\tfrac{1}{2}$ with $a$ leaves one easy product: $2 \\times 25$."
+              }
             ]
           }
         },
@@ -682,6 +726,18 @@
             "strategy": [
               "Square and add: $36 + 64 = 100$.",
               "Take the square root, or spot the 3-4-5 triangle doubled."
+            ],
+            "numbers": [
+              {
+                "ask": "Square each component and add: $6^2 + 8^2$.",
+                "answer": 100,
+                "unit": "m²",
+                "line": "$6^2 + 8^2 = 36 + 64 = 100$ m²",
+                "move": "pythagoras",
+                "hint": "$36 + 64$.",
+                "setup": "$36 + 64$",
+                "why": "The length squared is the sum of the squares of the two sides at right angles."
+              }
             ]
           }
         },
@@ -888,6 +944,17 @@
             "strategy": [
               "The angle is measured from the horizontal, so the vertical part uses $\\sin\\theta$.",
               "$\\sin 30^\\circ = \\tfrac{1}{2}$, so halve the speed."
+            ],
+            "numbers": [
+              {
+                "ask": "The vertical side is across from the 30° angle, so it uses $\\sin 30^\\circ$. What is $\\sin 30^\\circ$? (Fractions like 1/2 work on the keypad.)",
+                "answer": 0.5,
+                "line": "$\\sin 30^\\circ = \\tfrac{1}{2}$",
+                "move": "components",
+                "hint": "Half of an equilateral triangle has a 30° angle, and the side across from it is half the long side.",
+                "setup": "$\\sin 30^\\circ = \\tfrac{?}{2}$",
+                "why": "Worth knowing by heart: $\\sin 30^\\circ = \\cos 60^\\circ = \\tfrac{1}{2}$."
+              }
             ]
           }
         }
@@ -1096,8 +1163,63 @@
                 "R = v_x\\, t_{\\text{land}} = \\frac{2 v_x v_y}{g}"
               ],
               "result": "R = \\frac{2 v_x v_y}{g}",
-              "explanation": "Landing means $y = 0$ again. One root is the launch, $t = 0$; the other is the landing time $2v_y/g$. Multiply by the steady sideways speed. The $2v_y^2/g$ choice has the right units but ignores $v_x$, so it would give a range even for a ball thrown straight up."
-            }
+              "explanation": "Landing means $y = 0$ again. One root is the launch, $t = 0$; the other is the landing time $2v_y/g$. Multiply by the steady sideways speed. The $2v_y^2/g$ choice has the right units but ignores $v_x$, so it would give a range even for a ball thrown straight up.",
+              "start": "y = v_y t - \\tfrac{1}{2}g t^2 = 0",
+              "goal": "R = \\;?",
+              "moves": [
+                {
+                  "ask": "Landing means back at launch height, so $y = 0$. Both terms on the left share a factor of $t$. Pull it out.",
+                  "choices": [
+                    "$t\\,\\left(v_y - \\tfrac{1}{2}gt\\right) = 0$",
+                    "$t\\,\\left(v_y - \\tfrac{1}{2}g\\right) = 0$",
+                    "$t^2\\,\\left(v_y - \\tfrac{1}{2}g\\right) = 0$"
+                  ],
+                  "answer": 0,
+                  "line": "t\\,\\left(v_y - \\tfrac{1}{2}gt\\right) = 0",
+                  "move": "factor-out",
+                  "hint": "Divide each term by $t$ and put what is left in a bracket: $v_y t \\to v_y$ and $\\tfrac{1}{2}gt^2 \\to \\tfrac{1}{2}gt$.",
+                  "why": "Each term had a $t$ in it, so $t$ comes out front once."
+                },
+                {
+                  "ask": "A product is zero, so one factor is zero. $t = 0$ is the launch. Set the bracket to zero and solve for the landing time.",
+                  "choices": [
+                    "$t_{\\text{land}} = \\dfrac{2v_y}{g}$",
+                    "$t_{\\text{land}} = \\dfrac{v_y}{g}$",
+                    "$t_{\\text{land}} = \\dfrac{v_y}{2g}$",
+                    "$t_{\\text{land}} = \\dfrac{2g}{v_y}$"
+                  ],
+                  "answer": 0,
+                  "line": "t_{\\text{land}} = \\frac{2v_y}{g}",
+                  "move": "zero-product",
+                  "hint": "$v_y - \\tfrac{1}{2}gt = 0$ gives $\\tfrac{1}{2}gt = v_y$. Then multiply both sides by 2 and divide by $g$.",
+                  "why": "Twice the time to the top, $v_y/g$: going up and coming down take equal time."
+                },
+                {
+                  "ask": "Sideways the ball coasts at a steady $v_x$, so $x = v_x t$. Put in the landing time.",
+                  "choices": [
+                    "$R = \\dfrac{2v_xv_y}{g}$",
+                    "$R = \\dfrac{v_xv_y}{g}$",
+                    "$R = \\dfrac{2v_x}{gv_y}$"
+                  ],
+                  "answer": 0,
+                  "line": "R = v_x\\,t_{\\text{land}} = \\frac{2v_xv_y}{g}",
+                  "move": "substitute",
+                  "hint": "Replace $t$ in $x = v_x t$ with $\\dfrac{2v_y}{g}$.",
+                  "why": "The range is the sideways speed times the time spent in the air."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "First the time in the air: $t = 2v_y/g$ with $v_y = 20$ m/s and $g = 10$ m/s².",
+                "answer": 4,
+                "unit": "s",
+                "line": "$t_{\\text{land}} = \\dfrac{2 \\times 20}{10} = 4$ s",
+                "hint": "Double the upward speed, then divide by $g$.",
+                "setup": "$\\dfrac{40}{10}$",
+                "why": "Two seconds up and two seconds down."
+              }
+            ]
           }
         },
         {
@@ -1151,8 +1273,78 @@
                 "H = \\frac{v_y^2}{g} - \\frac{v_y^2}{2g} = \\frac{v_y^2}{2g}"
               ],
               "result": "H = \\frac{v_y^2}{2g}",
-              "explanation": "Find the rise time first, then put it into the height equation. It matches the shortcut: average upward speed $v_y/2$ times the rise time $v_y/g$. The $v_y/(2g)$ choice fails a units check, since it comes out in seconds."
-            }
+              "explanation": "Find the rise time first, then put it into the height equation. It matches the shortcut: average upward speed $v_y/2$ times the rise time $v_y/g$. The $v_y/(2g)$ choice fails a units check, since it comes out in seconds.",
+              "start": "v_y - g\\,t_{\\text{top}} = 0",
+              "goal": "H = \\;?",
+              "moves": [
+                {
+                  "ask": "At the top the vertical velocity is zero. Solve $v_y - g\\,t = 0$ for the time to the top.",
+                  "choices": [
+                    "$t_{\\text{top}} = \\dfrac{v_y}{g}$",
+                    "$t_{\\text{top}} = \\dfrac{g}{v_y}$",
+                    "$t_{\\text{top}} = v_y\\,g$",
+                    "$t_{\\text{top}} = \\dfrac{2v_y}{g}$"
+                  ],
+                  "answer": 0,
+                  "line": "t_{\\text{top}} = \\frac{v_y}{g}",
+                  "move": "both-sides-multiply",
+                  "hint": "Add $gt$ to both sides, then divide both sides by $g$.",
+                  "why": "Gravity removes $g$ of speed every second, so $v_y$ is used up after $v_y/g$ seconds."
+                },
+                {
+                  "ask": "Put that time into the height equation $H = v_y t - \\tfrac{1}{2}gt^2$. Which line do you get?",
+                  "choices": [
+                    "$H = v_y \\cdot \\dfrac{v_y}{g} - \\tfrac{1}{2}g\\left(\\dfrac{v_y}{g}\\right)^2$",
+                    "$H = v_y \\cdot \\dfrac{v_y}{g} - \\tfrac{1}{2}g\\,\\dfrac{v_y}{g}$",
+                    "$H = \\dfrac{v_y}{g} - \\tfrac{1}{2}g\\left(\\dfrac{v_y}{g}\\right)^2$"
+                  ],
+                  "answer": 0,
+                  "line": "H = v_y \\cdot \\frac{v_y}{g} - \\tfrac{1}{2}g\\left(\\frac{v_y}{g}\\right)^2",
+                  "move": "substitute",
+                  "hint": "Every $t$ becomes $\\dfrac{v_y}{g}$, including the one that is squared.",
+                  "why": "Substitution only swaps symbols. The tidying comes next."
+                },
+                {
+                  "ask": "Tidy each term: square the bracket, then cancel one $g$. What do you get?",
+                  "choices": [
+                    "$H = \\dfrac{v_y^2}{g} - \\dfrac{v_y^2}{2g}$",
+                    "$H = \\dfrac{v_y^2}{g} - \\dfrac{v_y^2}{2g^2}$",
+                    "$H = \\dfrac{v_y^2}{g} - \\dfrac{v_y}{2g}$"
+                  ],
+                  "answer": 0,
+                  "line": "H = \\frac{v_y^2}{g} - \\frac{v_y^2}{2g}",
+                  "move": "exponents",
+                  "hint": "$\\left(\\dfrac{v_y}{g}\\right)^2 = \\dfrac{v_y^2}{g^2}$, and $g \\times \\dfrac{1}{g^2} = \\dfrac{1}{g}$.",
+                  "why": "Squaring a fraction squares the top and the bottom."
+                },
+                {
+                  "ask": "Combine the two fractions.",
+                  "choices": [
+                    "$H = \\dfrac{v_y^2}{2g}$",
+                    "$H = \\dfrac{v_y^2}{g}$",
+                    "$H = \\dfrac{3v_y^2}{2g}$",
+                    "$H = 0$"
+                  ],
+                  "answer": 0,
+                  "line": "H = \\frac{v_y^2}{2g}",
+                  "move": "fractions",
+                  "hint": "Write the first term in halves: $\\dfrac{v_y^2}{g} = \\dfrac{2v_y^2}{2g}$.",
+                  "why": "One whole minus one half leaves one half."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "With $v_y = 20$ m/s, what is $v_y^2$?",
+                "answer": 400,
+                "unit": "m²/s²",
+                "line": "$v_y^2 = 20^2 = 400$ m²/s²",
+                "move": "exponents",
+                "hint": "$2 \\times 2 = 4$, then put back the two zeros.",
+                "setup": "$20 \\times 20$",
+                "why": "Square first, then divide by $2g = 20$."
+              }
+            ]
           }
         },
         {
@@ -1412,6 +1604,17 @@
             "strategy": [
               "The speed is steady, so the whole acceleration points to the center.",
               "$a = v^2/r = 100/50$."
+            ],
+            "numbers": [
+              {
+                "ask": "$a = v^2/r$. First the top: $v^2$ for $v = 10$ m/s.",
+                "answer": 100,
+                "unit": "m²/s²",
+                "line": "$v^2 = 10^2 = 100$ m²/s²",
+                "move": "exponents",
+                "hint": "Ten times ten.",
+                "why": "Twice the speed on the same curve would need four times the acceleration."
+              }
             ]
           }
         },
@@ -1464,8 +1667,64 @@
                 "a = \\omega^2 r"
               ],
               "result": "a = \\omega^2 r",
-              "explanation": "One factor of $r$ cancels. Check the units: (1/s)² times m is m/s². At a fixed spin rate, farther from the axis means more acceleration, which is why the outer edge of a merry-go-round is the wild seat."
-            }
+              "explanation": "One factor of $r$ cancels. Check the units: (1/s)² times m is m/s². At a fixed spin rate, farther from the axis means more acceleration, which is why the outer edge of a merry-go-round is the wild seat.",
+              "start": "a = \\frac{v^2}{r}, \\qquad v = \\omega r",
+              "goal": "a = \\;?",
+              "moves": [
+                {
+                  "ask": "Substitute $v = \\omega r$ into $a = v^2/r$.",
+                  "choices": [
+                    "$a = \\dfrac{(\\omega r)^2}{r}$",
+                    "$a = \\dfrac{\\omega r^2}{r}$",
+                    "$a = \\dfrac{(\\omega r)^2}{\\omega}$"
+                  ],
+                  "answer": 0,
+                  "line": "a = \\frac{(\\omega r)^2}{r}",
+                  "move": "substitute",
+                  "hint": "Wherever you see $v$, write $(\\omega r)$ with its brackets.",
+                  "why": "Keeping the brackets makes sure both $\\omega$ and $r$ get squared."
+                },
+                {
+                  "ask": "Square the bracket.",
+                  "choices": [
+                    "$a = \\dfrac{\\omega^2 r^2}{r}$",
+                    "$a = \\dfrac{\\omega r^2}{r}$",
+                    "$a = \\dfrac{\\omega^2 r}{r}$"
+                  ],
+                  "answer": 0,
+                  "line": "a = \\frac{\\omega^2 r^2}{r}",
+                  "move": "exponents",
+                  "hint": "Squaring a product squares each factor: $(ab)^2 = a^2b^2$.",
+                  "why": "Both factors inside the bracket get squared."
+                },
+                {
+                  "ask": "Cancel the common $r$.",
+                  "choices": [
+                    "$a = \\omega^2 r$",
+                    "$a = \\omega^2$",
+                    "$a = \\omega^2 r^2$",
+                    "$a = \\omega r$"
+                  ],
+                  "answer": 0,
+                  "line": "a = \\omega^2 r",
+                  "move": "cancel-factor",
+                  "hint": "$\\dfrac{r^2}{r} = r$: one $r$ on top cancels the one below.",
+                  "why": "Spinning faster counts twice over; a bigger basket counts once."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "With $\\omega = 20$ rad/s, what is $\\omega^2$?",
+                "answer": 400,
+                "unit": "1/s²",
+                "line": "$\\omega^2 = 20^2 = 400$ per s²",
+                "move": "exponents",
+                "hint": "$2 \\times 2 = 4$, then the two zeros.",
+                "setup": "$20 \\times 20$",
+                "why": "Square the spin rate, then multiply by the radius."
+              }
+            ]
           }
         },
         {
@@ -1526,6 +1785,17 @@
             "strategy": [
               "Circumference $2\\pi r \\approx 120$ m.",
               "Divide by the speed: $120/6$."
+            ],
+            "numbers": [
+              {
+                "ask": "Distance around one lap: $2\\pi r$ with $r = 20$ m and $\\pi \\approx 3$.",
+                "answer": 120,
+                "unit": "m",
+                "line": "$2\\pi r \\approx 2 \\times 3 \\times 20 = 120$ m",
+                "hint": "$2 \\times 3 = 6$, and $6 \\times 20$.",
+                "setup": "$6 \\times 20$",
+                "why": "One lap is the circumference; time is distance over speed."
+              }
             ]
           }
         },
@@ -1772,6 +2042,18 @@
             "strategy": [
               "Add the arrows: $(3, 4)$ m/s.",
               "Length: $\\sqrt{3^2 + 4^2}$."
+            ],
+            "numbers": [
+              {
+                "ask": "The two speeds are at right angles. Square and add: $3^2 + 4^2$.",
+                "answer": 25,
+                "unit": "m²/s²",
+                "line": "$3^2 + 4^2 = 9 + 16 = 25$ m²/s²",
+                "move": "pythagoras",
+                "hint": "$9 + 16$.",
+                "setup": "$9 + 16$",
+                "why": "The ground speed is the long side of a right triangle."
+              }
             ]
           }
         },
@@ -1830,8 +2112,60 @@
                 "\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}"
               ],
               "result": "\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}",
-              "explanation": "Chain through the ground, then flip the car-ground arrow. Seen from the car, the world moves backward at the car's speed, so the rain picks up a backward part. The choice $\\vec v_{CG} - \\vec v_{RG}$ is the car relative to the rain, the same length but pointing the other way."
-            }
+              "explanation": "Chain through the ground, then flip the car-ground arrow. Seen from the car, the world moves backward at the car's speed, so the rain picks up a backward part. The choice $\\vec v_{CG} - \\vec v_{RG}$ is the car relative to the rain, the same length but pointing the other way.",
+              "start": "\\vec v_{RC} = \\vec v_{RG} + \\vec v_{GC}",
+              "goal": "\\vec v_{RC} = \\;?",
+              "moves": [
+                {
+                  "ask": "The chain links rain to ground to car. The problem gives $\\vec v_{CG}$, the car relative to the ground. How is $\\vec v_{GC}$ related to it?",
+                  "choices": [
+                    "$\\vec v_{GC} = -\\vec v_{CG}$",
+                    "$\\vec v_{GC} = \\vec v_{CG}$",
+                    "$\\vec v_{GC} = 0$"
+                  ],
+                  "answer": 0,
+                  "line": "\\vec v_{GC} = -\\vec v_{CG}",
+                  "move": "minus-sign",
+                  "hint": "If the car moves forward over the ground, how does the ground move as seen from the car?",
+                  "why": "Swapping who watches whom reverses the arrow."
+                },
+                {
+                  "ask": "Substitute that into the chain.",
+                  "choices": [
+                    "$\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}$",
+                    "$\\vec v_{RC} = \\vec v_{RG} + \\vec v_{CG}$",
+                    "$\\vec v_{RC} = \\vec v_{CG} - \\vec v_{RG}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\vec v_{RC} = \\vec v_{RG} - \\vec v_{CG}",
+                  "move": "substitute",
+                  "hint": "Replace $\\vec v_{GC}$ with $-\\vec v_{CG}$. Adding a minus is subtracting.",
+                  "why": "Rain relative to you is the rain's motion minus your own."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Rain is $(0, -8)$ m/s and the car is $(6, 0)$ m/s, with forward positive. What is the forward part of $\\vec v_{RC}$?",
+                "answer": -6,
+                "unit": "m/s",
+                "line": "$\\vec v_{RC} = (0 - 6,\\ -8 - 0) = (-6, -8)$ m/s",
+                "move": "minus-sign",
+                "hint": "Rain's forward part minus the car's forward part. Use the ± key.",
+                "setup": "$0 - 6$",
+                "why": "Seen from the car, the rain comes toward you at 6 m/s, so it slants."
+              },
+              {
+                "ask": "Square and add the two parts: $6^2 + 8^2$.",
+                "answer": 100,
+                "unit": "m²/s²",
+                "line": "$6^2 + 8^2 = 36 + 64 = 100$ m²/s²",
+                "move": "pythagoras",
+                "hint": "$36 + 64$.",
+                "setup": "$36 + 64$",
+                "why": "Signs vanish when you square, so the direction does not change the length."
+              }
+            ]
           }
         },
         {
@@ -1872,6 +2206,17 @@
             "strategy": [
               "Closing speed: 40 m/s.",
               "Time: 400 / 40."
+            ],
+            "numbers": [
+              {
+                "ask": "Ride along with one car. How fast does the other one approach you?",
+                "answer": 40,
+                "unit": "m/s",
+                "line": "$v_{\\text{closing}} = 20 + 20 = 40$ m/s",
+                "hint": "Both close the gap, so their speeds add.",
+                "setup": "$20 + 20$",
+                "why": "In the frame of one car, the other covers the whole 400 m alone."
+              }
             ]
           }
         },

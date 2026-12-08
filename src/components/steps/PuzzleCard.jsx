@@ -151,7 +151,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor, aside = 
 
       {!isSim && !isGraph && step.choices && (
         <div className="mt-5">
-          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} />
+          <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} seed={step.id} />
         </div>
       )}
     </StepFrame>

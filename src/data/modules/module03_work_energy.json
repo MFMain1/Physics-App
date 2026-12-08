@@ -391,6 +391,26 @@
             "strategy": [
               "Work: $W = 6 \\times 3 = 18$ J.",
               "Energy: $\\tfrac{1}{2}(4)v^2 = 18$, so $v^2 = 9$."
+            ],
+            "numbers": [
+              {
+                "ask": "Work done by the push: $W = Fd$ with $F = 6$ N over $d = 3$ m.",
+                "answer": 18,
+                "unit": "J",
+                "line": "$W = 6 \\times 3 = 18$ J",
+                "hint": "Force times distance along the push.",
+                "why": "All of this work becomes kinetic energy, since there is no friction."
+              },
+              {
+                "ask": "Set $\\tfrac{1}{2}(4)\\,v^2 = 18$. What is $v^2$?",
+                "answer": 9,
+                "unit": "m²/s²",
+                "line": "$2v^2 = 18 \\;\\Rightarrow\\; v^2 = 9$ m²/s²",
+                "move": "both-sides-multiply",
+                "hint": "$\\tfrac{1}{2} \\times 4 = 2$, so divide 18 by 2.",
+                "setup": "$\\dfrac{18}{2}$",
+                "why": "One more step: undo the square."
+              }
             ]
           }
         },
@@ -445,8 +465,99 @@
                 "Fd = ma\\,d = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2"
               ],
               "result": "W_{\\text{net}} = \\Delta K = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2",
-              "explanation": "The time drops out, leaving a relation between force, distance and speeds only. The quantity $\\tfrac{1}{2}mv^2$ earns its own name, kinetic energy. The choice $\\tfrac{1}{2}m(v - v_0)^2$ fails a simple test: speeding from 10 to 20 m/s would cost the same as from 0 to 10, and it does not."
-            }
+              "explanation": "The time drops out, leaving a relation between force, distance and speeds only. The quantity $\\tfrac{1}{2}mv^2$ earns its own name, kinetic energy. The choice $\\tfrac{1}{2}m(v - v_0)^2$ fails a simple test: speeding from 10 to 20 m/s would cost the same as from 0 to 10, and it does not.",
+              "start": "v = v_0 + at, \\qquad d = v_0 t + \\tfrac{1}{2}at^2",
+              "goal": "Fd = \\;?",
+              "moves": [
+                {
+                  "ask": "You want a result with no time in it. Solve the first equation for $t$.",
+                  "choices": [
+                    "$t = \\dfrac{v - v_0}{a}$",
+                    "$t = \\dfrac{v + v_0}{a}$",
+                    "$t = a\\,(v - v_0)$"
+                  ],
+                  "answer": 0,
+                  "line": "t = \\frac{v - v_0}{a}",
+                  "move": "both-sides-add",
+                  "hint": "Subtract $v_0$ from both sides, then divide both sides by $a$.",
+                  "why": "Time is the speed gained divided by the rate of gaining it."
+                },
+                {
+                  "ask": "Put that $t$ into $d = v_0 t + \\tfrac{1}{2}at^2$.",
+                  "choices": [
+                    "$d = v_0\\dfrac{v - v_0}{a} + \\tfrac{1}{2}a\\left(\\dfrac{v - v_0}{a}\\right)^2$",
+                    "$d = v_0\\dfrac{v - v_0}{a} + \\tfrac{1}{2}a\\,\\dfrac{v - v_0}{a}$",
+                    "$d = \\dfrac{v - v_0}{a} + \\tfrac{1}{2}a\\left(\\dfrac{v - v_0}{a}\\right)^2$"
+                  ],
+                  "answer": 0,
+                  "line": "d = v_0\\frac{v - v_0}{a} + \\tfrac{1}{2}a\\left(\\frac{v - v_0}{a}\\right)^2",
+                  "move": "substitute",
+                  "hint": "Both $t$'s are replaced, and the squared one keeps its square.",
+                  "why": "It looks messy, but every piece is now in terms of speeds and $a$."
+                },
+                {
+                  "ask": "Multiply both sides by $2a$ to clear the fractions.",
+                  "choices": [
+                    "$2ad = 2v_0(v - v_0) + (v - v_0)^2$",
+                    "$2ad = v_0(v - v_0) + (v - v_0)^2$",
+                    "$2ad = 2v_0(v - v_0) + 2(v - v_0)^2$"
+                  ],
+                  "answer": 0,
+                  "line": "2ad = 2v_0(v - v_0) + (v - v_0)^2",
+                  "move": "both-sides-multiply",
+                  "hint": "First term: $2a \\times \\dfrac{1}{a} = 2$. Second term: $2a \\times \\tfrac{1}{2}a \\times \\dfrac{1}{a^2} = 1$.",
+                  "why": "Clearing fractions first makes the expansion much easier."
+                },
+                {
+                  "ask": "Expand both brackets and collect. What survives?",
+                  "choices": [
+                    "$2ad = v^2 - v_0^2$",
+                    "$2ad = v^2 + v_0^2$",
+                    "$2ad = (v - v_0)^2$"
+                  ],
+                  "answer": 0,
+                  "line": "2ad = v^2 - v_0^2",
+                  "move": "expand",
+                  "hint": "$2v_0v - 2v_0^2 + v^2 - 2v_0v + v_0^2$. The $2v_0v$ terms cancel.",
+                  "why": "A tidy rule from Module 01: $v^2 = v_0^2 + 2ad$."
+                },
+                {
+                  "ask": "Multiply both sides by $\\tfrac{1}{2}m$, and use $F = ma$.",
+                  "choices": [
+                    "$Fd = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2$",
+                    "$Fd = mv^2 - mv_0^2$",
+                    "$Fd = \\tfrac{1}{2}m\\,(v - v_0)^2$"
+                  ],
+                  "answer": 0,
+                  "line": "Fd = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mv_0^2",
+                  "move": "both-sides-multiply",
+                  "hint": "$\\tfrac{1}{2}m \\times 2ad = mad$, and $ma$ is $F$.",
+                  "why": "The work done equals the change in kinetic energy, for any steady force."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Starting kinetic energy $\\tfrac{1}{2}(1000)(10^2)$, in kJ.",
+                "answer": 50,
+                "unit": "kJ",
+                "line": "$K_0 = 500 \\times 100 = 50{,}000$ J $= 50$ kJ",
+                "move": "units",
+                "hint": "Half of 1000 is 500. Then times 100.",
+                "setup": "$500 \\times 100 = 50{,}000$ J",
+                "why": "Divide by 1000 at the end to turn joules into kilojoules."
+              },
+              {
+                "ask": "Kinetic energy at 20 m/s, in kJ.",
+                "answer": 200,
+                "unit": "kJ",
+                "line": "$K = 500 \\times 400 = 200{,}000$ J $= 200$ kJ",
+                "move": "ratio",
+                "hint": "Twice the speed, four times the energy.",
+                "setup": "$4 \\times 50$ kJ",
+                "why": "The net work is the difference between the two."
+              }
+            ]
           }
         },
         {
@@ -493,6 +604,16 @@
             "strategy": [
               "Work: $600 \\times 5 = 3000$ J.",
               "Power: $3000/6$."
+            ],
+            "numbers": [
+              {
+                "ask": "Work against gravity: weight 600 N lifted 5 m.",
+                "answer": 3000,
+                "unit": "J",
+                "line": "$W = 600 \\times 5 = 3000$ J",
+                "hint": "$6 \\times 5 = 30$, then two zeros.",
+                "why": "Power is this work spread over the 6 seconds."
+              }
             ]
           }
         },
@@ -812,8 +933,62 @@
                 "v = \\sqrt{2gh}"
               ],
               "result": "v = \\sqrt{2gh}",
-              "explanation": "The mass cancels, so a pebble and a boulder land at the same speed. The choice $2gh$ fails a units check (m²/s², not m/s). Cross-check with Module 01: a 20 m fall takes 2 s, and 2 s of free fall gives 20 m/s."
-            }
+              "explanation": "The mass cancels, so a pebble and a boulder land at the same speed. The choice $2gh$ fails a units check (m²/s², not m/s). Cross-check with Module 01: a 20 m fall takes 2 s, and 2 s of free fall gives 20 m/s.",
+              "start": "mgh = \\tfrac{1}{2}mv^2",
+              "goal": "v = \\;?",
+              "moves": [
+                {
+                  "ask": "The stone's mass is on both sides. Cancel it.",
+                  "choices": [
+                    "$gh = \\tfrac{1}{2}v^2$",
+                    "$gh = \\tfrac{1}{2}mv^2$",
+                    "$mgh = \\tfrac{1}{2}v^2$"
+                  ],
+                  "answer": 0,
+                  "line": "gh = \\tfrac{1}{2}v^2",
+                  "move": "cancel-factor",
+                  "hint": "$m$ multiplies both sides, so divide both by $m$.",
+                  "why": "Without air, a pebble and a boulder land at the same speed."
+                },
+                {
+                  "ask": "Clear the $\\tfrac{1}{2}$.",
+                  "choices": [
+                    "$v^2 = 2gh$",
+                    "$v^2 = \\tfrac{1}{2}gh$",
+                    "$v^2 = gh$"
+                  ],
+                  "answer": 0,
+                  "line": "v^2 = 2gh",
+                  "move": "both-sides-multiply",
+                  "hint": "Multiply both sides by 2.",
+                  "why": "Both sides doubled, so they stay equal."
+                },
+                {
+                  "ask": "Undo the square.",
+                  "choices": [
+                    "$v = \\sqrt{2gh}$",
+                    "$v = 2gh$",
+                    "$v = \\sqrt{2}\\,gh$"
+                  ],
+                  "answer": 0,
+                  "line": "v = \\sqrt{2gh}",
+                  "move": "square-root",
+                  "hint": "Take the square root of both sides. All of $2gh$ goes under it.",
+                  "why": "A speed is positive, so keep the positive root."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$2gh$ with $g = 10$ m/s² and $h = 20$ m.",
+                "answer": 400,
+                "unit": "m²/s²",
+                "line": "$2gh = 2 \\times 10 \\times 20 = 400$ m²/s²",
+                "hint": "$2 \\times 10 = 20$, then times 20.",
+                "setup": "$20 \\times 20$",
+                "why": "Now a perfect square: the root is easy."
+              }
+            ]
           }
         },
         {
@@ -855,6 +1030,25 @@
             "strategy": [
               "Height lost: $45 - 25 = 20$ m.",
               "$v = \\sqrt{2 \\times 10 \\times 20}$."
+            ],
+            "numbers": [
+              {
+                "ask": "Only the drop matters. How many meters lower is the dip than the top?",
+                "answer": 20,
+                "unit": "m",
+                "line": "$h = 45 - 25 = 20$ m",
+                "move": "both-sides-add",
+                "hint": "Subtract the dip height from the hill height.",
+                "why": "Energy cares about the height lost, not the path."
+              },
+              {
+                "ask": "Then $v^2 = 2gh$.",
+                "answer": 400,
+                "unit": "m²/s²",
+                "line": "$v^2 = 2 \\times 10 \\times 20 = 400$ m²/s²",
+                "hint": "$20 \\times 20$.",
+                "why": "The same drop as the cliff, so the same speed."
+              }
             ]
           }
         },
@@ -898,6 +1092,28 @@
             "strategy": [
               "Stored: $\\tfrac{1}{2}(400)(0.1)^2 = 2$ J.",
               "$\\tfrac{1}{2}(0.04)v^2 = 2$, so $v^2 = 100$."
+            ],
+            "numbers": [
+              {
+                "ask": "Energy stored in the spring: $\\tfrac{1}{2}kx^2$ with $k = 400$ N/m and $x = 0.1$ m.",
+                "answer": 2,
+                "unit": "J",
+                "line": "$\\tfrac{1}{2}(400)(0.1)^2 = 200 \\times 0.01 = 2$ J",
+                "move": "exponents",
+                "hint": "$(0.1)^2 = 0.01$, and half of 400 is 200.",
+                "setup": "$200 \\times 0.01$",
+                "why": "All of it becomes the ball's kinetic energy."
+              },
+              {
+                "ask": "Set $\\tfrac{1}{2}(0.04)\\,v^2 = 2$. What is $v^2$?",
+                "answer": 100,
+                "unit": "m²/s²",
+                "line": "$0.02\\,v^2 = 2 \\;\\Rightarrow\\; v^2 = 100$ m²/s²",
+                "move": "both-sides-multiply",
+                "hint": "$\\tfrac{1}{2} \\times 0.04 = 0.02$, and $2 / 0.02 = 100$.",
+                "setup": "$\\dfrac{2}{0.02}$",
+                "why": "A light ball gets a big speed from a little energy."
+              }
             ]
           }
         },
@@ -1124,7 +1340,38 @@
                 "F = -kx"
               ],
               "result": "F = -kx",
-              "explanation": "The derivative of $x^2$ is $2x$, which cancels the one half. The minus sign makes it a restoring force: stretch to the right and it pulls left. The choice $F = kx$ would push the mass farther out, a spring that flings things away."
+              "explanation": "The derivative of $x^2$ is $2x$, which cancels the one half. The minus sign makes it a restoring force: stretch to the right and it pulls left. The choice $F = kx$ would push the mass farther out, a spring that flings things away.",
+              "start": "F = -\\frac{dU}{dx}, \\qquad U = \\tfrac{1}{2}kx^2",
+              "goal": "F = \\;?",
+              "moves": [
+                {
+                  "ask": "Differentiate $U = \\tfrac{1}{2}kx^2$ with the power rule.",
+                  "choices": [
+                    "$\\dfrac{dU}{dx} = kx$",
+                    "$\\dfrac{dU}{dx} = \\tfrac{1}{2}kx$",
+                    "$\\dfrac{dU}{dx} = kx^2$",
+                    "$\\dfrac{dU}{dx} = \\tfrac{1}{2}k$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{dU}{dx} = \\tfrac{1}{2}k \\cdot 2x = kx",
+                  "move": "power-rule",
+                  "hint": "The power 2 comes down in front and the power drops to 1. The constant $\\tfrac{1}{2}k$ rides along.",
+                  "why": "The 2 from the power cancels the one half."
+                },
+                {
+                  "ask": "Now put in the minus sign: $F = -dU/dx$.",
+                  "choices": [
+                    "$F = -kx$",
+                    "$F = kx$",
+                    "$F = -\\tfrac{1}{2}kx^2$"
+                  ],
+                  "answer": 0,
+                  "line": "F = -kx",
+                  "move": "minus-sign",
+                  "hint": "The force points downhill on the energy curve, opposite to the slope.",
+                  "why": "Stretch the spring ($x > 0$) and it pulls back toward $x = 0$."
+                }
+              ]
             }
           }
         },
@@ -1165,6 +1412,30 @@
             "strategy": [
               "$\\dfrac{dU}{dx} = 6x - 12$.",
               "At $x = 1$: slope $-6$, so $F = +6$ N."
+            ],
+            "numbers": [
+              {
+                "ask": "Differentiate $U(x) = 3x^2 - 12x$ term by term.",
+                "choices": [
+                  "$\\dfrac{dU}{dx} = 6x - 12$",
+                  "$\\dfrac{dU}{dx} = 3x - 12$",
+                  "$\\dfrac{dU}{dx} = 6x^2 - 12$"
+                ],
+                "answer": 0,
+                "line": "$\\dfrac{dU}{dx} = 6x - 12$",
+                "move": "power-rule",
+                "hint": "$3x^2 \\to 3 \\times 2x = 6x$, and $12x \\to 12$.",
+                "why": "The slope of the energy curve at any point."
+              },
+              {
+                "ask": "The slope at $x = 1$: $6(1) - 12$.",
+                "answer": -6,
+                "unit": "J/m",
+                "line": "$\\left.\\dfrac{dU}{dx}\\right|_{x=1} = 6 - 12 = -6$ J/m",
+                "hint": "Put $x = 1$ in. Use the ± key.",
+                "setup": "$6 - 12$",
+                "why": "The force is minus the slope, so flip the sign for the answer."
+              }
             ]
           }
         },
@@ -1202,6 +1473,17 @@
             "strategy": [
               "Slope: $\\dfrac{8 - 2}{3 - 1} = 3$ J/m.",
               "$F = -3$ N."
+            ],
+            "numbers": [
+              {
+                "ask": "Slope of the straight line: rise in $U$ over run in $x$.",
+                "answer": 3,
+                "unit": "J/m",
+                "line": "$\\dfrac{\\Delta U}{\\Delta x} = \\dfrac{8 - 2}{3 - 1} = \\dfrac{6}{2} = 3$ J/m",
+                "hint": "$\\dfrac{8 - 2}{3 - 1}$.",
+                "setup": "$\\dfrac{6}{2}$",
+                "why": "Force is minus this slope."
+              }
             ]
           }
         },
@@ -1432,6 +1714,16 @@
             "strategy": [
               "$E = \\tfrac{1}{2}(2)(3^2) = 9$ J.",
               "Turning point: $x^2 = 9$, so $x = 3$ m."
+            ],
+            "numbers": [
+              {
+                "ask": "Total energy at the bottom, where $U = 0$: $\\tfrac{1}{2}(2)(3^2)$.",
+                "answer": 9,
+                "unit": "J",
+                "line": "$E = \\tfrac{1}{2} \\times 2 \\times 9 = 9$ J",
+                "hint": "$\\tfrac{1}{2} \\times 2 = 1$, times 9.",
+                "why": "At the turning point all 9 J is stored, so $x^2 = 9$."
+              }
             ]
           }
         },
@@ -1484,8 +1776,66 @@
                 "k_{\\text{eff}} = U''(x_0)"
               ],
               "result": "k_{\\text{eff}} = U''(x_0)",
-              "explanation": "Every smooth valley looks like a spring up close, as stiff as its curvature. The plus-sign choice would describe a hilltop, where the force pushes outward. This is why oscillations are everywhere: they are what any system does near a stable equilibrium."
-            }
+              "explanation": "Every smooth valley looks like a spring up close, as stiff as its curvature. The plus-sign choice would describe a hilltop, where the force pushes outward. This is why oscillations are everywhere: they are what any system does near a stable equilibrium.",
+              "start": "U \\approx U_0 + \\tfrac{1}{2}U''(x_0)\\,(x - x_0)^2",
+              "goal": "k_{\\text{eff}} = \\;?",
+              "moves": [
+                {
+                  "ask": "Differentiate with respect to $x$. $U_0$ and $U''(x_0)$ are just numbers.",
+                  "choices": [
+                    "$\\dfrac{dU}{dx} \\approx U''(x_0)\\,(x - x_0)$",
+                    "$\\dfrac{dU}{dx} \\approx \\tfrac{1}{2}U''(x_0)\\,(x - x_0)$",
+                    "$\\dfrac{dU}{dx} \\approx U_0 + U''(x_0)\\,(x - x_0)$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{dU}{dx} \\approx U''(x_0)\\,(x - x_0)",
+                  "move": "power-rule",
+                  "hint": "A constant has zero slope. For the squared bracket, the 2 comes down and cancels the one half.",
+                  "why": "Near the bottom the slope grows in step with the distance from the bottom."
+                },
+                {
+                  "ask": "Put in the minus sign, $F = -dU/dx$, and compare with a spring, $F = -k\\,(x - x_0)$.",
+                  "choices": [
+                    "$F \\approx -U''(x_0)\\,(x - x_0)$, so $k_{\\text{eff}} = U''(x_0)$",
+                    "$F \\approx U''(x_0)\\,(x - x_0)$, so $k_{\\text{eff}} = -U''(x_0)$",
+                    "$F \\approx -U''(x_0)$, so $k_{\\text{eff}} = 1$"
+                  ],
+                  "answer": 0,
+                  "line": "F \\approx -U''(x_0)\\,(x - x_0) \\;\\Rightarrow\\; k_{\\text{eff}} = U''(x_0)",
+                  "move": "taylor",
+                  "hint": "Match the number in front of $-(x - x_0)$.",
+                  "why": "The curvature of the valley is its spring constant."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "First derivative of $U = 5x^2 + x^4$.",
+                "choices": [
+                  "$U' = 10x + 4x^3$",
+                  "$U' = 10x + x^3$",
+                  "$U' = 5x + 4x^3$"
+                ],
+                "answer": 0,
+                "line": "$U' = 10x + 4x^3$",
+                "move": "power-rule",
+                "hint": "Term by term: bring each power down and lower it by one.",
+                "why": "That is the slope. Now differentiate once more."
+              },
+              {
+                "ask": "Differentiate again for the curvature.",
+                "choices": [
+                  "$U'' = 10 + 12x^2$",
+                  "$U'' = 10 + 4x^2$",
+                  "$U'' = 10x + 12x^2$"
+                ],
+                "answer": 0,
+                "line": "$U'' = 10 + 12x^2$",
+                "move": "second-derivative",
+                "hint": "$10x \\to 10$, and $4x^3 \\to 12x^2$.",
+                "why": "Now put in $x = 0$."
+              }
+            ]
           }
         },
         {
@@ -1526,6 +1876,18 @@
             "strategy": [
               "$k = 10$ N/m.",
               "$\\omega = \\sqrt{10/0.1}$."
+            ],
+            "numbers": [
+              {
+                "ask": "$\\omega = \\sqrt{k/m}$. First $k/m$ with $k = 10$ N/m and $m = 0.1$ kg.",
+                "answer": 100,
+                "unit": "1/s²",
+                "line": "$\\dfrac{k}{m} = \\dfrac{10}{0.1} = 100$ per s²",
+                "move": "fractions",
+                "hint": "Dividing by a tenth is multiplying by 10.",
+                "setup": "$10 \\times 10$",
+                "why": "A perfect square, so the root is easy."
+              }
             ]
           }
         },
@@ -1754,6 +2116,26 @@
             "strategy": [
               "Distance ratio: 2.",
               "Force ratio: $1/2^2 = 1/4$, so $1000/4$."
+            ],
+            "numbers": [
+              {
+                "ask": "How many times farther from the center is the orbit than the surface?",
+                "answer": 2,
+                "line": "$\\dfrac{12{,}800}{6400} = 2$",
+                "move": "ratio",
+                "hint": "Divide the orbit radius by the surface radius.",
+                "setup": "$\\dfrac{12{,}800}{6400}$",
+                "why": "Compare the two cases with a ratio; the constants cancel."
+              },
+              {
+                "ask": "Gravity falls as $1/r^2$. By what fraction does the pull change? (Fractions like 1/4 work.)",
+                "answer": 0.25,
+                "line": "$\\dfrac{F_2}{F_1} = \\dfrac{1}{2^2} = \\dfrac{1}{4}$",
+                "move": "ratio",
+                "hint": "Square the distance ratio and flip it.",
+                "setup": "$\\dfrac{1}{2 \\times 2}$",
+                "why": "So the pull is a quarter of 1000 N."
+              }
             ]
           }
         },
@@ -1811,8 +2193,99 @@
                 "GM = gR^2 \\;\\Rightarrow\\; v_{\\text{esc}} = \\sqrt{2gR}"
               ],
               "result": "v_{\\text{esc}} = \\sqrt{2GM/R} = \\sqrt{2gR}",
-              "explanation": "The rocket's mass cancels, so a pebble and a spacecraft need the same speed. The second form trades the unknown $GM$ for the surface gravity. The choice $\\sqrt{GM/R}$ is the speed of a low circular orbit, which is still bound."
-            }
+              "explanation": "The rocket's mass cancels, so a pebble and a spacecraft need the same speed. The second form trades the unknown $GM$ for the surface gravity. The choice $\\sqrt{GM/R}$ is the speed of a low circular orbit, which is still bound.",
+              "start": "\\tfrac{1}{2}mv^2 - \\frac{GMm}{R} = 0",
+              "goal": "v_{\\text{esc}} = \\;?",
+              "moves": [
+                {
+                  "ask": "Move the gravity term to the right side. Which line do you get?",
+                  "choices": [
+                    "$\\tfrac{1}{2}mv^2 = \\dfrac{GMm}{R}$",
+                    "$\\tfrac{1}{2}mv^2 = -\\dfrac{GMm}{R}$",
+                    "$mv^2 = \\dfrac{GMm}{R}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\tfrac{1}{2}mv^2 = \\frac{GMm}{R}",
+                  "move": "both-sides-add",
+                  "hint": "Add $GMm/R$ to both sides. The minus term vanishes on the left and shows up on the right.",
+                  "why": "Adding the same amount to both sides keeps the balance, so the term crosses over with its sign flipped."
+                },
+                {
+                  "ask": "The rocket's mass $m$ appears on both sides. Cancel it. What is left?",
+                  "choices": [
+                    "$\\tfrac{1}{2}v^2 = \\dfrac{GM}{R}$",
+                    "$\\tfrac{1}{2}v^2 = \\dfrac{GMm^2}{R}$",
+                    "$\\tfrac{1}{2}mv^2 = \\dfrac{G}{R}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\tfrac{1}{2}v^2 = \\frac{GM}{R}",
+                  "move": "cancel-factor",
+                  "hint": "$m$ multiplies every term, so divide both sides by $m$.",
+                  "why": "The mass cancels, so a pebble and a spacecraft need the same escape speed."
+                },
+                {
+                  "ask": "Clear the $\\tfrac{1}{2}$ by multiplying both sides by 2.",
+                  "choices": [
+                    "$v^2 = \\dfrac{2GM}{R}$",
+                    "$v^2 = \\dfrac{GM}{2R}$",
+                    "$2v^2 = \\dfrac{GM}{R}$"
+                  ],
+                  "answer": 0,
+                  "line": "v^2 = \\frac{2GM}{R}",
+                  "move": "both-sides-multiply",
+                  "hint": "Two times one half is 1 on the left. The right side doubles as well.",
+                  "why": "Doubling both sides keeps them equal and leaves $v^2$ on its own."
+                },
+                {
+                  "ask": "Undo the square. What is $v$?",
+                  "choices": [
+                    "$v = \\sqrt{\\dfrac{2GM}{R}}$",
+                    "$v = \\dfrac{2GM}{R}$",
+                    "$v = \\dfrac{\\sqrt{2GM}}{R}$",
+                    "$v = \\sqrt{\\dfrac{GM}{R}}$"
+                  ],
+                  "answer": 0,
+                  "line": "v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}",
+                  "move": "square-root",
+                  "hint": "Take the square root of both sides. The whole right side goes under one root.",
+                  "why": "A speed is positive, so keep the positive root."
+                },
+                {
+                  "ask": "You know the surface gravity, not $GM$. At the surface $g = GM/R^2$, so $GM = gR^2$. Substitute it in.",
+                  "choices": [
+                    "$v = \\sqrt{2gR}$",
+                    "$v = \\sqrt{2gR^2}$",
+                    "$v = \\sqrt{2g/R}$",
+                    "$v = 2gR$"
+                  ],
+                  "answer": 0,
+                  "line": "v_{\\text{esc}} = \\sqrt{2gR}",
+                  "move": "substitute",
+                  "hint": "Replace $GM$ with $gR^2$, then cancel one $R$ from the top and the bottom.",
+                  "why": "$\\dfrac{2gR^2}{R} = 2gR$. Now everything under the root is something the problem gives you."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Work out $2gR$ with $g = 2$ m/s² and $R = 10^6$ m. How many millions of m²/s² is it?",
+                "answer": 4,
+                "unit": "× 10⁶ m²/s²",
+                "line": "$2gR = 2 \\times 2 \\times 10^6 = 4 \\times 10^6$ m²/s²",
+                "hint": "Multiply the small numbers first and keep the $10^6$ to one side.",
+                "setup": "$2 \\times 2 = \\;?$",
+                "why": "Handle the plain numbers and the powers of ten separately; it keeps the zeros under control."
+              },
+              {
+                "ask": "The square root splits: $\\sqrt{4 \\times 10^6} = \\sqrt{4} \\times \\sqrt{10^6}$. What is $\\sqrt{10^6}$?",
+                "answer": 1000,
+                "line": "$\\sqrt{10^6} = 10^3 = 1000$",
+                "move": "powers-of-ten",
+                "hint": "A million is a thousand times a thousand.",
+                "setup": "$10^6 = 10^3 \\times 10^3$",
+                "why": "A square root halves the power of ten: six zeros become three."
+              }
+            ]
           }
         },
         {
@@ -1857,6 +2330,25 @@
             "strategy": [
               "Per kilogram: $E = \\tfrac{1}{2}\\dfrac{GM}{R} - \\dfrac{GM}{R} = -\\tfrac{1}{2}\\dfrac{GM}{R}$.",
               "Turning point: $-\\dfrac{GM}{r} = -\\tfrac{1}{2}\\dfrac{GM}{R}$, so $r = 2R$."
+            ],
+            "numbers": [
+              {
+                "ask": "Work per kilogram, in units of $GM/R$. Kinetic energy at launch is $\\tfrac{1}{2}v^2 = \\tfrac{1}{2}\\dfrac{GM}{R}$. How many units of $GM/R$ is that?",
+                "answer": 0.5,
+                "line": "$\\tfrac{1}{2}v^2 = \\tfrac{1}{2}\\,\\dfrac{GM}{R}$",
+                "hint": "$v^2$ is one unit of $GM/R$, and you need half of it.",
+                "setup": "$\\tfrac{1}{2} \\times 1$",
+                "why": "Measuring in units of $GM/R$ turns the algebra into fractions."
+              },
+              {
+                "ask": "Gravity's energy per kilogram at the surface is $-\\dfrac{GM}{R}$, which is $-1$ unit. What is the total energy per kilogram, in units of $GM/R$?",
+                "answer": -0.5,
+                "line": "$E = \\tfrac{1}{2} - 1 = -\\tfrac{1}{2}$ units of $\\dfrac{GM}{R}$",
+                "move": "minus-sign",
+                "hint": "Add the kinetic part to the gravity part. Use the ± key.",
+                "setup": "$\\tfrac{1}{2} + (-1)$",
+                "why": "Negative total energy means the rock is bound and must turn back."
+              }
             ]
           }
         },
@@ -2164,6 +2656,18 @@
             "strategy": [
               "$\\rho g h = 1000 \\times 10 \\times 15$.",
               "$150{,}000$ Pa is 150 kPa."
+            ],
+            "numbers": [
+              {
+                "ask": "Extra pressure $\\rho g h = 1000 \\times 10 \\times 15$, in pascals.",
+                "answer": 150000,
+                "unit": "Pa",
+                "line": "$\\rho g h = 150{,}000$ Pa",
+                "move": "units",
+                "hint": "$1000 \\times 10 = 10{,}000$, then times 15.",
+                "setup": "$10{,}000 \\times 15$",
+                "why": "Divide by 1000 to get kilopascals."
+              }
             ]
           }
         },
@@ -2238,6 +2742,17 @@
             "strategy": [
               "$\\rho_{\\text{water}}\\,g\\,V_{\\text{sub}} = \\rho_{\\text{wood}}\\,g\\,V$.",
               "$V_{\\text{sub}}/V = 800/1000$."
+            ],
+            "numbers": [
+              {
+                "ask": "Floating: $1000\\,V_{\\text{sub}} = 800\\,V$. What fraction $V_{\\text{sub}}/V$ is under water? (Decimals work.)",
+                "answer": 0.8,
+                "line": "$\\dfrac{V_{\\text{sub}}}{V} = \\dfrac{800}{1000} = 0.8$",
+                "move": "percent",
+                "hint": "Divide both sides by $1000\\,V$.",
+                "setup": "$\\dfrac{800}{1000}$",
+                "why": "Multiply by 100 for a percentage."
+              }
             ]
           }
         },
@@ -2298,8 +2813,72 @@
                 "\\text{with height: } P + \\tfrac{1}{2}\\rho v^2 + \\rho g y = \\text{constant}"
               ],
               "result": "P + \\tfrac{1}{2}\\rho v^2 + \\rho g y = \\text{constant}",
-              "explanation": "This is the work-energy theorem for one cubic meter of water. The minus-sign choice would make the pressure rise where the water speeds up, but water only speeds up when the pressure behind it is higher than the pressure ahead."
-            }
+              "explanation": "This is the work-energy theorem for one cubic meter of water. The minus-sign choice would make the pressure rise where the water speeds up, but water only speeds up when the pressure behind it is higher than the pressure ahead.",
+              "start": "(P_1 - P_2)\\,V = \\tfrac{1}{2}\\rho V\\,(v_2^2 - v_1^2)",
+              "goal": "P + \\tfrac{1}{2}\\rho v^2 = \\;?",
+              "moves": [
+                {
+                  "ask": "The parcel's volume $V$ is on both sides. Cancel it.",
+                  "choices": [
+                    "$P_1 - P_2 = \\tfrac{1}{2}\\rho\\,(v_2^2 - v_1^2)$",
+                    "$P_1 - P_2 = \\tfrac{1}{2}\\rho V^2(v_2^2 - v_1^2)$",
+                    "$P_1 - P_2 = \\tfrac{1}{2}(v_2^2 - v_1^2)$"
+                  ],
+                  "answer": 0,
+                  "line": "P_1 - P_2 = \\tfrac{1}{2}\\rho\\,(v_2^2 - v_1^2)",
+                  "move": "cancel-factor",
+                  "hint": "Divide both sides by $V$.",
+                  "why": "Pressure is energy per volume, so the volume drops out."
+                },
+                {
+                  "ask": "Expand the bracket on the right.",
+                  "choices": [
+                    "$P_1 - P_2 = \\tfrac{1}{2}\\rho v_2^2 - \\tfrac{1}{2}\\rho v_1^2$",
+                    "$P_1 - P_2 = \\tfrac{1}{2}\\rho v_2^2 + \\tfrac{1}{2}\\rho v_1^2$",
+                    "$P_1 - P_2 = \\tfrac{1}{2}\\rho\\,(v_2 - v_1)^2$"
+                  ],
+                  "answer": 0,
+                  "line": "P_1 - P_2 = \\tfrac{1}{2}\\rho v_2^2 - \\tfrac{1}{2}\\rho v_1^2",
+                  "move": "expand",
+                  "hint": "Multiply $\\tfrac{1}{2}\\rho$ into each term inside the bracket.",
+                  "why": "Now every term belongs to point 1 or point 2."
+                },
+                {
+                  "ask": "Gather each point's terms on its own side: everything with a 1 on the left, everything with a 2 on the right.",
+                  "choices": [
+                    "$P_1 + \\tfrac{1}{2}\\rho v_1^2 = P_2 + \\tfrac{1}{2}\\rho v_2^2$",
+                    "$P_1 - \\tfrac{1}{2}\\rho v_1^2 = P_2 - \\tfrac{1}{2}\\rho v_2^2$",
+                    "$P_1 + \\tfrac{1}{2}\\rho v_2^2 = P_2 + \\tfrac{1}{2}\\rho v_1^2$"
+                  ],
+                  "answer": 0,
+                  "line": "P_1 + \\tfrac{1}{2}\\rho v_1^2 = P_2 + \\tfrac{1}{2}\\rho v_2^2",
+                  "move": "both-sides-add",
+                  "hint": "Add $P_2$ and $\\tfrac{1}{2}\\rho v_1^2$ to both sides.",
+                  "why": "The same combination at point 1 and point 2, so it stays constant along the flow."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Half the area, so the water must go twice as fast. What is the new speed?",
+                "answer": 4,
+                "unit": "m/s",
+                "line": "$v_2 = 2 \\times 2 = 4$ m/s",
+                "move": "ratio",
+                "hint": "The same volume per second squeezes through half the area.",
+                "why": "Faster flow means lower pressure."
+              },
+              {
+                "ask": "Pressure drop $\\tfrac{1}{2}\\rho\\,(v_2^2 - v_1^2)$, in kPa.",
+                "answer": 6,
+                "unit": "kPa",
+                "line": "$\\tfrac{1}{2}(1000)(16 - 4) = 6000$ Pa $= 6$ kPa",
+                "move": "units",
+                "hint": "$v_2^2 - v_1^2 = 16 - 4 = 12$, and half of 1000 is 500.",
+                "setup": "$500 \\times 12 = 6000$ Pa",
+                "why": "Take this drop off the starting 30 kPa."
+              }
+            ]
           }
         },
         {

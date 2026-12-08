@@ -1,0 +1,468 @@
+{
+  "groups": [
+    {
+      "id": "algebra",
+      "title": "Algebra: keeping the balance"
+    },
+    {
+      "id": "powers",
+      "title": "Powers, roots and logs"
+    },
+    {
+      "id": "ratios",
+      "title": "Ratios, units and percentages"
+    },
+    {
+      "id": "vectors",
+      "title": "Triangles and vectors"
+    },
+    {
+      "id": "calculus",
+      "title": "Calculus: slopes and areas"
+    },
+    {
+      "id": "complex",
+      "title": "Complex numbers"
+    }
+  ],
+  "moves": [
+    {
+      "id": "both-sides-add",
+      "group": "algebra",
+      "name": "Add or subtract on both sides",
+      "short": "± both sides",
+      "rule": "a + b = c \\;\\Rightarrow\\; a = c - b",
+      "plain": "An equation is a balance. Add or take away the same amount on both sides and it stays balanced. In practice a term hops to the other side and flips its sign.",
+      "why": "Both sides are the same number. Changing each by the same amount keeps them the same.",
+      "example": [
+        "x + 3 = 10",
+        "x = 10 - 3 = 7"
+      ]
+    },
+    {
+      "id": "both-sides-multiply",
+      "group": "algebra",
+      "name": "Multiply or divide both sides",
+      "short": "× or ÷ both sides",
+      "rule": "a\\,x = b \\;\\Rightarrow\\; x = \\frac{b}{a}",
+      "plain": "Multiply or divide both sides by the same thing. A factor multiplying one side moves to the other side underneath, as a divisor. A divisor moves across as a multiplier.",
+      "why": "Same balance idea. The one thing you may never do is divide by zero.",
+      "example": [
+        "3x = 12 \\;\\Rightarrow\\; x = 4",
+        "\\tfrac{1}{2}v^2 = E \\;\\Rightarrow\\; v^2 = 2E"
+      ]
+    },
+    {
+      "id": "cancel-factor",
+      "group": "algebra",
+      "name": "Cancel a common factor",
+      "short": "cancel",
+      "rule": "m\\,a = m\\,b \\;\\Rightarrow\\; a = b \\quad (m \\neq 0)",
+      "plain": "When the same factor multiplies every term on both sides, divide it out of all of them at once. This is why mass so often drops out of gravity problems.",
+      "why": "It is dividing both sides by that factor. It must multiply every term, or it cannot go.",
+      "example": [
+        "mgh = \\tfrac{1}{2}mv^2",
+        "gh = \\tfrac{1}{2}v^2"
+      ]
+    },
+    {
+      "id": "substitute",
+      "group": "algebra",
+      "name": "Substitute",
+      "short": "substitute",
+      "rule": "y = f(x),\\; x = g \\;\\Rightarrow\\; y = f(g)",
+      "plain": "Replace a symbol with something it equals. Put the replacement in brackets first, then tidy up.",
+      "why": "Things that are equal can stand in for each other anywhere.",
+      "example": [
+        "a = \\frac{v^2}{r},\\quad v = \\omega r",
+        "a = \\frac{(\\omega r)^2}{r}"
+      ]
+    },
+    {
+      "id": "factor-out",
+      "group": "algebra",
+      "name": "Factor out a shared term",
+      "short": "factor",
+      "rule": "a\\,b + a\\,c = a\\,(b + c)",
+      "plain": "When two terms share a factor, pull it out front once. The leftovers go in brackets. Then you can divide by the whole bracket.",
+      "why": "Expand the bracket again and you get back what you started with.",
+      "example": [
+        "m_1 a + m_2 a = (m_1 + m_2)\\,a"
+      ]
+    },
+    {
+      "id": "expand",
+      "group": "algebra",
+      "name": "Expand brackets",
+      "short": "expand",
+      "rule": "a\\,(b + c) = ab + ac, \\qquad (a + b)^2 = a^2 + 2ab + b^2",
+      "plain": "Multiply the outside factor into every term inside. A squared bracket is the bracket times itself, which makes a middle cross term.",
+      "why": "Multiplication spreads over addition: 3 lots of (2 + 5) is 3 lots of 2 plus 3 lots of 5.",
+      "example": [
+        "3\\,(2 + 5) = 6 + 15 = 21",
+        "(x + 1)^2 = x^2 + 2x + 1"
+      ]
+    },
+    {
+      "id": "fractions",
+      "group": "algebra",
+      "name": "Combine fractions",
+      "short": "fractions",
+      "rule": "\\frac{a}{b} - \\frac{a}{2b} = \\frac{2a}{2b} - \\frac{a}{2b} = \\frac{a}{2b}",
+      "plain": "To add or subtract fractions, give them the same bottom first. Dividing by a fraction is multiplying by it flipped.",
+      "why": "Halves and quarters only add cleanly once both are written in quarters.",
+      "example": [
+        "\\frac{1}{2} - \\frac{1}{4} = \\frac{2}{4} - \\frac{1}{4} = \\frac{1}{4}",
+        "\\frac{6}{1/2} = 6 \\times 2 = 12"
+      ]
+    },
+    {
+      "id": "zero-product",
+      "group": "algebra",
+      "name": "A product equal to zero",
+      "short": "zero product",
+      "rule": "A \\cdot B = 0 \\;\\Rightarrow\\; A = 0 \\text{ or } B = 0",
+      "plain": "If two things multiply to zero, one of them must be zero. Pull out a common factor first, then set each piece to zero in turn.",
+      "why": "No two nonzero numbers multiply to zero.",
+      "example": [
+        "t\\,(20 - 5t) = 0",
+        "t = 0 \\;\\text{ or }\\; t = 4"
+      ]
+    },
+    {
+      "id": "two-equations",
+      "group": "algebra",
+      "name": "Combine two equations",
+      "short": "combine",
+      "rule": "\\begin{aligned} T &= 3a \\\\ 10 - T &= a \\end{aligned} \\;\\Rightarrow\\; 10 = 4a",
+      "plain": "With two unknowns you need two equations. Add them so a shared unknown cancels, or solve one for that unknown and put it into the other.",
+      "why": "Both equations are true at once, so their sum is true too.",
+      "example": [
+        "T = 3a,\\quad 10 - T = a",
+        "\\text{add: } 10 = 4a,\\; a = 2.5"
+      ]
+    },
+    {
+      "id": "minus-sign",
+      "group": "algebra",
+      "name": "Minus signs and reversing",
+      "short": "minus sign",
+      "rule": "-(a - b) = b - a, \\qquad a + (-b) = a - b",
+      "plain": "A minus sign reverses. Subtracting is adding the reverse, and a minus outside a bracket flips every sign inside it.",
+      "why": "On a number line, the minus sign is a half turn: it points the arrow the other way.",
+      "example": [
+        "-(5 - 2) = 2 - 5 = -3",
+        "4 + (-6) = -2"
+      ]
+    },
+    {
+      "id": "square-root",
+      "group": "powers",
+      "name": "Take the square root of both sides",
+      "short": "√ both sides",
+      "rule": "v^2 = A \\;\\Rightarrow\\; v = \\sqrt{A}",
+      "plain": "A square root undoes a square. For a speed or a length, keep the positive root.",
+      "why": "If two positive numbers have the same square, they are the same number.",
+      "example": [
+        "v^2 = 400 \\;\\Rightarrow\\; v = 20",
+        "v^2 = \\frac{2GM}{R} \\;\\Rightarrow\\; v = \\sqrt{\\frac{2GM}{R}}"
+      ]
+    },
+    {
+      "id": "exponents",
+      "group": "powers",
+      "name": "Powers of a product and fractional powers",
+      "short": "powers",
+      "rule": "(ab)^2 = a^2 b^2, \\qquad x^{3/2} = \\left(\\sqrt{x}\\right)^3",
+      "plain": "Squaring a product squares each factor. A power of one half is a square root, so a power of three halves is a square root, then cubed.",
+      "why": "Powers count how many copies multiply together, and multiplication can be done in any order.",
+      "example": [
+        "(\\omega r)^2 = \\omega^2 r^2",
+        "4^{3/2} = \\left(\\sqrt{4}\\right)^3 = 2^3 = 8"
+      ]
+    },
+    {
+      "id": "powers-of-ten",
+      "group": "powers",
+      "name": "Powers of ten",
+      "short": "powers of ten",
+      "rule": "10^a \\times 10^b = 10^{a + b}, \\qquad \\sqrt{10^6} = 10^3",
+      "plain": "Count zeros instead of writing them. Multiplying adds the counts; a square root halves the count.",
+      "why": "A million is a thousand times a thousand, so its square root is a thousand.",
+      "example": [
+        "\\sqrt{4 \\times 10^6} = 2 \\times 10^3 = 2000"
+      ]
+    },
+    {
+      "id": "log-undo-exp",
+      "group": "powers",
+      "name": "Logs undo exponentials",
+      "short": "take ln",
+      "rule": "e^{x} = y \\;\\Rightarrow\\; x = \\ln y, \\qquad \\ln\\tfrac{1}{2} = -\\ln 2",
+      "plain": "The natural log asks: e to what power gives this number? Take ln of both sides and the exponent comes down to ground level.",
+      "why": "ln and e to the power are inverse operations, like a square and a square root.",
+      "example": [
+        "e^{-0.1t} = \\tfrac{1}{2}",
+        "-0.1t = -\\ln 2 \\;\\Rightarrow\\; t = \\frac{0.7}{0.1} = 7"
+      ]
+    },
+    {
+      "id": "ratio",
+      "group": "ratios",
+      "name": "Compare two cases with a ratio",
+      "short": "ratio",
+      "rule": "F \\propto \\frac{1}{r^2} \\;\\Rightarrow\\; \\frac{F_2}{F_1} = \\left(\\frac{r_1}{r_2}\\right)^2",
+      "plain": "Write the formula for both cases and divide one by the other. Everything that is the same in both cancels, and only the thing that changed is left.",
+      "why": "It turns an unknown constant into a non-issue: you never need its value.",
+      "example": [
+        "r_2 = 2r_1 \\;\\Rightarrow\\; \\frac{F_2}{F_1} = \\frac{1}{4}"
+      ]
+    },
+    {
+      "id": "percent",
+      "group": "ratios",
+      "name": "Fractions as percentages",
+      "short": "percent",
+      "rule": "\\text{percent} = \\frac{\\text{part}}{\\text{whole}} \\times 100",
+      "plain": "Divide the part by the whole to get a fraction, then multiply by 100.",
+      "why": "Per cent means per hundred.",
+      "example": [
+        "\\frac{120}{300} = 0.4 = 40\\%"
+      ]
+    },
+    {
+      "id": "units",
+      "group": "ratios",
+      "name": "Unit prefixes",
+      "short": "units",
+      "rule": "1\\ \\text{kJ} = 1000\\ \\text{J}, \\quad 1\\ \\text{kPa} = 1000\\ \\text{Pa}, \\quad 1\\ \\text{km} = 1000\\ \\text{m}",
+      "plain": "Kilo means a thousand. Work in base units (meters, kilograms, seconds), then divide by 1000 at the end if the answer wants kilo units.",
+      "why": "Mixing kilometers with meters inside one formula is the most common slip in physics arithmetic.",
+      "example": [
+        "150{,}000\\ \\text{Pa} = 150\\ \\text{kPa}",
+        "1000\\ \\text{km} = 10^6\\ \\text{m}"
+      ]
+    },
+    {
+      "id": "pythagoras",
+      "group": "vectors",
+      "name": "Length from components",
+      "short": "Pythagoras",
+      "rule": "|\\vec v| = \\sqrt{v_x^2 + v_y^2}",
+      "plain": "Two components at right angles are the two short sides of a right triangle. The arrow is the long side: square, add, square root.",
+      "why": "Pythagoras. Watch for the triples 3-4-5, 6-8-10 and 5-12-13, which skip the root.",
+      "example": [
+        "\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10"
+      ]
+    },
+    {
+      "id": "components",
+      "group": "vectors",
+      "name": "Components with sine and cosine",
+      "short": "sin and cos",
+      "rule": "v_x = v\\cos\\theta, \\qquad v_y = v\\sin\\theta",
+      "plain": "The side next to the angle gets cosine, the side across from it gets sine. Worth knowing: sin 30° = cos 60° = 1/2.",
+      "why": "Sine and cosine are the shadows of a unit arrow on the two axes.",
+      "example": [
+        "10\\sin 30^\\circ = 10 \\times \\tfrac{1}{2} = 5"
+      ]
+    },
+    {
+      "id": "tan-ratio",
+      "group": "vectors",
+      "name": "Sine over cosine is tangent",
+      "short": "tan",
+      "rule": "\\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta",
+      "plain": "When sine and cosine of the same angle appear on opposite sides, divide to get tangent. tan 45° = 1.",
+      "why": "Opposite over hypotenuse divided by adjacent over hypotenuse leaves opposite over adjacent.",
+      "example": [
+        "\\sin\\theta = \\mu\\cos\\theta \\;\\Rightarrow\\; \\tan\\theta = \\mu"
+      ]
+    },
+    {
+      "id": "dot-product",
+      "group": "vectors",
+      "name": "Dot product",
+      "short": "dot product",
+      "rule": "\\vec a \\cdot \\vec b = a_x b_x + a_y b_y = |\\vec a|\\,|\\vec b|\\cos\\theta",
+      "plain": "Multiply matching components and add. It is zero when the arrows are at right angles, and an arrow dotted with itself is its length squared.",
+      "why": "It measures how much one arrow points along the other.",
+      "example": [
+        "(\\vec a + \\vec b)\\cdot(\\vec a + \\vec b) = a^2 + b^2 + 2\\,\\vec a \\cdot \\vec b"
+      ]
+    },
+    {
+      "id": "sum-to-product",
+      "group": "vectors",
+      "name": "Adding two cosines",
+      "short": "sum to product",
+      "rule": "\\cos a + \\cos b = 2\\cos\\frac{a - b}{2}\\,\\cos\\frac{a + b}{2}",
+      "plain": "Two waves at nearby rates add to a wave at the average rate, inside a slow envelope at half the difference.",
+      "why": "It follows from adding the angle-sum formulas for cosine; the cross terms cancel.",
+      "example": [
+        "\\cos 9t + \\cos 11t = 2\\cos t\\,\\cos 10t"
+      ]
+    },
+    {
+      "id": "power-rule",
+      "group": "calculus",
+      "name": "Power rule for derivatives",
+      "short": "power rule",
+      "rule": "\\frac{d}{dx}x^n = n\\,x^{n - 1}",
+      "plain": "Bring the power down in front and lower the power by one. Constant factors ride along, a constant on its own has zero slope, and a sum is differentiated term by term.",
+      "why": "The derivative is the slope. Double x and x squared grows four times, so its slope grows twice as fast as x does: 2x.",
+      "example": [
+        "\\frac{d}{dx}\\left(\\tfrac{1}{2}kx^2\\right) = kx",
+        "\\frac{d}{dx}\\left(3x^2 - 12x\\right) = 6x - 12"
+      ]
+    },
+    {
+      "id": "second-derivative",
+      "group": "calculus",
+      "name": "Derivative twice: curvature",
+      "short": "second derivative",
+      "rule": "U'' = \\frac{d}{dx}\\left(\\frac{dU}{dx}\\right)",
+      "plain": "Take the derivative, then take the derivative of the result. The first gives the slope; the second says how fast the slope changes, which is how sharply the curve bends.",
+      "why": "A valley that bends sharply pushes back hard, like a stiff spring.",
+      "example": [
+        "U = 5x^2 + x^4",
+        "U' = 10x + 4x^3,\\quad U'' = 10 + 12x^2"
+      ]
+    },
+    {
+      "id": "trig-derivative",
+      "group": "calculus",
+      "name": "Derivatives of sine and cosine",
+      "short": "d/dt of cos",
+      "rule": "\\frac{d}{dt}\\cos\\omega t = -\\omega\\sin\\omega t, \\qquad \\frac{d}{dt}\\sin\\omega t = \\omega\\cos\\omega t",
+      "plain": "Each derivative swaps sine and cosine and pulls out a factor of the rate. Two derivatives of a cosine give minus the rate squared times the same cosine.",
+      "why": "A point going round a circle at rate ω has a velocity a quarter turn ahead of its position, and ω times as long.",
+      "example": [
+        "x = A\\cos\\omega t",
+        "\\ddot x = -\\omega^2 A\\cos\\omega t = -\\omega^2 x"
+      ]
+    },
+    {
+      "id": "constant-factor",
+      "group": "calculus",
+      "name": "Constants pass through a derivative",
+      "short": "constant factor",
+      "rule": "\\frac{d}{dt}\\big(c\\,f\\big) = c\\,\\frac{df}{dt}, \\qquad \\frac{d}{dt}(f + g) = \\frac{df}{dt} + \\frac{dg}{dt}",
+      "plain": "A constant multiplier can sit inside or outside a derivative, and a sum is differentiated one term at a time.",
+      "why": "If f changes by a small amount, c times f changes by c times that amount.",
+      "example": [
+        "m\\,\\frac{dv}{dt} = \\frac{d(mv)}{dt} \\quad (m \\text{ constant})"
+      ]
+    },
+    {
+      "id": "chain-rule",
+      "group": "calculus",
+      "name": "Chain rule",
+      "short": "chain rule",
+      "rule": "\\frac{d}{dt}e^{kt} = k\\,e^{kt}, \\qquad \\frac{d}{dt}f(g(t)) = f'(g)\\,g'(t)",
+      "plain": "For a function of a function, take the outside derivative and multiply by the derivative of the inside. For an exponential the inside rate simply comes down in front.",
+      "why": "Rates multiply: if the inside changes twice as fast, so does the whole thing.",
+      "example": [
+        "\\frac{d}{dt}e^{2it} = 2i\\,e^{2it}"
+      ]
+    },
+    {
+      "id": "integral-area",
+      "group": "calculus",
+      "name": "An integral is an area",
+      "short": "area",
+      "rule": "\\int F\\,dt = \\text{area under the } F(t) \\text{ graph}",
+      "plain": "An integral adds up thin slices: height times width, over and over. For straight-line graphs, use triangle and rectangle areas.",
+      "why": "Force times a short time is a small impulse; adding every slice gives the total.",
+      "example": [
+        "\\text{triangle: } \\tfrac{1}{2} \\times 0.02 \\times 400 = 4"
+      ]
+    },
+    {
+      "id": "integral-undo",
+      "group": "calculus",
+      "name": "Integrating undoes a derivative",
+      "short": "integrate",
+      "rule": "\\int_{a}^{b} \\frac{df}{dt}\\,dt = f(b) - f(a)",
+      "plain": "Adding up every small change in a quantity gives its total change: the value at the end minus the value at the start.",
+      "why": "Small steps add up to the whole trip, whatever route the quantity took in between.",
+      "example": [
+        "\\int d(mv) = mv_{\\text{after}} - mv_{\\text{before}}"
+      ]
+    },
+    {
+      "id": "differentials",
+      "group": "calculus",
+      "name": "Small changes and rates",
+      "short": "small change",
+      "rule": "dA = \\tfrac{1}{2}\\,r\\,v\\,dt \\;\\Rightarrow\\; \\frac{dA}{dt} = \\tfrac{1}{2}\\,r\\,v",
+      "plain": "Write what changes in a tiny time dt, using simple shapes (thin triangles, small arcs). Then divide by dt to turn the small change into a rate.",
+      "why": "Over a short enough time anything curved looks straight, so simple geometry is exact in the limit.",
+      "example": [
+        "d\\varphi = \\frac{\\tau\\,dt}{L} \\;\\Rightarrow\\; \\frac{d\\varphi}{dt} = \\frac{\\tau}{L}"
+      ]
+    },
+    {
+      "id": "taylor",
+      "group": "calculus",
+      "name": "Zoom in on a curve",
+      "short": "zoom in",
+      "rule": "U(x) \\approx U(x_0) + U'(x_0)(x - x_0) + \\tfrac{1}{2}U''(x_0)(x - x_0)^2",
+      "plain": "Close to one point, any smooth curve looks like its value, plus its slope, plus a little bend. At a valley bottom the slope is zero, so only the bend is left.",
+      "why": "Small distances squared are tiny, and cubed are tinier, so the first few terms carry nearly everything.",
+      "example": [
+        "U = 5x^2 + x^4 \\approx 5x^2 \\text{ near } x = 0"
+      ]
+    },
+    {
+      "id": "orthogonality",
+      "group": "calculus",
+      "name": "Averages of sine products",
+      "short": "sine averages",
+      "rule": "\\int_0^{2\\pi}\\sin nt\\,\\sin mt\\,dt = \\begin{cases}\\pi & n = m \\\\ 0 & n \\ne m\\end{cases}",
+      "plain": "Over a full cycle, a sine squared averages one half, so it integrates to half of 2π. Two different harmonics multiply to something that averages to zero.",
+      "why": "sin² goes between 0 and 1 symmetrically about one half; a product of different harmonics is as often positive as negative.",
+      "example": [
+        "\\int_0^{2\\pi} 2\\sin^2 2t\\,dt = 2\\pi"
+      ]
+    },
+    {
+      "id": "i-squared",
+      "group": "complex",
+      "name": "i squared is minus one",
+      "short": "i² = −1",
+      "rule": "i^2 = -1, \\qquad |a\\,b| = |a|\\,|b|",
+      "plain": "Multiplying by i turns an arrow a quarter turn. Two quarter turns make a half turn, which is multiplying by minus one. Lengths multiply.",
+      "why": "That is what i is defined to do, and it is why complex numbers describe rotation.",
+      "example": [
+        "i\\,(1 + i) = i + i^2 = -1 + i",
+        "|2i| = 2"
+      ]
+    },
+    {
+      "id": "euler",
+      "group": "complex",
+      "name": "Euler's formula",
+      "short": "Euler",
+      "rule": "e^{i\\theta} = \\cos\\theta + i\\sin\\theta",
+      "plain": "e to the i theta is the arrow of length 1 at angle theta. Its real part is cosine, its imaginary part is sine.",
+      "why": "Both sides start at 1 and turn at the same rate, so they stay together.",
+      "example": [
+        "e^{i\\pi/2} = i",
+        "|e^{i\\theta}| = 1"
+      ]
+    },
+    {
+      "id": "d-to-iw",
+      "group": "complex",
+      "name": "Derivatives become multiply by iω",
+      "short": "d/dt → iω",
+      "rule": "x = Z e^{i\\omega t} \\;\\Rightarrow\\; \\dot x = i\\omega x, \\quad \\ddot x = (i\\omega)^2 x = -\\omega^2 x",
+      "plain": "For an arrow turning at rate ω, each time derivative just multiplies by iω. A differential equation turns into ordinary algebra.",
+      "why": "The chain rule on the exponential brings the rate down in front each time.",
+      "example": [
+        "\\ddot x + \\omega_0^2 x \\;\\to\\; (\\omega_0^2 - \\omega^2)\\,Z"
+      ]
+    }
+  ]
+}
