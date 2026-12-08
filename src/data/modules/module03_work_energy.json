@@ -2348,16 +2348,6 @@
                 "hint": "Add the kinetic part to the gravity part. Use the ± key.",
                 "setup": "$\\tfrac{1}{2} + (-1)$",
                 "why": "Negative total energy means the rock is bound and must turn back."
-              },
-              {
-                "ask": "At the top, all of the energy is gravity's: $-\\dfrac{GM}{r} = -\\tfrac{1}{2}\\dfrac{GM}{R}$. So $\\dfrac{R}{r} = \\tfrac{1}{2}$. How many radii is $r$?",
-                "answer": 2,
-                "unit": "radii",
-                "line": "$\\dfrac{R}{r} = \\tfrac{1}{2} \\;\\Rightarrow\\; r = 2R$",
-                "move": "fractions",
-                "hint": "If $R/r$ is one half, flip both sides.",
-                "setup": "$\\dfrac{r}{R} = \\dfrac{2}{1}$",
-                "why": "It climbs one radius above the surface."
               }
             ]
           }

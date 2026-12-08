@@ -279,8 +279,61 @@
                 "\\omega = \\sqrt{\\frac{k}{m}}"
               ],
               "result": "\\omega = \\sqrt{\\frac{k}{m}}",
-              "explanation": "This is the pure number promised in Module 03: units said ω is √(k/m) times some constant, and the cosine fixes that constant at exactly 1. The amplitude dropped out, which is why the period does not depend on how far you pull."
-            }
+              "explanation": "This is the pure number promised in Module 03: units said ω is √(k/m) times some constant, and the cosine fixes that constant at exactly 1. The amplitude dropped out, which is why the period does not depend on how far you pull.",
+              "start": "m\\ddot x = -kx, \\qquad x = A\\cos\\omega t",
+              "goal": "\\omega = \\;?",
+              "moves": [
+                {
+                  "ask": "Differentiate $x = A\\cos\\omega t$ twice.",
+                  "choices": [
+                    "$\\ddot x = -\\omega^2 A\\cos\\omega t$",
+                    "$\\ddot x = \\omega^2 A\\cos\\omega t$",
+                    "$\\ddot x = -\\omega A\\sin\\omega t$"
+                  ],
+                  "answer": 0,
+                  "line": "\\ddot x = -\\omega^2 A\\cos\\omega t",
+                  "move": "trig-derivative",
+                  "hint": "Once: $\\dot x = -\\omega A\\sin\\omega t$. Again: the sine turns back into a cosine, with another $\\omega$ and a minus sign.",
+                  "why": "Two derivatives give back the same cosine, times $-\\omega^2$."
+                },
+                {
+                  "ask": "That is $\\ddot x = -\\omega^2 x$. Substitute it into $m\\ddot x = -kx$.",
+                  "choices": [
+                    "$-m\\omega^2 x = -kx$",
+                    "$m\\omega^2 x = -kx$",
+                    "$-m\\omega x = -kx$"
+                  ],
+                  "answer": 0,
+                  "line": "-m\\omega^2 x = -kx",
+                  "move": "substitute",
+                  "hint": "Replace $\\ddot x$ with $-\\omega^2 x$.",
+                  "why": "The guess works only if both sides match for every $x$."
+                },
+                {
+                  "ask": "Cancel $-x$ and solve for $\\omega$.",
+                  "choices": [
+                    "$\\omega = \\sqrt{\\dfrac{k}{m}}$",
+                    "$\\omega = \\dfrac{k}{m}$",
+                    "$\\omega = \\sqrt{\\dfrac{m}{k}}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\omega = \\sqrt{\\frac{k}{m}}",
+                  "move": "square-root",
+                  "hint": "$m\\omega^2 = k$, so $\\omega^2 = k/m$. Then take the square root.",
+                  "why": "Stiffer spring, faster; heavier block, slower."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$\\dfrac{k}{m}$ with $k = 8$ N/m and $m = 2$ kg.",
+                "answer": 4,
+                "unit": "1/s²",
+                "line": "$\\dfrac{k}{m} = \\dfrac{8}{2} = 4$ per s²",
+                "hint": "Half of 8.",
+                "why": "A perfect square."
+              }
+            ]
           }
         },
         {
@@ -384,8 +437,58 @@
                 "\\omega = \\sqrt{\\frac{k_{\\text{eff}}}{m}} = \\sqrt{\\frac{g}{L}}"
               ],
               "result": "\\omega = \\sqrt{\\frac{g}{L}}",
-              "explanation": "The mass cancels: a heavy bob and a light one on the same string keep time together, as Galileo found. Only the length and gravity matter."
-            }
+              "explanation": "The mass cancels: a heavy bob and a light one on the same string keep time together, as Galileo found. Only the length and gravity matter.",
+              "start": "F = -\\frac{mg}{L}\\,x",
+              "goal": "\\omega = \\;?",
+              "moves": [
+                {
+                  "ask": "Compare with a spring, $F = -kx$. What is $k_{\\text{eff}}$?",
+                  "choices": [
+                    "$k_{\\text{eff}} = \\dfrac{mg}{L}$",
+                    "$k_{\\text{eff}} = mgL$",
+                    "$k_{\\text{eff}} = \\dfrac{g}{L}$"
+                  ],
+                  "answer": 0,
+                  "line": "k_{\\text{eff}} = \\frac{mg}{L}",
+                  "move": "substitute",
+                  "hint": "Match whatever multiplies $-x$.",
+                  "why": "For small swings, gravity acts like a spring."
+                },
+                {
+                  "ask": "Use $\\omega = \\sqrt{k_{\\text{eff}}/m}$ and cancel $m$.",
+                  "choices": [
+                    "$\\omega = \\sqrt{\\dfrac{g}{L}}$",
+                    "$\\omega = \\sqrt{\\dfrac{mg}{L}}$",
+                    "$\\omega = \\sqrt{\\dfrac{L}{g}}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\omega = \\sqrt{\\frac{k_{\\text{eff}}}{m}} = \\sqrt{\\frac{g}{L}}",
+                  "move": "cancel-factor",
+                  "hint": "$\\dfrac{mg/L}{m} = \\dfrac{g}{L}$.",
+                  "why": "The bob's mass cancels: only the length sets the beat."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$\\dfrac{g}{L}$ with $g = 10$ m/s² and $L = 2.5$ m.",
+                "answer": 4,
+                "unit": "1/s²",
+                "line": "$\\dfrac{g}{L} = \\dfrac{10}{2.5} = 4$ per s²",
+                "hint": "How many 2.5s make 10?",
+                "setup": "$\\dfrac{10}{2.5}$",
+                "why": "A perfect square."
+              },
+              {
+                "ask": "$\\omega = \\sqrt{4}$.",
+                "answer": 2,
+                "unit": "rad/s",
+                "line": "$\\omega = 2$ rad/s",
+                "move": "square-root",
+                "hint": "Which number times itself is 4?",
+                "why": "A full swing takes $T = 2\\pi/\\omega$."
+              }
+            ]
           }
         },
         {
@@ -650,8 +753,61 @@
                 "\\frac{d}{dt}e^{i\\omega t} = i\\omega\\,e^{i\\omega t}"
               ],
               "result": "\\frac{d}{dt}e^{i\\omega t} = i\\omega\\,e^{i\\omega t}",
-              "explanation": "The velocity of a turning arrow is the arrow itself, turned a quarter turn by $i$ and stretched by $\\omega$. Differentiate again and you get $(i\\omega)^2 = -\\omega^2$: the spring equation $\\ddot x = -\\omega^2 x$ in one line."
-            }
+              "explanation": "The velocity of a turning arrow is the arrow itself, turned a quarter turn by $i$ and stretched by $\\omega$. Differentiate again and you get $(i\\omega)^2 = -\\omega^2$: the spring equation $\\ddot x = -\\omega^2 x$ in one line.",
+              "start": "e^{i\\omega t} = \\cos\\omega t + i\\sin\\omega t",
+              "goal": "\\frac{d}{dt}e^{i\\omega t} = \\;?",
+              "moves": [
+                {
+                  "ask": "Differentiate each part.",
+                  "choices": [
+                    "$-\\omega\\sin\\omega t + i\\omega\\cos\\omega t$",
+                    "$\\omega\\sin\\omega t + i\\omega\\cos\\omega t$",
+                    "$-\\sin\\omega t + i\\cos\\omega t$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{d}{dt}e^{i\\omega t} = -\\omega\\sin\\omega t + i\\omega\\cos\\omega t",
+                  "move": "trig-derivative",
+                  "hint": "Each derivative swaps sine and cosine and brings out an $\\omega$. Cosine picks up a minus sign.",
+                  "why": "Now look for a pattern in the two parts."
+                },
+                {
+                  "ask": "Factor out $i\\omega$. (Since $i^2 = -1$, you can write $-\\omega\\sin\\omega t = i\\omega \\cdot i\\sin\\omega t$.)",
+                  "choices": [
+                    "$i\\omega\\,(\\cos\\omega t + i\\sin\\omega t)$",
+                    "$\\omega\\,(\\cos\\omega t + i\\sin\\omega t)$",
+                    "$i\\omega\\,(\\sin\\omega t + i\\cos\\omega t)$"
+                  ],
+                  "answer": 0,
+                  "line": "= i\\omega\\,(\\cos\\omega t + i\\sin\\omega t)",
+                  "move": "i-squared",
+                  "hint": "Check it: $i\\omega \\times i\\sin\\omega t = i^2\\omega\\sin\\omega t = -\\omega\\sin\\omega t$.",
+                  "why": "The bracket is exactly what you started with."
+                },
+                {
+                  "ask": "Recognize the bracket.",
+                  "choices": [
+                    "$\\dfrac{d}{dt}e^{i\\omega t} = i\\omega\\,e^{i\\omega t}$",
+                    "$\\dfrac{d}{dt}e^{i\\omega t} = \\omega\\,e^{i\\omega t}$",
+                    "$\\dfrac{d}{dt}e^{i\\omega t} = -\\omega\\,e^{i\\omega t}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\frac{d}{dt}e^{i\\omega t} = i\\omega\\,e^{i\\omega t}",
+                  "move": "euler",
+                  "hint": "$\\cos\\omega t + i\\sin\\omega t$ is $e^{i\\omega t}$.",
+                  "why": "Times $i$ is a quarter turn, times $\\omega$ stretches: the velocity runs a quarter turn ahead."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$\\dfrac{dz}{dt} = 2i \\times 3e^{2it}$. How long is the arrow $2i$?",
+                "answer": 2,
+                "line": "$|2i| = 2$",
+                "move": "i-squared",
+                "hint": "Multiplying by $i$ turns an arrow without stretching it.",
+                "why": "Lengths multiply: $|dz/dt| = 2 \\times 3$."
+              }
+            ]
           }
         },
         {
@@ -686,6 +842,21 @@
             "strategy": [
               "Expand: $i + i^2$.",
               "$i^2 = -1$, so the real part is $-1$."
+            ],
+            "numbers": [
+              {
+                "ask": "Expand $i\\,(1 + i)$.",
+                "choices": [
+                  "$i + i^2$",
+                  "$1 + i^2$",
+                  "$i + 1$"
+                ],
+                "answer": 0,
+                "line": "$i\\,(1 + i) = i + i^2$",
+                "move": "expand",
+                "hint": "Multiply $i$ into each term in the bracket.",
+                "why": "Now use $i^2 = -1$."
+              }
             ]
           }
         },
@@ -733,6 +904,16 @@
             "strategy": [
               "Arrows $1$ and $i$: the sum is $1 + i$.",
               "Length $\\sqrt{2}$, at a phase of 45°."
+            ],
+            "numbers": [
+              {
+                "ask": "The sum is the arrow $1 + i$. Square and add its parts: $1^2 + 1^2$.",
+                "answer": 2,
+                "line": "$1^2 + 1^2 = 2$",
+                "move": "pythagoras",
+                "hint": "One plus one.",
+                "why": "The length is $\\sqrt{2}$."
+              }
             ]
           }
         },
@@ -988,8 +1169,63 @@
                 "A = |Z| = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + (2\\gamma\\omega)^2}}"
               ],
               "result": "A(\\omega) = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + (2\\gamma\\omega)^2}}",
-              "explanation": "A differential equation became one line of algebra. The angle of $Z$ is the lag: in step below resonance, a quarter turn behind at resonance, half a turn behind far above."
-            }
+              "explanation": "A differential equation became one line of algebra. The angle of $Z$ is the lag: in step below resonance, a quarter turn behind at resonance, half a turn behind far above.",
+              "start": "\\ddot x + 2\\gamma\\dot x + \\omega_0^2 x = \\frac{F_0}{m}e^{i\\omega t}, \\quad x = Ze^{i\\omega t}",
+              "goal": "Z = \\;?",
+              "moves": [
+                {
+                  "ask": "Replace each $d/dt$ by $i\\omega$, then cancel $e^{i\\omega t}$ from every term.",
+                  "choices": [
+                    "$(i\\omega)^2 Z + 2\\gamma(i\\omega)Z + \\omega_0^2 Z = \\dfrac{F_0}{m}$",
+                    "$(i\\omega)Z + 2\\gamma Z + \\omega_0^2 Z = \\dfrac{F_0}{m}$",
+                    "$\\omega^2 Z + 2\\gamma\\omega Z + \\omega_0^2 Z = \\dfrac{F_0}{m}$"
+                  ],
+                  "answer": 0,
+                  "line": "(i\\omega)^2 Z + 2\\gamma(i\\omega)Z + \\omega_0^2 Z = \\frac{F_0}{m}",
+                  "move": "d-to-iw",
+                  "hint": "$\\ddot x$ has two derivatives, so it gets $(i\\omega)^2$. $\\dot x$ gets one $i\\omega$.",
+                  "why": "The differential equation has turned into algebra."
+                },
+                {
+                  "ask": "Use $i^2 = -1$ and factor out $Z$.",
+                  "choices": [
+                    "$(\\omega_0^2 - \\omega^2 + 2i\\gamma\\omega)\\,Z = \\dfrac{F_0}{m}$",
+                    "$(\\omega_0^2 + \\omega^2 + 2i\\gamma\\omega)\\,Z = \\dfrac{F_0}{m}$",
+                    "$(\\omega_0^2 - \\omega^2)\\,Z = \\dfrac{F_0}{m}$"
+                  ],
+                  "answer": 0,
+                  "line": "(\\omega_0^2 - \\omega^2 + 2i\\gamma\\omega)\\,Z = \\frac{F_0}{m}",
+                  "move": "i-squared",
+                  "hint": "$(i\\omega)^2 = -\\omega^2$. Then gather the three $Z$ terms.",
+                  "why": "The bracket is smallest near $\\omega = \\omega_0$: resonance."
+                },
+                {
+                  "ask": "Divide both sides by the bracket.",
+                  "choices": [
+                    "$Z = \\dfrac{F_0/m}{\\omega_0^2 - \\omega^2 + 2i\\gamma\\omega}$",
+                    "$Z = \\dfrac{F_0}{m}\\,(\\omega_0^2 - \\omega^2 + 2i\\gamma\\omega)$",
+                    "$Z = \\dfrac{F_0/m}{\\omega_0^2 + \\omega^2}$"
+                  ],
+                  "answer": 0,
+                  "line": "Z = \\frac{F_0/m}{\\omega_0^2 - \\omega^2 + 2i\\gamma\\omega}",
+                  "move": "both-sides-multiply",
+                  "hint": "Divide the whole right side by the whole bracket.",
+                  "why": "Far from resonance the damping term is small next to $\\omega_0^2 - \\omega^2$."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Ignoring the small damping, the bottom is $\\omega_0^2 - \\omega^2$ with $\\omega_0 = 3$ and $\\omega = 2$.",
+                "answer": 5,
+                "unit": "1/s²",
+                "line": "$\\omega_0^2 - \\omega^2 = 9 - 4 = 5$ per s²",
+                "move": "exponents",
+                "hint": "$3^2 = 9$ and $2^2 = 4$.",
+                "setup": "$9 - 4$",
+                "why": "The amplitude is $\\dfrac{F_0/m}{5}$, with $F_0/m = 1$."
+              }
+            ]
           }
         },
         {
@@ -1030,6 +1266,21 @@
             "strategy": [
               "Set $e^{-\\gamma t} = \\tfrac{1}{2}$.",
               "$t = \\ln 2/\\gamma = 7$ s."
+            ],
+            "numbers": [
+              {
+                "ask": "Take the natural log of both sides of $e^{-0.1t} = \\tfrac{1}{2}$.",
+                "choices": [
+                  "$0.1\\,t = \\ln 2$",
+                  "$0.1\\,t = \\tfrac{1}{2}$",
+                  "$t = \\ln 0.1$"
+                ],
+                "answer": 0,
+                "line": "$-0.1\\,t = \\ln\\tfrac{1}{2} = -\\ln 2 \\;\\Rightarrow\\; 0.1\\,t = \\ln 2$",
+                "move": "log-undo-exp",
+                "hint": "$\\ln e^{x} = x$, and $\\ln\\tfrac{1}{2} = -\\ln 2$.",
+                "why": "So $t = 0.7/0.1$."
+              }
             ]
           }
         },
@@ -1336,8 +1587,61 @@
                 "\\text{Together: } x_1 = x_2, \\text{ the middle spring idles, } \\omega_1 = \\sqrt{k/m}"
               ],
               "result": "\\omega_1 = \\sqrt{\\frac{k}{m}}, \\quad \\omega_2 = \\sqrt{\\frac{k + 2\\kappa}{m}}",
-              "explanation": "Each mode turns the pair into one simple spring. Guessing patterns that keep their shape is the shortcut; Module 12 shows the systematic way, with matrices and their eigenvectors."
-            }
+              "explanation": "Each mode turns the pair into one simple spring. Guessing patterns that keep their shape is the shortcut; Module 12 shows the systematic way, with matrices and their eigenvectors.",
+              "start": "F_1 = -kx_1 - \\kappa\\,(x_1 - x_2), \\qquad x_1 = x,\\; x_2 = -x",
+              "goal": "\\omega_2 = \\;?",
+              "moves": [
+                {
+                  "ask": "Put in $x_1 = x$ and $x_2 = -x$.",
+                  "choices": [
+                    "$F_1 = -kx - \\kappa\\,\\big(x - (-x)\\big)$",
+                    "$F_1 = -kx - \\kappa\\,(x - x)$",
+                    "$F_1 = -kx + \\kappa\\,x$"
+                  ],
+                  "answer": 0,
+                  "line": "F_1 = -kx - \\kappa\\,\\big(x - (-x)\\big)",
+                  "move": "substitute",
+                  "hint": "Every $x_1$ becomes $x$ and every $x_2$ becomes $-x$, in brackets.",
+                  "why": "The middle spring's stretch is the gap between the two blocks."
+                },
+                {
+                  "ask": "Simplify: $x - (-x) = 2x$. Collect the terms.",
+                  "choices": [
+                    "$F_1 = -(k + 2\\kappa)\\,x$",
+                    "$F_1 = -(k + \\kappa)\\,x$",
+                    "$F_1 = -(k - 2\\kappa)\\,x$"
+                  ],
+                  "answer": 0,
+                  "line": "F_1 = -(k + 2\\kappa)\\,x",
+                  "move": "minus-sign",
+                  "hint": "Subtracting a negative adds: $x + x = 2x$. Then factor out $-x$.",
+                  "why": "Moving opposite ways, each block stretches the middle spring twice as much."
+                },
+                {
+                  "ask": "That is a spring with $k_{\\text{eff}} = k + 2\\kappa$. What is $\\omega_2$?",
+                  "choices": [
+                    "$\\omega_2 = \\sqrt{\\dfrac{k + 2\\kappa}{m}}$",
+                    "$\\omega_2 = \\dfrac{k + 2\\kappa}{m}$",
+                    "$\\omega_2 = \\sqrt{\\dfrac{k}{m}}$"
+                  ],
+                  "answer": 0,
+                  "line": "\\omega_2 = \\sqrt{\\frac{k + 2\\kappa}{m}}",
+                  "move": "substitute",
+                  "hint": "Put $k_{\\text{eff}}$ into $\\omega = \\sqrt{k/m}$.",
+                  "why": "In the together mode the middle spring idles, so $\\omega_1 = \\sqrt{k/m}$."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "$k + 2\\kappa$ with $k = 1$ N/m and $\\kappa = 4$ N/m.",
+                "answer": 9,
+                "unit": "N/m",
+                "line": "$k + 2\\kappa = 1 + 8 = 9$ N/m",
+                "hint": "Double 4, then add 1.",
+                "why": "A perfect square over $m = 1$."
+              }
+            ]
           }
         },
         {
@@ -1388,7 +1692,37 @@
                 "\\text{the envelope peaks twice per cycle, so loudness peaks at } \\omega_2 - \\omega_1"
               ],
               "result": "\\omega_{\\text{beat}} = |\\omega_2 - \\omega_1|",
-              "explanation": "The slow envelope turns at half the difference, but loudness ignores its sign, so you hear a peak twice per envelope cycle: at the full difference."
+              "explanation": "The slow envelope turns at half the difference, but loudness ignores its sign, so you hear a peak twice per envelope cycle: at the full difference.",
+              "start": "\\cos\\omega_1 t + \\cos\\omega_2 t",
+              "goal": "\\omega_{\\text{beat}} = \\;?",
+              "moves": [
+                {
+                  "ask": "Use the rule for adding two cosines.",
+                  "choices": [
+                    "$2\\cos\\Big(\\tfrac{\\omega_2 - \\omega_1}{2}t\\Big)\\cos\\Big(\\tfrac{\\omega_1 + \\omega_2}{2}t\\Big)$",
+                    "$2\\cos\\Big(\\tfrac{\\omega_1 + \\omega_2}{2}t\\Big)\\cos\\Big(\\tfrac{\\omega_1 + \\omega_2}{2}t\\Big)$",
+                    "$\\cos\\big((\\omega_1 + \\omega_2)\\,t\\big)$"
+                  ],
+                  "answer": 0,
+                  "line": "= 2\\cos\\Big(\\tfrac{\\omega_2 - \\omega_1}{2}t\\Big)\\cos\\Big(\\tfrac{\\omega_1 + \\omega_2}{2}t\\Big)",
+                  "move": "sum-to-product",
+                  "hint": "Half the difference in one cosine, half the sum in the other.",
+                  "why": "A fast wave at the average rate, inside a slow envelope."
+                },
+                {
+                  "ask": "Loudness follows the size of the slow envelope, which peaks twice in each of its cycles (once at +1, once at -1). How often does the loudness peak?",
+                  "choices": [
+                    "At the rate $\\omega_2 - \\omega_1$",
+                    "At the rate $\\tfrac{1}{2}(\\omega_2 - \\omega_1)$",
+                    "At the rate $\\omega_1 + \\omega_2$"
+                  ],
+                  "answer": 0,
+                  "line": "\\omega_{\\text{beat}} = 2 \\times \\tfrac{\\omega_2 - \\omega_1}{2} = \\omega_2 - \\omega_1",
+                  "move": "both-sides-multiply",
+                  "hint": "Two peaks per envelope cycle doubles the envelope's rate.",
+                  "why": "You hear the difference of the two rates."
+                }
+              ]
             }
           }
         },
@@ -1430,6 +1764,25 @@
             "strategy": [
               "$\\omega_2 - \\omega_1 = 1$ rad/s.",
               "Period $2\\pi/1 \\approx 6$ s."
+            ],
+            "numbers": [
+              {
+                "ask": "The opposite mode: $\\omega_2 = \\sqrt{(k + 2\\kappa)/m}$ with $k = 1$, $\\kappa = 1.5$, $m = 1$.",
+                "answer": 2,
+                "unit": "rad/s",
+                "line": "$\\omega_2 = \\sqrt{1 + 3} = 2$ rad/s",
+                "hint": "$2 \\times 1.5 = 3$, plus 1 is 4.",
+                "setup": "$\\sqrt{4}$",
+                "why": "The together mode is $\\omega_1 = \\sqrt{k/m} = 1$ rad/s."
+              },
+              {
+                "ask": "The slosh rate is the difference $\\omega_2 - \\omega_1$.",
+                "answer": 1,
+                "unit": "rad/s",
+                "line": "$\\omega_2 - \\omega_1 = 2 - 1 = 1$ rad/s",
+                "hint": "Subtract the together rate from the opposite rate.",
+                "why": "One full slosh takes $2\\pi$ divided by this."
+              }
             ]
           }
         },
@@ -1694,8 +2047,66 @@
                 "b_m = \\frac{1}{\\pi}\\int_0^{2\\pi} f\\sin mt\\,dt = \\frac{2}{T}\\int_0^T f\\sin m\\omega t\\,dt"
               ],
               "result": "b_n = \\frac{2}{T}\\int_0^T f(t)\\sin n\\omega t\\,dt",
-              "explanation": "Different harmonics are perpendicular in the same sense as the x and y axes: the average of their product is zero. So each coefficient is a dot product of the wave with one harmonic, exactly like finding a component of a vector."
-            }
+              "explanation": "Different harmonics are perpendicular in the same sense as the x and y axes: the average of their product is zero. So each coefficient is a dot product of the wave with one harmonic, exactly like finding a component of a vector.",
+              "start": "f = \\sum_n b_n \\sin nt",
+              "goal": "b_m = \\;?",
+              "moves": [
+                {
+                  "ask": "Multiply both sides by $\\sin mt$ and integrate over one period.",
+                  "choices": [
+                    "$\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt = \\sum_n b_n\\int_0^{2\\pi}\\sin nt\\,\\sin mt\\,dt$",
+                    "$\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt = \\sum_n b_n$",
+                    "$\\displaystyle\\int_0^{2\\pi} f\\,dt = \\sum_n b_n\\sin mt$"
+                  ],
+                  "answer": 0,
+                  "line": "\\int_0^{2\\pi} f\\sin mt\\,dt = \\sum_n b_n\\int_0^{2\\pi}\\sin nt\\,\\sin mt\\,dt",
+                  "move": "both-sides-multiply",
+                  "hint": "Do the same thing to both sides. The $b_n$ are constants, so they come outside each integral.",
+                  "why": "Now each term on the right is a known integral."
+                },
+                {
+                  "ask": "Only the term with $n = m$ survives, and it gives $\\pi$. What is left?",
+                  "choices": [
+                    "$\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt = b_m\\,\\pi$",
+                    "$\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt = 0$",
+                    "$\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt = 2\\pi\\,b_m$"
+                  ],
+                  "answer": 0,
+                  "line": "\\int_0^{2\\pi} f\\sin mt\\,dt = b_m\\,\\pi",
+                  "move": "orthogonality",
+                  "hint": "Different harmonics average to zero; $\\sin^2$ averages one half over $2\\pi$.",
+                  "why": "The integral picks out one harmonic, like a filter."
+                },
+                {
+                  "ask": "Divide both sides by $\\pi$.",
+                  "choices": [
+                    "$b_m = \\dfrac{1}{\\pi}\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt$",
+                    "$b_m = \\pi\\displaystyle\\int_0^{2\\pi} f\\sin mt\\,dt$",
+                    "$b_m = \\displaystyle\\int_0^{2\\pi} f\\,dt$"
+                  ],
+                  "answer": 0,
+                  "line": "b_m = \\frac{1}{\\pi}\\int_0^{2\\pi} f\\sin mt\\,dt",
+                  "move": "both-sides-multiply",
+                  "hint": "Move $\\pi$ across as a divisor.",
+                  "why": "For any period $T$ this reads $b_n = \\frac{2}{T}\\int_0^T f\\sin n\\omega t\\,dt$."
+                }
+              ]
+            },
+            "numbers": [
+              {
+                "ask": "Multiply $f = 3\\sin t + 2\\sin 2t$ by $\\sin 2t$ and integrate over $2\\pi$. What do you get?",
+                "choices": [
+                  "$0 + 2\\pi$: only the $2\\sin^2 2t$ term survives",
+                  "$3\\pi + 2\\pi$: both terms survive",
+                  "$0$: nothing survives"
+                ],
+                "answer": 0,
+                "line": "$\\displaystyle\\int_0^{2\\pi} f\\sin 2t\\,dt = 0 + 2\\pi = 2\\pi$",
+                "move": "orthogonality",
+                "hint": "$\\sin t\\,\\sin 2t$ averages to zero. $2\\sin^2 2t$ averages to 1, over a length of $2\\pi$.",
+                "why": "Then divide by $\\pi$."
+              }
+            ]
           }
         },
         {
