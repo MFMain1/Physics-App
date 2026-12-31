@@ -3,21 +3,40 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import subject from './src/subject/config.js'
 
 // BASE_PATH is the URL folder the app is served from.
 //   Vercel, Netlify, custom domain   -> '/'            (default)
 //   GitHub Pages project site        -> '/<repo-name>/' (set automatically by .github/workflows/deploy.yml)
 const base = process.env.BASE_PATH || '/'
 
-const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+const readJson = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
+const pkg = readJson('./package.json') // the app's own version
+const engine = readJson('./engine.json') // the engine version it runs (CHANGELOG.md)
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const now = new Date()
 const buildDate = `${String(now.getDate()).padStart(2, '0')}${MONTHS[now.getMonth()]}${now.getFullYear()}`
+
+/** Fills the %APP_...% placeholders in index.html from the subject config. */
+function subjectHtml() {
+  const values = {
+    APP_NAME: subject.name,
+    APP_SHORT_NAME: subject.shortName,
+    APP_DESCRIPTION: subject.description,
+    APP_BACKGROUND: subject.theme.background,
+  }
+  const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+  return {
+    name: 'subject-html',
+    transformIndexHtml: (html) => html.replace(/%(APP_[A-Z_]+)%/g, (m, key) => (key in values ? escape(values[key]) : m)),
+  }
+}
 
 export default defineConfig({
   base,
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __ENGINE_VERSION__: JSON.stringify(engine.version),
     __BUILD_DATE__: JSON.stringify(buildDate),
   },
   build: {
@@ -35,23 +54,24 @@ export default defineConfig({
     },
   },
   plugins: [
+    subjectHtml(),
     react(),
     tailwindcss(),
     VitePWA({
-      // New versions install in the background and take over on the next launch.
-      // Lesson progress lives in IndexedDB, so an update never loses your place.
+      // New versions install in the background. The page reloads into them on the Home tab or on
+      // the next launch, never during a lesson, review or exam (src/utils/pwa.js, src/App.jsx).
       registerType: 'autoUpdate',
       // We register the service worker ourselves in src/utils/pwa.js so the UI can show its status.
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {
         id: base,
-        name: 'Physics Mastery',
-        short_name: 'Physics',
-        description: 'Five-minute physics micro-lessons, from classical intuition to quantum frontiers. Works fully offline.',
+        name: subject.name,
+        short_name: subject.shortName,
+        description: subject.description,
         lang: 'en-US',
-        theme_color: '#0b1020',
-        background_color: '#0b1020',
+        theme_color: subject.theme.background,
+        background_color: subject.theme.background,
         display: 'standalone',
         orientation: 'portrait',
         start_url: base,

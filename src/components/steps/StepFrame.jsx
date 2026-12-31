@@ -2,10 +2,13 @@ import { CircleCheck, CircleExclamationPoint, Zap } from 'lucide-react'
 import { RichText } from '../ui/MathText.jsx'
 import SanityCheck from '../ui/SanityCheck.jsx'
 
-/** Layout for one lesson step: scrolling content, plus a footer pinned in the thumb zone. */
-export default function StepFrame({ children, footer }) {
+/**
+ * Layout for one lesson step: scrolling content, plus a footer pinned in the thumb zone.
+ * keypad: the footer holds the number pad, so "Your work" takes less height to leave the question in view.
+ */
+export default function StepFrame({ children, footer, keypad = false }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col" style={keypad ? { '--work-max': '24dvh' } : undefined}>
       <div className="scroll-area min-h-0 flex-1 px-4 pb-6 pt-1">
         <div className="animate-pop-in mx-auto max-w-xl">{children}</div>
       </div>
@@ -18,7 +21,7 @@ export default function StepFrame({ children, footer }) {
 
 export function PrimaryButton({ children, onClick, disabled, tone = 'primary' }) {
   const tones = {
-    primary: 'bg-cyan-400 text-ink-950',
+    primary: 'bg-accent-400 text-ink-950',
     good: 'bg-emerald-400 text-ink-950',
     retry: 'bg-amber-400 text-ink-950',
     quiet: 'bg-ink-700 text-slate-100',
@@ -35,7 +38,7 @@ export function PrimaryButton({ children, onClick, disabled, tone = 'primary' })
   )
 }
 
-export function StepChip({ icon: Icon, label, color = 'text-cyan-300' }) {
+export function StepChip({ icon: Icon, label, color = 'text-accent-300' }) {
   return (
     <div className={`mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-wide ${color}`}>
       {Icon && <Icon size={14} />}

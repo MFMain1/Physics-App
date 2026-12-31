@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Hand, Shapes } from 'lucide-react'
-import PhysicsCanvas from '../PhysicsCanvas.jsx'
+import SimCanvas from '../SimCanvas.jsx'
 import { RichText } from '../ui/MathText.jsx'
 import StepFrame, { PrimaryButton, StepChip } from './StepFrame.jsx'
+import { teaching } from '../../utils/subject.js'
+
+const T = teaching.picture
 
 /** If the learner never touches the simulation, the reveal button still unlocks after this long. */
 const EXPLORE_FALLBACK_MS = 12000
 
 /**
- * Geometric Truth card, in the spirit of Newton's Principia: the picture comes before any symbol.
+ * The picture card (default name "Geometric Truth", in the spirit of Newton's Principia): the
+ * picture comes before any symbol. Names come from teaching.picture in src/subject/config.js.
  * The learner moves the simulation first; only then can they reveal the geometric statement
  * ("what the picture shows"). The math, with its symbols, waits on the next card.
  *
@@ -34,19 +38,19 @@ export default function GeometryCard({ step, onContinue }) {
   else if (touched || waited)
     footer = (
       <PrimaryButton tone="quiet" onClick={() => setRevealed(true)}>
-        <Shapes size={18} /> What does the picture show?
+        <Shapes size={18} /> {T.reveal}
       </PrimaryButton>
     )
   else
     footer = (
       <PrimaryButton tone="quiet" disabled>
-        <Hand size={18} /> Move the simulation first
+        <Hand size={18} /> {T.locked}
       </PrimaryButton>
     )
 
   return (
     <StepFrame footer={footer}>
-      <StepChip icon={Shapes} label="Geometric Truth" color="text-cyan-300" />
+      <StepChip icon={Shapes} label={T.label} color="text-accent-300" />
       <h2 className="text-xl font-bold leading-snug text-white">
         <RichText text={step.title} />
       </h2>
@@ -56,7 +60,7 @@ export default function GeometryCard({ step, onContinue }) {
           <Hand size={18} />
         </div>
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-amber-300">Try this</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-amber-300">{T.tryThis}</div>
           <p className="mt-0.5 text-[15px] leading-relaxed text-slate-200">
             <RichText text={step.doing} />
           </p>
@@ -64,13 +68,13 @@ export default function GeometryCard({ step, onContinue }) {
       </div>
 
       <div className="mt-4">
-        <PhysicsCanvas sim={step.sim} caption={step.simCaption} onInteract={() => setTouched(true)} />
+        <SimCanvas sim={step.sim} caption={step.simCaption} onInteract={() => setTouched(true)} />
       </div>
 
       {revealed && (
-        <div ref={seeRef} className="animate-pop-in mt-4 scroll-mb-4 rounded-2xl border border-cyan-400/25 bg-cyan-400/[0.07] p-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-cyan-300">
-            <Shapes size={14} /> What the picture shows
+        <div ref={seeRef} className="animate-pop-in mt-4 scroll-mb-4 rounded-2xl border border-accent-400/25 bg-accent-400/[0.07] p-4">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-accent-300">
+            <Shapes size={14} /> {T.shows}
           </div>
           <p className="mt-1.5 text-[15px] leading-relaxed text-slate-100">
             <RichText text={step.geometry.see} />

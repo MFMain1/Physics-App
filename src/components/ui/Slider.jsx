@@ -26,7 +26,7 @@ export default function Slider({ label, value, min, max, step = 1, onChange, for
     <div className="rounded-xl bg-ink-800 px-4 pt-2">
       <div className="flex items-center justify-between text-sm">
         <span className="text-slate-400">{label}</span>
-        <span className="font-semibold tabular-nums text-cyan-200">{formatValue(value, format, unit)}</span>
+        <span className="font-semibold tabular-nums text-accent-200">{formatValue(value, format, unit)}</span>
       </div>
       <div
         ref={trackRef}
@@ -53,9 +53,9 @@ export default function Slider({ label, value, min, max, step = 1, onChange, for
         }}
       >
         <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-ink-600" />
-        <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-cyan-400" style={{ width: `${t * 100}%` }} />
+        <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-accent-400" style={{ width: `${t * 100}%` }} />
         <div
-          className="absolute top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-cyan-300 bg-white shadow-lg shadow-black/40"
+          className="absolute top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent-300 bg-white shadow-lg shadow-black/40"
           style={{ left: `${t * 100}%` }}
         />
       </div>

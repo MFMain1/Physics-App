@@ -20,8 +20,9 @@ import {
 } from '../utils/curriculum.js'
 import { getLessonRecord } from '../utils/storage.js'
 import { pct } from '../utils/format.js'
+import { subject, labels, theme } from '../utils/subject.js'
 
-const PHASE_COLORS = ['#22d3ee', '#a3e635', '#fbbf24', '#a78bfa', '#f472b6']
+const PHASE_COLORS = theme.phaseColors
 
 /** Exam row: locked with the reason, open, or passed with the best score. */
 function ExamRow({ exam, save, onStartExam, big = false }) {
@@ -69,7 +70,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
   if (!m.available) status = { text: 'Coming soon', cls: 'bg-white/5 text-slate-400' }
   else if (complete) status = { text: 'Complete', cls: 'bg-emerald-400/15 text-emerald-300' }
   else if (m.preview) status = { text: 'Preview', cls: 'bg-violet-400/15 text-violet-300' }
-  else if (unlocked) status = { text: done ? 'In progress' : 'Open', cls: 'bg-cyan-400/15 text-cyan-300' }
+  else if (unlocked) status = { text: done ? 'In progress' : 'Open', cls: 'bg-accent-400/15 text-accent-300' }
   else status = { text: 'Locked', cls: 'bg-white/5 text-slate-400' }
 
   return (
@@ -116,20 +117,24 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
         <div className="animate-pop-in mt-2 space-y-2">
           <div className="rounded-2xl bg-ink-850 p-3 text-xs leading-relaxed text-slate-400">
             <p>
-              <span className="font-semibold text-slate-300">Core concepts: </span>
+              <span className="font-semibold text-slate-300">{labels.module.concepts}: </span>
               {m.concepts}
             </p>
-            <p className="mt-1">
-              <span className="font-semibold text-slate-300">Math refresher: </span>
-              {m.mathRefresher}
-            </p>
-            <p className="mt-1">
-              <span className="font-semibold text-slate-300">Touch simulation: </span>
-              {m.simulation}
-            </p>
+            {m.mathRefresher && (
+              <p className="mt-1">
+                <span className="font-semibold text-slate-300">{labels.module.refresher}: </span>
+                {m.mathRefresher}
+              </p>
+            )}
+            {m.simulation && (
+              <p className="mt-1">
+                <span className="font-semibold text-slate-300">{labels.module.simulation}: </span>
+                {m.simulation}
+              </p>
+            )}
             {!m.available && <p className="mt-2 text-slate-500">Lessons for this module are not written yet.</p>}
             {m.available && !unlocked && <p className="mt-2 text-slate-500">Complete Module {moduleTag(getModule(m.prerequisites[0]))} to open it.</p>}
-            {m.preview && <p className="mt-2 text-violet-300">Preview module: open early so you can try quantum mechanics now.</p>}
+            {m.preview && <p className="mt-2 text-violet-300">{labels.previewNote}</p>}
           </div>
           {m.available &&
             m.lessons.map((l, i) => {
@@ -146,7 +151,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
                 >
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                      doneL ? 'bg-emerald-400/20 text-emerald-300' : open ? 'bg-cyan-400/20 text-cyan-200' : 'bg-white/5 text-slate-500'
+                      doneL ? 'bg-emerald-400/20 text-emerald-300' : open ? 'bg-accent-400/20 text-accent-200' : 'bg-white/5 text-slate-500'
                     }`}
                   >
                     {doneL ? <Check size={16} /> : open ? i + 1 : <Lock size={14} />}
@@ -158,7 +163,7 @@ function ModuleNode({ m, save, color, expanded, onToggle, onStartLesson, onStart
                       {rec ? ` · best ${pct(rec.bestAccuracy)}` : ''}
                     </span>
                   </span>
-                  {open && <Play size={16} className="text-cyan-300" fill="currentColor" />}
+                  {open && <Play size={16} className="text-accent-300" fill="currentColor" />}
                 </button>
               )
             })}
@@ -199,7 +204,7 @@ export default function SkillTree({ save, onStartLesson, onStartExam }) {
       <div className="pt-3">
         <h1 className="text-2xl font-bold tracking-tight text-white">Curriculum Path</h1>
         <p className="text-xs text-slate-400">
-          {phases.reduce((n, ph) => n + ph.modules.length, 0)} modules in {phases.length} phases, from classical intuition to quantum frontiers
+          {phases.reduce((n, ph) => n + ph.modules.length, 0)} modules in {phases.length} phases, {subject.tagline}
         </p>
       </div>
 

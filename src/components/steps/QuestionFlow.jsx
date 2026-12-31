@@ -2,14 +2,15 @@ import { useState } from 'react'
 import PlanStage from './PlanStage.jsx'
 import DeriveStage from './DeriveStage.jsx'
 import LadderStage from './LadderStage.jsx'
-import DrillCard from './DrillCard.jsx'
-import PuzzleCard from './PuzzleCard.jsx'
 import EquationPanel from './EquationPanel.jsx'
 import WorkPanel from './WorkPanel.jsx'
 import { TeX } from '../ui/MathText.jsx'
 import { getEquations } from '../../utils/curriculum.js'
 import { XP } from '../../utils/xp.js'
 import { picksAllRight } from '../../utils/plan.js'
+import { questionType } from '../../questions/index.js'
+import { useReport } from '../../utils/draft.js'
+import { labels } from '../../utils/subject.js'
 
 const norm = (tex = '') => tex.replace(/\s+/g, '')
 
@@ -47,8 +48,11 @@ const VIEW = {
  * Lesson mode: picks and hints never cost anything. The question counts as right on the first try
  * when the answer is right and every derivation move and number step was right on its first try.
  * Exam mode: every part is scored, nothing is revealed, and the guided steps are not offered.
+ *
+ * draft, onDraft: the place reached inside this question. onDraft gets it after every pick, move,
+ * hint and stage, and the same object handed back as draft reopens the question right there.
  */
-export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContinue, xpFor, getPausedMs }) {
+export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContinue, xpFor, getPausedMs, draft = null, onDraft }) {
   const plan = step.plan
   const exam = mode === 'exam'
   const moves = !exam && plan?.derive?.moves?.length ? plan.derive.moves : null
@@ -56,20 +60,29 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
   const stages = ['plan', 'derive', 'numbers', 'solve'].filter((s) =>
     s === 'plan' ? !!plan : s === 'derive' ? !!plan?.derive : s === 'numbers' ? !!numberSteps : true,
   )
-  const [stage, setStage] = useState(stages[0])
-  const [planRes, setPlanRes] = useState(null)
-  const [deriveMode, setDeriveMode] = useState(moves ? 'guided' : 'single')
-  const [walkMissed, setWalkMissed] = useState(false)
-  const [deriveRes, setDeriveRes] = useState(null) // { correct, choice } or { guided, correct, lines, firstTryCount }
-  const [numbersRes, setNumbersRes] = useState(null) // { correct, lines, firstTryCount } or { skipped }
-  const [view, setView] = useState(VIEW.plan)
+  const [stage, setStage] = useState(draft?.stage ?? stages[0])
+  const [planRes, setPlanRes] = useState(draft?.planRes ?? null)
+  const [deriveMode, setDeriveMode] = useState(draft?.deriveMode ?? (moves ? 'guided' : 'single'))
+  const [walkMissed, setWalkMissed] = useState(draft?.walkMissed ?? false)
+  const [deriveRes, setDeriveRes] = useState(draft?.deriveRes ?? null) // { correct, choice } or { guided, correct, lines, firstTryCount }
+  const [numbersRes, setNumbersRes] = useState(draft?.numbersRes ?? null) // { correct, lines, firstTryCount } or { skipped }
+  const [part, setPart] = useState(draft?.part ?? null) // the place reached inside the current stage
+  const [view, setView] = useState(VIEW[stage === 'derive' ? deriveMode : stage])
+  useReport({ stage, planRes, deriveMode, walkMissed, deriveRes, numbersRes, part }, onDraft)
 
   const label = (s) => (stages.length > 1 ? `Step ${stages.indexOf(s) + 1} of ${stages.length}` : '')
   const after = (s) => stages[stages.indexOf(s) + 1]
   const go = (s, viewKey = s) => {
     setStage(s)
+    setPart(null)
     setView(VIEW[viewKey] ?? VIEW.solve)
   }
+  const switchDerive = (how) => {
+    setDeriveMode(how)
+    setPart(null)
+    setView(VIEW[how])
+  }
+  const saving = { saved: part, onProgress: setPart }
 
   const pickedSet = new Set(planRes?.picked ?? [])
   // Equations on screen: in a lesson the ones the problem needs; in an exam the ones you chose.
@@ -105,6 +118,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
     const next = after('plan')
     return (
       <PlanStage
+        {...saving}
         step={step}
         mode={mode}
         stepLabel={label('plan')}
@@ -125,6 +139,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
       return (
         <LadderStage
           key="derive"
+          {...saving}
           seed={step.id}
           kind="derive"
           rungs={moves}
@@ -136,14 +151,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
           work={panel({ ...work, derivation: null })}
           finalNote={d.explanation}
           nextLabel={nextLabel}
-          onSwitch={
-            walkMissed
-              ? null
-              : () => {
-                  setDeriveMode('single')
-                  setView(VIEW.single)
-                }
-          }
+          onSwitch={walkMissed ? null : () => switchDerive('single')}
           switchLabel="I can do this one in one go"
           onDone={(r) => {
             setDeriveRes({ guided: true, correct: !walkMissed && r.allFirstTry, lines: r.lines, firstTryCount: r.firstTryCount })
@@ -155,6 +163,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
     return (
       <DeriveStage
         key="derive-single"
+        {...saving}
         step={step}
         mode={mode}
         work={panel({ ...work, derivation: null })}
@@ -164,8 +173,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
           moves
             ? ({ missed }) => {
                 setWalkMissed(missed)
-                setDeriveMode('guided')
-                setView(VIEW.guided)
+                switchDerive('guided')
               }
             : null
         }
@@ -186,6 +194,7 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
     return (
       <LadderStage
         key="numbers"
+        {...saving}
         seed={step.id}
         kind="numbers"
         rungs={numberSteps}
@@ -234,11 +243,15 @@ export default function QuestionFlow({ step, mode = 'lesson', onAnswer, onContin
     deriveOk === false || numbersOk === false ? 'A step on the way took more than one try, so this question comes back at the end of the lesson for a second look.' : null
   const shared = { step, exam, onAnswer: handleAnswer, onContinue, xpFor: cardXpFor, getPausedMs, chipPrefix: stages.length > 1 ? label('solve') : null, note }
 
-  if (step.type === 'drill' && work) {
-    return <DrillCard {...shared} work={panel(work)} chipTitle={numbersRes && !numbersRes.skipped ? 'Finish it' : 'The numbers'} />
+  const type = questionType(step)
+  if (!type) {
+    return <p className="p-6 text-sm text-amber-200">Question type "{step.type}" is not registered in src/questions/index.js.</p>
+  }
+  const Card = type.Card
+  if (type.usesWorkPanel && work) {
+    return <Card {...shared} work={panel(work)} chipTitle={numbersRes && !numbersRes.skipped ? 'Finish it' : 'The numbers'} />
   }
   const derived = plan?.derive ? (exam ? { text: plan.derive.choices[deriveRes?.choice] ?? '' } : { tex: plan.derive.result }) : null
-  const aside = <EquationPanel equations={pinned} derived={derived} strategy={exam ? null : plan?.strategy} title={exam && plan ? 'Your picked equations' : 'Equations on screen'} />
-  const Card = step.type === 'drill' ? DrillCard : PuzzleCard
+  const aside = <EquationPanel equations={pinned} derived={derived} strategy={exam ? null : plan?.strategy} title={exam && plan ? `Your picked ${labels.reference.items}` : labels.reference.pinned} />
   return <Card {...shared} aside={aside} />
 }

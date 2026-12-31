@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { X, Zap, Trophy, Flame, ArrowRight, RotateCcw, Target, Sigma, BookOpenText, Wand2 } from 'lucide-react'
+import { X, Zap, Trophy, Flame, ArrowRight, RotateCcw, Target, BookOpenText } from 'lucide-react'
 import HookCard from './steps/HookCard.jsx'
 import GeometryCard from './steps/GeometryCard.jsx'
 import MathCard from './steps/MathCard.jsx'
@@ -15,6 +15,9 @@ import { saveSessionPointer, recordSessionComplete } from '../utils/storage.js'
 import { stepIndex, getModule, getLesson, moduleLabel, lessonNumber, followingLesson } from '../utils/curriculum.js'
 import { formatDuration, pct } from '../utils/format.js'
 import { XP } from '../utils/xp.js'
+import { makeDraft, readDraft } from '../utils/draft.js'
+import { QUESTION_TYPES } from '../questions/index.js'
+import { labels, ReferenceIcon, SkillsIcon } from '../utils/subject.js'
 
 /**
  * Tracks time spent with a sheet open on the current step, so reading the equation sheet or a
@@ -39,20 +42,27 @@ function useSheetClock(stepKey) {
   return { pause, resume, getPausedMs }
 }
 
-/** The Σ sheet: the equation sheet, with the math moves refreshers on a second tab. */
+/** The reference sheet (header button), with the skills refreshers on a second tab. */
 function ReferenceSheet({ onClose, save, current }) {
   const [tab, setTab] = useState('equations')
+  const moves = tab === 'moves'
   return (
-    <Sheet title={tab === 'moves' ? 'Math moves' : 'Equation sheet'} subtitle={tab === 'moves' ? 'Algebra and calculus refreshers' : 'Everything you have met so far'} icon={tab === 'moves' ? Wand2 : Sigma} color={tab === 'moves' ? 'text-fuchsia-300' : 'text-sky-300'} onClose={onClose}>
+    <Sheet
+      title={moves ? labels.skills.title : labels.reference.title}
+      subtitle={moves ? labels.skills.subtitle : 'Everything you have met so far'}
+      icon={moves ? SkillsIcon : ReferenceIcon}
+      color={moves ? 'text-fuchsia-300' : 'text-sky-300'}
+      onClose={onClose}
+    >
       <div className="mb-3">
         <ReferenceTabs tab={tab} onChange={setTab} />
       </div>
-      {tab === 'moves' ? <MathMovesList /> : <EquationSheet save={save} current={current} />}
+      {moves ? <MathMovesList /> : <EquationSheet save={save} current={current} />}
     </Sheet>
   )
 }
 
-/** Equation sheet and deep dive overlays, shared by lessons and exams. */
+/** Reference sheet and deep dive overlays, shared by lessons and exams. */
 export function LessonSheets({ sheet, onClose, save, current, deepDiveLesson }) {
   if (sheet === 'equations') return <ReferenceSheet onClose={onClose} save={save} current={current} />
   if (sheet === 'deepdive' && deepDiveLesson) {
@@ -76,18 +86,20 @@ export function HeaderButton({ icon: Icon, label, onClick, color }) {
 
 /**
  * Interactive Lesson Engine.
- * Plays a queue of step ids: The Big Picture, then Geometric Truth and What, How & Why card pairs,
- * then drills and puzzles (including Feynman Sanity Checks). Graded questions run through
- * QuestionFlow: pick your equations, derive first when needed, then the numbers with the
- * equations on screen. The Σ button opens the equation sheet at any moment without losing place.
+ * Plays a queue of step ids: the hook card, then picture and explain card pairs, then graded
+ * questions (including sanity checks). Graded questions run through QuestionFlow: pick the sheet
+ * entries, derive first when needed, then the numbers with the entries on screen. The header
+ * button opens the reference sheet at any moment without losing place.
  * A missed question is appended to the end of the queue and keeps
  * coming back until it is answered correctly. After every answer and every Continue, the exact
- * position is written to IndexedDB, so closing the app resumes on the same question.
+ * position is written to IndexedDB, and so is every pick and move inside a multi-step question, so
+ * closing the app resumes in the same place.
  *
- * session: { mode, moduleId, lessonId, title, queue, questionIndex, results, xp, startedAt, elapsedMs }
+ * session: { mode, moduleId, lessonId, title, queue, questionIndex, results, xp, startedAt, elapsedMs, draft? }
  */
 export default function LessonPlayer({ session: initial, save, onExit, onStartLesson }) {
-  const [run, setRun] = useState(initial)
+  // The draft (the place inside one question) belongs to the saved pointer, never to the run.
+  const [run, setRun] = useState({ ...initial, draft: undefined })
   const [answered, setAnswered] = useState(false)
   const [summary, setSummary] = useState(null)
   const [sheet, setSheet] = useState(null) // 'equations' | 'deepdive' | null
@@ -96,6 +108,7 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
   const index = run.questionIndex
   const qid = run.queue[index]
   const current = stepIndex[qid]
+  const [draft] = useState(() => readDraft(initial, current?.step))
   const isRetry = !!run.results[qid] && !answered
   const clock = useSheetClock(`${index}-${qid}`)
 
@@ -115,11 +128,12 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
   const elapsedTotal = (r) => r.elapsedMs + (Date.now() - mountedAt)
 
   const persist = (r) => saveSessionPointer({ ...r, elapsedMs: elapsedTotal(r) })
+  const saveDraft = (flow) => persist({ ...run, draft: makeDraft(current.step, index, flow) })
 
   const xpFor = ({ correct, seconds, type }) => {
     if (!correct) return 0
     if (run.results[qid]) return XP.retry
-    return XP.firstTry + (type === 'drill' && seconds <= 10 ? XP.speedBonus : 0)
+    return XP.firstTry + (QUESTION_TYPES[type]?.timed && seconds <= 10 ? XP.speedBonus : 0)
   }
 
   const handleAnswer = ({ correct, seconds, xp }) => {
@@ -139,10 +153,11 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
   }
 
   const finish = (r) => {
-    const graded = Object.entries(r.results).map(([id, res]) => ({
+    // An update can remove a question between two sittings; it gets no review card.
+    const graded = Object.entries(r.results).filter(([id]) => stepIndex[id]).map(([id, res]) => ({
       questionId: id,
-      moduleId: stepIndex[id]?.module.id,
-      lessonId: stepIndex[id]?.lesson.id,
+      moduleId: stepIndex[id].module.id,
+      lessonId: stepIndex[id].lesson.id,
       firstTry: res.firstTry,
       seconds: res.seconds,
     }))
@@ -186,7 +201,7 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
             <h1 className="mt-4 text-2xl font-bold text-white">{run.mode === 'review' ? 'Review complete' : 'Lesson complete'}</h1>
             <p className="mt-1 text-sm text-slate-400">{run.title}</p>
             <div className="mt-6">
-              <ProgressRing value={entry.accuracy} size={132} stroke={10} color={entry.accuracy >= 0.8 ? '#4ade80' : '#22d3ee'}>
+              <ProgressRing value={entry.accuracy} size={132} stroke={10} color={entry.accuracy >= 0.8 ? '#4ade80' : 'var(--color-accent-400)'}>
                 <div>
                   <div className="text-3xl font-bold text-white">{pct(entry.accuracy)}</div>
                   <div className="text-xs text-slate-400">first-try accuracy</div>
@@ -197,7 +212,7 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
               <Stat icon={Zap} color="text-amber-300" label="XP earned" value={`+${entry.xp}`} sub={bonus ? `includes +${bonus} bonus${perfect ? ' (perfect run)' : ''}` : null} />
               <Stat icon={Flame} color="text-orange-300" label="Streak" value={`${streak} ${streak === 1 ? 'day' : 'days'}`} />
               <Stat icon={Target} color="text-emerald-300" label="Right first try" value={`${entry.correct} of ${entry.total}`} />
-              <Stat icon={RotateCcw} color="text-cyan-300" label="Re-queued and mastered" value={String(entry.retries)} sub={formatDuration(entry.durationSec)} />
+              <Stat icon={RotateCcw} color="text-accent-300" label="Re-queued and mastered" value={String(entry.retries)} sub={formatDuration(entry.durationSec)} />
             </div>
             {entry.total > 0 && (
               <p className="mt-4 text-xs leading-relaxed text-slate-400">
@@ -255,12 +270,12 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
             <X size={24} />
           </button>
           <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full rounded-full bg-cyan-400 transition-all duration-300" style={{ width: `${progress * 100}%` }} />
+            <div className="h-full rounded-full bg-accent-400 transition-all duration-300" style={{ width: `${progress * 100}%` }} />
           </div>
           <div className="flex shrink-0 items-center gap-1 rounded-full bg-amber-400/10 px-2.5 py-1.5 text-sm font-semibold tabular-nums text-amber-200">
             <Zap size={14} /> {run.xp}
           </div>
-          <HeaderButton icon={Sigma} label="Open the equation sheet" onClick={() => openSheet('equations')} color="text-sky-300" />
+          <HeaderButton icon={ReferenceIcon} label={`Open the ${labels.reference.title.toLowerCase()}`} onClick={() => openSheet('equations')} color="text-sky-300" />
           {sheetLesson?.deepDive && <HeaderButton icon={BookOpenText} label="Open the deep dive for this lesson" onClick={() => openSheet('deepdive')} color="text-violet-300" />}
         </div>
         <div className="mx-auto mt-1 flex max-w-xl items-center justify-between px-1 text-xs text-slate-400">
@@ -286,7 +301,7 @@ export default function LessonPlayer({ session: initial, save, onExit, onStartLe
       ) : current.step.type === 'math' ? (
         <MathCard key={key} {...stepProps} />
       ) : (
-        <QuestionFlow key={key} {...stepProps} />
+        <QuestionFlow key={key} {...stepProps} draft={index === initial.questionIndex ? draft : null} onDraft={saveDraft} />
       )}
       <LessonSheets sheet={sheet} onClose={closeSheet} save={save} current={sheetCurrent} deepDiveLesson={sheetLesson} />
     </div>

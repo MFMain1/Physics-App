@@ -1,7 +1,8 @@
 /**
- * storage.js: all local persistence for Physics Mastery.
+ * storage.js: all local persistence for the app.
  *
- *  - One save object in IndexedDB (idb-keyval, custom database "physics-mastery").
+ *  - One save object in IndexedDB (idb-keyval, a database named after "id" in src/subject/config.js,
+ *    so subject apps on the same site never share a save).
  *  - navigator.storage.persist() on boot so iOS Safari does not evict progress.
  *  - Total XP, daily streak, timestamped lesson history log.
  *  - SM-2 spaced repetition card per question.
@@ -15,10 +16,11 @@
  */
 import { createStore, get, set } from 'idb-keyval'
 import { formatDate } from './format.js'
+import { subject } from './subject.js'
 
 export const SCHEMA_VERSION = 1
-const APP_ID = 'physics-mastery'
-const DB_NAME = 'physics-mastery'
+const APP_ID = subject.id
+const DB_NAME = subject.id
 const STORE_NAME = 'kv'
 const SAVE_KEY = 'save'
 const HISTORY_LIMIT = 2000
@@ -277,29 +279,44 @@ export function sm2(card, quality, today = dayKey()) {
   }
 }
 
+/**
+ * The card after one more answer. SM-2 spaces reviews by days, so a second right answer on the
+ * same day (repeating a lesson) leaves the schedule alone. A miss always counts.
+ */
+export function reviewCard(card, quality, today = dayKey()) {
+  if (card?.lastReviewed === today && quality >= 3) return card
+  return sm2(card, quality, today)
+}
+
 /** Turns one question's result into an SM-2 quality grade. */
 export function qualityFor({ firstTry, seconds }) {
   if (!firstTry) return 2
   return seconds != null && seconds <= 10 ? 5 : 4
 }
 
-export function getDueQuestionIds(s, today = dayKey(), limit = 15) {
-  return Object.entries(s?.srs ?? {})
-    .filter(([, c]) => c.due && c.due <= today)
+/**
+ * The card lists below take isKnown(questionId): is the question still in the app? Cards of
+ * questions that an update removed stay in the save, but are never due and never fill a review.
+ */
+const cardsOf = (s, isKnown) => Object.entries(s?.srs ?? {}).filter(([id, c]) => c.due && isKnown(id))
+
+export function getDueQuestionIds(s, isKnown, today = dayKey(), limit = 15) {
+  return cardsOf(s, isKnown)
+    .filter(([, c]) => c.due <= today)
     .sort((a, b) => a[1].due.localeCompare(b[1].due) || a[1].ef - b[1].ef)
     .slice(0, limit)
     .map(([id]) => id)
 }
 
-export function countDue(s, today = dayKey()) {
-  return Object.values(s?.srs ?? {}).filter((c) => c.due && c.due <= today).length
+export function countDue(s, isKnown, today = dayKey()) {
+  return cardsOf(s, isKnown).filter(([, c]) => c.due <= today).length
 }
 
 /** The next day (after today) on which at least one card is due, or null. */
-export function nextDueDay(s, today = dayKey()) {
-  const future = Object.values(s?.srs ?? {})
-    .map((c) => c.due)
-    .filter((d) => d && d > today)
+export function nextDueDay(s, isKnown, today = dayKey()) {
+  const future = cardsOf(s, isKnown)
+    .map(([, c]) => c.due)
+    .filter((d) => d > today)
     .sort()
   return future[0] ?? null
 }
@@ -369,7 +386,7 @@ export function recordSessionComplete({ mode, moduleId, lessonId, title, started
 
     for (const r of results) {
       const prev = s.srs[r.questionId]
-      s.srs[r.questionId] = { moduleId: r.moduleId, lessonId: r.lessonId, ...sm2(prev, qualityFor(r), today) }
+      s.srs[r.questionId] = { moduleId: r.moduleId, lessonId: r.lessonId, ...reviewCard(prev, qualityFor(r), today) }
     }
 
     if (mode === 'lesson') {
@@ -460,13 +477,13 @@ export async function exportSave() {
   if (!save) throw new Error('Storage is not ready yet.')
   await flush()
   const data = JSON.stringify({ ...save, exportedAt: Date.now() }, null, 2)
-  const filename = `physics-mastery-save-${formatDate(Date.now())}.json`
+  const filename = `${APP_ID}-save-${formatDate(Date.now())}.json`
   const file = new File([data], filename, { type: 'application/json' })
 
   const touchDevice = window.matchMedia?.('(pointer: coarse)').matches
   if (touchDevice && navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: 'Physics Mastery save' })
+      await navigator.share({ files: [file], title: `${subject.name} save` })
       return { method: 'share', filename }
     } catch (err) {
       if (err?.name === 'AbortError') return { method: 'cancelled', filename }
@@ -492,7 +509,7 @@ export async function parseSaveFile(file) {
   } catch {
     throw new Error('That file is not valid JSON.')
   }
-  if (!isObj(raw) || raw.app !== APP_ID) throw new Error('That file is not a Physics Mastery save.')
+  if (!isObj(raw) || raw.app !== APP_ID) throw new Error(`That file is not a ${subject.name} save.`)
   const parsed = migrate(raw)
   return {
     save: parsed,

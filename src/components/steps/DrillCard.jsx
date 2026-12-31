@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Timer, Calculator } from 'lucide-react'
-import Keypad from '../ui/Keypad.jsx'
+import Keypad, { AnswerLine } from '../ui/Keypad.jsx'
 import { parseAnswer, finalQuestion } from '../../utils/answers.js'
 import { seededOrder, daySeed } from '../../utils/shuffle.js'
 import { RichText } from '../ui/MathText.jsx'
@@ -35,7 +35,7 @@ export function ChoiceList({ choices, selected, onSelect, locked, answer, crosse
                   : out
                     ? 'border-white/5 bg-ink-900 text-slate-500 line-through opacity-50'
                     : selected === i
-                      ? 'border-cyan-400/70 bg-cyan-400/10 text-white'
+                      ? 'border-accent-400/70 bg-accent-400/10 text-white'
                       : 'border-white/10 bg-ink-800 text-slate-200'
             }`}
           >
@@ -74,6 +74,7 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = n
 
   const hasChoices = Array.isArray(step.choices)
   const ready = hasChoices ? choice !== null : Number.isFinite(parseAnswer(input))
+  const typing = !hasChoices && !result
 
   const check = () => {
     const seconds = activeMs() / 1000
@@ -96,10 +97,13 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = n
 
   return (
     <StepFrame
+      keypad={typing}
       footer={
         <>
           {result && !exam && <Feedback correct={result.correct} answerText={answerText} explanation={step.shortcut} xp={result.xp} sanity={step.sanity} note={note} />}
-          {exam ? (
+          {typing ? (
+            <Keypad value={input} onChange={setInput} unit={step.unit} placeholder="Type your answer" checkLabel={exam ? 'Submit answer' : 'Check'} ready={ready} onCheck={check} />
+          ) : exam ? (
             <PrimaryButton onClick={check} disabled={!ready || !!result}>
               Submit answer
             </PrimaryButton>
@@ -141,18 +145,7 @@ export default function DrillCard({ step, onAnswer, onContinue, xpFor, aside = n
         {hasChoices ? (
           <ChoiceList choices={step.choices} selected={choice} onSelect={setChoice} locked={!!result && !exam} answer={step.answer} seed={step.id} />
         ) : (
-          <>
-            <div
-              className={`mb-3 flex min-h-14 items-center justify-between rounded-2xl border px-4 text-2xl font-semibold tabular-nums ${
-                result && !exam ? (result.correct ? 'border-emerald-400/50 text-emerald-200' : 'border-amber-400/50 text-amber-200') : 'border-white/10 text-white'
-              }`}
-              aria-live="polite"
-            >
-              <span className={input ? '' : 'text-base font-normal text-slate-500'}>{input || 'Type your answer'}</span>
-              {step.unit && <span className="text-base font-medium text-slate-400">{step.unit}</span>}
-            </div>
-            <Keypad value={input} onChange={setInput} disabled={!!result} />
-          </>
+          result && !exam && <AnswerLine value={input} unit={step.unit} tone={result.correct ? 'border-emerald-400/50 text-emerald-200' : 'border-amber-400/50 text-amber-200'} />
         )}
       </div>
     </StepFrame>

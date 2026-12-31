@@ -1,5 +1,7 @@
 # Builds the app and publishes it to GitHub Pages on every push to main.
 # One-time setup in the repository: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# The build (with the content check) runs on every push. Publishing runs only while the repository
+# is public, because GitHub Pages on a free plan needs a public repository.
 name: Deploy to GitHub Pages
 
 on:
@@ -43,6 +45,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

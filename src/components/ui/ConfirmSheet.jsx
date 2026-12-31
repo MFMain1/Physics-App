@@ -1,5 +1,8 @@
-/** Bottom sheet confirmation, reachable with a thumb. Used instead of window.confirm. */
-export default function ConfirmSheet({ title, body, confirmLabel, onConfirm, onCancel, danger }) {
+/**
+ * Bottom sheet confirmation, reachable with a thumb. Used instead of window.confirm.
+ * altLabel, onAlt: an optional second choice that erases something, shown under the main one.
+ */
+export default function ConfirmSheet({ title, body, confirmLabel, onConfirm, onCancel, danger, altLabel = null, onAlt }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={onCancel} role="dialog" aria-modal="true" aria-label={title}>
       <div
@@ -13,10 +16,15 @@ export default function ConfirmSheet({ title, body, confirmLabel, onConfirm, onC
             <button
               type="button"
               onClick={onConfirm}
-              className={`min-h-14 w-full rounded-2xl text-base font-semibold active:scale-[0.98] ${danger ? 'bg-red-400 text-ink-950' : 'bg-cyan-400 text-ink-950'}`}
+              className={`min-h-14 w-full rounded-2xl text-base font-semibold active:scale-[0.98] ${danger ? 'bg-red-400 text-ink-950' : 'bg-accent-400 text-ink-950'}`}
             >
               {confirmLabel}
             </button>
+            {altLabel && (
+              <button type="button" onClick={onAlt} className="min-h-14 w-full rounded-2xl border border-red-400/40 px-4 text-base font-semibold text-red-300 active:bg-red-400/10">
+                {altLabel}
+              </button>
+            )}
             <button type="button" onClick={onCancel} className="min-h-14 w-full rounded-2xl bg-ink-700 text-base font-semibold text-white active:scale-[0.98]">
               Cancel
             </button>

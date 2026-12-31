@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ChevronDown, ListOrdered, PencilRuler, Sigma } from 'lucide-react'
+import { ChevronDown, ListOrdered, PencilRuler } from 'lucide-react'
 import EquationCard from '../ui/EquationCard.jsx'
 import { RichText, TeX } from '../ui/MathText.jsx'
+import { labels, ReferenceIcon } from '../../utils/subject.js'
 
 /**
  * Equations pinned on screen while you answer, so the work is applying them rather than
@@ -10,7 +11,7 @@ import { RichText, TeX } from '../ui/MathText.jsx'
  *
  * derived: { tex } (the worked result) or { text } (the choice you locked in during an exam)
  */
-export default function EquationPanel({ equations = [], derived = null, strategy = null, title = 'Equations on screen' }) {
+export default function EquationPanel({ equations = [], derived = null, strategy = null, title = labels.reference.pinned }) {
   const [open, setOpen] = useState(true)
   const [showPlan, setShowPlan] = useState(false)
   if (!equations.length && !derived) return null
@@ -19,7 +20,7 @@ export default function EquationPanel({ equations = [], derived = null, strategy
   return (
     <div className="mt-4 rounded-2xl border border-sky-400/20 bg-sky-400/[0.05] px-3 pt-2 pb-1">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-9 w-full items-center gap-1.5 text-left text-xs font-semibold uppercase tracking-wide text-sky-300">
-        <Sigma size={14} /> <span className="flex-1">{title}</span>
+        <ReferenceIcon size={14} /> <span className="flex-1">{title}</span>
         <ChevronDown size={16} className={`transition ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (

@@ -23,7 +23,7 @@ export default class ErrorBoundary extends Component {
         <h1 className="text-xl font-bold text-white">Something went wrong</h1>
         <p className="text-sm text-slate-400">Your progress is stored on this device and is safe. Reload to continue.</p>
         <pre className="max-w-full overflow-x-auto rounded-xl bg-ink-800 p-3 text-left text-xs text-amber-200">{String(this.state.error?.message ?? this.state.error)}</pre>
-        <button type="button" onClick={() => window.location.reload()} className="min-h-14 w-full max-w-xs rounded-2xl bg-cyan-400 font-semibold text-ink-950">
+        <button type="button" onClick={() => window.location.reload()} className="min-h-14 w-full max-w-xs rounded-2xl bg-accent-400 font-semibold text-ink-950">
           Reload
         </button>
         <button type="button" onClick={() => exportSave().catch(() => {})} className="min-h-14 w-full max-w-xs rounded-2xl bg-ink-700 font-semibold text-white">

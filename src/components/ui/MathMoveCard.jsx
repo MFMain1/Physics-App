@@ -1,6 +1,6 @@
-import { Wand2 } from 'lucide-react'
 import { RichText, TeX } from './MathText.jsx'
 import { mathMoveGroups } from '../../utils/mathMoves.js'
+import { labels, SkillsIcon } from '../../utils/subject.js'
 
 /**
  * One math move: what the step is, the rule, why it is allowed and a tiny worked example.
@@ -11,7 +11,7 @@ export default function MathMoveCard({ move, compact = false }) {
   return (
     <div className={`rounded-2xl border border-fuchsia-400/25 bg-fuchsia-400/[0.07] ${compact ? 'p-3' : 'p-4'}`}>
       <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-fuchsia-300">
-        <Wand2 size={13} /> Math move
+        <SkillsIcon size={13} /> {labels.skills.item}
       </div>
       <div className="mt-0.5 text-[15px] font-semibold text-white">{move.name}</div>
       <TeX tex={move.rule} display className="text-white [&_.katex-display]:my-1.5" />
@@ -39,7 +39,7 @@ export function MathMovesList() {
   return (
     <div className="space-y-5">
       <p className="rounded-2xl bg-ink-800 p-4 text-sm leading-relaxed text-slate-300">
-        The algebra and calculus moves that derivations use, each with what it is, why it is allowed and a small example. Inside a derivation, the hint button opens the one you need.
+        {labels.skills.intro}
       </p>
       {mathMoveGroups.map((g) => (
         <section key={g.id}>

@@ -1,0 +1,20 @@
+/*
+ * Accent color for this subject: buttons, progress bars, the active tab and highlights.
+ * To change it, replace the five values below with another palette, for example:
+ *
+ *   emerald: 95% 0.052 163.051 | 90.5% 0.093 164.15  | 84.5% 0.143 164.978 | 76.5% 0.177 163.223 | 69.6% 0.17 162.48
+ *   amber:   96.2% 0.059 95.617 | 92.4% 0.12 95.746  | 87.9% 0.169 91.605  | 82.8% 0.189 84.429  | 76.9% 0.188 70.08
+ *   violet:  94.3% 0.029 294.588 | 89.4% 0.057 293.283 | 81.1% 0.111 293.571 | 70.2% 0.183 293.541 | 60.6% 0.25 292.717
+ *   rose:    94.1% 0.03 12.58   | 89.2% 0.058 10.001  | 81% 0.117 11.638    | 71.2% 0.194 13.428  | 64.5% 0.246 16.439
+ *   sky:     95.1% 0.026 236.824 | 90.1% 0.058 230.902 | 82.8% 0.111 230.318 | 74.6% 0.16 232.661 | 68.5% 0.169 237.323
+ *
+ * (Shades 100, 200, 300, 400 and 500 from Tailwind's palette. The default below is cyan.)
+ * Also set the first entry of theme.phaseColors in src/subject/config.js to a matching hex color.
+ */
+@theme static {
+  --color-accent-100: oklch(95.6% 0.045 203.388);
+  --color-accent-200: oklch(91.7% 0.08 205.041);
+  --color-accent-300: oklch(86.5% 0.127 207.078);
+  --color-accent-400: oklch(78.9% 0.154 211.53);
+  --color-accent-500: oklch(71.5% 0.143 215.221);
+}

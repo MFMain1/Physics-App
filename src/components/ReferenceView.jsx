@@ -6,11 +6,12 @@ import DeepDive from './sheets/DeepDive.jsx'
 import ReferenceTabs from './sheets/ReferenceTabs.jsx'
 import { MathMovesList } from './ui/MathMoveCard.jsx'
 import { unlockedEquationCount, totalEquationCount } from '../utils/curriculum.js'
+import { labels } from '../utils/subject.js'
 
 /**
- * Equations tab: the cumulative reference sheet (equation, one-line meaning, diagram) that grows
- * with every finished lesson, plus each lesson's deep dive. A second tab lists the math moves
- * (algebra and calculus refreshers). The same sheet opens from the Σ button inside any lesson or exam.
+ * Reference tab: the cumulative sheet (entry, one-line meaning, diagram) that grows with every
+ * finished lesson, plus each lesson's deep dive. A second tab lists the skills refreshers (Math
+ * moves). The same sheet opens from the header button inside any lesson or exam.
  */
 export default function ReferenceView({ save }) {
   const [deepDive, setDeepDive] = useState(null) // { module, lesson }
@@ -19,9 +20,9 @@ export default function ReferenceView({ save }) {
   return (
     <div className="mx-auto max-w-xl px-4 pb-8">
       <div className="pt-3">
-        <h1 className="text-2xl font-bold tracking-tight text-white">{tab === 'moves' ? 'Math moves' : 'Equation sheet'}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-white">{tab === 'moves' ? labels.skills.title : labels.reference.title}</h1>
         <p className="text-xs text-slate-400">
-          {tab === 'moves' ? 'Algebra and calculus refreshers, with why each move is allowed' : `${unlocked} of ${totalEquationCount} equations so far · it grows with every lesson you finish`}
+          {tab === 'moves' ? labels.skills.subtitle : `${unlocked} of ${totalEquationCount} ${labels.reference.items} so far · it grows with every lesson you finish`}
         </p>
       </div>
       <div className="mt-3">

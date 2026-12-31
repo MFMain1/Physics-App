@@ -1,12 +1,16 @@
-import { Sigma, Wand2 } from 'lucide-react'
+import { labels, ReferenceIcon, SkillsIcon } from '../../utils/subject.js'
 
 const REFERENCE_TABS = [
-  { id: 'equations', label: 'Equations', icon: Sigma },
-  { id: 'moves', label: 'Math moves', icon: Wand2 },
+  { id: 'equations', label: labels.reference.tab, icon: ReferenceIcon },
+  { id: 'moves', label: labels.skills.tab, icon: SkillsIcon },
 ]
 
-/** Segmented control between the equation sheet and the math moves refreshers. */
+/**
+ * Segmented control between the reference sheet and the skills refreshers (Math moves).
+ * Hidden when the subject turns the skills tab off (labels.skills.enabled).
+ */
 export default function ReferenceTabs({ tab, onChange }) {
+  if (!labels.skills.enabled) return null
   return (
     <div className="grid grid-cols-2 gap-1 rounded-2xl bg-ink-800 p-1" role="tablist">
       {REFERENCE_TABS.map((t) => {

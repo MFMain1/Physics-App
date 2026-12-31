@@ -1,15 +1,16 @@
 /**
- * curriculum.js: merges the 18-module roadmap with whatever module JSON files exist.
+ * curriculum.js: merges the roadmap with whatever module JSON files exist.
  *
- * Drop a file into src/data/modules/ whose "id" matches a roadmap slot (for example "module02")
+ * Drop a file into src/subject/data/modules/ whose "id" matches a roadmap slot (for example "module02")
  * and it lights up in the skill tree on the next build. No code changes needed.
  * Vite bundles the JSON into the app, so it is precached and works offline.
  */
-import roadmap from '../data/curriculum.json'
+import roadmap from '../subject/data/curriculum.json'
+import { QUESTION_RULES } from '../questions/rules.js'
 import { getLessonRecord, lessonKey } from './storage.js'
 
-/** Steps of these types are graded and get an SM-2 card. */
-export const GRADED_TYPES = new Set(['drill', 'puzzle'])
+/** Steps of these types are graded and get an SM-2 card (every type in src/questions/rules.js). */
+export const GRADED_TYPES = new Set(Object.keys(QUESTION_RULES))
 
 /** Id of the opening screen the engine builds from a lesson's "hook". */
 export const hookId = (lessonId) => `${lessonId}-hook`
@@ -20,14 +21,15 @@ export const mathId = (stepId) => `${stepId}-math`
 /**
  * Turns one lesson from its JSON into the cards the learner plays:
  *
- *   1. The Big Picture   built from lesson.hook (Rovelli): image, what is strange, relative to what
- *   2. Geometric Truth   built from an "intuition" step (Newton): simulation first, then what the
+ *   1. The hook card     built from lesson.hook: image, what is strange, relative to what
+ *   2. The picture card  built from an "intuition" step: simulation first, then what the
  *                        picture shows; no symbols on this card
- *   3. What, How & Why   built from the same step (Feynman): toy model, the operation, what we are
+ *   3. The explain card  built from the same step: toy model, the operation, what we are
  *                        measuring, why we care, then the equation, names and sanity checks
- *   4. Drills and puzzles, including Feynman Sanity Check puzzles
+ *   4. Graded questions (src/questions/), including sanity check puzzles
+ * The card names on screen come from teaching in src/subject/config.js.
  *
- * The Geometric Truth card keeps the step's own id and the math card gets "<id>-math", so ids
+ * The picture card keeps the step's own id and the explain card gets "<id>-math", so ids
  * saved in older progress still resolve. None of these cards is graded or enters spaced review.
  */
 function buildLesson(lesson) {
@@ -45,7 +47,7 @@ function expandStep(step) {
   ]
 }
 
-const files = import.meta.glob('../data/modules/*.json', { eager: true, import: 'default' })
+const files = import.meta.glob('../subject/data/modules/*.json', { eager: true, import: 'default' })
 const loaded = Object.entries(files).map(([path, mod]) => ({
   ...mod,
   sourceFile: path.split('/').pop(),
@@ -94,6 +96,9 @@ for (const m of modules) {
     }
   }
 }
+
+/** True for a question that is in the app today (saved cards can outlive theirs). */
+export const isKnownQuestion = (id) => !!stepIndex[id]
 
 export const pad2 = (n) => String(n).padStart(2, '0')
 /** "01", "13", or a lettered label such as "08B". */
@@ -222,11 +227,11 @@ export const totalEquationCount = Object.keys(equationIndex).length
 /* ---------------- exams ---------------- */
 
 /**
- * Module exams live inside the module file ("exam"); phase exams live in src/data/exams/.
+ * Module exams live inside the module file ("exam"); phase exams live in src/subject/data/exams/.
  * Exam questions use the drill and puzzle schema, are never re-queued, and give no feedback
  * until the results screen. They do not enter spaced review.
  */
-const phaseExamFiles = import.meta.glob('../data/exams/*.json', { eager: true, import: 'default' })
+const phaseExamFiles = import.meta.glob('../subject/data/exams/*.json', { eager: true, import: 'default' })
 
 export const exams = []
 for (const m of modules) {

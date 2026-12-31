@@ -7,6 +7,10 @@ import StepFrame, { PrimaryButton, StepChip } from './StepFrame.jsx'
 import { equationIndex } from '../../utils/curriculum.js'
 import { XP } from '../../utils/xp.js'
 import { pickVerdict, picksAllRight } from '../../utils/plan.js'
+import { useReport } from '../../utils/draft.js'
+import { labels } from '../../utils/subject.js'
+
+const { item, items, pickTitle } = labels.reference
 
 const USE = {
   true: { label: 'Needed', cls: 'bg-emerald-400/15 text-emerald-300' },
@@ -21,11 +25,13 @@ const USE = {
  * never costs XP; in an exam the picks are one graded part, with no feedback until the end.
  *
  * plan: { find, known: [..], pick: [{ eq, use: true | false | 'alt', why }], strategy: [..], derive? }
+ * saved, onProgress: the place reached on this stage, for resuming after the app was closed.
  */
-export default function PlanStage({ step, mode = 'lesson', stepLabel, nextLabel, onDone }) {
+export default function PlanStage({ step, mode = 'lesson', stepLabel, nextLabel, onDone, saved = null, onProgress }) {
   const plan = step.plan
-  const [picked, setPicked] = useState(() => new Set())
-  const [checked, setChecked] = useState(false)
+  const [picked, setPicked] = useState(() => new Set(saved?.picked))
+  const [checked, setChecked] = useState(saved?.checked ?? false)
+  useReport({ picked: [...picked], checked }, onProgress)
   const exam = mode === 'exam'
   const pickCorrect = picksAllRight(plan, picked)
 
@@ -53,7 +59,7 @@ export default function PlanStage({ step, mode = 'lesson', stepLabel, nextLabel,
 
   return (
     <StepFrame footer={footer}>
-      <StepChip icon={Compass} label={`${stepLabel} · Pick your equations`} color="text-sky-300" />
+      <StepChip icon={Compass} label={`${stepLabel} · ${pickTitle}`} color="text-sky-300" />
       <p className="text-lg font-medium leading-relaxed text-white">
         <RichText text={step.prompt} />
       </p>
@@ -76,7 +82,7 @@ export default function PlanStage({ step, mode = 'lesson', stepLabel, nextLabel,
       </div>
 
       <p className="mt-4 text-sm text-slate-400">
-        {checked ? 'Here is why each one is or is not needed.' : 'Tap every equation from your sheet that links what you know to what you want. Leave out the rest.'}
+        {checked ? 'Here is why each one is or is not needed.' : `Tap every ${item} from your sheet that links what you know to what you want. Leave out the rest.`}
       </p>
 
       <div className="mt-2 space-y-2">
@@ -135,7 +141,7 @@ export default function PlanStage({ step, mode = 'lesson', stepLabel, nextLabel,
           <div className="mt-2">
             <StrategyList steps={plan.strategy} />
           </div>
-          <p className="mt-2 text-xs text-slate-400">The needed equations stay on screen while you solve. Picks never count against you in a lesson.</p>
+          <p className="mt-2 text-xs text-slate-400">The needed {items} stay on screen while you solve. Picks never count against you in a lesson.</p>
         </div>
       )}
     </StepFrame>

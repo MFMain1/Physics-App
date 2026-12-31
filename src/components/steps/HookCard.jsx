@@ -1,6 +1,9 @@
 import { ArrowRight, Sparkles, Telescope, Orbit } from 'lucide-react'
 import { RichText } from '../ui/MathText.jsx'
 import StepFrame, { PrimaryButton, StepChip } from './StepFrame.jsx'
+import { teaching } from '../../utils/subject.js'
+
+const T = teaching.hook
 
 function Block({ icon: Icon, title, text, color }) {
   return (
@@ -19,9 +22,9 @@ function Block({ icon: Icon, title, text, color }) {
 }
 
 /**
- * The Big Picture card, in the spirit of Carlo Rovelli: a three-sentence story that ties the topic
- * to the wider universe, then the question that makes it strange, then the relational view
- * (every quantity is a relation between systems).
+ * The hook card (default name "The Big Picture", in the spirit of Carlo Rovelli): a short story
+ * that ties the topic to the wider world, then the question that makes it strange, then the
+ * relational view. Names come from teaching.hook in src/subject/config.js.
  * No math and no grading: it sets up the wonder that the simulation and equations then answer.
  *
  * step (built from lesson.hook): { title, image, wonder, relational }
@@ -31,11 +34,11 @@ export default function HookCard({ step, onContinue }) {
     <StepFrame
       footer={
         <PrimaryButton onClick={() => onContinue()}>
-          Begin <ArrowRight size={18} />
+          {T.begin} <ArrowRight size={18} />
         </PrimaryButton>
       }
     >
-      <StepChip icon={Sparkles} label="The Big Picture" color="text-pink-300" />
+      <StepChip icon={Sparkles} label={T.label} color="text-pink-300" />
       <h2 className="text-xl font-bold leading-snug text-white">
         <RichText text={step.title} />
       </h2>
@@ -45,8 +48,8 @@ export default function HookCard({ step, onContinue }) {
       </p>
 
       <div className="mt-5 space-y-4">
-        <Block icon={Telescope} title="What is strange here" text={step.wonder} color="text-amber-300" />
-        <Block icon={Orbit} title="Relative to what?" text={step.relational} color="text-violet-300" />
+        <Block icon={Telescope} title={T.wonder} text={step.wonder} color="text-amber-300" />
+        <Block icon={Orbit} title={T.relational} text={step.relational} color="text-violet-300" />
       </div>
     </StepFrame>
   )
