@@ -1,21 +1,22 @@
 import { useCallback, useRef, useState } from 'react'
 import { Move, AudioWaveform, Atom, ChartLine, Infinity as InfinityIcon, Scale, Lightbulb, Crosshair, Info } from 'lucide-react'
-import PhysicsCanvas from '../PhysicsCanvas.jsx'
+import SimCanvas from '../SimCanvas.jsx'
 import MiniGraph from '../ui/MiniGraph.jsx'
 import { RichText, TeX } from '../ui/MathText.jsx'
 import { ChoiceList } from './DrillCard.jsx'
 import StepFrame, { Feedback, PrimaryButton, StepChip } from './StepFrame.jsx'
 import { checkGoal, fmt } from '../../utils/goals.js'
+import { teaching } from '../../utils/subject.js'
 
 const KINDS = {
-  'vector-builder': { label: 'Vector builder', icon: Move, color: 'text-cyan-300' },
+  'vector-builder': { label: 'Vector builder', icon: Move, color: 'text-accent-300' },
   'wave-slider': { label: 'Interference slider', icon: AudioWaveform, color: 'text-pink-300' },
   'state-builder': { label: 'State builder', icon: Atom, color: 'text-violet-300' },
   target: { label: 'Target practice', icon: Crosshair, color: 'text-red-300' },
-  'graph-match': { label: 'Graph matcher', icon: ChartLine, color: 'text-cyan-300' },
-  // Feynman sanity checks: push to an extreme, or scale one quantity and predict the ratio.
-  'limiting-case': { label: 'Feynman Sanity Check · Extreme limit', icon: InfinityIcon, color: 'text-lime-300' },
-  scaling: { label: 'Feynman Sanity Check · Scaling ratio', icon: Scale, color: 'text-lime-300' },
+  'graph-match': { label: 'Graph matcher', icon: ChartLine, color: 'text-accent-300' },
+  // Sanity checks: push to an extreme, or scale one quantity and predict the ratio.
+  'limiting-case': { label: `${teaching.sanity.label} · ${teaching.sanity.limit}`, icon: InfinityIcon, color: 'text-lime-300' },
+  scaling: { label: `${teaching.sanity.label} · ${teaching.sanity.scaling}`, icon: Scale, color: 'text-lime-300' },
   concept: { label: 'Concept check', icon: Lightbulb, color: 'text-amber-300' },
 }
 
@@ -72,7 +73,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor, aside = 
         <>
           {hint && !result && (
             <div className="mb-3 flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-sm text-slate-200">
-              <Info size={16} className="shrink-0 text-cyan-300" /> {hint}
+              <Info size={16} className="shrink-0 text-accent-300" /> {hint}
             </div>
           )}
           {result && !exam && <Feedback correct={result.correct} answerText={answerText} explanation={step.explanation} xp={result.xp} sanity={step.sanity} note={note} />}
@@ -110,7 +111,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor, aside = 
 
       {isSim && (
         <div className="mt-4">
-          <PhysicsCanvas sim={step.sim} onOutput={(o) => (outRef.current = o)} />
+          <SimCanvas sim={step.sim} onOutput={(o) => (outRef.current = o)} />
         </div>
       )}
 
@@ -134,7 +135,7 @@ export default function PuzzleCard({ step, onAnswer, onContinue, xpFor, aside = 
                     {
                       right: 'border-emerald-400/70 bg-emerald-400/10',
                       wrong: 'border-amber-400/70 bg-amber-400/10',
-                      picked: 'border-cyan-400/70 bg-cyan-400/10',
+                      picked: 'border-accent-400/70 bg-accent-400/10',
                       idle: 'border-white/10 bg-ink-800',
                     }[state]
                   }`}

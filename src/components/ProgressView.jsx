@@ -4,8 +4,9 @@ import { phases, phaseMastery } from '../utils/curriculum.js'
 import { exportSave, parseSaveFile, replaceSave, resetSave, getStorageEstimate } from '../utils/storage.js'
 import { formatDate, formatTime, formatDuration, pct } from '../utils/format.js'
 import ConfirmSheet from './ui/ConfirmSheet.jsx'
+import { theme } from '../utils/subject.js'
 
-const PHASE_COLORS = ['#22d3ee', '#a3e635', '#fbbf24', '#a78bfa', '#f472b6']
+const PHASE_COLORS = theme.phaseColors
 
 function Tile({ icon: Icon, color, label, value }) {
   return (
@@ -63,7 +64,7 @@ export default function ProgressView({ save, storageStatus, notify }) {
       <div className="mt-4 grid grid-cols-2 gap-2">
         <Tile icon={Zap} color="text-amber-300" label="Total XP" value={save.profile.xp} />
         <Tile icon={BookOpen} color="text-emerald-300" label="Lessons completed" value={lessonsCompleted} />
-        <Tile icon={Target} color="text-cyan-300" label="First-try accuracy" value={avgAccuracy == null ? '–' : pct(avgAccuracy)} />
+        <Tile icon={Target} color="text-accent-300" label="First-try accuracy" value={avgAccuracy == null ? '–' : pct(avgAccuracy)} />
         <Tile icon={Flame} color="text-orange-300" label="Best streak" value={`${save.profile.streak.best} d`} />
       </div>
 
@@ -76,7 +77,7 @@ export default function ProgressView({ save, storageStatus, notify }) {
               <div key={ph.id}>
                 <div className="flex items-baseline justify-between gap-2 text-sm">
                   <span className="text-slate-200">
-                    <span className="font-semibold" style={{ color: PHASE_COLORS[i] }}>
+                    <span className="font-semibold" style={{ color: PHASE_COLORS[i % PHASE_COLORS.length] }}>
                       P{ph.number}
                     </span>{' '}
                     {ph.title}
@@ -84,7 +85,7 @@ export default function ProgressView({ save, storageStatus, notify }) {
                   <span className="shrink-0 text-xs tabular-nums text-slate-400">{pm.available ? pct(pm.mastery) : 'soon'}</span>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-600">
-                  <div className="h-full rounded-full transition-all" style={{ width: `${pm.mastery * 100}%`, background: PHASE_COLORS[i] }} />
+                  <div className="h-full rounded-full transition-all" style={{ width: `${pm.mastery * 100}%`, background: PHASE_COLORS[i % PHASE_COLORS.length] }} />
                 </div>
               </div>
             )
@@ -102,7 +103,7 @@ export default function ProgressView({ save, storageStatus, notify }) {
               <li key={h.id} className="flex items-center gap-3 rounded-2xl bg-ink-800 p-3">
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                    h.type === 'review' ? 'bg-violet-400/15 text-violet-300' : h.type === 'exam' ? 'bg-amber-400/15 text-amber-300' : 'bg-cyan-400/15 text-cyan-300'
+                    h.type === 'review' ? 'bg-violet-400/15 text-violet-300' : h.type === 'exam' ? 'bg-amber-400/15 text-amber-300' : 'bg-accent-400/15 text-accent-300'
                   }`}
                 >
                   {h.type === 'review' ? <Brain size={18} /> : h.type === 'exam' ? <GraduationCap size={18} /> : <BookOpen size={18} />}
@@ -114,7 +115,7 @@ export default function ProgressView({ save, storageStatus, notify }) {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className={`text-sm font-bold tabular-nums ${h.accuracy >= 0.8 ? 'text-emerald-300' : 'text-cyan-200'}`}>
+                  <div className={`text-sm font-bold tabular-nums ${h.accuracy >= 0.8 ? 'text-emerald-300' : 'text-accent-200'}`}>
                     {pct(h.accuracy)}
                     {h.type === 'exam' && <span className="ml-1 text-[11px] font-semibold">{h.passed ? 'pass' : 'retry'}</span>}
                   </div>
@@ -132,7 +133,7 @@ export default function ProgressView({ save, storageStatus, notify }) {
           <button
             type="button"
             onClick={doExport}
-            className="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-cyan-400 text-sm font-semibold text-ink-950 active:scale-[0.98]"
+            className="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-accent-400 text-sm font-semibold text-ink-950 active:scale-[0.98]"
           >
             <Download size={18} /> Export Save (.json)
           </button>
@@ -163,7 +164,7 @@ export default function ProgressView({ save, storageStatus, notify }) {
             {estimate ? ` · ${(estimate.usage / 1024 / 1024).toFixed(1)} MB used on this device` : ''}
           </p>
           <p>
-            Version {__APP_VERSION__} · built {__BUILD_DATE__} · save started {formatDate(save.createdAt)}
+            Version {__APP_VERSION__} · engine {__ENGINE_VERSION__} · built {__BUILD_DATE__} · save started {formatDate(save.createdAt)}
           </p>
         </div>
 

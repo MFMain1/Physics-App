@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Flame, Zap, Brain, Play, ChevronRight, Wifi, WifiOff, LoaderCircle, CircleCheck, BookOpen, Map, GraduationCap } from 'lucide-react'
 import { usePWAStatus, offlineSummary } from '../utils/pwa.js'
 import { countDue, currentStreak, nextDueDay, practicedToday } from '../utils/storage.js'
-import { getModule, getLesson, lessonNumber, moduleLabel, nextLesson, nextExam, examsById, totalAvailableLessons } from '../utils/curriculum.js'
-import { formatDate, formatDayKey } from '../utils/format.js'
+import { getModule, getLesson, lessonNumber, moduleLabel, nextLesson, nextExam, examsById, isKnownQuestion, totalAvailableLessons } from '../utils/curriculum.js'
+import { formatDayKey } from '../utils/format.js'
+import { subject } from '../utils/subject.js'
 
 function OfflineBadge() {
   const pwa = usePWAStatus()
@@ -11,7 +12,7 @@ function OfflineBadge() {
   const [open, setOpen] = useState(false)
   const tone = {
     good: 'bg-emerald-400/15 text-emerald-300',
-    busy: 'bg-cyan-400/15 text-cyan-300',
+    busy: 'bg-accent-400/15 text-accent-300',
     warn: 'bg-amber-400/15 text-amber-300',
     muted: 'bg-white/5 text-slate-400',
   }[s.tone]
@@ -53,12 +54,14 @@ function StatTile({ icon: Icon, color, label, value, sub }) {
   )
 }
 
-export default function Dashboard({ save, onResume, onStartLesson, onStartReview, onStartExam, onOpenMap }) {
-  const [today] = useState(() => formatDate(Date.now()))
-  const session = save.session
-  const streak = currentStreak(save)
-  const due = countDue(save)
-  const nextDue = nextDueDay(save)
+/**
+ * today: the current day key, so everything here follows the calendar when the app stays open overnight.
+ * session: the unfinished lesson, review or exam that can be resumed, or null.
+ */
+export default function Dashboard({ save, today, session, onResume, onStartLesson, onStartReview, onStartExam, onOpenMap }) {
+  const streak = currentStreak(save, today)
+  const due = countDue(save, isKnownQuestion, today)
+  const nextDue = nextDueDay(save, isKnownQuestion, today)
   const next = nextLesson(save)
   const exam = nextExam(save)
   const completed = Object.keys(save.lessons).length
@@ -90,21 +93,21 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
     <div className="mx-auto max-w-xl px-4 pb-6">
       <div className="flex items-center justify-between pt-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Physics Mastery</h1>
-          <p className="text-xs text-slate-400">{today}</p>
+          <h1 className="text-2xl font-bold tracking-tight text-white">{subject.name}</h1>
+          <p className="text-xs text-slate-400">{formatDayKey(today)}</p>
         </div>
         <OfflineBadge />
       </div>
 
       {/* Resume or start */}
       {resume ? (
-        <section className="mt-4 rounded-3xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/15 via-ink-800 to-ink-800 p-4">
-          <div className="text-xs font-semibold uppercase tracking-wide text-cyan-300">{resume.exam ? 'Resume your exam' : 'Resume recent lesson'}</div>
+        <section className="mt-4 rounded-3xl border border-accent-400/25 bg-gradient-to-br from-accent-400/15 via-ink-800 to-ink-800 p-4">
+          <div className="text-xs font-semibold uppercase tracking-wide text-accent-300">{resume.exam ? 'Resume your exam' : 'Resume recent lesson'}</div>
           <div className="mt-2 text-sm text-slate-300">{resume.line1}</div>
           <div className="mt-0.5 text-lg font-semibold leading-snug text-white">{resume.line2}</div>
           <div className="mt-3 flex items-center gap-3">
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink-600">
-              <div className="h-full rounded-full bg-cyan-400" style={{ width: `${((resume.q - 1) / resume.total) * 100}%` }} />
+              <div className="h-full rounded-full bg-accent-400" style={{ width: `${((resume.q - 1) / resume.total) * 100}%` }} />
             </div>
             <span className="text-xs tabular-nums text-slate-300">
               {resume.exam ? 'Question' : 'Step'} {resume.q} of {resume.total}
@@ -113,14 +116,14 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
           <button
             type="button"
             onClick={onResume}
-            className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-cyan-400 text-base font-semibold text-ink-950 active:scale-[0.98]"
+            className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-accent-400 text-base font-semibold text-ink-950 active:scale-[0.98]"
           >
             <Play size={18} fill="currentColor" /> {resume.exam ? 'Resume exam' : 'Resume lesson'}
           </button>
         </section>
       ) : next ? (
         <section className="mt-4 rounded-3xl border border-white/10 bg-ink-800 p-4">
-          <div className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Up next</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-accent-300">Up next</div>
           <div className="mt-2 text-sm text-slate-300">
             {moduleLabel(next.module)} · {next.module.title}
           </div>
@@ -131,7 +134,7 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
           <button
             type="button"
             onClick={() => onStartLesson(next.module.id, next.lesson.id)}
-            className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-cyan-400 text-base font-semibold text-ink-950 active:scale-[0.98]"
+            className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-accent-400 text-base font-semibold text-ink-950 active:scale-[0.98]"
           >
             <Play size={18} fill="currentColor" /> Start lesson
           </button>
@@ -163,7 +166,7 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
 
       {/* Stats */}
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <StatTile icon={Flame} color="text-orange-300" label="Streak" value={streak} sub={practicedToday(save) ? 'done today' : streak ? 'practice today' : `best ${save.profile.streak.best}`} />
+        <StatTile icon={Flame} color="text-orange-300" label="Streak" value={streak} sub={practicedToday(save, today) ? 'done today' : streak ? 'practice today' : `best ${save.profile.streak.best}`} />
         <StatTile icon={Zap} color="text-amber-300" label="Total XP" value={save.profile.xp} />
         <StatTile icon={BookOpen} color="text-emerald-300" label="Lessons" value={`${completed}`} sub={`of ${totalAvailableLessons} available`} />
       </div>
@@ -196,7 +199,7 @@ export default function Dashboard({ save, onResume, onStartLesson, onStartReview
         onClick={onOpenMap}
         className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-ink-800 px-4 text-left text-sm text-slate-200 active:bg-ink-700"
       >
-        <Map size={18} className="text-cyan-300" />
+        <Map size={18} className="text-accent-300" />
         <span className="flex-1">Open the curriculum path</span>
         <ChevronRight size={18} className="text-slate-500" />
       </button>

@@ -2,9 +2,13 @@
  * pwa.js: service worker registration and live offline status.
  * The Dashboard badge reads usePWAStatus(): network state from navigator.onLine,
  * and cache state from the service worker lifecycle.
+ *
+ * A new version installs in the background. The page keeps running the old one until App.jsx calls
+ * applyUpdate(), which it does only on the Home tab, so an update never interrupts a lesson.
  */
 import { useSyncExternalStore } from 'react'
 import { registerSW } from 'virtual:pwa-register'
+import { flush } from './storage.js'
 
 const hasSW = typeof navigator !== 'undefined' && 'serviceWorker' in navigator
 
@@ -14,6 +18,7 @@ let state = {
   swReady: false, // a service worker is active for this origin
   controlled: hasSW && !!navigator.serviceWorker.controller, // this page is served through it
   offlineReady: false, // first-time precache finished
+  updateReady: false, // a new version is installed and waits for a reload
   dev: import.meta.env.DEV,
   error: null,
 }
@@ -39,6 +44,10 @@ export function initPWA() {
     onOfflineReady() {
       set({ offlineReady: true })
     },
+    // Without this callback the plugin reloads the page itself, even in the middle of a lesson.
+    onNeedReload() {
+      set({ updateReady: true })
+    },
     onRegisteredSW(_url, registration) {
       // While the app stays open, look for a new version once an hour (only when online).
       if (!registration) return
@@ -55,6 +64,12 @@ export function initPWA() {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     set({ controlled: !!navigator.serviceWorker.controller })
   })
+}
+
+/** Reloads into the new version once every pending write has landed. */
+export async function applyUpdate() {
+  await flush()
+  window.location.reload()
 }
 
 function subscribe(l) {

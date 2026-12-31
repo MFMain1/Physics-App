@@ -3,7 +3,7 @@
  * showing choices in a seeded order (per question and per day) keeps the position from giving it
  * away, while staying stable for re-renders and for the rest of the day.
  */
-function hash(str) {
+export function hash(str) {
   let h = 2166136261
   for (let i = 0; i < str.length; i++) {
     h ^= str.charCodeAt(i)

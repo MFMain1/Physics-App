@@ -1,6 +1,7 @@
-import { NotebookPen, ChevronDown, Sigma, ListOrdered, PencilRuler, Calculator } from 'lucide-react'
+import { NotebookPen, ChevronDown, ListOrdered, PencilRuler, Calculator } from 'lucide-react'
 import { RichText, TeX } from '../ui/MathText.jsx'
 import { StrategyList } from './EquationPanel.jsx'
+import { labels, ReferenceIcon } from '../../utils/subject.js'
 import { getMathMove } from '../../utils/mathMoves.js'
 
 /**
@@ -44,7 +45,7 @@ export default function WorkPanel({ work, view, setView, sticky = true }) {
           <ChevronDown size={18} className={`shrink-0 text-slate-400 transition ${view.open ? 'rotate-180' : ''}`} />
         </button>
         {view.open && (
-          <div className="scroll-area max-h-[40dvh] space-y-2.5 px-3 pb-3 text-sm">
+          <div className="scroll-area max-h-[var(--work-max,40dvh)] space-y-2.5 px-3 pb-3 text-sm">
             {work.problem && (
               <p className="leading-relaxed text-slate-100">
                 <RichText text={work.problem} />
@@ -117,7 +118,7 @@ export default function WorkPanel({ work, view, setView, sticky = true }) {
             {(eqs.length > 0 || work.strategy?.length > 0) && (
               <div className="rounded-xl bg-ink-900/40 px-2">
                 <div className="flex gap-1">
-                  {eqs.length > 0 && <Toggle icon={Sigma} color="text-sky-300" title={`Equations (${eqs.length})`} open={view.eq} onToggle={() => toggle('eq')} />}
+                  {eqs.length > 0 && <Toggle icon={ReferenceIcon} color="text-sky-300" title={`${labels.reference.tab} (${eqs.length})`} open={view.eq} onToggle={() => toggle('eq')} />}
                   {work.strategy?.length > 0 && <Toggle icon={ListOrdered} color="text-sky-200" title="Strategy" open={view.strategy} onToggle={() => toggle('strategy')} />}
                 </div>
                 {view.eq && eqs.length > 0 && (

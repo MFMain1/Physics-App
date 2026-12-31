@@ -4,7 +4,7 @@ import { X } from 'lucide-react'
  * Full-screen sheet that slides over whatever is open (a lesson, a question, an exam) without
  * unmounting it, so closing the sheet returns to exactly the same state.
  */
-export default function Sheet({ title, subtitle, icon: Icon, color = 'text-cyan-300', onClose, children }) {
+export default function Sheet({ title, subtitle, icon: Icon, color = 'text-accent-300', onClose, children }) {
   return (
     <div className="animate-sheet-in fixed inset-0 z-50 flex flex-col bg-ink-900 pt-[env(safe-area-inset-top)]" role="dialog" aria-modal="true" aria-label={title}>
       <header className="flex items-center gap-2 border-b border-white/5 px-3 py-2">

@@ -1,4 +1,4 @@
-import { nice } from '../sims/draw.js'
+import { nice } from './draw.js'
 
 /** Formats a goal value for feedback: vectors as (x, y), numbers rounded. */
 export const fmt = (v) => (Array.isArray(v) ? `(${v.map((x) => nice(x)).join(', ')})` : typeof v === 'number' ? nice(v) : String(v))

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The subject's accent color (buttons, progress bars, the active tab). */
+@import "./subject/theme.css";
 
 @theme {
   --color-ink-950: #070b16;

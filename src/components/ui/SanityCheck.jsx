@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Infinity as InfinityIcon, Scale, Eye } from 'lucide-react'
 import { RichText } from './MathText.jsx'
+import { teaching } from '../../utils/subject.js'
 
+const T = teaching.sanity
 const SANITY_KINDS = {
-  limit: { label: 'Extreme limit', icon: InfinityIcon },
-  scaling: { label: 'Scaling ratio', icon: Scale },
+  limit: { label: T.limit, icon: InfinityIcon },
+  scaling: { label: T.scaling, icon: Scale },
 }
 
 /**
@@ -21,7 +23,7 @@ export default function SanityCheck({ item, compact = false }) {
   return (
     <div className={`rounded-2xl border border-lime-400/25 bg-lime-400/[0.07] ${compact ? 'p-3' : 'p-4'}`}>
       <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-lime-300">
-        <Icon size={14} /> Feynman Sanity Check · {kind.label}
+        <Icon size={14} /> {T.label} · {kind.label}
       </div>
       <p className="mt-1.5 text-[15px] leading-relaxed text-slate-100">
         <RichText text={item.ask} />
@@ -36,7 +38,7 @@ export default function SanityCheck({ item, compact = false }) {
           onClick={() => setOpen(true)}
           className="mt-2 flex min-h-12 items-center gap-2 rounded-xl bg-lime-400/15 px-4 text-sm font-semibold text-lime-200 active:scale-[0.98]"
         >
-          <Eye size={16} /> Guess first, then check
+          <Eye size={16} /> {T.reveal}
         </button>
       )}
     </div>

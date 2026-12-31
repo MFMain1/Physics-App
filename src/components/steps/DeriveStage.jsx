@@ -4,6 +4,7 @@ import { RichText, TeX } from '../ui/MathText.jsx'
 import { ChoiceList } from './DrillCard.jsx'
 import StepFrame, { PrimaryButton, StepChip } from './StepFrame.jsx'
 import { XP } from '../../utils/xp.js'
+import { useReport } from '../../utils/draft.js'
 
 /**
  * Derivation in one go: before any numbers, choose the formula the problem needs, built from the
@@ -14,12 +15,14 @@ import { XP } from '../../utils/xp.js'
  * move at a time, and "Walk me through it" is offered before trying.
  *
  * derive: { prompt, choices, answer, steps: [TeX lines], result: TeX, explanation }
+ * saved, onProgress: the place reached on this stage, for resuming after the app was closed.
  */
-export default function DeriveStage({ step, work, mode = 'lesson', stepLabel, nextLabel = 'Now the numbers', onDone, onWalk = null }) {
+export default function DeriveStage({ step, work, mode = 'lesson', stepLabel, nextLabel = 'Now the numbers', onDone, onWalk = null, saved = null, onProgress }) {
   const d = step.plan.derive
   const exam = mode === 'exam'
-  const [choice, setChoice] = useState(null)
-  const [checked, setChecked] = useState(false)
+  const [choice, setChoice] = useState(saved?.choice ?? null)
+  const [checked, setChecked] = useState(saved?.checked ?? false)
+  useReport({ choice: checked ? choice : null, checked }, onProgress)
   const correct = choice === d.answer
   const result = () => ({ choice, correct })
 

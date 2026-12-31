@@ -1,4 +1,4 @@
-import { fraction } from '../sims/draw.js'
+import { fraction } from './draw.js'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 

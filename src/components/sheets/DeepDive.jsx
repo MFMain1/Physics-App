@@ -43,7 +43,7 @@ export default function DeepDive({ deepDive }) {
                   href={r.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-3 text-xs font-semibold text-cyan-200 active:bg-white/10"
+                  className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-3 text-xs font-semibold text-accent-200 active:bg-white/10"
                 >
                   <ExternalLink size={13} /> Open free online edition
                 </a>

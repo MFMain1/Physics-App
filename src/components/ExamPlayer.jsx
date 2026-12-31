@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { X, GraduationCap, Sigma, Zap, Award, RotateCcw, Target, ChevronDown, CircleCheck, CircleX, Clock, ListChecks } from 'lucide-react'
+import { X, GraduationCap, Zap, Award, RotateCcw, Target, ChevronDown, CircleCheck, CircleX, Clock, ListChecks } from 'lucide-react'
 import QuestionFlow from './steps/QuestionFlow.jsx'
 import ProgressRing from './ui/ProgressRing.jsx'
 import { RichText, TeX } from './ui/MathText.jsx'
@@ -7,24 +7,27 @@ import { PrimaryButton } from './steps/StepFrame.jsx'
 import { LessonSheets, HeaderButton } from './LessonPlayer.jsx'
 import { saveSessionPointer, recordExamComplete } from '../utils/storage.js'
 import { examsById, examStepIndex, equationIndex } from '../utils/curriculum.js'
-import { fmt } from '../utils/goals.js'
 import { formatDuration, pct } from '../utils/format.js'
 import { XP } from '../utils/xp.js'
 import { pickVerdict } from '../utils/plan.js'
+import { makeDraft, readDraft } from '../utils/draft.js'
+import { questionType } from '../questions/index.js'
+import { labels, ReferenceIcon } from '../utils/subject.js'
 
 const noXp = () => 0
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 
 /**
  * End-of-module and end-of-phase exams. Same question types as the lessons, harder, with
  * derivations first. Exam conditions: every question once, no feedback until the end, the
  * equation sheet open at any time. Each question scores its parts (equation picks, derivation,
- * answer) and the exam passes at its pass mark. Progress is saved after every answer.
+ * answer) and the exam passes at its pass mark. Progress is saved after every pick, choice and answer.
  *
- * session: { mode: 'exam', examId, title, queue, questionIndex, answers, started, startedAt, elapsedMs }
+ * session: { mode: 'exam', examId, title, queue, questionIndex, answers, started, startedAt, elapsedMs, draft? }
  */
 export default function ExamPlayer({ session: initial, save, onExit, onRetake }) {
   const exam = examsById[initial.examId]
-  const [run, setRun] = useState(initial)
+  const [run, setRun] = useState({ ...initial, draft: undefined }) // the draft belongs to the saved pointer only
   const [summary, setSummary] = useState(null)
   const [sheet, setSheet] = useState(null)
   const [mountedAt] = useState(() => Date.now())
@@ -32,9 +35,11 @@ export default function ExamPlayer({ session: initial, save, onExit, onRetake })
   const index = run.questionIndex
   const qid = run.queue[index]
   const current = examStepIndex[qid]
+  const [draft] = useState(() => readDraft(initial, current?.step))
 
   const elapsedTotal = (r) => r.elapsedMs + (Date.now() - mountedAt)
   const persist = (r) => saveSessionPointer({ ...r, elapsedMs: elapsedTotal(r) })
+  const saveDraft = (flow) => persist({ ...run, draft: makeDraft(current.step, index, flow) })
 
   const finish = (r) => {
     const answers = r.queue.map((id) => r.answers[id]).filter(Boolean)
@@ -111,7 +116,7 @@ export default function ExamPlayer({ session: initial, save, onExit, onRetake })
             <div className="mt-5 grid grid-cols-3 gap-2 text-center">
               <MiniStat icon={Zap} color="text-amber-300" label="XP" value={`+${xp}`} />
               <MiniStat icon={Target} color="text-emerald-300" label="Fully right" value={`${entry.correct}/${entry.total}`} />
-              <MiniStat icon={Clock} color="text-cyan-300" label="Time" value={formatDuration(entry.durationSec)} />
+              <MiniStat icon={Clock} color="text-accent-300" label="Time" value={formatDuration(entry.durationSec)} />
             </div>
             {streak > 0 && <p className="mt-2 text-center text-xs text-slate-500">Streak: {streak} {streak === 1 ? 'day' : 'days'}</p>}
 
@@ -158,10 +163,12 @@ export default function ExamPlayer({ session: initial, save, onExit, onRetake })
             <p className="text-sm text-slate-400">{exam.subtitle}</p>
             <ul className="mt-5 space-y-2 text-[15px] leading-relaxed text-slate-200">
               <li>· {exam.questions.length} questions, about {exam.minutes ?? exam.questions.length * 2} minutes, pass mark {pct(exam.passMark)}.</li>
-              <li>· {derivations} of them ask you to derive the formula before any numbers.</li>
-              <li>· Each question scores its parts: the equations you pick, the derivation, and the answer.</li>
+              {derivations > 0 && <li>· {derivations} of them ask you to derive the formula before any numbers.</li>}
+              <li>· Each question scores its parts: the {labels.reference.items} you pick, the derivation, and the answer.</li>
               <li>· No feedback until the end, then a full review of every question.</li>
-              <li>· The equation sheet (Σ) is open the whole time. Close the app any time and you resume on the same question.</li>
+              <li>
+                · The {labels.reference.title.toLowerCase()} ({labels.reference.buttonSymbol}) is open the whole time. Close the app any time and you resume on the same question.
+              </li>
             </ul>
           </div>
         </div>
@@ -192,7 +199,7 @@ export default function ExamPlayer({ session: initial, save, onExit, onRetake })
           <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
             <div className="h-full rounded-full bg-amber-400 transition-all duration-300" style={{ width: `${progress * 100}%` }} />
           </div>
-          <HeaderButton icon={Sigma} label="Open the equation sheet" onClick={() => setSheet('equations')} color="text-sky-300" />
+          <HeaderButton icon={ReferenceIcon} label={`Open the ${labels.reference.title.toLowerCase()}`} onClick={() => setSheet('equations')} color="text-sky-300" />
         </div>
         <div className="mx-auto mt-1 flex max-w-xl items-center justify-between px-1 text-xs text-slate-400">
           <span className="flex items-center gap-1 truncate">
@@ -204,7 +211,7 @@ export default function ExamPlayer({ session: initial, save, onExit, onRetake })
         </div>
       </header>
       {current ? (
-        <QuestionFlow key={`${index}-${qid}`} step={current.step} mode="exam" onAnswer={handleAnswer} onContinue={() => {}} xpFor={noXp} />
+        <QuestionFlow key={`${index}-${qid}`} step={current.step} mode="exam" onAnswer={handleAnswer} onContinue={() => {}} xpFor={noXp} draft={index === initial.questionIndex ? draft : null} onDraft={saveDraft} />
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
           <p className="text-slate-300">Every question is answered.</p>
@@ -235,20 +242,9 @@ function MiniStat({ icon: Icon, color, label, value }) {
   )
 }
 
-function correctAnswerText(step) {
-  if (step.type === 'drill') return step.answerText ?? (Array.isArray(step.choices) ? step.choices[step.answer] : `${step.answer}${step.unit ? ` ${step.unit}` : ''}`)
-  if (step.sim && step.goal) return step.goal.answerText ?? fmt(step.goal.target)
-  if (step.kind === 'graph-match') return `Graph ${String.fromCharCode(65 + step.answer)}`
-  return step.choices?.[step.answer] ?? ''
-}
+const correctAnswerText = (step) => questionType(step)?.answerText(step) ?? ''
 
-function yourAnswerText(step, response) {
-  if (!response) return 'No answer'
-  if (response.choice != null) return step.kind === 'graph-match' ? `Graph ${String.fromCharCode(65 + response.choice)}` : step.choices?.[response.choice] ?? ''
-  if (response.text != null) return `${response.text}${step.unit ? ` ${step.unit}` : ''}`
-  if (response.value != null) return fmt(response.value)
-  return 'No answer'
-}
+const yourAnswerText = (step, response) => (response ? questionType(step)?.responseText(step, response) ?? 'No answer' : 'No answer')
 
 function PartLine({ ok, label, children }) {
   return (
@@ -283,7 +279,7 @@ function ReviewItem({ n, step, answer }) {
       {open && (
         <div className="border-t border-white/5 px-3 pb-3">
           {step.plan && (
-            <PartLine ok={answer?.parts?.pick} label="Equation picks">
+            <PartLine ok={answer?.parts?.pick} label={`${cap(labels.reference.item)} picks`}>
               <ul className="space-y-1.5">
                 {step.plan.pick.map((o) => {
                   const right = pickVerdict(o, picked)
@@ -326,7 +322,7 @@ function ReviewItem({ n, step, answer }) {
               )}
             </div>
             <div className="mt-1">
-              <RichText text={step.shortcut ?? step.explanation ?? ''} />
+              <RichText text={questionType(step)?.explanation(step) ?? ''} />
             </div>
           </PartLine>
         </div>

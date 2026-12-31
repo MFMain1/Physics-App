@@ -1,31 +1,33 @@
 /**
  * Content check: runs before every build (npm run build) and on its own with npm run check.
+ * It reads the content in src/subject/data/ and the rules in "rules" of src/subject/config.js.
  *
  * It enforces the lesson design, so a new module cannot ship without it:
- *   1. The Big Picture (Rovelli): every lesson has a hook with a story of at most three sentences,
- *      a wonder and a relational view, all in words with no symbols.
- *   2. Geometric Truth (Newton): every lesson starts on a simulation, and every refresher step has
- *      a simulation plus a geometric statement. The title, instructions and statement on that card
- *      have no symbols; the math waits for the next card.
- *   3. What, How & Why (Feynman): every refresher step says what the operation is, what we are
- *      measuring, why we care and where it shows up in everyday life (no ChemE bridges).
- *      A step with an equation carries at least one sanity check.
- *   4. Feynman Sanity Check: every lesson's practice questions include an extreme-limit check and
- *      a scaling check.
- *   5. Equation sheet: every module lists its equations (name, TeX, one-line meaning, diagram), and
- *      every lesson adds at least one.
- *   6. Equations on screen: every graded question shows equations, either a list or a plan.
- *   7. Strategy coaching: every keypad question has a plan (what you want, what you know, which
- *      equations to pick and why or why not, the strategy), optionally with a derivation first.
- *   8. Difficulty ramps by phase: more derivation-first problems in later phases (RAMP below).
- *   9. Deep dive: every lesson has offline sections and specific textbook chapters to read.
+ *   1. Hook card: every lesson has a hook with a short story (rules.hookMaxSentences), a wonder
+ *      and a relational view, all in words with no symbols.
+ *   2. Picture card: every lesson starts on a simulation (rules.firstStepSimulation), and every
+ *      refresher step with a simulation has a statement of what the picture shows. The title,
+ *      instructions and statement on that card have no symbols; the math waits for the next card.
+ *   3. Explain card: every refresher step says what the operation is, what we are measuring, why
+ *      we care and where it shows up in everyday life. A step with an equation has a simulation
+ *      and at least one sanity check.
+ *   4. Sanity checks: every lesson's practice questions include the kinds in rules.sanityKinds.
+ *   5. Reference sheet: every module lists its entries (name, TeX, one-line meaning, diagram), and
+ *      every lesson adds at least rules.equationsPerLesson of them.
+ *   6. Entries on screen: every graded question shows entries, either a list or a plan
+ *      (rules.questionsShowEquations).
+ *   7. Strategy coaching: every keypad question has a plan (rules.keypadNeedsPlan): what you want,
+ *      what you know, which entries to pick and why or why not, the strategy.
+ *   8. Difficulty ramps by phase: more derivation-first problems in later phases (rules.ramp).
+ *   9. Deep dive: every lesson has offline sections and specific chapters to read (rules.deepDive).
  *  10. Exams: every module has an end-of-module exam, and every phase with written modules has
- *      an end-of-phase exam in src/data/exams/ that covers each of them.
+ *      an end-of-phase exam in src/subject/data/exams/ that covers each of them.
  *  11. Guided steps: derivation moves ("plan.derive.moves") and number steps ("plan.numbers") each
- *      have a first hint and a why, derivation moves name a math move from src/data/mathMoves.json,
+ *      have a first hint and a why, derivation moves name a move from src/subject/data/mathMoves.json,
  *      and keypad answers fit the keypad. Exams carry no guided steps.
+ *  12. Question types: each graded question's own rules, from src/questions/<type>.js.
  * It also checks that every bit of TeX renders, ids are unique, simulations and diagrams exist,
- * and the wording rules hold (no em dashes, no banned filler words).
+ * and the wording rules hold (no em dashes, no banned words or text from rules).
  *
  * Fix every error it prints, then build again. Exit code 1 stops the build.
  */
@@ -33,41 +35,51 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import katex from 'katex'
+import subject from '../src/subject/config.js'
+import { QUESTION_RULES } from '../src/questions/rules.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const modulesDir = path.join(root, 'src/data/modules')
-const examsDir = path.join(root, 'src/data/exams')
-const roadmap = JSON.parse(fs.readFileSync(path.join(root, 'src/data/curriculum.json'), 'utf8'))
-const registry = fs.readFileSync(path.join(root, 'src/sims/index.js'), 'utf8')
-const SIM_TYPES = new Set([...registry.matchAll(/^\s+'?([a-z][a-z0-9-]*)'?\s*[:,]/gm)].map((m) => m[1]))
-const diagramSrc = fs.readFileSync(path.join(root, 'src/components/diagrams/index.js'), 'utf8')
-const diagramBlock = diagramSrc.slice(diagramSrc.indexOf('export const DIAGRAMS = {'))
-const DIAGRAMS = new Set([...diagramBlock.slice(0, diagramBlock.indexOf('}')).matchAll(/^\s+'?([a-z][a-z0-9-]*)'?\s*:/gm)].map((m) => m[1]))
+const dataDir = path.join(root, 'src/subject/data')
+const modulesDir = path.join(dataDir, 'modules')
+const examsDir = path.join(dataDir, 'exams')
+const roadmap = JSON.parse(fs.readFileSync(path.join(dataDir, 'curriculum.json'), 'utf8'))
 
-const mathMovesData = JSON.parse(fs.readFileSync(path.join(root, 'src/data/mathMoves.json'), 'utf8'))
+/** The keys of a registry object ("export const NAME = { ... }"), one per line. */
+function registryKeys(file, name) {
+  const src = fs.readFileSync(path.join(root, file), 'utf8')
+  const block = src.slice(src.indexOf(`export const ${name} = {`))
+  return new Set([...block.slice(0, block.indexOf('}')).matchAll(/^\s+'?([a-z][a-z0-9-]*)'?\s*[:,]/gm)].map((m) => m[1]))
+}
+const SIM_TYPES = registryKeys('src/subject/sims/index.js', 'SIMS')
+const DIAGRAMS = registryKeys('src/subject/diagrams/index.js', 'DIAGRAMS')
+
+const mathMovesData = JSON.parse(fs.readFileSync(path.join(dataDir, 'mathMoves.json'), 'utf8'))
 const MATH_MOVES = new Set(mathMovesData.moves.map((m) => m.id))
 const KEYPAD_MAX = 10 // characters the in-app keypad accepts
 
-const PUZZLE_KINDS = new Set(['vector-builder', 'wave-slider', 'state-builder', 'target', 'graph-match', 'limiting-case', 'scaling', 'concept'])
 const SANITY_KINDS = new Set(['limit', 'scaling'])
+const R = subject.rules
+/** Card names from the config, so messages match what the learner sees. */
+const CARD = { hook: subject.teaching?.hook?.label ?? 'hook', picture: subject.teaching?.picture?.label ?? 'picture', explain: subject.teaching?.explain?.label ?? 'explain' }
 
 /**
  * Difficulty ramp: minimum number of derivation-first problems ("plan.derive").
  * lesson: in every lesson; module: across a module's lessons; exam: in each module or phase exam.
  */
-const RAMP = {
-  phase1: { lesson: 0, module: 1, exam: 2 },
-  phase2: { lesson: 1, module: 2, exam: 3 },
-  phase3: { lesson: 2, module: 4, exam: 4 },
-  phase4: { lesson: 2, module: 4, exam: 4 },
-  phase5: { lesson: 2, module: 4, exam: 5 },
-}
-const MODULE_EXAM_MIN = 6
-const PHASE_EXAM_PER_MODULE = 3
-const MEANING_MAX = 140
+const NO_RAMP = { lesson: 0, module: 0, exam: 0 }
+const rampFor = (phaseId) => R.ramp?.[phaseId] ?? R.ramp?.default ?? NO_RAMP
+const MODULE_EXAM_MIN = R.moduleExamMin ?? 6
+const PHASE_EXAM_PER_MODULE = R.phaseExamPerModule ?? 3
+const MEANING_MAX = R.meaningMax ?? 140
+const EQUATIONS_PER_LESSON = R.equationsPerLesson ?? 1
+const SANITY_REQUIRED = R.sanityKinds ?? []
+const HOOK_MAX = R.hookMaxSentences ?? 3
+const DEEP_DIVE = { sections: 2, reading: 2, ...(R.deepDive ?? {}) }
 
-/** Matthew's banned filler words. Titles and book names are exempt. */
-const BANNED = /\b(delve|intricate|tapestry|pivotal|underscore[sd]?|landscape|foster|testament|enhance[sd]?|crucial|showcase|vibrant|realm|seamless(ly)?|robust|leverage|elevate|embark|unlock(s|ed)?|harness|meticulous(ly)?|garner|interplay|journey|game-changer)\b/i
+/** Banned words from the config (whole words, any case). Titles and book names are exempt. */
+const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const BANNED = R.bannedWords?.length ? new RegExp(`\\b(${R.bannedWords.map(escapeRe).join('|')})\\b`, 'i') : null
+const BANNED_TEXT = R.bannedText ?? []
 const BANNED_EXEMPT_KEYS = new Set(['title', 'source', 'where'])
 const TEX_KEYS = new Set(['equation', 'limit', 'tex', 'result', 'steps'])
 
@@ -93,8 +105,8 @@ function checkStrings(node, where, key = '') {
   if (typeof node === 'string') {
     if (/—|--/.test(node)) errors.push(`${where}: use a comma, period or parentheses instead of an em dash or "--"`)
     if (/\\'/.test(node)) errors.push(`${where}: stray backslash before an apostrophe in "${node.slice(0, 50)}..."`)
-    if (/ChemE/.test(node)) errors.push(`${where}: ChemE bridges were removed (30Nov2026); use an everyday application instead`)
-    if (!BANNED_EXEMPT_KEYS.has(key) && BANNED.test(node.replace(/\$[^$]*\$/g, ''))) errors.push(`${where}: banned word "${node.match(BANNED)[0]}" (see the writing rules)`)
+    for (const b of BANNED_TEXT) if (node.includes(b.text)) errors.push(`${where}: "${b.text}" is not allowed (${b.why})`)
+    if (BANNED && !BANNED_EXEMPT_KEYS.has(key) && BANNED.test(node.replace(/\$[^$]*\$/g, ''))) errors.push(`${where}: banned word "${node.match(BANNED)[0]}" (see rules.bannedWords in src/subject/config.js)`)
     if ((node.match(/\$/g) ?? []).length % 2) errors.push(`${where}: unmatched $ in "${node.slice(0, 50)}..."`)
     for (const m of node.matchAll(/\$([^$]+)\$/g)) checkTex(m[1], where)
   } else if (Array.isArray(node)) {
@@ -118,7 +130,7 @@ function checkSanity(item, where) {
 
 function checkSim(sim, where) {
   if (!sim || !str(sim.type)) return errors.push(`${where}: "sim" needs a "type"`)
-  if (!SIM_TYPES.has(sim.type)) errors.push(`${where}: simulation "${sim.type}" is not registered in src/sims/index.js`)
+  if (!SIM_TYPES.has(sim.type)) errors.push(`${where}: simulation "${sim.type}" is not registered in src/subject/sims/index.js`)
 }
 
 const sentences = (text) => text.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length
@@ -127,8 +139,8 @@ const hasSymbols = (text) => typeof text === 'string' && text.includes('$')
 function checkIntuition(s, where) {
   for (const k of ['title', 'doing', 'what', 'measures', 'why', 'everyday']) if (!str(s[k])) errors.push(`${where}: refresher step needs "${k}"${k === 'everyday' ? ' (a relatable everyday application)' : ''}`)
   if (s.bridge !== undefined) errors.push(`${where}: "bridge" was removed (30Nov2026); put a relatable everyday application in "everyday"`)
-  for (const k of ['title', 'doing']) if (hasSymbols(s[k])) errors.push(`${where}: "${k}" shows on the Geometric Truth card, so no $math$ in it`)
-  if (hasSymbols(s.geometry?.see)) errors.push(`${where}: "geometry.see" shows on the Geometric Truth card, so no $math$ in it`)
+  for (const k of ['title', 'doing']) if (hasSymbols(s[k])) errors.push(`${where}: "${k}" shows on the ${CARD.picture} card, so no $math$ in it`)
+  if (hasSymbols(s.geometry?.see)) errors.push(`${where}: "geometry.see" shows on the ${CARD.picture} card, so no $math$ in it`)
   if (s.sim) {
     checkSim(s.sim, where)
     if (!str(s.geometry?.see)) errors.push(`${where}: a card with a simulation needs "geometry": { "see": ... } (geometry first)`)
@@ -147,37 +159,9 @@ function checkIntuition(s, where) {
   }
 }
 
-const isNumericDrill = (s) => s.type === 'drill' && !Array.isArray(s.choices)
-
-function checkDrill(s, where) {
-  if (!str(s.prompt)) errors.push(`${where}: drill needs "prompt"`)
-  if (!str(s.shortcut)) errors.push(`${where}: drill needs "shortcut" (the physical shortcut shown after answering)`)
-  if (Array.isArray(s.choices)) {
-    if (!Number.isInteger(s.answer) || s.answer < 0 || s.answer >= s.choices.length) errors.push(`${where}: "answer" must be the index of a choice`)
-  } else if (typeof s.answer !== 'number') {
-    errors.push(`${where}: drill "answer" must be a number`)
-  }
-}
-
-function checkPuzzle(s, where) {
-  if (!PUZZLE_KINDS.has(s.kind)) errors.push(`${where}: unknown puzzle kind "${s.kind}"`)
-  if (!str(s.prompt)) errors.push(`${where}: puzzle needs "prompt"`)
-  if (!str(s.explanation)) errors.push(`${where}: puzzle needs "explanation"`)
-  if (s.sim) {
-    checkSim(s.sim, where)
-    if (!str(s.goal?.key)) errors.push(`${where}: a simulation puzzle needs "goal": { key, target }`)
-  } else if (s.kind === 'graph-match') {
-    if (!s.given || !Array.isArray(s.options) || !Number.isInteger(s.answer) || !s.options[s.answer]) errors.push(`${where}: graph-match needs "given", "options" and an "answer" index`)
-  } else if (!Array.isArray(s.choices) || !Number.isInteger(s.answer) || s.answer < 0 || s.answer >= s.choices.length) {
-    errors.push(`${where}: a choice puzzle needs "choices" and an "answer" index`)
-  }
-}
-
-/** Which Feynman sanity checks does a practice question provide? */
+/** Which sanity check kinds does a practice question provide? Its type's own, plus "sanity". */
 function practiceChecks(s) {
-  const kinds = new Set()
-  if (s.kind === 'limiting-case') kinds.add('limit')
-  if (s.kind === 'scaling') kinds.add('scaling')
+  const kinds = new Set(QUESTION_RULES[s.type]?.sanityKinds?.(s) ?? [])
   if (s.sanity?.kind) kinds.add(s.sanity.kind)
   return kinds
 }
@@ -233,7 +217,7 @@ const equationIndex = new Map()
 for (const { file, mod } of modules) {
   const lessons = Array.isArray(mod.lessons) ? mod.lessons : []
   if (!Array.isArray(mod.equations) || !mod.equations.length) {
-    errors.push(`${file}: module needs "equations", the master list for the equation sheet`)
+    if (EQUATIONS_PER_LESSON > 0) errors.push(`${file}: module needs "equations", the master list for the reference sheet`)
     continue
   }
   mod.equations.forEach((e, i) => {
@@ -244,7 +228,7 @@ for (const { file, mod } of modules) {
     if (equationIndex.has(e.id)) errors.push(`${where}: equation id already used in ${equationIndex.get(e.id).file}`)
     const lessonIndex = lessons.findIndex((l) => l.id === e.lesson)
     if (lessonIndex < 0) errors.push(`${where}: "lesson" must be a lesson id in this module`)
-    if (str(e.diagram) && !DIAGRAMS.has(e.diagram)) errors.push(`${where}: diagram "${e.diagram}" is not registered in src/components/diagrams/index.js`)
+    if (str(e.diagram) && !DIAGRAMS.has(e.diagram)) errors.push(`${where}: diagram "${e.diagram}" is not registered in src/subject/diagrams/index.js`)
     if (str(e.meaning) && e.meaning.length > MEANING_MAX) errors.push(`${where}: "meaning" is the one-line meaning, keep it to ${MEANING_MAX} characters (it has ${e.meaning.length})`)
     if (e.derivedIn !== undefined) {
       const step = lessons[lessonIndex]?.steps?.find((s) => s.id === e.derivedIn)
@@ -331,7 +315,7 @@ function checkPlan(plan, where, ctx) {
  * One guided step: a derivation move (kind "derive", always multiple choice, its "line" is TeX) or
  * a number step (kind "numbers", keypad or choices, its "line" is text with $math$). Every step
  * needs a first hint ("hint") and a "why" shown once it is right. "move" names a math move from
- * src/data/mathMoves.json; a keypad step may add "setup" as its last hint.
+ * src/subject/data/mathMoves.json; a keypad step may add "setup" as its last hint.
  */
 function checkRung(r, where, kind) {
   if (kind === 'derive') stats.moves++
@@ -339,7 +323,7 @@ function checkRung(r, where, kind) {
   if (!r || typeof r !== 'object') return errors.push(`${where}: must be an object`)
   for (const k of ['ask', 'line', 'hint', 'why']) if (!str(r[k])) errors.push(`${where}: needs "${k}"`)
   if (kind === 'derive' && str(r.line)) checkTex(r.line, `${where}.line`, true)
-  if (r.move !== undefined && !MATH_MOVES.has(r.move)) errors.push(`${where}: math move "${r.move}" is not in src/data/mathMoves.json`)
+  if (r.move !== undefined && !MATH_MOVES.has(r.move)) errors.push(`${where}: math move "${r.move}" is not in src/subject/data/mathMoves.json`)
   if (kind === 'derive' && r.move === undefined) errors.push(`${where}: a derivation move needs "move" (the math move refresher behind it)`)
   if (Array.isArray(r.choices)) {
     if (r.choices.length < 3 || !r.choices.every(str)) errors.push(`${where}: needs at least three "choices"`)
@@ -360,15 +344,16 @@ function checkGraded(s, where, ctx) {
   if (!str(s.id)) errors.push(`${where}: question needs "id"`)
   else if (seenIds.has(s.id)) errors.push(`${where}: id already used in ${seenIds.get(s.id)} (ids are the spaced-repetition and exam keys)`)
   else seenIds.set(s.id, where.split(' > ')[0])
-  if (s.type === 'drill') checkDrill(s, where)
-  else if (s.type === 'puzzle') checkPuzzle(s, where)
-  else return errors.push(`${where}: unknown question type "${s.type}" (use drill or puzzle)`)
+  const type = QUESTION_RULES[s.type]
+  if (!type) return errors.push(`${where}: unknown question type "${s.type}" (use one of: ${Object.keys(QUESTION_RULES).join(', ')}; types live in src/questions/)`)
+  type.check(s, (msg) => errors.push(`${where}: ${msg}`), { simTypes: SIM_TYPES })
   if (s.sanity !== undefined) checkSanity(s.sanity, `${where}.sanity`)
   if (s.plan) checkPlan(s.plan, where, ctx)
-  else if (isNumericDrill(s)) errors.push(`${where}: a keypad question needs a "plan" (strategy coaching: pick the equations, then the numbers)`)
+  else if (R.keypadNeedsPlan && type.needsPlan?.(s)) errors.push(`${where}: a keypad question needs a "plan" (strategy coaching: pick the sheet entries, then the numbers)`)
   if (!s.plan) {
-    if (!Array.isArray(s.equations) || !s.equations.length) errors.push(`${where}: needs "equations" (ids from the sheet, shown on screen while answering) or a "plan"`)
-    else s.equations.forEach((id) => {
+    if (!Array.isArray(s.equations) || !s.equations.length) {
+      if (R.questionsShowEquations) errors.push(`${where}: needs "equations" (ids from the sheet, shown on screen while answering) or a "plan"`)
+    } else s.equations.forEach((id) => {
       const why = equationReady(id, ctx)
       if (why) errors.push(`${where}.equations: "${id}" ${why}`)
     })
@@ -380,13 +365,13 @@ function checkGraded(s, where, ctx) {
 const lessonsOf = new Map()
 for (const { file, mod } of modules) {
   if (!str(mod.id)) errors.push(`${file}: module needs "id"`)
-  else if (!slotOf(mod.id)) warnings.push(`${file}: "${mod.id}" has no slot in src/data/curriculum.json`)
+  else if (!slotOf(mod.id)) warnings.push(`${file}: "${mod.id}" has no slot in src/subject/data/curriculum.json`)
   if (!Array.isArray(mod.lessons) || mod.lessons.length === 0) {
     errors.push(`${file}: module needs at least one lesson`)
     continue
   }
   checkStrings(mod, file)
-  const ramp = RAMP[phaseOf(mod)] ?? RAMP.phase5
+  const ramp = rampFor(phaseOf(mod))
   let moduleDerive = 0
 
   mod.lessons.forEach((lesson, lessonIndex) => {
@@ -396,17 +381,17 @@ for (const { file, mod } of modules) {
     if (!str(lesson.title)) errors.push(`${lw}: lesson needs "title"`)
     const hook = lesson.hook
     for (const k of ['image', 'wonder', 'relational']) {
-      if (!str(hook?.[k])) errors.push(`${lw}: lesson needs "hook.${k}" (The Big Picture: image, wonder, relational view)`)
-      else if (hasSymbols(hook[k])) errors.push(`${lw}: "hook.${k}" is on The Big Picture card, so no $math$ in it`)
+      if (!str(hook?.[k])) errors.push(`${lw}: lesson needs "hook.${k}" (${CARD.hook}: image, wonder, relational view)`)
+      else if (hasSymbols(hook[k])) errors.push(`${lw}: "hook.${k}" is on the ${CARD.hook} card, so no $math$ in it`)
     }
-    if (str(hook?.image) && sentences(hook.image) > 3) errors.push(`${lw}: "hook.image" is the Big Picture story, keep it to three sentences (it has ${sentences(hook.image)})`)
+    if (str(hook?.image) && sentences(hook.image) > HOOK_MAX) errors.push(`${lw}: "hook.image" is the opening story, keep it to ${HOOK_MAX} sentences (it has ${sentences(hook.image)})`)
 
     const dd = lesson.deepDive
     if (!dd) errors.push(`${lw}: lesson needs "deepDive" { sections, reading }`)
     else {
-      if (!Array.isArray(dd.sections) || dd.sections.length < 2) errors.push(`${lw}: deepDive needs at least two "sections"`)
+      if (!Array.isArray(dd.sections) || dd.sections.length < DEEP_DIVE.sections) errors.push(`${lw}: deepDive needs at least ${DEEP_DIVE.sections} "sections"`)
       else dd.sections.forEach((sec, i) => (!str(sec?.title) || !strList(sec?.body)) && errors.push(`${lw}: deepDive.sections[${i}] needs "title" and "body" (a list of paragraphs)`))
-      if (!Array.isArray(dd.reading) || dd.reading.length < 2) errors.push(`${lw}: deepDive needs at least two "reading" pointers to specific chapters`)
+      if (!Array.isArray(dd.reading) || dd.reading.length < DEEP_DIVE.reading) errors.push(`${lw}: deepDive needs at least ${DEEP_DIVE.reading} "reading" pointers to specific chapters`)
       else
         dd.reading.forEach((r, i) => {
           for (const k of ['source', 'where', 'why']) if (!str(r?.[k])) errors.push(`${lw}: deepDive.reading[${i}] needs "${k}"`)
@@ -414,13 +399,14 @@ for (const { file, mod } of modules) {
         })
     }
 
-    if (!(mod.equations ?? []).some((e) => e.lesson === lesson.id)) errors.push(`${lw}: lesson adds no equations to the sheet (add one to the module's "equations" with "lesson": "${lesson.id}")`)
+    const added = (mod.equations ?? []).filter((e) => e.lesson === lesson.id).length
+    if (added < EQUATIONS_PER_LESSON) errors.push(`${lw}: lesson adds ${added} entries to the sheet, it needs at least ${EQUATIONS_PER_LESSON} (add them to the module's "equations" with "lesson": "${lesson.id}")`)
 
     const steps = Array.isArray(lesson.steps) ? lesson.steps : []
     if (!steps.length) errors.push(`${lw}: lesson needs steps`)
     const first = steps[0]
-    if (first && !(first.type === 'intuition' && first.sim && first.geometry)) {
-      errors.push(`${lw}: the first step must be a refresher card with a simulation and "geometry" (geometry before equations)`)
+    if (R.firstStepSimulation && first && !(first.type === 'intuition' && first.sim && first.geometry)) {
+      errors.push(`${lw}: the first step must be a refresher card with a simulation and "geometry" (picture before symbols)`)
     }
 
     const lessonChecks = new Set()
@@ -429,8 +415,8 @@ for (const { file, mod } of modules) {
     const mathIds = new Set(steps.filter((s) => s.type === 'intuition').map((s) => `${s.id}-math`))
     steps.forEach((s, stepIndex) => {
       const where = `${lw} > ${s.id ?? '(step without id)'}`
-      if (s.id === hookStepId) errors.push(`${where}: "${hookStepId}" is reserved for The Big Picture card`)
-      else if (mathIds.has(s.id)) errors.push(`${where}: "${s.id}" is reserved for a What, How & Why card`)
+      if (s.id === hookStepId) errors.push(`${where}: "${hookStepId}" is reserved for the ${CARD.hook} card`)
+      else if (mathIds.has(s.id)) errors.push(`${where}: "${s.id}" is reserved for a ${CARD.explain} card`)
       if (s.type === 'intuition') {
         stats.steps++
         if (!str(s.id)) errors.push(`${where}: step needs "id"`)
@@ -444,8 +430,9 @@ for (const { file, mod } of modules) {
       practiceChecks(s).forEach((k) => lessonChecks.add(k))
     })
     moduleDerive += lessonDerive
-    if (!lessonChecks.has('limit')) errors.push(`${lw}: practice questions need an extreme-limit check (a "limiting-case" puzzle or a step with "sanity": { "kind": "limit" })`)
-    if (!lessonChecks.has('scaling')) errors.push(`${lw}: practice questions need a scaling check (a "scaling" puzzle or a step with "sanity": { "kind": "scaling" })`)
+    for (const k of SANITY_REQUIRED) {
+      if (!lessonChecks.has(k)) errors.push(`${lw}: practice questions need a "${k}" sanity check (a ${k === 'limit' ? '"limiting-case"' : '"scaling"'} puzzle or a step with "sanity": { "kind": "${k}" })`)
+    }
     if (lessonDerive < ramp.lesson) errors.push(`${lw}: ${phaseOf(mod)} lessons need at least ${ramp.lesson} derivation-first problems ("plan.derive"); this one has ${lessonDerive}`)
   })
   if (moduleDerive < ramp.module) errors.push(`${file}: ${phaseOf(mod)} modules need at least ${ramp.module} derivation-first problems across their lessons; this one has ${moduleDerive}`)
@@ -465,8 +452,7 @@ function checkExamQuestions(questions, where, ctx, ramp) {
     practiceChecks(q).forEach((k) => checks.add(k))
   })
   if (derive < ramp.exam) errors.push(`${where}: ${ctx.phase ?? 'this phase'} exams need at least ${ramp.exam} derivation-first questions; this one has ${derive}`)
-  if (!checks.has('limit')) errors.push(`${where}: exam needs an extreme-limit check`)
-  if (!checks.has('scaling')) errors.push(`${where}: exam needs a scaling check`)
+  for (const k of SANITY_REQUIRED) if (!checks.has(k)) errors.push(`${where}: exam needs a "${k}" sanity check`)
 }
 
 const passMarkOk = (p) => typeof p === 'number' && p >= 0.5 && p <= 1
@@ -480,7 +466,7 @@ for (const { file, mod } of modules) {
   }
   if (!passMarkOk(ex.passMark)) errors.push(`${where}: "passMark" must be a fraction between 0.5 and 1`)
   if (!Array.isArray(ex.questions) || ex.questions.length < MODULE_EXAM_MIN) errors.push(`${where}: a module exam needs at least ${MODULE_EXAM_MIN} questions`)
-  checkExamQuestions(ex.questions, where, { exam: 'module', mod, phase: phaseOf(mod) }, RAMP[phaseOf(mod)] ?? RAMP.phase5)
+  checkExamQuestions(ex.questions, where, { exam: 'module', mod, phase: phaseOf(mod) }, rampFor(phaseOf(mod)))
 }
 
 const examPhases = new Set()
@@ -504,11 +490,31 @@ for (const { file, exam } of phaseExams) {
     const n = (exam.questions ?? []).filter((q) => q.module === id).length
     if (n < PHASE_EXAM_PER_MODULE) errors.push(`${where}: needs at least ${PHASE_EXAM_PER_MODULE} questions on ${id} (has ${n}); add them as each module is written`)
   }
-  checkExamQuestions(exam.questions, where, { exam: 'phase', phase: ph.id }, RAMP[ph.id] ?? RAMP.phase5)
+  checkExamQuestions(exam.questions, where, { exam: 'phase', phase: ph.id }, rampFor(ph.id))
 }
 for (const ph of roadmap.phases) {
   const written = modules.filter(({ mod }) => phaseOf(mod) === ph.id)
-  if (written.length && !examPhases.has(ph.id)) errors.push(`src/data/exams: ${ph.id} has written modules but no end-of-phase exam file`)
+  if (written.length && !examPhases.has(ph.id)) errors.push(`src/subject/data/exams: ${ph.id} has written modules but no end-of-phase exam file`)
+}
+
+/* ---------------- subject identity ---------------- */
+
+// Every app on one GitHub Pages site shares storage space, so each needs its own "id".
+// The deploy workflow sets BASE_PATH to /<repo-name>/; only the template itself may keep the template id.
+const TEMPLATE_ID = 'learning-app-template'
+const repoName = (process.env.BASE_PATH ?? '').replace(/\//g, '').toLowerCase()
+if (!/^[a-z0-9][a-z0-9-]*$/.test(subject.id ?? '')) errors.push(`src/subject/config.js: "id" must be lowercase letters, digits and dashes`)
+if (repoName && repoName !== TEMPLATE_ID && subject.id === TEMPLATE_ID) {
+  errors.push(`src/subject/config.js: set "id" to a name for this subject (for example "${repoName}"), so its saves never mix with another app on the same site`)
+}
+for (const k of ['name', 'shortName', 'description']) if (!str(subject[k])) errors.push(`src/subject/config.js: needs "${k}"`)
+if (str(subject.shortName) && subject.shortName.length > 12) warnings.push(`src/subject/config.js: "shortName" is longer than 12 characters, so the Home Screen may cut it off`)
+
+/* ---------------- engine version ---------------- */
+
+const engine = JSON.parse(fs.readFileSync(path.join(root, 'engine.json'), 'utf8'))
+if (!fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8').includes(`\n## ${engine.version} · ${engine.date}\n`)) {
+  errors.push(`engine.json says ${engine.version} · ${engine.date}, and CHANGELOG.md has no entry with that heading`)
 }
 
 /* ---------------- report ---------------- */
@@ -516,11 +522,11 @@ for (const ph of roadmap.phases) {
 for (const w of warnings) console.warn(`warning  ${w}`)
 if (errors.length) {
   for (const e of errors) console.error(`error    ${e}`)
-  console.error(`\nContent check failed: ${errors.length} problem${errors.length === 1 ? '' : 's'} to fix in src/data/.`)
+  console.error(`\nContent check failed: ${errors.length} problem${errors.length === 1 ? '' : 's'} to fix in src/subject/.`)
   process.exit(1)
 }
 console.log(
-  `Content check passed: ${modules.length} modules, ${stats.lessons} lessons, ${stats.steps} steps and questions, ${stats.equations} sheet equations, ` +
+  `Content check passed for ${subject.name}: ${modules.length} modules, ${stats.lessons} lessons, ${stats.steps} steps and questions, ${stats.equations} sheet entries, ` +
     `${phaseExams.length + modules.length} exams (${stats.examQuestions} questions), ${stats.derivations} derivations ` +
     `(${stats.guided} guided, ${stats.moves} moves), ${stats.numberSteps} number steps, ${mathMovesData.moves.length} math moves, ${stats.tex} math expressions.`,
 )

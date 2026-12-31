@@ -1,5 +1,5 @@
-/** Circular mastery ring. value 0..1. Children render in the center. */
-export default function ProgressRing({ value = 0, size = 56, stroke = 5, color = '#22d3ee', track = 'rgba(148,163,184,0.18)', children }) {
+/** Circular mastery ring. value 0..1. Children render in the center. color: any CSS color, including var(). */
+export default function ProgressRing({ value = 0, size = 56, stroke = 5, color = 'var(--color-accent-400)', track = 'rgba(148,163,184,0.18)', children }) {
   const r = (size - stroke) / 2
   const c = 2 * Math.PI * r
   const v = Math.min(1, Math.max(0, value))
@@ -13,11 +13,10 @@ export default function ProgressRing({ value = 0, size = 56, stroke = 5, color =
             cy={size / 2}
             r={r}
             fill="none"
-            stroke={color}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={`${c * v} ${c}`}
-            style={{ transition: 'stroke-dasharray 400ms ease' }}
+            style={{ stroke: color, transition: 'stroke-dasharray 400ms ease' }}
           />
         )}
       </svg>

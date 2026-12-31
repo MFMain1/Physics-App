@@ -1,4 +1,4 @@
-import { DIAGRAMS } from '../diagrams/index.js'
+import { DIAGRAMS } from '../../subject/diagrams/index.js'
 import { RichText, TeX } from './MathText.jsx'
 
 export function EquationDiagram({ name, className = '' }) {

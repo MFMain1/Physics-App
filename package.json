@@ -13,7 +13,10 @@
     "check": "node scripts/check-content.mjs",
     "build": "node scripts/check-content.mjs && vite build",
     "preview": "vite preview --host",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "icons": "node scripts/make-icons.mjs",
+    "engine:preview": "node scripts/copy-engine.mjs preview",
+    "engine:apply": "node scripts/copy-engine.mjs apply"
   },
   "dependencies": {
     "idb-keyval": "^6.3.0",

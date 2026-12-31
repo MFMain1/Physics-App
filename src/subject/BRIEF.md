@@ -37,5 +37,3 @@ Cyan on navy.
 - Phase 5, Advanced quantum and current frontiers (Modules 17 to 18): planned.
 
 Update this section in the pull request that adds a module.
-
-This app was built before the template and still has the old layout (`src/data`, `src/sims`). When it moves onto the template, this file is already in its final place.
